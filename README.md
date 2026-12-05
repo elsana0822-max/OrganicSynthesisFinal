@@ -6,6 +6,8 @@
 
 ## 지금 시작하기
 
+**전체 파일을 받은 경우:** [다운로드 묶음 안내](DOWNLOAD_GUIDE.md)를 먼저 읽습니다. 작업 인계서는 [PDF](docs/handoff/OrganicSynthesisFinal_Handoff_2026-12-05.pdf) 또는 [Markdown](docs/handoff/OrganicSynthesisFinal_Handoff_2026-12-05.md)으로 볼 수 있습니다.
+
 1. **노트북:** [START_HERE.md](START_HERE.md)를 읽습니다. 문헌 비교 자료와 코드 준비가 끝나 있으며, 기존 OpenCode 사용은 [OPEN_CODE_START.md](OPEN_CODE_START.md)로 이어집니다.
 2. **학교 컴퓨터:** [SCHOOL_START.md](SCHOOL_START.md)의 시작 프롬프트를 사용합니다. 기존 설치와 모델 파일부터 확인합니다.
 3. **재현용 Skill:** [skill/synthesis-report/SKILL.md](skill/synthesis-report/SKILL.md)를 에이전트가 읽게 합니다.
