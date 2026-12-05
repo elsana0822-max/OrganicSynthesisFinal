@@ -1,0 +1,226 @@
+#!/usr/bin/env python3
+"""Render existing report Markdown to DOCX without rewriting its prose.
+
+Requires python-docx in the school computer's report environment. This script
+does not install packages, call a language model or certify a page count.
+Supported blocks: headings, paragraphs, lists, pipe tables and standalone
+local PNG/JPEG images. Supply --image-root runs/RUN for figures/... links.
+"""
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import re
+import sys
+
+
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def table_cells(line: str) -> list[str]:
+    # Escaped pipes are not accepted so chemistry strings cannot be split silently.
+    if r"\|" in line:
+        raise ValueError("Escaped pipes in tables are unsupported; ask Solar to use ordinary text cells")
+    return [cell.strip() for cell in line.strip().strip("|").split("|")]
+
+
+def is_table_separator(line: str) -> bool:
+    cells = table_cells(line)
+    return bool(cells) and all(re.fullmatch(r":?-{3,}:?", cell) for cell in cells)
+
+
+def resolve_image(link: str, markdown: Path, image_root: Path) -> Path:
+    if re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", link) or link.startswith("//"):
+        raise ValueError("Only local report images are supported")
+    path = Path(link)
+    if path.is_absolute():
+        raise ValueError("Use relative image paths, not absolute machine-specific paths")
+    resolved = (image_root / path).resolve()
+    if not resolved.is_relative_to(image_root.resolve()):
+        raise ValueError("Image path escapes --image-root")
+    if resolved.suffix.lower() not in {".png", ".jpg", ".jpeg"}:
+        raise ValueError("Convert structure figures to PNG/JPEG before rendering")
+    if not resolved.is_file() or resolved.stat().st_size > 10 * 1024 * 1024:
+        raise ValueError("Image is missing or exceeds 10 MiB")
+    return resolved
+
+
+def add_inline(paragraph, text: str) -> None:
+    """Retain words and links; only apply explicit Markdown styling."""
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn
+    from docx.opc.constants import RELATIONSHIP_TYPE
+    token_re = re.compile(r"(\[[^\]]+\]\(https?://[^\s)]+\)|\*\*[^*]+\*\*|`[^`]+`|(?<!\*)\*[^*]+\*(?!\*))")
+    for token in token_re.split(text):
+        if not token:
+            continue
+        link = re.fullmatch(r"\[([^\]]+)\]\((https?://[^\s)]+)\)", token)
+        if link:
+            rel = paragraph.part.relate_to(link.group(2), RELATIONSHIP_TYPE.HYPERLINK, is_external=True)
+            hyperlink = OxmlElement("w:hyperlink")
+            hyperlink.set(qn("r:id"), rel)
+            run = OxmlElement("w:r")
+            props = OxmlElement("w:rPr")
+            color = OxmlElement("w:color")
+            color.set(qn("w:val"), "0563C1")
+            props.append(color)
+            run.append(props)
+            node = OxmlElement("w:t")
+            node.text = link.group(1)
+            run.append(node)
+            hyperlink.append(run)
+            paragraph._p.append(hyperlink)
+        elif token.startswith("**") and token.endswith("**"):
+            paragraph.add_run(token[2:-2]).bold = True
+        elif token.startswith("`") and token.endswith("`"):
+            paragraph.add_run(token[1:-1]).font.name = "Consolas"
+        elif token.startswith("*") and token.endswith("*"):
+            paragraph.add_run(token[1:-1]).italic = True
+        else:
+            paragraph.add_run(token)
+
+
+def render(markdown: Path, output: Path, image_root: Path | None = None) -> dict:
+    if output.suffix.lower() != ".docx":
+        raise ValueError("Output must have a .docx extension")
+    if output.exists() or output.with_suffix(".render.json").exists():
+        raise ValueError("Output or render record already exists; select a new filename")
+    if markdown.stat().st_size > 2 * 1024 * 1024:
+        raise ValueError("Report Markdown exceeds 2 MiB")
+    source = markdown.read_text(encoding="utf-8")
+    if "```" in source or re.search(r"</?(?:html|table|script|iframe|div)\b", source, re.I):
+        raise ValueError("Unsupported Markdown block; refine the Skill prompt and regenerate without code blocks/HTML")
+    try:
+        from docx import Document
+        from docx.shared import Cm, Pt
+        from docx.oxml.ns import qn
+    except ImportError as exc:
+        raise ValueError("python-docx is not installed. Use the school computer's report environment.") from exc
+
+    markdown = markdown.resolve()
+    image_root = (image_root or markdown.parent).resolve()
+    document = Document()
+    section = document.sections[0]
+    section.page_width, section.page_height = Cm(21), Cm(29.7)
+    section.top_margin = section.bottom_margin = Cm(2)
+    section.left_margin = section.right_margin = Cm(2)
+    for style_name in ("Normal", "Title", "Heading 1", "Heading 2", "Heading 3", "Caption"):
+        style = document.styles[style_name]
+        style.font.name = "Malgun Gothic"
+        style.element.get_or_add_rPr().get_or_add_rFonts().set(qn("w:eastAsia"), "맑은 고딕")
+    document.styles["Normal"].font.size = Pt(11)  # Layout default, not a course requirement.
+    document.styles["Normal"].paragraph_format.space_after = Pt(6)
+    document.styles["Normal"].paragraph_format.line_spacing = 1.15
+    images = []
+    lines = source.splitlines()
+    index = 0
+    while index < len(lines):
+        line = lines[index].strip()
+        if not line:
+            index += 1
+            continue
+        heading = re.match(r"^(#{1,6})\s+(.+)$", line)
+        if heading:
+            paragraph = document.add_heading(level=min(len(heading.group(1)), 3))
+            add_inline(paragraph, heading.group(2))
+            index += 1
+            continue
+        image = re.fullmatch(r"!\[([^\]]*)\]\(([^)]+)\)", line)
+        if image:
+            path = resolve_image(image.group(2), markdown, image_root)
+            shape = document.add_picture(str(path), width=Cm(16))
+            if shape.height > Cm(13):
+                ratio = Cm(13) / shape.height
+                shape.width, shape.height = round(shape.width * ratio), Cm(13)
+            if image.group(1):
+                document.add_paragraph(image.group(1), style="Caption")
+            images.append({"path": image.group(2), "sha256": sha256(path)})
+            index += 1
+            continue
+        if "![" in line:
+            raise ValueError("Put every image on its own Markdown line")
+        if index + 1 < len(lines) and "|" in line and is_table_separator(lines[index + 1]):
+            headers = table_cells(line)
+            if len(table_cells(lines[index + 1])) != len(headers):
+                raise ValueError("Table header and separator column counts differ")
+            table = document.add_table(rows=1, cols=len(headers))
+            table.style = "Table Grid"
+            for cell, text in zip(table.rows[0].cells, headers):
+                add_inline(cell.paragraphs[0], text)
+            index += 2
+            while index < len(lines) and "|" in lines[index] and lines[index].strip():
+                cells = table_cells(lines[index])
+                if len(cells) != len(headers):
+                    raise ValueError("Table row column count differs from header")
+                row = table.add_row()
+                for cell, text in zip(row.cells, cells):
+                    add_inline(cell.paragraphs[0], text)
+                index += 1
+            continue
+        if re.fullmatch(r"[-*_]{3,}", line):
+            document.add_paragraph()
+            index += 1
+            continue
+        if re.match(r"^(?:[-*+]\s+|\d+[.)]\s+|>\s*)", line):
+            paragraph = document.add_paragraph()
+            paragraph.paragraph_format.left_indent = Cm(0.4)
+            # Preserve literal numbering; Word's auto-numbering could renumber it.
+            add_inline(paragraph, line)
+            index += 1
+            continue
+        paragraph_lines = [line]
+        index += 1
+        while index < len(lines) and lines[index].strip():
+            following = lines[index].strip()
+            if re.match(r"^(?:#{1,6}\s|!\[|[-*+]\s|\d+[.)]\s|>\s*)", following):
+                break
+            if "|" in following and index + 1 < len(lines) and is_table_separator(lines[index + 1]):
+                break
+            paragraph_lines.append(following)
+            index += 1
+        add_inline(document.add_paragraph(), " ".join(paragraph_lines))
+
+    output.parent.mkdir(parents=True, exist_ok=True)
+    temporary = output.with_suffix(".docx.tmp")
+    if temporary.exists():
+        raise ValueError("A temporary output already exists; inspect it before retrying")
+    try:
+        document.save(str(temporary))
+        temporary.replace(output)
+    finally:
+        if temporary.exists():
+            temporary.unlink()
+    metadata = {
+        "created_utc": datetime.now(timezone.utc).isoformat(),
+        "status": "rendered_page_count_unverified",
+        "source_markdown": markdown.name, "source_sha256": sha256(markdown),
+        "docx_file": output.name, "docx_sha256": sha256(output), "images": images,
+        "prose_rewritten": False, "writer_identity_verified_by_renderer": False,
+        "page_count_verified": False, "submission_ready": False,
+        "next_action": "Convert DOCX to PDF on the school computer; inspect all pages and confirm at most 20 pages.",
+    }
+    output.with_suffix(".render.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return metadata
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--markdown", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--image-root", type=Path, help="Resolve image paths under this run directory; default: Markdown's directory")
+    args = parser.parse_args(argv)
+    try:
+        metadata = render(args.markdown, args.output, args.image_root)
+        print(f"DOCX saved: {args.output}; {len(metadata['images'])} images. PDF page count still needs checking.")
+        return 0
+    except (OSError, ValueError) as exc:
+        print(f"STOP: {exc}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

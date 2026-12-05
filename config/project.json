@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "project_title": "AI 기반 세레콕시브 합성 경로·조건·수율 검토",
+  "target_file": "inputs/celecoxib.json",
+  "default_mode": "prepare",
+  "heavy_execution_location": "school_computer",
+  "route_search": {
+    "iteration_limit": 100,
+    "time_limit_seconds": 120,
+    "max_transforms": 6,
+    "outer_timeout_seconds": 600,
+    "report_routes": 3,
+    "condition_routes": 1,
+    "automatic_retries": 0,
+    "max_documented_environment_fix_retries": 1
+  },
+  "conditions": {
+    "top_k_per_model_per_step": 3,
+    "primary_model": "askcos_context_recommender",
+    "comparison_model": "parrot"
+  },
+  "yields": {
+    "require_checkpoint_domain_review": true,
+    "allow_out_of_domain_numeric_claims": false,
+    "missing_value": null
+  },
+  "report": {
+    "writer_model": "solar-pro-4",
+    "language": "ko",
+    "limit_pages": 20,
+    "suggested_pages": "12-16",
+    "formats": ["docx", "pdf"],
+    "required_categories": ["routes", "conditions", "yields"],
+    "accept_documented_failures": true,
+    "require_structure_images": true,
+    "manual_prose_editing": false
+  },
+  "optional_analyses": {
+    "harness_comparison": false,
+    "mopac": false,
+    "episuite": false,
+    "discovery_studio": false
+  }
+}

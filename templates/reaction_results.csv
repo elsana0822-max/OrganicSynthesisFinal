@@ -1,0 +1,1 @@
+route_id,step_id,reaction_smiles,condition_model,condition_rank,catalyst,reagents,solvents,temperature_original,temperature_unit,time_original,time_unit,condition_score,condition_raw_path,yield_model,yield_percent,yield_applicability,yield_status,yield_reason,yield_raw_path,literature_source,literature_yield_percent

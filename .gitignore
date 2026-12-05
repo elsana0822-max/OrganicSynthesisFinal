@@ -1,0 +1,38 @@
+# Credentials and machine-specific files
+.env
+.env.*
+!.env.example
+*.local.json
+*.local.yml
+*.local.yaml
+*.pem
+*.key
+# Environments, caches, checkpoints and large data stay on school computer
+.venv/
+venv/
+envs/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+models/
+checkpoints/
+datasets/
+downloads/
+vendor/
+*.onnx
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.pickle
+*.hdf5
+*.h5
+*.safetensors
+*.zip
+*.tar.gz
+*.log.tmp
+# Tests use temporary folders; never commit generated test predictions
+runs/test-*/
+runs/smoke-*/
+.DS_Store
+Thumbs.db

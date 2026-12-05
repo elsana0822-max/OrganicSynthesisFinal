@@ -1,0 +1,4 @@
+interface:
+  display_name: "Organic Synthesis Report"
+  short_description: "Prepare traceable synthesis reports with Solar Pro 4"
+  default_prompt: "Use $synthesis-report to prepare a reproducible synthesis report from molecular input."
