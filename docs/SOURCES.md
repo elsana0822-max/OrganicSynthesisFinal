@@ -13,6 +13,10 @@
 
 모델 저장소 6개는 [models.md](../skill/synthesis-report/references/models.md)에 모았습니다. 문헌 수율을 옮길 때는 **반응 단계, 출발물질, 조건, isolated/assay 구분, 표·스킴 번호**까지 기록합니다. 전체 경로 수율을 특정 한 단계의 수율로 옮기지 않습니다.
 
+세레콕시브 논문의 단계별 batch 조건·분리수율·원문 위치는 [문헌 비교 안내](LITERATURE_BASELINE.md)와 [문헌 JSON](../literature/celecoxib_baseline.json)에 정리했습니다. BibTeX는 [references.bib](../literature/references.bib)입니다. 공개 소스의 확인 커밋·blob ID와 지원 형식은 [model_sources.json](../config/model_sources.json)에 보존합니다.
+
+OpenCode는 [모델 선택](https://opencode.ai/docs/models/), [Skill](https://opencode.ai/docs/skills/), [v1→v2 설정 호환](https://opencode.ai/docs/migrate-v1/), [v2 CLI](https://opencode.ai/docs/cli/commands/), [v1 CLI](https://opencode.ai/v1/docs/cli/)를 확인했습니다. 실제 사용자 설치 버전이나 Solar 연결을 확인한 기록은 아닙니다.
+
 ## 수업 자료
 
 사용자가 제공한 과제 안내와 다음 수업 자료를 참고 대상으로 기록합니다. 강의 PDF 원본은 이 공개 저장소에 재업로드하지 않습니다.
@@ -22,3 +26,5 @@
 - `02_반응과_전자이동_개선_v2.pdf`
 
 프로프라놀롤 예시는 보고서 표현 방식의 참고입니다. 그 물질의 반응·조건·수율을 세레콕시브 결과로 재사용하지 않습니다.
+
+확인한 강의 페이지와 반영 위치는 [COURSE_ALIGNMENT.md](COURSE_ALIGNMENT.md)에 기록합니다.

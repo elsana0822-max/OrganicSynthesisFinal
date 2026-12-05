@@ -9,6 +9,8 @@
 - `stage_status`: `routes`, `conditions`, `yields` 각각의 상태
 - `routes`, `conditions`, `yields`, `failures`, `literature`, `models`: 리스트
 - `raw_path`: `raw/모델/파일.json` 같은 실행 폴더 내부 상대 경로. 실제 파일이어야 한다.
+- `selected_route_id`, `selected_route_reason`: 실제 반환 경로에서 선택한 대표 경로와 근거. `model_io.py prepare`가 기록한다.
+- `condition_request_manifest`: 단계·모델별 입력 경로와 해시를 보존한 JSON 위치.
 
 | 상태 | 의미 |
 |---|---|
@@ -62,10 +64,14 @@ AiZynthFinder 도구는 실제 tree에서 이 형식으로 변환한다. 실패�
 ## models / literature
 
 - `models`: `model_id`, 소스 URL, 버전/커밋, 체크포인트·해시, 학습 범위, 명령, 원본 위치. 다른 환경의 모델 버전을 한 환경에서 확인한 값으로 채우지 않는다.
-- `literature`: `source_id`, DOI/URL, 문헌의 단계·표/스킴, 조건, 수율 유형과 값, 원본 메모 위치. 예측값과 분리한다.
+- `literature`: `source_id`, `evidence_type: literature`, `target_id`, `literature_route_id`, `doi`/`url`, `scope`, `step_ids`, `raw_path`, `sha256`, `ai_inference_executed: false`. 실제 조건·수율·유형·원문 위치는 연결한 스냅샷에 보존한다. `project.py attach-literature`로 별도 첨부한다.
+
+문헌 첨부는 `routes/conditions/yields`와 상태를 바꾸지 않는다. 문헌 raw 파일을 실제 예측 원본으로 참조하면 거부한다. 문헌 `LIT-...`와 AI 단계는 자동 연결하지 않는다. 같은 반응인지 실제 구조·염 형태·조건을 확인한 뒤 비교 근거를 별도로 남긴다.
 
 ## 검증 범위
 
-`bundle`은 파일 연결·경로/단계 참조·상태·수율 범위·원본 해시를 확인한다. **화학적 타당성, 원본이 실제 연구 실행인지, 적용 범위 판단의 정확성까지 자동 증명하지 않는다.** 대표 경로 모든 단계의 조건/수율 상태가 있는지 사람/에이전트가 추가 확인한다.
+`bundle`은 파일 연결·경로/단계 참조·상태·수율 범위·문헌 유형/해시를 확인한다. `report_coverage`는 대표 경로의 각 단계와 설정한 조건/수율 모델에 실제 결과 또는 구체적인 미산출 근거가 있는지 검사한다. 누락은 `report_coverage.missing`에 남기며 `ready_for_report`를 false로 유지한다. 복수 경로이면 대표 경로를 선택해야 한다. 실제 경로가 없을 때는 상위 실행 실패와 하위 차단 사유를 검사한다.
+
+**화학적 타당성, 원본이 실제 연구 실행인지, 적용 범위 판단의 정확성까지 자동 증명하지 않는다.** 기록 검사를 통과해도 구조·조건·수율 해석과 실제 Solar 작성 기록, 최종 그림·분량 검토는 필요하다.
 
 원본 텍스트는 파일당 2 MiB, 전체 4 MiB까지만 묶는다. 큰 원본은 학교에 보존하고 재현 가능한 추출 코드로 필요한 부분을 별도 저장하며 원본 전체의 해시와 추출 방법을 남긴다. 분량을 줄이기 위해 불리한 결과나 오류만 제거하지 않는다.

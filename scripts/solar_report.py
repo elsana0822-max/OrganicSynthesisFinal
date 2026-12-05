@@ -76,7 +76,7 @@ def load_current_bundle(run_dir: Path, repo_root: Path = ROOT) -> dict:
     import project
     saved = load_json(run_dir / "report_bundle.json")
     fresh = project.build_bundle(run_dir, repo_root=repo_root)
-    for key in ("target", "config", "manifest", "results", "instructions", "evidence", "ready_for_report"):
+    for key in ("target", "config", "manifest", "results", "instructions", "evidence", "ready_for_report", "report_coverage"):
         if saved.get(key) != fresh.get(key):
             raise ValueError(f"Report bundle is stale or modified ({key}); run project.py bundle again")
     verify_embedded_content(saved)
@@ -122,6 +122,7 @@ def build_request(bundle: dict, figures: list[dict] | None = None) -> dict:
         "not an experimentally validated operating procedure.\n\n" + instructions
     )
     payload = {key: bundle[key] for key in ("target", "config", "manifest", "results", "evidence")}
+    payload["report_coverage"] = bundle.get("report_coverage")
     payload["available_figures"] = figures or []
     user = (
         "위 Skill을 실제로 읽고 아래 근거에 한정해 한국어 보고서 본문을 작성하라. "

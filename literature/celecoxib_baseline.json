@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "target_id": "celecoxib",
+  "evidence_type": "literature",
+  "status": "verified_reference_only",
+  "ai_inference_executed": false,
+  "checked_on": "2026-12-05",
+  "route_id": "LIT-SR2021-BATCH",
+  "route_mode": "batch",
+  "scope": "두 주요 반응 단계. 4-sulfamidophenylhydrazine hydrochloride는 투입물로 취급하며 그 전구체 제조는 이 경로의 수율에 합산하지 않는다.",
+  "source": {
+    "source_id": "SR2021",
+    "authors": ["Chantal Scholtz", "Darren L. Riley"],
+    "title": "Improved batch and flow syntheses of the nonsteroidal anti-inflammatory COX-2 inhibitor celecoxib",
+    "journal": "Reaction Chemistry & Engineering",
+    "year": 2021,
+    "volume": 6,
+    "pages": "138-146",
+    "doi": "10.1039/D0RE00346H",
+    "url": "https://pubs.rsc.org/en/content/articlehtml/2021/re/d0re00346h",
+    "landing_url": "https://pubs.rsc.org/en/content/articlelanding/2021/re/d0re00346h/unauth",
+    "access_method": "publisher full text retrieved through indexed search; publisher landing page opened",
+    "supplementary_information_url": "https://www.rsc.org/suppdata/d0/re/d0re00346h/d0re00346h1.pdf",
+    "supplementary_information_status": "link_verified_content_not_retrieved"
+  },
+  "steps": [
+    {
+      "step_id": "LIT-SR2021-BATCH-S1",
+      "evidence_type": "literature",
+      "route_mode": "batch",
+      "reaction_class": "Claisen condensation",
+      "reactants": [
+        {"name": "4-methylacetophenone", "paper_label": "3", "equivalents": 1.0},
+        {"name": "ethyl trifluoroacetate", "paper_label": "4", "equivalents": 1.1}
+      ],
+      "product": {"name": "4,4,4-trifluoro-1-(4-methylphenyl)butane-1,3-dione", "paper_label": "5"},
+      "stoichiometry_basis": "4-methylacetophenone",
+      "base": {"name": "sodium ethoxide", "equivalents": 1.4, "preparation_in_source": "Na/absolute EtOH; in situ"},
+      "additional_catalyst": null,
+      "additional_catalyst_status": "not_specified_in_selected_protocol",
+      "reaction_solvents": ["absolute ethanol"],
+      "temperature_c": 25,
+      "temperature_note": "Discussion: 25 °C; experimental procedure: room temperature.",
+      "reaction_duration_h": 3,
+      "duration_scope": "reaction_hold_excludes_addition_and_workup",
+      "concentration_m": 0.71,
+      "concentration_basis": "4-methylacetophenone; Table 2 entry 2",
+      "pressure": null,
+      "pressure_status": "not_specified_in_selected_protocol",
+      "workup_solvents": ["hexane"],
+      "workup_summary_ko": "반응 용매 제거 후 hexane 처리·여과로 회수.",
+      "yield_percent": 100,
+      "yield_type": "isolated",
+      "yield_scope": "step",
+      "yield_status": "reported_by_authors_not_remeasured",
+      "yield_note": "논문의 보고값을 보존한다. 정량적 회수의 보고이며 AI 예측값·재현 보장·순도 100%라는 뜻은 아니다.",
+      "source_id": "SR2021",
+      "source_url": "https://pubs.rsc.org/en/content/articlehtml/2021/re/d0re00346h",
+      "source_doi": "10.1039/D0RE00346H",
+      "source_locators": [
+        "Results and discussion > Batch optimization of stage 1 > Table 2, entry 2 and final paragraph",
+        "Experimental section > Batch syntheses > compound [5]"
+      ],
+      "next_step_ids": ["LIT-SR2021-BATCH-S2"]
+    },
+    {
+      "step_id": "LIT-SR2021-BATCH-S2",
+      "evidence_type": "literature",
+      "route_mode": "batch",
+      "reaction_class": "Cyclocondensation to pyrazole",
+      "reactants": [
+        {"name": "4,4,4-trifluoro-1-(4-methylphenyl)butane-1,3-dione", "paper_label": "5", "equivalents": 1.1},
+        {"name": "4-sulfamidophenylhydrazine hydrochloride", "paper_label": "6", "equivalents": 1.0}
+      ],
+      "product": {"name": "celecoxib", "paper_label": "1"},
+      "stoichiometry_basis": "4-sulfamidophenylhydrazine hydrochloride",
+      "base": null,
+      "base_status": "not_specified_in_selected_protocol",
+      "additional_catalyst": null,
+      "additional_catalyst_status": "not_specified_in_selected_protocol",
+      "reaction_solvents": ["absolute ethanol"],
+      "temperature_c": 80,
+      "temperature_note": "Selected optimized batch protocol.",
+      "reaction_duration_h": 17,
+      "duration_scope": "reaction_hold_excludes_workup",
+      "concentration_m": 0.08,
+      "concentration_basis": "dione [5]; selected batch discussion paragraph",
+      "pressure": null,
+      "pressure_status": "not_specified_in_selected_protocol",
+      "workup_solvents": ["ethyl acetate"],
+      "workup_summary_ko": "반응 용매 제거 후 ethyl acetate 처리·여과, 여액 농축으로 회수.",
+      "yield_percent": 90,
+      "yield_type": "isolated",
+      "yield_scope": "step",
+      "yield_status": "reported_by_authors_not_remeasured",
+      "yield_note": "수율은 hydrazine hydrochloride 투입물 기준의 단계별 보고값이다. HCl 염을 자유 염기와 혼동하지 않는다.",
+      "source_id": "SR2021",
+      "source_url": "https://pubs.rsc.org/en/content/articlehtml/2021/re/d0re00346h",
+      "source_doi": "10.1039/D0RE00346H",
+      "source_locators": [
+        "Results and discussion > Batch optimization of stage 2 > final paragraph",
+        "Experimental section > Batch syntheses > Celecoxib [1]"
+      ],
+      "next_step_ids": []
+    }
+  ],
+  "reported_route_summary": {
+    "evidence_type": "literature",
+    "yield_percent": 90,
+    "yield_scope": "authors_batch_process_summary",
+    "yield_type": "isolated",
+    "total_reaction_duration_h": 20,
+    "source_locator": "Conclusion > first paragraph",
+    "calculated_from_steps": false,
+    "note": "논문 자체의 batch 공정 요약이다. 이 프로젝트의 총수율 계산값이 아니며 개별 단계 수율을 다시 곱하지 않는다."
+  },
+  "source_cautions": [
+    "Fig. 4/5의 반응물 번호 표기가 본문 및 실험부와 일치하지 않는다. S2의 물질·당량은 본문 최종 조건과 Celecoxib [1] 실험부를 따른다.",
+    "논문의 flow 수율·체류시간·혼합용매는 이 batch 경로에 포함하지 않았다.",
+    "실험부의 반올림된 질량·mmol로 100% 보고값을 재계산하여 바꾸지 않았다.",
+    "반응 시간은 첨가·후처리·분석을 포함한 전체 실험 소요 시간이 아니다."
+  ],
+  "not_available": [
+    "본 프로젝트의 실제 모델 예측값 및 예측 정확도",
+    "반복실험 분산 또는 이 두 단계 수율의 예측구간",
+    "모든 stock DB에서의 원료 구매 가능 여부",
+    "보충정보 PDF 본문 재검증"
+  ]
+}

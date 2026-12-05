@@ -6,7 +6,7 @@
 
 ## 지금 시작하기
 
-1. **노트북:** [START_HERE.md](START_HERE.md)를 읽습니다. 브라우저만 있으면 되고 다운로드·설치가 필요 없습니다.
+1. **노트북:** [START_HERE.md](START_HERE.md)를 읽습니다. 문헌 비교 자료와 코드 준비가 끝나 있으며, 기존 OpenCode 사용은 [OPEN_CODE_START.md](OPEN_CODE_START.md)로 이어집니다.
 2. **학교 컴퓨터:** [SCHOOL_START.md](SCHOOL_START.md)의 시작 프롬프트를 사용합니다. 기존 설치와 모델 파일부터 확인합니다.
 3. **재현용 Skill:** [skill/synthesis-report/SKILL.md](skill/synthesis-report/SKILL.md)를 에이전트가 읽게 합니다.
 
@@ -17,11 +17,15 @@
 | 위치 | 용도 |
 |---|---|
 | `START_HERE.md` | 지금 노트북에서 할 일 |
-| `SCHOOL_START.md` | 학교에서 환경 확인 → 예측 → 보고서 작성 순서 |
+| `OPEN_CODE_START.md`, `prompts/` | 기존 OpenCode 모델 선택, Skill 읽기, 준비/보고서 요청, 작성 기록 |
+| `SCHOOL_START.md` | 학교에서 환경 확인 → 실제 예측 → 결과 보관 순서 |
+| `literature/`, `docs/LITERATURE_BASELINE.md` | 출처를 확인한 문헌의 단계별 조건·수율; 모델 결과와 분리 |
+| `docs/COURSE_ALIGNMENT.md` | 강의 페이지와 과제 요구사항을 반영한 위치 |
 | `inputs/celecoxib.json` | 확인할 분자 구조, 식별자, 선정 이유와 출처 |
 | `config/project.json` | 탐색 횟수·시간·보고서 분량 등 작업 범위 |
 | `skill/synthesis-report/` | 재현용 Skill, 모델 설명, 결과 형식, 보고서 문체 지시 |
-| `scripts/` | 준비 확인, 실행 폴더 생성, AiZynthFinder 실행, 구조 그림, 결과 묶기, Solar 호출, DOCX 변환 |
+| `scripts/` | 준비 확인, 문헌 첨부, 경로 실행, 조건 입출력/수율 범위 기록, 그림, OpenCode 전달, 선택적 Solar API, DOCX 변환 |
+| `config/model_sources.json`, `docs/MODEL_CONNECTIONS.md` | 변환 코드가 확인한 upstream 소스와 지원 입출력 형식 |
 | `templates/` | 단계별 조건·수율, 실패, 학교 환경 기록용 빈 표 |
 | `runs/` | 학교에서 생성할 실행별 입력·설정·원본·결과·그림·Solar 작성 기록 |
 | `report/` | 검토를 마친 제출용 DOCX/PDF를 둘 위치 |
@@ -51,7 +55,7 @@
 python scripts/project.py check
 ```
 
-준비 도구는 Python 표준 라이브러리만 사용합니다. `check`는 모델을 불러오거나 네트워크 요청을 보내지 않습니다. AiZynthFinder·RDKit·문서 변환 도구는 학교에서 사용하며, 이 저장소에는 모델 가중치나 학습 데이터가 없습니다. 자동 설치나 자동 추론을 실행하는 GitHub Actions도 없습니다.
+준비·입출력 변환·OpenCode 전달 도구는 Python 표준 라이브러리만 사용합니다. `check`는 모델을 불러오거나 네트워크 요청을 보내지 않습니다. AiZynthFinder·RDKit 등 로컬 화학 계산은 학교에서 수행합니다. **실제 결과가 모이면 노트북의 OpenCode에서 원격 Solar Pro 4로 보고서를 작성할 수 있습니다.** 이미 있는 문서 도구로 변환·검토할 수 있고, 새 설치가 필요하면 학교에서 진행합니다. 모델 가중치·학습 데이터·자동 설치/추론 GitHub Actions는 포함하지 않습니다.
 
 ## 결과를 읽는 원칙
 

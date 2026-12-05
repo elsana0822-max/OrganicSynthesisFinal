@@ -121,6 +121,106 @@ class ProjectTests(unittest.TestCase):
         self.assertEqual(project.read_json(run / "target.json")["target_id"], "another")
         self.assertEqual(project.check_project(self.root, "inputs/another.json")["target_id"], "another")
 
+    def literature_source(self):
+        (self.root / "literature").mkdir(exist_ok=True)
+        path = self.root / "literature/fixture.json"
+        project.write_json(path, {
+            "schema_version": 1, "target_id": "test", "evidence_type": "literature",
+            "ai_inference_executed": False, "route_id": "LIT-FIXTURE",
+            "source": {"source_id": "fixture-only", "url": "https://example.invalid/fixture"},
+            "steps": [{"step_id": "LIT-FIXTURE-S1", "evidence_type": "literature",
+                       "yield_percent": 90, "yield_scope": "step", "yield_type": "isolated"}],
+        })
+        return path
+
+    def test_literature_is_snapshotted_without_promoting_stage_status(self):
+        source = self.literature_source()
+        snapshot = project.attach_literature(self.run, source, self.root)
+        self.assertEqual(snapshot.read_bytes(), source.read_bytes())
+        bundle = project.build_bundle(self.run, self.root)
+        self.assertFalse(bundle["ready_for_report"])
+        self.assertEqual(bundle["results"]["stage_status"], self.results["stage_status"])
+        for stage in project.STAGES:
+            self.assertEqual(bundle["results"][stage], [])
+        self.assertEqual(len(bundle["evidence"]), 1)
+        self.assertIn('"yield_percent": 90', bundle["evidence"][0]["content"])
+        self.assertEqual(project.attach_literature(self.run, source, self.root), snapshot)
+        self.assertEqual(len(project.read_json(self.run / "results.json")["literature"]), 1)
+
+    def test_literature_wrong_target_and_changed_snapshot_are_rejected(self):
+        source = self.literature_source()
+        content = project.read_json(source)
+        content["target_id"] = "other"
+        project.write_json(source, content)
+        with self.assertRaisesRegex(project.ValidationError, "target"):
+            project.attach_literature(self.run, source, self.root)
+        content["target_id"] = "test"
+        project.write_json(source, content)
+        snapshot = project.attach_literature(self.run, source, self.root)
+        snapshot.write_text(snapshot.read_text() + " ", encoding="utf-8")
+        with self.assertRaisesRegex(project.ValidationError, "hash mismatch"):
+            project.build_bundle(self.run, self.root)
+
+    def test_literature_cannot_be_used_as_predicted_yield(self):
+        source = self.literature_source()
+        self.add_route()
+        project.write_json(self.run / "results.json", self.results)
+        snapshot = project.attach_literature(self.run, source, self.root)
+        results = project.read_json(self.run / "results.json")
+        results["stage_status"]["yields"] = "ok"
+        results["yields"] = [{
+            "route_id": "R1", "step_id": "S1", "model_id": "fixture", "status": "ok",
+            "raw_path": snapshot.relative_to(self.run).as_posix(),
+            "value_percent": 90, "applicability": "in_domain",
+        }]
+        with self.assertRaisesRegex(project.ValidationError, "Literature evidence"):
+            project.validate_results(results, self.target, self.run)
+        # Renaming a literature-labelled file is not a valid model provenance conversion.
+        copied = self.run / "raw/renamed.json"
+        copied.write_bytes(snapshot.read_bytes())
+        results["yields"][0]["raw_path"] = "raw/renamed.json"
+        with self.assertRaisesRegex(project.ValidationError, "Literature-labelled"):
+            project.validate_results(results, self.target, self.run)
+
+    def test_partial_step_coverage_cannot_look_ready(self):
+        self.add_route()
+        second = dict(self.results["routes"][0]["steps"][0], step_id="S2")
+        self.results["routes"][0]["steps"].append(second)
+        for stage in ("conditions", "yields"):
+            self.results["stage_status"][stage] = "ok"
+        self.results["conditions"] = [{
+            "route_id": "R1", "step_id": "S1", "model_id": "fixture", "status": "ok",
+            "raw_path": "raw/route.json", "candidates": [{"rank": 1}],
+        }]
+        self.results["yields"] = [{
+            "route_id": "R1", "step_id": "S1", "model_id": "fixture", "status": "ok",
+            "raw_path": "raw/route.json", "value_percent": 0, "applicability": "in_domain",
+        }]
+        project.write_json(self.run / "results.json", self.results)
+        bundle = project.build_bundle(self.run, self.root)
+        self.assertFalse(bundle["ready_for_report"])
+        self.assertEqual({x["step_id"] for x in bundle["report_coverage"]["missing"]}, {"S2"})
+        for stage in ("conditions", "yields"):
+            self.results["stage_status"][stage] = "partial"
+            self.results["failures"].append({
+                "stage": stage, "route_id": "R1", "step_id": "S2", "model_id": "fixture",
+                "status": "blocked", "reason": "Synthetic fixture: this stage is unavailable.",
+            })
+        project.write_json(self.run / "results.json", self.results)
+        self.assertTrue(project.build_bundle(self.run, self.root)["ready_for_report"])
+
+    def test_configured_comparison_model_cannot_be_silently_omitted(self):
+        self.add_route()
+        self.results["failures"] = [
+            {"stage": stage, "model_id": "primary", "status": "blocked", "reason": "fixture"}
+            for stage in ("conditions", "yields")]
+        config = {"conditions": {"primary_model": "primary", "comparison_model": "comparison"},
+                  "yields": {"model_ids": ["primary"]}}
+        coverage = project.report_coverage(self.results, config)
+        self.assertFalse(coverage["complete"])
+        self.assertEqual(len(coverage["missing"]), 1)
+        self.assertEqual(coverage["missing"][0]["model_id"], "comparison")
+
 
 if __name__ == "__main__":
     unittest.main()

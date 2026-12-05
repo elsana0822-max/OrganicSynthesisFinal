@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "verified_on": "2026-12-05",
+  "purpose": "Upstream source evidence for offline input/output adapters; these are inspected source revisions, not claims about the installed school environment.",
+  "models": [
+    {
+      "model_id": "parrot",
+      "repository": "https://github.com/wangxr0526/Parrot",
+      "inspected_ref": "master",
+      "inspected_commit": "0fb2325567e21011589641544e32427c8244e2a9",
+      "files": [
+        {"path": "inference.py", "blob_sha": "162261d7361e23fca878aca0bbb507d51349576b", "purpose": "Reads a headerless one-reaction-per-line TXT; canonicalizes reactions, removes invalid inputs; writes CSV. The current implementation hardcodes inference batch size 8 inside condition_beam_search."},
+        {"path": "models/utils.py", "blob_sha": "f925631192762a3fde192be4e03788dc7ced08c4", "purpose": "get_output_results defines rxn_smiles/top-k/catalyst1/solvent1/solvent2/reagent1/reagent2/scores and optional temperatures. Reaction and temperature appear only on each group's first row."},
+        {"path": "configs/config_inference_use_uspto.yaml", "blob_sha": "4d388b17c94dca09cc76b077f9c0490176beba9c", "purpose": "USPTO inference configuration sets use_temperature: false."},
+        {"path": "test_files/predicted_conditions.csv", "blob_sha": "90836bc152f4fd56a328f2bbc26c1e1f3b2c4188", "purpose": "Inspected official example only to verify the CSV layout; never copied to project prediction results."},
+        {"path": "README.md", "blob_sha": "21786e2655d28607c64f6ee7549c0146697ea915", "purpose": "Official command options and USPTO versus Reaxys temperature-capable configurations."}
+      ],
+      "implemented_formats": ["parrot-headerless-txt", "parrot-csv-single-reaction"],
+      "school_execution_tested": false
+    },
+    {
+      "model_id": "askcos_context_recommender",
+      "repository": "https://gitlab.com/mlpds_mit/askcosv2/context_recommender",
+      "gitlab_project_id": 46793576,
+      "inspected_ref": "main",
+      "inspected_commit": "d3422bf7681d6dd62abec214ac2ddbb319d6031f",
+      "files": [
+        {"path": "app/common/schemas/request.py", "blob_sha": "9a4bdc45189de20704aea9ee9c2a0abe89510bff", "purpose": "smiles:str; optional reagents:list[str]; n_conditions:int."},
+        {"path": "app/common/schemas/condition.py", "blob_sha": "60b2e18e718fa087ee025d1155ebeda0415d1539", "purpose": "agents, nullable temperature and score; agent smi_or_name/role/amt; role defaults UNKNOWN; no amount unit field."},
+        {"path": "app/common/utils/utils.py", "blob_sha": "8870a58c9017ddc9d11157a2d9945257a7ac3a10", "purpose": "Role enumeration serializes uppercase names."},
+        {"path": "app/v2/api/endpoints.py", "blob_sha": "17396d8cb5361b4a4840a06d7b831279b415a916", "purpose": "condition endpoint converts reactants/reagents dictionaries into agents; omitted reagent roles remain UNKNOWN. predict endpoint returns raw dictionaries."},
+        {"path": "app/v2/schemas/conditions.py", "blob_sha": "a2eac8341638d59448628a3d2073bb7a1df6e5e5", "purpose": "Raw reactants/reagents dictionaries, temperature, reagents_score."},
+        {"path": "app/v2/services/recommender.py", "blob_sha": "460f481254a39b7ab3c0a63eb5a2ebd43d1780a4", "purpose": "predict_temperature returns the model value times 273.15; recommend explicitly labels its temperature as Kelvin. Do not infer Celsius from the field name."}
+      ],
+      "implemented_endpoints": ["POST /api/v2/condition/FP", "POST /api/v2/predict/FP"],
+      "unsupported_without_separate_mapping": ["v1 condition endpoints", "API gateway wrappers", "other revised output schemas"],
+      "school_execution_tested": false
+    },
+    {
+      "model_id": "rxn_yields",
+      "repository": "https://github.com/rxn4chemistry/rxn_yields",
+      "inspected_ref": "master",
+      "inspected_commit": "d9e6b87ce1b881978490d68bfc00021e3b48127a",
+      "files": [
+        {"path": "README.md", "blob_sha": "88bab0a7d33762526c4489ff61c5c48c0e123659", "purpose": "Separate Buchwald–Hartwig and Suzuki–Miyaura experiments and USPTO analysis; repository scope is not every checkpoint's domain."},
+        {"path": "nbs/05_model_training.ipynb", "blob_sha": "6168645bcadbd8a40de92ebcd46785437c137b42", "purpose": "Buchwald–Hartwig FullCV_01 example calls trained_yield_bert.predict(...)[0], then transforms outputs by prediction * training_std + training_mean. This notebook does not define a universal inference CSV API."}
+      ],
+      "implemented_format": "project-yield-review-v1 (project-defined evidence interchange, not an upstream inference API)",
+      "checkpoint_domain_must_be_checked_per_step": true,
+      "school_execution_tested": false
+    },
+    {
+      "model_id": "drfp_regressor",
+      "repository": "https://github.com/reymond-group/drfp",
+      "inspected_ref": "main",
+      "inspected_commit": "f3b713446a3c869d56d1f40ae4884e5ade796c83",
+      "files": [
+        {"path": "README.md", "blob_sha": "5214c77e9d41617a706289d3c1885a558403381a", "purpose": "DrfpEncoder.encode returns fingerprints; trained regression is an additional step."},
+        {"path": "scripts/training/yield_prediction_az_rf.py", "blob_sha": "6ee69b3b2f146262589dc8f9c0751dd1a31a27e1", "purpose": "AZ train and validation splits are combined, RandomForestRegressor is fitted, then predicts test values. This is a training/evaluation script, not a universal pretrained yield CLI."}
+      ],
+      "implemented_format": "project-yield-review-v1 (requires a separately identified trained regressor)",
+      "fingerprint_alone_produces_yield": false,
+      "school_execution_tested": false
+    }
+  ],
+  "course_cross_checks": [
+    {"file": "w13_수율과_반응조건_코딩에이전트_활용_실습용 (1).pdf", "pages": "4–7", "topic": "Parrot TXT, per-step candidates, ASKCOS v2 Kelvin / missing agent roles / unspecified amt units"},
+    {"file": "w13_수율과_반응조건_코딩에이전트_활용_실습용 (1).pdf", "pages": "10–16", "topic": "Yield applicability before inference, course BH versus AZ ELN checkpoints, separate raw outputs and adopted claims, honest failure records and Skill reproducibility"}
+  ]
+}

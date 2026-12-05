@@ -20,12 +20,15 @@
     "comparison_model": "parrot"
   },
   "yields": {
+    "model_ids": ["rxn_yields", "drfp_regressor"],
     "require_checkpoint_domain_review": true,
     "allow_out_of_domain_numeric_claims": false,
     "missing_value": null
   },
   "report": {
     "writer_model": "solar-pro-4",
+    "preferred_harness": "opencode",
+    "remote_writing_allowed_on_laptop": true,
     "language": "ko",
     "limit_pages": 20,
     "suggested_pages": "12-16",

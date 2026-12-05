@@ -23,14 +23,18 @@ MAX_FILE_BYTES = 2 * 1024 * 1024
 MAX_EVIDENCE_BYTES = 4 * 1024 * 1024
 EVIDENCE_SUFFIXES = {".json", ".csv", ".txt", ".log", ".md"}
 REQUIRED_FILES = (
-    "README.md", "START_HERE.md", "SCHOOL_START.md",
+    "README.md", "START_HERE.md", "SCHOOL_START.md", "OPEN_CODE_START.md",
     "skill/synthesis-report/SKILL.md",
     "skill/synthesis-report/references/report-rules.md",
+    "skill/synthesis-report/references/models.md",
+    "skill/synthesis-report/references/result-contract.md",
     "config/project.json",
 )
 INSTRUCTION_FILES = (
     "skill/synthesis-report/SKILL.md",
     "skill/synthesis-report/references/report-rules.md",
+    "skill/synthesis-report/references/models.md",
+    "skill/synthesis-report/references/result-contract.md",
 )
 
 
@@ -245,6 +249,34 @@ def validate_results(results: dict, target: dict, run_dir: Path) -> list[dict]:
         list_value(results.get(key), key)
 
     paths = set()
+    literature_paths = set()
+    for record in results["literature"]:
+        object_value(record, "literature record")
+        if record.get("evidence_type") != "literature" or record.get("ai_inference_executed") is not False:
+            raise ValidationError("Literature records must explicitly remain non-AI literature evidence")
+        nonempty(record.get("source_id"), "literature.source_id")
+        nonempty(record.get("url"), "literature.url")
+        if record.get("target_id") != target["target_id"]:
+            raise ValidationError("Literature record target does not match the saved run target")
+        path = nonempty(record.get("raw_path"), "literature.raw_path")
+        entry = evidence_entry(run_dir, path)
+        if record.get("sha256") != entry["sha256"]:
+            raise ValidationError("Literature snapshot hash mismatch")
+        literature_paths.add(path)
+
+    def model_provenance(record: dict) -> None:
+        path = record.get("raw_path", "")
+        if (record.get("evidence_type") == "literature" or path in literature_paths
+                or "literature" in Path(path).parts):
+            raise ValidationError("Literature evidence cannot be used as a model prediction")
+        if path and Path(path).suffix.lower() == ".json":
+            # Upstream JSON may be a list, so do not apply read_json's object contract.
+            try:
+                raw = json.loads(read_small(contained_path(run_dir, path, "prediction raw_path")).decode("utf-8-sig"))
+            except (UnicodeError, json.JSONDecodeError):
+                raw = None  # The format-specific importer reports invalid source JSON.
+            if isinstance(raw, dict) and raw.get("evidence_type") == "literature":
+                raise ValidationError("Literature-labelled raw JSON cannot become a model prediction")
 
     def remember(record: dict, required: bool = False) -> None:
         value = record.get("raw_path")
@@ -276,6 +308,7 @@ def validate_results(results: dict, target: dict, run_dir: Path) -> list[dict]:
         if route.get("status") not in {"ok", "partial"}:
             raise ValidationError("routes contains actual routes only; put failed searches in failures")
         remember(route, True)
+        model_provenance(route)
         steps = list_value(route.get("steps"), "route.steps")
         if not steps:
             raise ValidationError("A reported route must contain at least one reaction step")
@@ -313,6 +346,8 @@ def validate_results(results: dict, target: dict, run_dir: Path) -> list[dict]:
                 raise ValidationError(f"{stage}: invalid status")
             positive = status in {"ok", "partial"}
             remember(record, positive)
+            if positive:
+                model_provenance(record)
             if status in FAILURE_STATUSES:
                 nonempty(record.get("reason"), f"{stage}.reason")
             if stage == "conditions":
@@ -366,6 +401,110 @@ def resolve_run(run_dir: str | Path, repo_root: Path = ROOT) -> Path:
     return folder
 
 
+def attach_literature(run_dir: str | Path, source_path: str | Path,
+                      repo_root: Path = ROOT) -> Path:
+    """Snapshot an explicit literature source without promoting it to model output."""
+    folder = resolve_run(run_dir, repo_root)
+    source_file = contained_path(repo_root, source_path, "literature source", allow_absolute=True)
+    if source_file.suffix.lower() != ".json":
+        raise ValidationError("Literature source must be JSON")
+    source = read_json(source_file)
+    target = read_json(folder / "target.json")
+    results = read_json(folder / "results.json")
+    validate_results(results, target, folder)
+    if source.get("target_id") != target["target_id"]:
+        raise ValidationError("Literature target does not match the saved run target")
+    if source.get("evidence_type") != "literature" or source.get("ai_inference_executed") is not False:
+        raise ValidationError("Literature requires evidence_type=literature and ai_inference_executed=false")
+    citation = object_value(source.get("source"), "literature.source")
+    source_id = nonempty(citation.get("source_id"), "literature.source_id")
+    nonempty(citation.get("url"), "literature.source.url")
+    route_id = nonempty(source.get("route_id"), "literature.route_id")
+    steps = list_value(source.get("steps"), "literature.steps")
+    if not steps:
+        raise ValidationError("Literature source requires at least one documented step")
+    step_ids = []
+    for step in steps:
+        object_value(step, "literature.step")
+        if step.get("evidence_type") != "literature":
+            raise ValidationError("Each literature step must be labelled literature")
+        step_id = nonempty(step.get("step_id"), "literature.step_id")
+        if step_id in step_ids:
+            raise ValidationError("Duplicate literature step ID")
+        step_ids.append(step_id)
+    original = read_small(source_file)
+    digest = sha256_bytes(original)
+    for item in results["literature"]:
+        if item.get("source_id") == source_id and item.get("literature_route_id") == route_id:
+            if item.get("sha256") == digest:
+                return contained_path(folder, item["raw_path"], "literature snapshot")
+            raise ValidationError("This literature route is already attached with different contents; preserve the existing run")
+    snapshot_dir = contained_path(folder, "raw/literature", "literature snapshot directory")
+    snapshot_dir.mkdir(parents=True, exist_ok=True)
+    snapshot = snapshot_dir / (digest + ".json")
+    if snapshot.exists() and read_small(snapshot) != original:
+        raise ValidationError("Literature snapshot already exists with different content")
+    if not snapshot.exists():
+        with snapshot.open("xb") as stream:
+            stream.write(original)
+    results["literature"].append({
+        "source_id": source_id, "evidence_type": "literature",
+        "target_id": target["target_id"], "literature_route_id": route_id,
+        "doi": citation.get("doi"), "url": citation["url"],
+        "scope": source.get("scope"), "step_ids": step_ids,
+        "raw_path": snapshot.relative_to(folder).as_posix(), "sha256": digest,
+        "ai_inference_executed": False,
+        "ai_step_mapping": [],
+        "mapping_note": "No automatic equivalence to AI route steps; compare structures and conditions after inference.",
+    })
+    validate_results(results, target, folder)
+    write_json(folder / "results.json", results)
+    return snapshot
+
+
+def report_coverage(results: dict, config: dict) -> dict:
+    """Check explicit per-step evidence/limitations; never infer missing predictions."""
+    routes = results["routes"]
+    if not routes:
+        return {"complete": True, "selected_route_id": None, "missing": [],
+                "note": "No AI route exists; stage failure/blocked reasons are checked separately."}
+    selected = results.get("selected_route_id")
+    if selected is None and len(routes) == 1:
+        selected = routes[0]["route_id"]
+    route = next((r for r in routes if r["route_id"] == selected), None)
+    if route is None:
+        return {"complete": False, "selected_route_id": selected,
+                "missing": [{"stage": "routes", "reason": "Select an existing representative route before writing the report."}]}
+    conditions = config.get("conditions", {})
+    required_models = {
+        "conditions": list(dict.fromkeys(x for x in
+            (conditions.get("primary_model"), conditions.get("comparison_model")) if x)),
+        "yields": config.get("yields", {}).get("model_ids", []),
+    }
+    missing = []
+    for stage in ("conditions", "yields"):
+        models = required_models[stage] or [None]
+        for step in route["steps"]:
+            step_id = step["step_id"]
+            for model in models:
+                records = [r for r in results[stage]
+                           if r.get("route_id") == selected and r.get("step_id") == step_id
+                           and (model is None or r.get("model_id") == model)
+                           and r.get("status") != "not_run"]
+                reasons = [r for r in results["failures"]
+                           if r.get("stage") == stage
+                           and r.get("status") in FAILURE_STATUSES - {"partial"}
+                           and r.get("route_id") in (None, selected)
+                           and r.get("step_id") in (None, step_id)
+                           and (model is None or r.get("model_id") == model)]
+                if not records and not reasons:
+                    missing.append({"stage": stage, "route_id": selected, "step_id": step_id,
+                                    "model_id": model, "reason": "No terminal result or documented limitation for this step/model."})
+    return {"complete": not missing, "selected_route_id": selected,
+            "required_models": required_models, "missing": missing,
+            "note": "Coverage is a recording check, not chemical validation or model performance."}
+
+
 def build_bundle(run_dir: str | Path, repo_root: Path = ROOT) -> dict:
     folder = resolve_run(run_dir, repo_root)
     target = read_json(folder / "target.json")
@@ -374,6 +513,7 @@ def build_bundle(run_dir: str | Path, repo_root: Path = ROOT) -> dict:
     manifest = read_json(folder / "manifest.json")
     results = read_json(folder / "results.json")
     evidence = validate_results(results, target, folder)
+    coverage = report_coverage(results, config)
     instructions = []
     for path in INSTRUCTION_FILES:
         data = read_small(contained_path(repo_root, path, "instruction file"))
@@ -382,7 +522,8 @@ def build_bundle(run_dir: str | Path, repo_root: Path = ROOT) -> dict:
     return {
         "schema_version": 1, "run_id": manifest.get("run_id", folder.name),
         "created_utc": utc_now(),
-        "ready_for_report": all(results["stage_status"][s] != "not_run" for s in STAGES),
+        "ready_for_report": all(results["stage_status"][s] != "not_run" for s in STAGES) and coverage["complete"],
+        "report_coverage": coverage,
         "target": target, "config": config, "manifest": manifest,
         "results": results, "instructions": instructions, "evidence": evidence,
         "note": "Readiness checks provenance structure, not chemical validity or experimental success.",
@@ -399,6 +540,9 @@ def main(argv=None) -> int:
     init.add_argument("--target", help="Repository JSON path; default config target_file")
     bundle = sub.add_parser("bundle", help="Validate and assemble explicit evidence for Solar")
     bundle.add_argument("--run-dir", required=True)
+    literature = sub.add_parser("attach-literature", help="Attach a separate cited literature snapshot; no predictions")
+    literature.add_argument("--run-dir", required=True)
+    literature.add_argument("--source", required=True, help="Repository JSON literature source")
     args = parser.parse_args(argv)
     try:
         if args.command == "check":
@@ -406,6 +550,9 @@ def main(argv=None) -> int:
         elif args.command == "init-run":
             folder = init_run(args.run_id, target_path=args.target)
             print(f"Prepared {folder.relative_to(ROOT)}; all stages are not_run.")
+        elif args.command == "attach-literature":
+            path = attach_literature(args.run_dir, args.source)
+            print(f"Attached literature only: {path.relative_to(ROOT)}; model stage status unchanged.")
         else:
             content = build_bundle(args.run_dir)
             folder = resolve_run(args.run_dir)
