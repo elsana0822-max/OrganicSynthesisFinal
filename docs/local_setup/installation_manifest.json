@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T12:58:37.293429+09:00",
+  "generated_at": "2026-12-14T13:03:20.382615+09:00",
   "workspace": "C:\\OrganicSynthesisWorkspace",
   "project": {
     "name": "OrganicSynthesisFinal local setup",
@@ -10,8 +10,8 @@
   "disk": {
     "drive": "C:",
     "free_before_bytes": 239426105344,
-    "free_after_bytes": 223156387840,
-    "workspace_bytes": 15701536177
+    "free_after_bytes": 223154810880,
+    "workspace_bytes": 15701594214
   },
   "created_managed_paths": [
     {
@@ -53,8 +53,8 @@
     {
       "path": "C:\\OrganicSynthesisWorkspace\\installation",
       "exists": true,
-      "file_count": 32,
-      "bytes": 81864
+      "file_count": 33,
+      "bytes": 84324
     },
     {
       "path": "C:\\OrganicSynthesisWorkspace\\handoff",
@@ -84,7 +84,7 @@
   "source_repositories": {
     "OrganicSynthesisFinal": {
       "path": "C:\\OrganicSynthesisWorkspace\\repositories\\OrganicSynthesisFinal",
-      "commit": "d1ca05175146ea5fbc87860aa0550d8dbafd3b00",
+      "commit": "56fb7778943ffaca0bf7c58c974713faf7aecae0",
       "preserve": true
     },
     "synthex": {
@@ -239,6 +239,7 @@
   ],
   "scripts_and_configs": [
     "C:\\OrganicSynthesisWorkspace\\installation\\aizynth-size-preflight.py",
+    "C:\\OrganicSynthesisWorkspace\\installation\\build_handoff.ps1",
     "C:\\OrganicSynthesisWorkspace\\installation\\build_manifest.py",
     "C:\\OrganicSynthesisWorkspace\\installation\\checkpoint_sha256.json",
     "C:\\OrganicSynthesisWorkspace\\installation\\cleanup.ps1",
@@ -293,8 +294,9 @@
   ],
   "github": {
     "repository": "https://github.com/elsana0822-max/OrganicSynthesisFinal",
+    "branch": "main",
     "initial_commit": "d1ca05175146ea5fbc87860aa0550d8dbafd3b00",
-    "commit": null,
-    "pushed": false
+    "setup_docs_commit": "56fb777",
+    "pushed": true
   }
 }

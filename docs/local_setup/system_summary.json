@@ -1,33 +1,33 @@
-﻿{
-    "os":  {
-               "Caption":  "Microsoft Windows 11 Home",
-               "BuildNumber":  "26300",
-               "Version":  "10.0.26300"
-           },
-    "cpu":  {
-                "LogicalProcessors":  8,
-                "Name":  "Intel(R) Core(TM) Ultra 5 226V",
-                "Cores":  8
-            },
-    "memory_bytes":  16687759360,
-    "gpu":  {
-                "DriverVersion":  "32.0.101.8626",
-                "Name":  "Intel(R) Arc(TM) 130V GPU (8GB)"
-            },
-    "disk_c":  {
-                   "FreeSpace":  223156826112,
-                   "Size":  488013557760,
-                   "DeviceID":  "C:"
-               },
-    "python_versions":  {
-                            "synthex":  "3.11.18",
-                            "drfp":  "3.11.18",
-                            "parrot":  "3.9.25",
-                            "yield_bert":  "3.8.20",
-                            "system":  "3.12.10",
-                            "aizynth":  "3.11.18"
-                        },
-    "git":  "git version 2.54.0.windows.1",
-    "conda":  "conda 25.11.1",
-    "workspace":  "C:\\OrganicSynthesisWorkspace"
+{
+  "os": {
+    "Caption": "Microsoft Windows 11 Home",
+    "BuildNumber": "26300",
+    "Version": "10.0.26300"
+  },
+  "cpu": {
+    "LogicalProcessors": 8,
+    "Name": "Intel(R) Core(TM) Ultra 5 226V",
+    "Cores": 8
+  },
+  "memory_bytes": 16687759360,
+  "gpu": {
+    "DriverVersion": "32.0.101.8626",
+    "Name": "Intel(R) Arc(TM) 130V GPU (8GB)"
+  },
+  "disk_c": {
+    "FreeSpace": 223154876416,
+    "Size": 488013557760,
+    "DeviceID": "C:"
+  },
+  "python_versions": {
+    "system": "3.12.10",
+    "aizynth": "3.11.18",
+    "synthex": "3.11.18",
+    "parrot": "3.9.25",
+    "yield_bert": "3.8.20",
+    "drfp": "3.11.18"
+  },
+  "git": "git version 2.54.0.windows.1",
+  "conda": "conda 25.11.1",
+  "workspace": "C:\\OrganicSynthesisWorkspace"
 }

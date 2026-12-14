@@ -12,6 +12,7 @@ The full local record is rooted at `C:\OrganicSynthesisWorkspace`; this director
 - [Checkpoint hashes](checkpoint_sha256.json): selected official weight hashes.
 - [Installation manifest](installation_manifest.json): managed paths, source revisions, verification outputs, and cleanup behavior.
 - [Dry-run cleanup script](cleanup.ps1): double confirmation is required for deletion; it protects the project repository.
+- [Handoff ZIP builder](build_handoff.ps1): packages records and verified examples while excluding large weights and credentials.
 - [Local patch records](synthex-local-patch.diff), [Parrot Windows patch](parrot-local-patch.diff).
 - [Rerun scripts](verify_yields.py), [DRFP script](verify_drfp.py), [Parrot CPU config](parrot_uspto_cpu.yaml).
 - [Setup-only example outputs](examples/): B–H/Suzuki Yield-BERT, B–H DRFP, and Parrot's upstream demo.
