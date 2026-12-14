@@ -1,0 +1,11 @@
+expansion:
+  uspto:
+    - C:/OrganicSynthesisWorkspace/models/aizynth-data/uspto_model.onnx
+    - C:/OrganicSynthesisWorkspace/models/aizynth-data/uspto_templates.csv.gz
+  ringbreaker:
+    - C:/OrganicSynthesisWorkspace/models/aizynth-data/uspto_ringbreaker_model.onnx
+    - C:/OrganicSynthesisWorkspace/models/aizynth-data/uspto_ringbreaker_templates.csv.gz
+filter:
+  uspto: C:/OrganicSynthesisWorkspace/models/aizynth-data/uspto_filter_model.onnx
+stock:
+  zinc: C:/OrganicSynthesisWorkspace/models/aizynth-data/zinc_stock.hdf5

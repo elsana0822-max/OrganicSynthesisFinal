@@ -1,0 +1,17 @@
+{
+  "route_id": "AIz-R01-LITEXP",
+  "step_id": "AIZ-R01-S02",
+  "model": "Parrot",
+  "model_version": "0fb2325567e21011589641544e32427c8244e2a9",
+  "checkpoint": "Parrot_train_in_USPTO_Condition_enhance",
+  "checkpoint_sha256": "f226fcea2f9bbb510e9a2053991f50374fd3a2427391bdc0b4c7e0b59974f816",
+  "dataset": "USPTO condition corpus; inference label index loaded",
+  "device": "CPU",
+  "input_reaction_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.Cl.NNc1ccc(S(N)(=O)=O)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+  "source_csv": "raw/parrot/AIZ-R01-S02.official.csv",
+  "top3_csv": "raw/parrot/AIZ-R01-S02.top3.csv",
+  "temperature_prediction": null,
+  "temperature_reason": "inference config use_temperature=false (USPTO); no Reaxys model used",
+  "raw_candidate_count": 15,
+  "command_exit_code": 0
+}

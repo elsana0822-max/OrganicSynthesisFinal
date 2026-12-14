@@ -1,0 +1,183 @@
+[
+  {
+    "completions": [],
+    "format_version": "stitched-route-1.0",
+    "is_solved": true,
+    "status": "ok",
+    "stitched_tree": {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "in_stock": true,
+                      "is_chemical": true,
+                      "smiles": "Cc1ccc(-c2cc(C(F)(F)F)n[nH]2)cc1",
+                      "type": "mol"
+                    }
+                  ],
+                  "is_reaction": true,
+                  "metadata": {
+                    "from_route_ops_plan": true,
+                    "kind": "key",
+                    "mapped_reaction_smiles": "[CH3:1][c:2]1[cH:3][cH:4][c:5](-[c:8]2[cH:9][c:10]([C:23]([F:24])([F:25])[F:26])[n:11][n:12]2-[c:13]2[cH:14][cH:15][cH:16][cH:17][cH:18]2)[cH:6][cH:7]1>>[CH3:1][c:2]1[cH:3][cH:4][c:5](-[c:8]2[cH:9][c:10]([C:23]([F:24])([F:25])[F:26])[n:11][nH:12]2)[cH:6][cH:7]1",
+                    "operations": [
+                      {
+                        "map_idx": 12,
+                        "map_root_idx": 13,
+                        "op": "remove_group"
+                      }
+                    ],
+                    "reaction_conditions": "transition-metal, basic, polar aprotic solvent, high temperature, inert atmosphere",
+                    "reaction_prompt": "Disconnection of the N-aryl bond on the pyrazole ring via a cross-coupling disconnection",
+                    "step_id": "S2",
+                    "step_rationale": "Disconnecting the N-aryl substituent on the pyrazole nitrogen allows the pyrazole core to be formed separately from a hydrazine and a dicarbonyl, with the aryl group introduced via N-arylation."
+                  },
+                  "smiles": "Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccccc2)cc1>>Cc1ccc(-c2cc(C(F)(F)F)n[nH]2)cc1",
+                  "type": "reaction"
+                }
+              ],
+              "in_stock": false,
+              "is_chemical": true,
+              "smiles": "Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccccc2)cc1",
+              "type": "mol"
+            }
+          ],
+          "is_reaction": true,
+          "metadata": {
+            "from_route_ops_plan": true,
+            "kind": "supporting",
+            "mapped_reaction_smiles": "[CH3:1][c:2]1[cH:3][cH:4][c:5](-[c:8]2[cH:9][c:10]([C:23]([F:24])([F:25])[F:26])[n:11][n:12]2-[c:13]2[cH:14][cH:15][c:16]([S:19](=[O:20])(=[O:21])[NH2:22])[cH:17][cH:18]2)[cH:6][cH:7]1>>[CH3:1][c:2]1[cH:3][cH:4][c:5](-[c:8]2[cH:9][c:10]([C:23]([F:24])([F:25])[F:26])[n:11][n:12]2-[c:13]2[cH:14][cH:15][cH:16][cH:17][cH:18]2)[cH:6][cH:7]1",
+            "operations": [
+              {
+                "map_idx": 16,
+                "map_root_idx": 19,
+                "op": "remove_group"
+              }
+            ],
+            "reaction_conditions": "acidic, protic solvent, ambient temperature",
+            "reaction_prompt": "Removal of the arylsulfonamide substituent via sulfonamide cleavage",
+            "step_id": "S1",
+            "step_rationale": "Deconstruct the peripheral benzenesulfonamide group to simplify the synthetic precursor while leaving the core intact."
+          },
+          "smiles": "Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccccc2)cc1",
+          "type": "reaction"
+        }
+      ],
+      "in_stock": false,
+      "is_chemical": true,
+      "smiles": "Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+      "type": "mol"
+    },
+    "strategic_route": {
+      "format_version": "routejson-1.0",
+      "metadata": {},
+      "steps": [
+        {
+          "conditions": "acidic, protic solvent, ambient temperature",
+          "description": "Removal of the arylsulfonamide substituent via sulfonamide cleavage",
+          "id": "S1",
+          "kind": "supporting",
+          "metadata": {},
+          "operations": [
+            {
+              "map_idx": 16,
+              "map_root_idx": 19,
+              "op": "remove_group"
+            }
+          ],
+          "rationale": "Deconstruct the peripheral benzenesulfonamide group to simplify the synthetic precursor while leaving the core intact."
+        },
+        {
+          "conditions": "transition-metal, basic, polar aprotic solvent, high temperature, inert atmosphere",
+          "description": "Disconnection of the N-aryl bond on the pyrazole ring via a cross-coupling disconnection",
+          "id": "S2",
+          "kind": "key",
+          "metadata": {},
+          "operations": [
+            {
+              "map_idx": 12,
+              "map_root_idx": 13,
+              "op": "remove_group"
+            }
+          ],
+          "rationale": "Disconnecting the N-aryl substituent on the pyrazole nitrogen allows the pyrazole core to be formed separately from a hydrazine and a dicarbonyl, with the aryl group introduced via N-arylation."
+        }
+      ],
+      "target": "[CH3:1][c:2]1[cH:3][cH:4][c:5](-[c:8]2[cH:9][c:10]([C:23]([F:24])([F:25])[F:26])[n:11][n:12]2-[c:13]2[cH:14][cH:15][c:16]([S:19](=[O:20])(=[O:21])[NH2:22])[cH:17][cH:18]2)[cH:6][cH:7]1"
+    },
+    "strategic_tree": {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "in_stock": true,
+                      "is_chemical": true,
+                      "smiles": "Cc1ccc(-c2cc(C(F)(F)F)n[nH]2)cc1",
+                      "type": "mol"
+                    }
+                  ],
+                  "is_reaction": true,
+                  "metadata": {
+                    "from_route_ops_plan": true,
+                    "kind": "key",
+                    "mapped_reaction_smiles": "[CH3:1][c:2]1[cH:3][cH:4][c:5](-[c:8]2[cH:9][c:10]([C:23]([F:24])([F:25])[F:26])[n:11][n:12]2-[c:13]2[cH:14][cH:15][cH:16][cH:17][cH:18]2)[cH:6][cH:7]1>>[CH3:1][c:2]1[cH:3][cH:4][c:5](-[c:8]2[cH:9][c:10]([C:23]([F:24])([F:25])[F:26])[n:11][nH:12]2)[cH:6][cH:7]1",
+                    "operations": [
+                      {
+                        "map_idx": 12,
+                        "map_root_idx": 13,
+                        "op": "remove_group"
+                      }
+                    ],
+                    "reaction_conditions": "transition-metal, basic, polar aprotic solvent, high temperature, inert atmosphere",
+                    "reaction_prompt": "Disconnection of the N-aryl bond on the pyrazole ring via a cross-coupling disconnection",
+                    "step_id": "S2",
+                    "step_rationale": "Disconnecting the N-aryl substituent on the pyrazole nitrogen allows the pyrazole core to be formed separately from a hydrazine and a dicarbonyl, with the aryl group introduced via N-arylation."
+                  },
+                  "smiles": "Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccccc2)cc1>>Cc1ccc(-c2cc(C(F)(F)F)n[nH]2)cc1",
+                  "type": "reaction"
+                }
+              ],
+              "in_stock": false,
+              "is_chemical": true,
+              "smiles": "Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccccc2)cc1",
+              "type": "mol"
+            }
+          ],
+          "is_reaction": true,
+          "metadata": {
+            "from_route_ops_plan": true,
+            "kind": "supporting",
+            "mapped_reaction_smiles": "[CH3:1][c:2]1[cH:3][cH:4][c:5](-[c:8]2[cH:9][c:10]([C:23]([F:24])([F:25])[F:26])[n:11][n:12]2-[c:13]2[cH:14][cH:15][c:16]([S:19](=[O:20])(=[O:21])[NH2:22])[cH:17][cH:18]2)[cH:6][cH:7]1>>[CH3:1][c:2]1[cH:3][cH:4][c:5](-[c:8]2[cH:9][c:10]([C:23]([F:24])([F:25])[F:26])[n:11][n:12]2-[c:13]2[cH:14][cH:15][cH:16][cH:17][cH:18]2)[cH:6][cH:7]1",
+            "operations": [
+              {
+                "map_idx": 16,
+                "map_root_idx": 19,
+                "op": "remove_group"
+              }
+            ],
+            "reaction_conditions": "acidic, protic solvent, ambient temperature",
+            "reaction_prompt": "Removal of the arylsulfonamide substituent via sulfonamide cleavage",
+            "step_id": "S1",
+            "step_rationale": "Deconstruct the peripheral benzenesulfonamide group to simplify the synthetic precursor while leaving the core intact."
+          },
+          "smiles": "Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccccc2)cc1",
+          "type": "reaction"
+        }
+      ],
+      "in_stock": false,
+      "is_chemical": true,
+      "smiles": "Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+      "type": "mol"
+    }
+  }
+]

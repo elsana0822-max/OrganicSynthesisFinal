@@ -2,8 +2,8 @@
 
 - 사용자 확정 대상은 세레콕시브이다. 후보 탐색을 다시 시작하지 않는다.
 - 먼저 README.md, config/project.json, skill/synthesis-report/SKILL.md를 읽는다.
-- 기본은 준비 모드이다. 노트북에서는 설치·모델/데이터 다운로드·로컬 화학 모델 추론·대용량 파일 탐색을 하지 않는다. 이미 연결된 OpenCode의 원격 언어 모델 사용은 가능하다.
-- 학교 컴퓨터의 기존 환경을 확인한 뒤 학교 모드에서만 무거운 작업을 수행한다.
+- 노트북은 기존 검증된 CPU 환경에서 AiZynthFinder, SynthEx, Parrot, Yield-BERT, DRFP를 순차 실행할 수 있다. 새 설치·대용량 다운로드·재학습은 하지 않는다.
+- ASKCOS Context Recommender, MOPAC, EPI Suite, Discovery Studio는 확인된 학교 환경에서만 실행한다. 학교 endpoint/port/version을 추측하지 않는다.
 - 최종 보고서 본문은 Solar Pro 4가 Skill을 읽고 작성한다. 다른 모델은 코드·Skill·결과 검증을 준비할 수 있다.
 - 실제 결과가 준비되면 노트북 OpenCode의 Solar Pro 4로 본문을 작성할 수 있다. 기존 provider/auth 설정을 덮어쓰거나 새 API 키 생성을 필수로 요구하지 않는다. 실제 선택 모델과 작성 세션을 기록한다.
 - 원본 출력과 로그를 보존한다. 문헌값, 다른 모델의 추정, 테스트용 데이터를 실제 예측 결과로 바꾸지 않는다.

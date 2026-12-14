@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project_title": "AI 기반 세레콕시브 합성 경로·조건·수율 검토",
   "target_file": "inputs/celecoxib.json",
-  "default_mode": "prepare",
-  "heavy_execution_location": "school_computer",
+  "default_mode": "existing_local_cpu_then_school_for_askcos_and_optional_software",
+  "heavy_execution_location": "existing_model_specific_cpu_environments_sequentially",
   "route_search": {
     "iteration_limit": 100,
     "time_limit_seconds": 120,
@@ -20,7 +20,10 @@
     "comparison_model": "parrot"
   },
   "yields": {
-    "model_ids": ["rxn_yields", "drfp_regressor"],
+    "model_ids": [
+      "rxn_yields",
+      "drfp_regressor"
+    ],
     "require_checkpoint_domain_review": true,
     "allow_out_of_domain_numeric_claims": false,
     "missing_value": null
@@ -32,8 +35,15 @@
     "language": "ko",
     "limit_pages": 20,
     "suggested_pages": "12-16",
-    "formats": ["docx", "pdf"],
-    "required_categories": ["routes", "conditions", "yields"],
+    "formats": [
+      "docx",
+      "pdf"
+    ],
+    "required_categories": [
+      "routes",
+      "conditions",
+      "yields"
+    ],
     "accept_documented_failures": true,
     "require_structure_images": true,
     "manual_prose_editing": false
@@ -43,5 +53,24 @@
     "mopac": false,
     "episuite": false,
     "discovery_studio": false
+  },
+  "execution_policy": {
+    "allow_existing_local_cpu_models": [
+      "aizynthfinder",
+      "synthex",
+      "parrot",
+      "rxn_yields",
+      "drfp"
+    ],
+    "school_only": [
+      "askcos_context_recommender",
+      "mopac",
+      "episuite",
+      "discovery_studio"
+    ],
+    "install_or_download_large_models": false,
+    "model_execution_sequential": true,
+    "separate_setup_verification_from_target_experiment": true,
+    "record_colab_local_school_provenance_separately": true
   }
 }

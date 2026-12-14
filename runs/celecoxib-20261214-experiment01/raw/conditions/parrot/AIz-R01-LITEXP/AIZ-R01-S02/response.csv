@@ -1,0 +1,16 @@
+rxn_smiles,top-k,catalyst1,solvent1,solvent2,reagent1,reagent2,scores
+Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.Cl.NNc1ccc(S(N)(=O)=O)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1,top-1,,CCO,,,,-1.2558
+,top-2,,CCO,,Cl,,-2.1196
+,top-3,,CO,,,,-2.5905
+,top-4,,CCO,,O,,-3.2167
+,top-5,,CO,,Cl,,-3.2833
+,top-6,,CC(=O)O,,,,-4.041
+,top-7,,CO,,O,,-4.235
+,top-8,Cl,CCO,,,,-5.5813
+,top-9,,CC(=O)O,,O,,-5.9944
+,top-10,,CC(=O)O,,Cl,,-6.2031
+,top-11,Cl,CO,,,,-7.4827
+,top-12,Cl,CCO,,O,,-7.5218
+,top-13,Cl,CCO,,O=C([O-])O.[Na+],,-9.1382
+,top-14,Cl,C1COCCO1,,,,-9.8158
+,top-15,Cl,CO,,O,,-10.0444

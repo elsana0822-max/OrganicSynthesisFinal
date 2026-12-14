@@ -1,0 +1,3 @@
+route_id,step_id,reaction_smiles,parrot_input,askcos_request
+AIz-R01-LITEXP,AIZ-R01-S01,CC(=O)c1ccc(C)cc1.CCOC(=O)C(F)(F)F>>Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1,inputs/conditions/AIz-R01-LITEXP/AIZ-R01-S01.parrot.txt,inputs/conditions/AIz-R01-LITEXP/AIZ-R01-S01.askcos.json
+AIz-R01-LITEXP,AIZ-R01-S02,Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1.[ClH]>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1,inputs/conditions/AIz-R01-LITEXP/AIZ-R01-S02.parrot.txt,inputs/conditions/AIz-R01-LITEXP/AIZ-R01-S02.askcos.json

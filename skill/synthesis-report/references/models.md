@@ -1,6 +1,6 @@
 # 모델 출처와 학교 실행 준비
 
-이 문서는 도구별 역할과 기록 지침이다. 학교의 설치 버전·가중치·실행 가능 여부를 확인한 기록은 아직 없다. 수업에서 준비한 환경을 우선 사용한다.
+이 문서는 도구별 역할과 기록 지침이다. setup status는 `docs/local_setup/model_status.csv`, 본실험 상태·출력은 해당 run의 `model_status.csv`와 `results.json`에서 확인한다. 기존 노트북 CPU 환경은 재사용하고 모델을 순차 실행한다. ASKCOS·MOPAC·EPI Suite·Discovery Studio는 학교에서만 실행한다.
 
 ## 공통 기록
 
@@ -14,7 +14,7 @@
 - 문서: https://molecularai.github.io/aizynthfinder/cli.html
 - 설정: https://molecularai.github.io/aizynthfinder/configuration.html
 - 입력: 목표 SMILES, stock, expansion policy, 선택적 filter policy.
-- 실행: `scripts/run_aizynth.py`가 학교의 `aizynthcli`를 호출한다. 실제 설정·가중치 경로를 지정한다. 자동 다운로드는 없다.
+- 실행: `scripts/run_aizynth.py` 또는 기존 실행 산출물을 사용한다. 이번 본실험은 setup 단계의 로컬 CPU 원본 tree 다섯 개를 재사용했으며 정확한 원래 CLI는 보존되지 않아 재구성하지 않았다. 자동 다운로드는 없다.
 - 출력: tree JSON, stdout/stderr, 설정·메타데이터, 정리된 경로/단계.
 - 한계: 탐색 예산·stock·템플릿에 의존한다. stock으로 해결된 경로가 실제 실험 가능한 최적 경로라는 뜻은 아니다. 탐색 score는 수율이 아니다.
 
@@ -27,7 +27,7 @@
 - 출력: 추론/도구 로그와 실제 경로가 있으면 원본을 저장한다. 계획 문장만 나온 것과 구조를 포함한 경로를 구분한다.
 - 한계: 문헌 경로를 입력한 재검토는 독립 탐색과 다르다. 내부 LLM과 최종 보고서 작성용 Solar Pro 4를 별도로 기록한다.
 
-이 준비 단계에서 `submission`의 실행 연결은 미확인이다. 조회 실패만으로 모델이 삭제되었거나 실행 불가능하다고 단정하지 않는다.
+이번 실제 target-only Gemini run은 strategy/route/review를 생성했지만 화학적으로 완결된 경로가 아니었다. 오류·false-positive critic 및 stock-only completion은 `raw/synthex_auto_20261214-144703/`에 보존한다. 안내된 자동 탐색과 문헌/AiZynth 참고 guided 실험은 구분한다.
 
 ## ASKCOS context recommender — 조건
 
@@ -40,8 +40,8 @@
 ## Parrot — 조건 비교
 
 - 코드: https://github.com/wangxr0526/Parrot
-- 입력: 공식 `inference.py`는 **헤더 없는 반응 SMILES TXT**를 읽는다. `model_io.py prepare`가 단계마다 한 TXT를 만들어 ID 변동을 줄인다. 실제 사전학습 모델과 설정은 학교에서 확인한다.
-- 실행: 기존 Parrot 환경을 별도로 사용한다. 누락 파일의 다운로드·설치는 학교에서만 진행한다.
+- 입력: 공식 `inference.py`는 **헤더 없는 반응 SMILES TXT**를 읽는다. `model_io.py prepare`가 단계마다 한 TXT를 만들어 ID 변동을 줄인다. 현재 USPTO 체크포인트 `Parrot_train_in_USPTO_Condition_enhance`와 CPU 설정을 사용했다. 과제 단계 두 건의 top-15 원본과 상위 3개 결과는 run raw 파일에 있다.
+- 실행: 기존 Parrot 환경을 별도로 사용한다. 검증된 노트북 기존 환경과 체크포인트만 재사용한다. 이 USPTO 설정은 temperature를 출력하지 않는다.
 - 출력: CSV의 `rxn_smiles`, `top-k`, `catalyst1`, `solvent1/2`, `reagent1/2`, `scores`. `model_io.py import-conditions --model-id parrot`로 원본과 실행 기록을 연결하고 top 3을 요약한다.
 - 해석: 온도나 시간을 출력하지 않는 체크포인트의 빈칸을 문헌값으로 채워 모델 출력처럼 쓰지 않는다. ASKCOS와 점수 척도가 같다고 가정하지 않는다.
 

@@ -1,0 +1,30 @@
+{
+  "status": "PARTIAL",
+  "drfp_version": "0.3.7",
+  "python": "3.11.18",
+  "numpy": "2.4.6",
+  "rdkit": "2026.09.3",
+  "xgboost": "3.2.0",
+  "records": [
+    {
+      "step_id": "AIZ-R01-S01",
+      "fingerprint_path": "raw/drfp/AIZ-R01-S01.2048bit.json",
+      "nonzero_bits": 42,
+      "regressor_available": "buchwald-hartwig-xgb-model.json",
+      "regressor_training_domain": "Buchwald-Hartwig HTE only",
+      "regressor_applicability": "out_of_domain",
+      "yield_prediction_adopted": false,
+      "reason": "DRFP fingerprint generation is verified; the only existing XGBoost checkpoint is explicitly Buchwald-Hartwig domain and these steps are Claisen acylation/cyclocondensation."
+    },
+    {
+      "step_id": "AIZ-R01-S02",
+      "fingerprint_path": "raw/drfp/AIZ-R01-S02.2048bit.json",
+      "nonzero_bits": 68,
+      "regressor_available": "buchwald-hartwig-xgb-model.json",
+      "regressor_training_domain": "Buchwald-Hartwig HTE only",
+      "regressor_applicability": "out_of_domain",
+      "yield_prediction_adopted": false,
+      "reason": "DRFP fingerprint generation is verified; the only existing XGBoost checkpoint is explicitly Buchwald-Hartwig domain and these steps are Claisen acylation/cyclocondensation."
+    }
+  ]
+}

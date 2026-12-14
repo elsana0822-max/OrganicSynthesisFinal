@@ -1,0 +1,4 @@
+STDOUT
+
+STDERR
+synthex: error: every item in stage 'analyses' failed; first failure was ValueError: Analyst returned no readable analysis in 3 attempts: Analyst response is missing <reaction_conditions>

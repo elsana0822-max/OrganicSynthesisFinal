@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "run_id": "celecoxib-20261214-experiment01",
+  "created_utc": "2026-12-14T06:28:48+00:00",
+  "workspace": "C:\\OrganicSynthesisWorkspace",
+  "project_root": "C:\\OrganicSynthesisWorkspace\\repositories\\OrganicSynthesisFinal",
+  "no_new_model_install_or_dataset_download": true,
+  "all_models_run_sequentially_cpu": true,
+  "target": "Celecoxib",
+  "target_inchikey": "RZEKVGVHFLEQIL-UHFFFAOYSA-N",
+  "representative_route": "AIz-R01-LITEXP (AiZynthFinder R01 + separately labelled literature Claisen expansion)",
+  "setup_verification_separate_from_target_experiment": true,
+  "models": [
+    {
+      "model_id": "aizynthfinder",
+      "status": "INFERENCE_VERIFIED",
+      "version": "4.4.1; revision 9859f5bc6c04c342b828aff20001504c238d7ac1",
+      "source": "https://github.com/MolecularAI/aizynthfinder",
+      "checkpoint_identity": null,
+      "checkpoint_sha256": null,
+      "raw_path": "raw/aizynthfinder/execution.json",
+      "reason": "Reused verified local search raw output: five Celecoxib trees, 100-iteration search, all five top leaves marked in stock. R01 selected; expanded stock diketone precursor with independent literature evidence."
+    },
+    {
+      "model_id": "synthex",
+      "status": "partial",
+      "version": "submission; revision e4ff392ef0e9bdd58799922444901d6e76e5e6fd; local prompt/budget patch",
+      "source": "https://github.com/schwallergroup/synthex/tree/submission",
+      "checkpoint_identity": null,
+      "checkpoint_sha256": null,
+      "raw_path": "raw/synthex_auto_20261214-144703/manifest.json",
+      "reason": "Strategies/routes/reviewed_routes and local completion ran, but Analyst format validation failed; automatic route disconnections lack credible coupling handles. Completion reported solved stock leaf without adding steps; graph-valid is not chemically actionable."
+    },
+    {
+      "model_id": "parrot",
+      "status": "INFERENCE_VERIFIED",
+      "version": "0fb2325567e21011589641544e32427c8244e2a9",
+      "source": "https://github.com/wangxr0526/Parrot",
+      "checkpoint_identity": "Parrot_train_in_USPTO_Condition_enhance",
+      "checkpoint_sha256": "f226fcea2f9bbb510e9a2053991f50374fd3a2427391bdc0b4c7e0b59974f816",
+      "raw_path": "raw/parrot/AIZ-R01-S01.summary.json",
+      "reason": "Official inference.py run for both representative-route steps; exit code 0; 15 condition candidates per step. Setup verification and Celecoxib experiment outputs are separately preserved. USPTO config does not predict temperature."
+    },
+    {
+      "model_id": "rxn_yields",
+      "status": "PARTIAL",
+      "version": "d9e6b87ce1b881978490d68bfc00021e3b48127a",
+      "source": "https://github.com/rxn4chemistry/rxn_yields",
+      "checkpoint_identity": "uspto_milligram_random_test_epochs_2_pretrained_randomized/checkpoint-30204-epoch-2",
+      "checkpoint_sha256": "89f5151910977bc8a0065608cde00b51bfc53d7dab34e8039b389c282008af7d",
+      "raw_path": "raw/yields/yieldbert_uspto_milligram_exploratory.json",
+      "reason": "Official SimpleTransformers inference ran on both steps. Raw outputs 0.0080288853 and 0.0067261667 are standardized regression values with no matching checkpoint mean/std or verified reaction-domain scope; no percent-yield prediction is adopted. Initial Windows multiprocessing failure log is preserved."
+    },
+    {
+      "model_id": "drfp_regressor",
+      "status": "PARTIAL",
+      "version": "DRFP 0.3.7; XGBoost 3.2.0",
+      "source": "https://github.com/reymond-group/drfp",
+      "checkpoint_identity": "Buchwald-Hartwig XGBoost regressor available, but not applied because both reactions are out of domain",
+      "checkpoint_sha256": null,
+      "raw_path": "raw/drfp/experiment01.json",
+      "reason": "Generated two 2048-bit reaction fingerprints (42 and 68 nonzero bits). Existing trained regressor is specific to Buchwald-Hartwig; no Celecoxib yield prediction was attempted/adopted."
+    }
+  ],
+  "synthex_api_usage": {
+    "api_calls": 11,
+    "tokens_used": 41278,
+    "api_call_cap": 20,
+    "token_cap": 60000,
+    "api_key_recorded": false
+  },
+  "school_only_not_run": [
+    "ASKCOS Context Recommender: endpoint/port/deployment unknown",
+    "MOPAC",
+    "EPI Suite",
+    "Discovery Studio"
+  ],
+  "report_written": false,
+  "report_bundle_ready_for_report": true,
+  "note": "Ready-for-report is an evidence completeness check, not chemical validation, experimental success, or report authorship."
+}

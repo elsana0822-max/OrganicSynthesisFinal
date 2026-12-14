@@ -1,0 +1,10 @@
+{
+  "stage": "conditions",
+  "model_id": "askcos_context_recommender",
+  "route_id": "AIz-R01-LITEXP",
+  "step_id": "AIZ-R01-S02",
+  "status": "blocked",
+  "reason": "School ASKCOS endpoint, port, deployed version and authentication method were not provided. Only request JSON was prepared in school_handoff; no ASKCOS model call was made.",
+  "created_utc": "2026-12-14T06:25:42+00:00",
+  "executed": false
+}

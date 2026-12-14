@@ -1,0 +1,40 @@
+format_version: synthex-config-1.0
+profile: manuscript
+llm:
+  provider: gemini
+  model: gemini-3.5-flash-lite
+  use_vertex_ai: false
+  timeout_seconds: 90
+  max_attempts: 1
+  max_output_tokens: 768
+  max_api_calls: 20
+  max_total_tokens: 60000
+  thinking_level: minimal
+agents:
+  strategy_count: 1
+  route_step_limit: 3
+  route_proposal_attempts: 2
+  edit_iteration_limit: 1
+  editor_turn_limit: 5
+  strategy_temperature: 0.1
+  route_temperature: 0.1
+  critic_temperature: 0.1
+  editor_temperature: 0.1
+  analyst_temperature: 0.1
+  strategy_thinking_level: minimal
+  route_thinking_level: minimal
+  critic_thinking_level: minimal
+  editor_thinking_level: minimal
+  analyst_thinking_level: minimal
+completion:
+  enabled: true
+  aizynthfinder_config: C:/OrganicSynthesisWorkspace/models/aizynth-data/config.yml
+  stocks: null
+  expansion_policies: null
+  filter_policies: null
+  budget:
+    max_transforms: 3
+    iteration_limit: 20
+    time_limit: 60
+    return_first: true
+external_asset_manifest: null

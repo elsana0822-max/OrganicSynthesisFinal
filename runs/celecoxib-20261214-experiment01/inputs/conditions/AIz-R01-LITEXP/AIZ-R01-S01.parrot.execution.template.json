@@ -1,0 +1,14 @@
+{
+  "format": "project-model-execution-v1",
+  "model_id": "parrot",
+  "executed": false,
+  "exit_code": null,
+  "source_revision": null,
+  "checkpoint_identity": null,
+  "checkpoint_sha256": null,
+  "started_utc": null,
+  "finished_utc": null,
+  "argv": [],
+  "input_sha256": "175b1246d17592997bb5aba77bb16d6e7cece1e729236e97de6e32008e5c9f70",
+  "response_sha256": null
+}

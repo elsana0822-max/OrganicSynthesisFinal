@@ -1,0 +1,16 @@
+rxn_smiles,top-k,catalyst1,solvent1,solvent2,reagent1,reagent2,scores
+CC(=O)c1ccc(C)cc1.CCOC(=O)C(F)(F)F>>Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1,top-1,,CCOCC,,Cl,C[O-].[Na+],-2.2676
+,top-2,,COC(C)(C)C,,Cl,C[O-].[Na+],-2.5014
+,top-3,,C1CCOC1,,[H-].[Na+],,-2.9515
+,top-4,,C1CCOC1,,Cl,[H-].[Na+],-3.621
+,top-5,,CCOCC,,CO,C[O-].[Na+],-3.6961
+,top-6,,CCOCC,,C[O-].[Na+],,-3.7533
+,top-7,,COC(C)(C)C,,CC(C)(C)[O-].[K+],,-3.781
+,top-8,,COC(C)(C)C,,C[O-].[Na+],,-3.8642
+,top-9,,C1CCOC1,,CC(C)(C)[O-].[K+],,-4.4889
+,top-10,CO,CCOCC,,C[O-].[Na+],,-9.1402
+,top-11,CO,,,C[O-].[Na+],,-9.1738
+,top-12,CO,C1CCOC1,,C[O-].[Na+],,-10.3691
+,top-13,CO,C1CCOC1,,[H-].[Na+],,-10.3698
+,top-14,CO,C1CCOC1,,Cl,C[O-].[Na+],-10.6418
+,top-15,CO,CCOCC,,Cl,C[O-].[Na+],-11.197

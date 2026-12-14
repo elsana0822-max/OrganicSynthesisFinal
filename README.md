@@ -12,7 +12,7 @@
 2. **학교 컴퓨터:** [SCHOOL_START.md](SCHOOL_START.md)의 시작 프롬프트를 사용합니다. 기존 설치와 모델 파일부터 확인합니다.
 3. **재현용 Skill:** [skill/synthesis-report/SKILL.md](skill/synthesis-report/SKILL.md)를 에이전트가 읽게 합니다.
 
-현재 **로컬 모델 환경 설치와 예제 추론 검증**을 마쳤습니다. 이 검증은 Celecoxib 제출용 분석 및 Solar Pro 4 보고서와 구분합니다. Celecoxib 실제 경로·조건·수율 분석과 최종 보고서는 아직 후속 작업입니다. 모델별 설치 상태는 [docs/STATUS.md](docs/STATUS.md), 로컬 실행 기록은 [docs/local_setup/](docs/local_setup/)에서 확인합니다.
+로컬 모델 설치 검증과 별도로 Celecoxib 본실험 1차를 실행했습니다. AiZynthFinder 원본 경로 검토, Parrot USPTO 조건 추론(대표 경로 두 단계), Yield-BERT 표준화 점수 탐색 및 DRFP 특징 생성 결과는 `runs/celecoxib-20261214-experiment01/`에 있습니다. 체크포인트 범위와 출력을 검토해 백분율 수율을 채택하지 않았습니다. SynthEx는 제한된 Gemini 자동 실행에서 완전하고 화학적으로 타당한 경로를 만들지 못했습니다. 학교 전용 ASKCOS·MOPAC·EPI Suite·Discovery Studio는 `school_handoff/`에서 이어갑니다. 최종 Solar Pro 4 보고서는 아직 작성하지 않았습니다. 현재 상태는 [docs/STATUS.md](docs/STATUS.md)를 확인합니다.
 
 ## 파일 안내
 
@@ -58,7 +58,7 @@
 python scripts/project.py check
 ```
 
-준비·입출력 변환·OpenCode 전달 도구는 Python 표준 라이브러리만 사용합니다. `check`는 모델을 불러오거나 네트워크 요청을 보내지 않습니다. AiZynthFinder·RDKit 등 로컬 화학 계산은 학교에서 수행합니다. **실제 결과가 모이면 노트북의 OpenCode에서 원격 Solar Pro 4로 보고서를 작성할 수 있습니다.** 이미 있는 문서 도구로 변환·검토할 수 있고, 새 설치가 필요하면 학교에서 진행합니다. 모델 가중치·학습 데이터·자동 설치/추론 GitHub Actions는 포함하지 않습니다.
+준비·입출력 변환·OpenCode 전달 도구는 Python 표준 라이브러리를 사용합니다. 이미 검증된 노트북의 CPU 모델 환경은 `C:\OrganicSynthesisWorkspace`에서 재사용할 수 있습니다. ASKCOS·MOPAC·EPI Suite·Discovery Studio는 확인된 학교 환경에서 실행합니다. 모델 가중치·학습 데이터·환경은 GitHub에 포함하지 않습니다.
 
 ## 결과를 읽는 원칙
 

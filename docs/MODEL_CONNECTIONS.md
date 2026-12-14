@@ -229,3 +229,10 @@ python -m unittest discover -s tests -p test_model_io.py -v
 **학교 모델 로딩·추론, 환경 호환성, 조건의 화학적 타당성, 수율 적용 범위 판단의 과학적 정확성은 아직 검증하지 않았습니다.** 실행 메타데이터의 형식·해시가 맞는다고 실제 연구 실행이나 실험 성공이 자동 증명되는 것은 아닙니다. 보고서에서는 이 한계를 명시하고, 모델별 근거와 실제 확인 범위를 Solar Pro 4가 읽을 수 있게 보존합니다.
 
 수율 기록은 실제 출력·로그의 보존과 백분율 변환을 검사하지만, `executed_input`과 AI 단계의 구조적 동일성 또는 조건 변환의 화학적 적절성을 판정하지 않습니다. 이 연결은 학교 실행·추출 과정에서 별도로 검토하고 기록해야 합니다.
+
+
+## 본실험 1차 상태
+
+Parrot USPTO 공식 inference.py를 기존 Python 3.9 CPU 환경에서 대표 경로의 두 순방향 reaction SMILES로 실행했다. 공식 CSV(각 15개 후보), 상위 3개 추출, 체크포인트 SHA-256, 코드 revision, 입력 해시 및 CPU 명령은 runs/celecoxib-20261214-experiment01/raw/parrot/에 있다. 이 체크포인트의 use_temperature=false이므로 온도는 제공되지 않았다.
+
+USPTO Yield-BERT는 공개 자료상 특허 수율을 gram/milligram 질량 규모로 나눈 회귀 모델이다. 이 프로젝트는 단계의 모델 output이 표준화 척도인지 확인하고 정확한 체크포인트별 역정규화 통계를 확보하기 전까지 백분율로 변환하거나 보고하지 않는다. Buchwald-Hartwig/Suzuki HTE와 DRFP Buchwald-Hartwig 회귀는 Celecoxib 단계의 적용 근거가 확인되지 않으면 out_of_domain으로 표시한다.

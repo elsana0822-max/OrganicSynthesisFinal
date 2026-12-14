@@ -1,0 +1,45 @@
+{
+  "format": "project-condition-requests-v1",
+  "created_utc": "2026-12-14T06:00:15+00:00",
+  "route_id": "AIz-R01-LITEXP",
+  "selection_reason": "AiZynthFinder R01 directly matches the published pyrazole cyclocondensation; one stock diketone precursor is expanded as a separately labelled literature Claisen step. This hybrid route is not an entirely AI-predicted route.",
+  "route_sha256": "62418436aa13633d49886616fa353819ec28f715fd51f5f99e3247519f1ea594",
+  "target_id": "celecoxib",
+  "top_k": 3,
+  "steps": [
+    {
+      "step_id": "AIZ-R01-S01",
+      "reaction_smiles": "CC(=O)c1ccc(C)cc1.CCOC(=O)C(F)(F)F>>Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1",
+      "inputs": {
+        "parrot": {
+          "path": "inputs/conditions/AIz-R01-LITEXP/AIZ-R01-S01.parrot.txt",
+          "sha256": "175b1246d17592997bb5aba77bb16d6e7cece1e729236e97de6e32008e5c9f70",
+          "execution_template_path": "inputs/conditions/AIz-R01-LITEXP/AIZ-R01-S01.parrot.execution.template.json"
+        },
+        "askcos_context_recommender": {
+          "path": "inputs/conditions/AIz-R01-LITEXP/AIZ-R01-S01.askcos.json",
+          "sha256": "4385ba952fe308f005055c1cb202ee125377a4a1e6836bead62736d09f6945e6",
+          "execution_template_path": "inputs/conditions/AIz-R01-LITEXP/AIZ-R01-S01.askcos_context_recommender.execution.template.json"
+        }
+      }
+    },
+    {
+      "step_id": "AIZ-R01-S02",
+      "reaction_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1.[ClH]>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+      "inputs": {
+        "parrot": {
+          "path": "inputs/conditions/AIz-R01-LITEXP/AIZ-R01-S02.parrot.txt",
+          "sha256": "b868080f0d666176b07a9def670bd501d6375747657b0a70c1df01ceea48c800",
+          "execution_template_path": "inputs/conditions/AIz-R01-LITEXP/AIZ-R01-S02.parrot.execution.template.json"
+        },
+        "askcos_context_recommender": {
+          "path": "inputs/conditions/AIz-R01-LITEXP/AIZ-R01-S02.askcos.json",
+          "sha256": "d44a2710632fe23e548a6ad5a706629b79e853ece20a6fc690547b78ac7e0fd3",
+          "execution_template_path": "inputs/conditions/AIz-R01-LITEXP/AIZ-R01-S02.askcos_context_recommender.execution.template.json"
+        }
+      }
+    }
+  ],
+  "note": "Prepared inputs only. No condition/yield model has been run.",
+  "execution_record_format": "project-model-execution-v1"
+}

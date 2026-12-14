@@ -1,0 +1,25 @@
+{
+  "format": "project-yield-review-v1",
+  "route_id": "AIz-R01-LITEXP",
+  "step_id": "AIZ-R01-S01",
+  "reaction_smiles": "CC(=O)c1ccc(C)cc1.CCOC(=O)C(F)(F)F>>Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1",
+  "model_id": "drfp_regressor",
+  "applicability": "out_of_domain",
+  "reaction_family": "Claisen acylation / beta-diketone formation",
+  "training_reaction_family": "Buchwald-Hartwig HTE C-N coupling only",
+  "training_substrate_scope": "Buchwald-Hartwig HTE substrate panel",
+  "training_condition_scope": "HTE Buchwald-Hartwig condition panel; not these reaction conditions",
+  "checkpoint_identity": "repositories/drfp/models/buchwald-hartwig-xgb-model.json",
+  "checkpoint_sha256": null,
+  "training_sources": [
+    "https://github.com/rxn4chemistry/rxn_yields",
+    "https://github.com/reymond-group/drfp"
+  ],
+  "assessment": {
+    "reaction_family_match": false,
+    "substrate_scope_match": false,
+    "condition_scope_match": false
+  },
+  "reason": "The only existing DRFP XGBoost regressor is trained for Buchwald-Hartwig HTE C-N coupling. Claisen acylation and pyrazole cyclocondensation are outside that explicitly specialized reaction family. DRFP fingerprints were generated, but no yield was predicted or adopted.",
+  "prediction": null
+}

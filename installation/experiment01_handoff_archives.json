@@ -1,0 +1,18 @@
+{
+  "experiment": {
+    "path": "C:\\OrganicSynthesisWorkspace\\handoff\\OrganicSynthesis_Experiment01_Handoff.zip",
+    "files": 111,
+    "bytes": 329711,
+    "sha256": "37fb72138a057aee93aa3bfdf436faa95b98e088dbc41a1541fd26464480d930",
+    "zip_crc": "ok",
+    "credential_scan": "no matches"
+  },
+  "school": {
+    "path": "C:\\OrganicSynthesisWorkspace\\handoff\\OrganicSynthesis_School_Handoff.zip",
+    "files": 33,
+    "bytes": 80034,
+    "sha256": "f9e24b9cc5ce33ff60d86f031f5d43873ff2f9d3a4d1b6c9063e6c1afa7dfc50",
+    "zip_crc": "ok",
+    "credential_scan": "no matches"
+  }
+}

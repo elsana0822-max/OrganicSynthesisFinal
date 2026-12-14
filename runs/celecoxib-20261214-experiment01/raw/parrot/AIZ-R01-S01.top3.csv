@@ -1,0 +1,4 @@
+rxn_smiles,top-k,catalyst1,solvent1,solvent2,reagent1,reagent2,scores
+CC(=O)c1ccc(C)cc1.CCOC(=O)C(F)(F)F>>Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1,top-1,,CCOCC,,Cl,C[O-].[Na+],-2.2676
+,top-2,,COC(C)(C)C,,Cl,C[O-].[Na+],-2.5014
+,top-3,,C1CCOC1,,[H-].[Na+],,-2.9515
