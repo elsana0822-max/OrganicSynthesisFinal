@@ -318,7 +318,8 @@
     "setup_docs_commit": "56fb777",
     "pushed": true,
     "manifest_update_commit": "898ff47e0649edd3437b8a350970cf6a5016d0bc",
-    "final_handoff_metadata_commit": "f4e978a63f35ceb99db09c0ad0bece75b3a9d52b"
+    "final_handoff_metadata_commit": "f4e978a63f35ceb99db09c0ad0bece75b3a9d52b",
+    "live_synthex_verification_commit": "6c538bf237edd20be406ed6a72ac156949370711"
   },
   "handoff_archive": {
     "path": "C:\\OrganicSynthesisWorkspace\\handoff\\OrganicSynthesis_LocalSetup_Handoff.zip",

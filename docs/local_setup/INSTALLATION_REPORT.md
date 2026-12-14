@@ -52,4 +52,4 @@ Commands are in `README_LOCAL_SETUP.md`; exact scripts and configs are under `in
 
 ## GitHub status
 
-Local source repository: `repositories/OrganicSynthesisFinal`; starting revision `d1ca05175146ea5fbc87860aa0550d8dbafd3b00`. Review-safe setup records and handoff metadata were pushed to `main`; commit IDs are preserved in Git history and the installation manifest. Large model files, virtual environments, caches, stock databases, and credentials are excluded from Git.
+Local source repository: `repositories/OrganicSynthesisFinal`; starting revision `d1ca05175146ea5fbc87860aa0550d8dbafd3b00`. Review-safe setup records and handoff metadata were pushed to `main`; commit IDs are preserved in Git history and the installation manifest. Large model files, virtual environments, caches, stock databases, and credentials are excluded from Git. The live SynthEx Gemini verification records were pushed in commit 6c538bf237edd20be406ed6a72ac156949370711.
