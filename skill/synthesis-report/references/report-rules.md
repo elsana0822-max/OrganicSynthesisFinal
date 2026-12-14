@@ -71,3 +71,10 @@ AI 경로가 없으면 문헌 경로를 AI 경로인 것처럼 채우지 말라.
 통합 run과 Experiment02–06의 원본을 읽는다. Experiment05의 USPTO split 중복(각 12,188행), 범위 밖 라벨, 라이선스 provenance 불일치, 내부 holdout 표본수/seed/MAE/RMSE/R²와 train-mean baseline은 원본과 대조한다. 공식 split 또는 외부 검증 성능으로 표현하지 않는다. Claisen/pyrazole screen 표본수와 DRFP nearest-neighbor 유사도를 근거로 한 적용 범위 한계를 포함한다. DRFP fingerprint, 기존 out-of-domain 회귀기, 탐색 RandomForest를 구분한다. Yield-BERT standardized output을 %로 환산하지 않는다. 두 단계 및 전체 AI 수율은 미산출이며 문헌 100%/90%와 분리한다.
 
 Experiment03 MOPAC은 SCF 수렴, 정상 종료, GNORM≤0.1 통과를 각각 판정하며 여섯 구조가 GNORM 기준 미달인 사실을 유지한다. Experiment06 Discovery Studio는 실제 실행·입력 SDF·3D/CPK 표시 시도·버전과 이미지 프레임 한계를 기록한다. 이미지는 완전한 구조가 보이지 않으므로 본문용 구조 증거로 쓰지 않는다. EPI Suite의 KOWWIN/MPBPWIN 출력은 추정값으로 표시하고 원본 단위·모듈을 연결한다. EPI 요약의 `MP (exp database)`는 추정값이 아니며 이 과제에서 독립 실측 검증된 문헌값도 아니다. 물 용해도와 기타 미실행 모듈의 결과를 만들지 않는다. Pi/Feynman의 isolated CLI 점검은 동일 모델의 화학 추론 비교가 아님을 밝힌다. SynthEx 재호출 중단은 교수 안내에 따른다. 미실행·실패·미확보 값을 만들어 채우지 않는다.
+
+
+### EPI Suite 예측값과 실측값의 엄격한 구분
+
+EPI Suite에서 KOWWIN, MPBPWIN 등 추정 프로그램이 산출한 모든 물성값은 **모델 예측값(estimated/predicted value)** 으로 보고한다. 이를 실험 측정값, 실측값 또는 문헌 실험값인 것처럼 서술하지 않는다. 표에는 값과 단위뿐 아니라 EPI Suite 버전, 사용 모듈/모델 및 예측 상태를 함께 표시한다. 예측값을 문헌 실측값과 비교할 경우 별도 열과 출처를 두고 두 데이터 유형을 명확히 구분한다.
+
+EPI 출력의 `MP (exp database)` 항목은 모델 예측값과 구분되는 프로그램 내 데이터베이스 참고값이다. 이 프로젝트에서 해당 항목의 원문 출처와 측정 조건을 독립적으로 확인하지 않았다면, 이를 검증된 문헌 실측값으로 인용하거나 예측값의 검증 근거로 사용하지 않는다. 현재 확인된 Celecoxib 결과는 KOWWIN v1.68의 log Kow 3.47 및 MPBPWIN v1.43의 끓는점 500.04 °C, 녹는점 212.62 °C, 25 °C 증기압 1.19×10⁻⁹ mmHg(1.59×10⁻⁷ Pa)이며 모두 모델 추정값으로 표기한다. 물 용해도는 실행하지 않았으므로 수치나 결론을 만들어 넣지 않는다.
