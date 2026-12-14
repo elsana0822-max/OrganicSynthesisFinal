@@ -1,0 +1,17 @@
+{
+  "platform": {
+    "os": "Windows 11 Home 10.0.26300",
+    "cpu": "Intel Core Ultra 5 226V",
+    "gpu": "Intel Arc 130V; CUDA unavailable",
+    "ram_total_gib_approx": 15.54,
+    "c_drive_free_gib_after": 193.71,
+    "experiment06_node_prefix_bytes": 268462269,
+    "experiment06_npm_cache_bytes": 190481635,
+    "episuite_extract_directory_bytes": 74526720,
+    "python": "3.11.18",
+    "new_python_environment": false,
+    "new_data_or_model_downloads": false
+  },
+  "python_executable": "C:\\OrganicSynthesisWorkspace\\environments\\aizynth-py311\\python.exe",
+  "generated_utc": "2026-12-14T18:01:03+00:00"
+}

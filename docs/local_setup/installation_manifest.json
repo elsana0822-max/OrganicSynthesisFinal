@@ -337,5 +337,29 @@
     "aggregate_calls": 8,
     "aggregate_tokens": 18077,
     "report": "C:\\OrganicSynthesisWorkspace\\verification\\synthex\\live-verification.md"
+  },
+  "experiment06_additions": {
+    "recorded_at": "2026-12-15",
+    "episuite": {
+      "source_installer": "C:/OrganicSynthesisWorkspace/installation/episuite/experiment05-downloads/episetup_v411_3.exe",
+      "installer_sha256": "9b1f39d38d2daa5ebc539eccd87acac9d6d12f2a13a67aecb3a8e2d39dfe1b91",
+      "setup_sha256": "cb33da561a935d338893b2a9a28fc1644f05403e74676b2c3ebf5c4b30bfab96",
+      "installed_to": "C:/EPISUITE41",
+      "installed_tree_bytes": 121081717,
+      "runtime_observed": "EPI v4.10; KOWWIN 1.68; MPBPWIN 1.43",
+      "cleanup": "Outside C:/OrganicSynthesisWorkspace. Not eligible for cleanup.ps1; use Windows Installed Apps if removal is later desired, then review leftover C:/EPISUITE41 files manually.",
+      "update_archive_applied": false,
+      "setup_exe_authenticode_status": "NotSigned",
+      "security_note": "The existing installer and extracted setup were used via their normal GUI flow. No security warning or administrator prompt was displayed. No antivirus scan was repeated, no scanner setting was changed, and no safety claim is inferred from the official source alone."
+    },
+    "experiment06_npm": {
+      "prefix": "C:/OrganicSynthesisWorkspace/environments/experiment06-node-prefix",
+      "prefix_bytes": 268462269,
+      "cache": "C:/OrganicSynthesisWorkspace/cache/experiment06-npm",
+      "cache_bytes": 190481635,
+      "install_scripts": "disabled with --ignore-scripts"
+    },
+    "workspace_disk_free_after_experiment06_gib": 193.72,
+    "security_note": "No antivirus setting or exception was changed. No new security warning was displayed during extraction/install."
   }
 }

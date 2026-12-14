@@ -96,7 +96,7 @@ class ReportRequestTests(unittest.TestCase):
             self.assertFalse((target / "report.md").exists())
             self.assertEqual(json.loads((target / "provenance.json").read_text())["status"], "failed_report_generation")
             for file in run.rglob("*.json"):
-                self.assertNotIn("test-secret-not-to-persist", file.read_text())
+                self.assertNotIn("test-secret-not-to-persist", file.read_text(encoding="utf-8"))
 
     def test_fixture_authorship_preserves_exact_text_and_attempt(self):
         with tempfile.TemporaryDirectory() as directory:

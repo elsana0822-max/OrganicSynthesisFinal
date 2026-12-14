@@ -1,25 +1,11 @@
-# 노트북 준비 작업 — 아직 최종 보고서를 작성하지 않음
+# 최신 Celecoxib 결과를 Solar Pro 4 보고서 직전까지 검증
 
-이 저장소의 유기합성학 기말 프로젝트 준비를 진행해줘. 대상은
-`inputs/celecoxib.json`에 있는 세레콕시브다. 대상 약물을 다시 선정하지 마.
+이 문서는 기존 추론을 반복하지 않는 오프라인 준비 프롬프트다. 먼저 저장소의 `skill/synthesis-report/SKILL.md`와 그 references 전부, `docs/STATUS.md`, 통합 run의 manifest/results/report_bundle, Experiment02–06 보고서·원본을 읽어라.
 
-1. 저장소 루트의 `AGENTS.md`, `START_HERE.md`, `OPEN_CODE_START.md`를 읽어.
-2. `synthesis-report` Skill을 호출하고,
-   `skill/synthesis-report/SKILL.md` 및 그 안에서 지정한 참고 지침을 실제로 읽어.
-   자동 검색이 안 되면 해당 파일을 직접 읽고 이 사실을 기록해.
-3. 기존 Python이 있으면 `python scripts/project.py check`로 파일 구성을
-   점검해. Python이 없으면 파일 읽기 점검만 진행해. 설치하지 마.
-4. `inputs/celecoxib.json`, 문헌 비교 자료, 학교 실행 안내, 결과 기록 양식을
-   대조해 누락과 모순을 정리해. 이미 확인된 문헌의 수율과 조건은 문헌값으로
-   유지하고 AI 예측값에 복사하지 마.
-5. 가능한 가벼운 준비 작업은 실제로 처리하되, 계산 결과를 새로 만들지 마.
-   합성 예측 모델 실행, 가중치 다운로드, 패키지 설치·업데이트, MOPAC 및
-   기타 계산은 이번 작업 범위에 넣지 마. 실행하지 않은 단계는 `not_run`이다.
-6. API 키·로그인·provider 설정은 바꾸지 마. OpenCode에 선택된 모델 이름을
-   스스로 추측하거나 “나는 Solar Pro 4다”라는 답변을 인증 자료로 삼지 마.
-7. 마지막에는 현재 완료한 준비 작업, 실제 예측이 아직 필요한 항목,
-   학교 컴퓨터에서 다음에 실행할 첫 작업만 한국어로 알려줘.
-
-지금은 준비 모드다. 근거가 없는 합성 경로·반응 조건·수율이나 제출용 보고서
-본문을 작성하지 마. 나중에 저장된 모델 결과를 검증하여 만든
-`runs/<실행명>/opencode/<시도명>/prompt.md`가 있을 때 Solar Pro 4로 보고서를 작성한다.
+- 대상은 Celecoxib, route는 `AIz-R01-LITEXP`, 두 단계 ID는 기존 원본과 동일하게 유지한다.
+- AiZynthFinder, SynthEx, ASKCOS, Parrot를 재실행하지 않는다. SynthEx는 추가 호출을 하지 않는다.
+- Yield-BERT standardized output을 %로 바꾸지 않는다. DRFP RF는 Exploratory/OOD 한계를 포함한다. AI 수율은 null이며 문헌 수율과 구분한다.
+- MOPAC GNORM 미달, EPI Suite에서 실제 실행한 KOWWIN/MPBPWIN 예측과 미실행 물성, Discovery Studio 캡처 프레임 한계, Pi/Feynman의 같은 모델 비교 미실행을 현재 결과 JSON과 일치시킨다.
+- 원본 수치, 구조 ID, 단계 ID, 이미지 경로, 파일 해시와 문서 요약을 오프라인으로 검증한다. 실제 결과만 수정하고 기존 Experiment01–05 원본은 유지한다.
+- report bundle과 Solar 요청 파일을 재생성하되 Solar Pro 4를 호출하거나 최종 보고서 본문을 쓰지 않는다.
+- 보고서 작성 전에 필요한 추가 사용자 조작이 남아 있으면 마지막에 항목별로 기록한다.

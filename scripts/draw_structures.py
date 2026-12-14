@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render saved molecular structures with an existing school RDKit installation.
+"""Render saved molecular structures with RDKit from a selected existing environment.
 
 Drawing performs no synthesis inference. Reaction images use saved forward
 reaction SMILES. Conditions/yields belong in captions linked by route/step ID.
@@ -24,11 +24,9 @@ def safe_id(value) -> str:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-dir", required=True, type=Path)
-    parser.add_argument("--school", action="store_true")
+    parser.add_argument("--school", action="store_true", help=argparse.SUPPRESS)  # legacy no-op for saved commands
     parser.add_argument("--whole-route", action="store_true", help="Also render the first AiZynthFinder tree using its installed image API")
     args = parser.parse_args(argv)
-    if not args.school:
-        parser.error("School-only drawing command; no packages were imported or installed. Add --school at school.")
     run_dir = args.run_dir.resolve()
     for filename in ("target.json", "results.json"):
         if not (run_dir / filename).is_file():

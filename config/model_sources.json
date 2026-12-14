@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "verified_on": "2026-12-14",
-  "purpose": "Upstream source evidence for offline input/output adapters; these are inspected source revisions, not claims about the installed school environment.",
+  "verified_on": "2026-12-15",
+  "purpose": "Pinned upstream source evidence and project execution references; inspected source revisions do not by themselves prove model suitability.",
   "models": [
     {
       "model_id": "parrot",
@@ -39,7 +39,8 @@
         "parrot-headerless-txt",
         "parrot-csv-single-reaction"
       ],
-      "school_execution_tested": false
+      "project_execution_tested": true,
+      "execution_result_reference": "runs/celecoxib-20261214-experiment01-askcos-local/; see docs/STATUS.md and per-experiment raw records"
     },
     {
       "model_id": "askcos_context_recommender",
@@ -113,7 +114,6 @@
         "API gateway wrappers",
         "other revised output schemas"
       ],
-      "school_execution_tested": false,
       "model_license": "MIT (README states models are released under source license)",
       "model_archive": {
         "source": "Official scripts/download_trained_models.sh v2.tar.gz URL",
@@ -145,7 +145,9 @@
         "score_note": "Rank score; not a calibrated probability or yield.",
         "temperature_unit": "K (Celsius derived separately)",
         "amount_unit": "not returned"
-      }
+      },
+      "project_execution_tested": true,
+      "execution_result_reference": "runs/celecoxib-20261214-experiment01-askcos-local/; see docs/STATUS.md and per-experiment raw records"
     },
     {
       "model_id": "rxn_yields",
@@ -166,7 +168,8 @@
       ],
       "implemented_format": "project-yield-review-v1 (project-defined evidence interchange, not an upstream inference API)",
       "checkpoint_domain_must_be_checked_per_step": true,
-      "school_execution_tested": false
+      "project_execution_tested": true,
+      "execution_result_reference": "runs/celecoxib-20261214-experiment01-askcos-local/; see docs/STATUS.md and per-experiment raw records"
     },
     {
       "model_id": "drfp_regressor",
@@ -187,7 +190,8 @@
       ],
       "implemented_format": "project-yield-review-v1 (requires a separately identified trained regressor)",
       "fingerprint_alone_produces_yield": false,
-      "school_execution_tested": false
+      "project_execution_tested": true,
+      "execution_result_reference": "runs/celecoxib-20261214-experiment01-askcos-local/; see docs/STATUS.md and per-experiment raw records"
     }
   ],
   "course_cross_checks": [
@@ -200,6 +204,22 @@
       "file": "w13_수율과_반응조건_코딩에이전트_활용_실습용 (1).pdf",
       "pages": "10–16",
       "topic": "Yield applicability before inference, course BH versus AZ ELN checkpoints, separate raw outputs and adopted claims, honest failure records and Skill reproducibility"
+    }
+  ],
+  "supplementary_software": [
+    {
+      "name": "EPA EPI Suite",
+      "official_source": "https://www.epa.gov/tsca-screening-tools/download-epi-suitetm-estimation-program-interface-v411",
+      "observed_runtime": "EPI v4.10; KOWWIN v1.68; MPBPWIN v1.43",
+      "experiment_reference": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment06/epi_suite/",
+      "software_estimates_only": true
+    },
+    {
+      "name": "BIOVIA Discovery Studio 2025 Client",
+      "official_source": "https://www.3ds.com/products/biovia/discovery-studio/visualization/",
+      "observed_version": "25.1.0.24284",
+      "experiment_reference": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment06/",
+      "calculation_performed": false
     }
   ]
 }

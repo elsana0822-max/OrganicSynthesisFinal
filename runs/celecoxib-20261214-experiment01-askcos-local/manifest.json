@@ -64,5 +64,17 @@
     "pi_feynman_installed": false,
     "solar_pro4_called": false,
     "final_report_written": false
+  },
+  "experiment06_followup": {
+    "status": "partial_laptop_followup",
+    "report": "analysis/experiment06/EXPERIMENT06_REPORT.md",
+    "results": "analysis/experiment06/experiment06_results.json",
+    "discovery_studio": "partial_visualization_capture_frame_incomplete",
+    "epi_suite": "INFERENCE_VERIFIED_PARTIAL_PROPERTY_SCOPE",
+    "pi": "installed_cli_verified_no_model_call",
+    "feynman": "installed_version_verified_help_timeout_no_model_call",
+    "prior_inference_repeated": false,
+    "solar_pro4_called": false,
+    "final_report_written": false
   }
 }

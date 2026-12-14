@@ -1,119 +1,83 @@
 ---
 name: synthesis-report
-description: 분자 이름 또는 SMILES를 받아 합성 경로, 단계별 반응 조건, 수율의 적용 가능성과 실패를 기록하고 Solar Pro 4로 한국어 보고서를 준비한다. 유기합성 기말 프로젝트의 준비, 학교 컴퓨터 예측 실행, 원본 결과 정리, 구조 그림 및 20쪽 이하 DOCX/PDF 보고서 재현에 사용한다.
+description: 대상 물질의 합성 경로, 단계별 반응 조건, 수율 적용 가능성 및 추가 분석을 원본 근거와 함께 정리하고 Solar Pro 4 보고서 작성을 준비한다.
 ---
 
-# 합성 경로와 보고서 준비
+# Celecoxib 합성 결과 검토 및 보고서 준비 Skill
 
-이 Skill은 프로젝트 저장소의 일부이다. 저장소 루트에서 명령을 실행하라. `inputs/`, `config/`, `scripts/`, `runs/`를 함께 사용하라. Skill에 특정 약물의 결과를 하드코딩하지 말라.
+## 1. 목표와 우선순위
 
-## 모드와 입력 결정
+입력 분자의 구조를 확인하고, 실제 실행된 역합성·반응 조건·수율 모델 원본과 문헌을 비교하여 합성 가능성을 검토한다. 출력은 재현 가능한 결과 bundle과 Solar Pro 4가 작성할 수 있는 한국어 학술 보고서이다. 제출 DOCX는 20쪽 이하이다.
 
-기존 run의 보고서 작성 모드에서는 아래 신규 실행 명령을 수행하지 않는다. 최신 통합 run 및 후속 분석을 먼저 읽고, 명시적으로 요청된 미완료 작업만 실행한다.
+현재 사용자 확정 대상은 Celecoxib이다. 이 저장소의 Experiment01–06 자료가 이미 있으므로 기존 결과를 재사용하고 완료한 모델 추론을 반복하지 않는다. 범용 입력에 적용할 때만 새 실행을 만든다.
 
-## 현재 로컬/학교 실행 범위
+## 2. 먼저 읽을 자료
 
-- 노트북의 기존 CPU 전용 모델 환경과, 설치 기록이 있는 ASKCOS v2 Context Recommender 전용 환경을 사용할 수 있다. ASKCOS는 공식 FP 모델을 CPU로 호출한다. 설치 상태와 실제 Celecoxib 추론 상태를 `docs/ASKCOS_LOCAL.md`, 실행 원본 및 manifest로 각각 확인한다.
-- ASKCOS의 로컬 실행이 현재 기록상 `INFERENCE_VERIFIED`가 아닐 때만 학교 환경을 대안으로 고려한다. 학교 주소·포트·버전은 확인된 정보만 사용한다. 기존에 설치·무결성이 확인된 MOPAC CPU 실행 파일이 있고 사용자가 해당 계산을 요청하면 노트북에서 순차 실행할 수 있다. EPI Suite와 Discovery Studio는 학교에서 기존 설치·실행 가능성을 확인한다.
-- 모델 설치 검증과 과제 대상 추론을 서로 다른 상태로 기록한다. Colab, Windows, WSL2, 학교 실행 원본은 출처·실행 환경·코드/체크포인트 버전으로 구분한다.
-- 이미 검증된 실행 결과가 현재 물질·반응과 연결되어 있으면 기존 run을 재사용한다. 보고서 준비를 위해 `init-run`을 다시 실행하거나 완료된 AiZynthFinder, Parrot, ASKCOS를 반복하지 않는다. 미완료 학교 작업만 `SCHOOL_START.md`에 따라 처리한다.
-- SynthEx는 교수님의 2026-12-14 안내에 따라 추가 실행하지 않는다. 기존 API 호출 및 실패 원본은 보존하고, 해결되지 않은 오류와 미완료 경로를 그대로 정리한다.
-- 자동 경로와 문헌을 참고한 guided 또는 literature-expanded 경로를 구분한다. ASKCOS·Parrot의 실제 요청, 응답 JSON/CSV, 실행 로그, 응답 해시를 조건 후보와 연결한다. 모델에 없는 시약·촉매·온도·시간은 채워 넣지 않는다.
-- ASKCOS 점수는 순위 점수이며 수율이나 반응 성공 확률이 아니다. 공식 출력 온도는 Kelvin 원본과 섭씨 환산값을 함께 남기고, 후보의 화학적 타당성은 모델 출력과 별도 해석으로 표시한다.
-- 수율 모델은 체크포인트와 학습 범위가 해당 반응에 맞는지 확인한 경우에만 수치로 채택한다. 조건 예측, 지문 계산, OOD/unknown 추론은 실험 수율로 취급하지 않는다.
+저장소 root에서 다음을 상대경로로 연다.
 
-## 준비 확인
+1. `README.md`, `config/project.json`, `config/model_sources.json`
+2. `inputs/celecoxib.json`, `docs/STATUS.md`, `docs/COURSE_ALIGNMENT.md`, `docs/MODEL_CONNECTIONS.md`
+3. 본 Skill과 `references/models.md`, `references/result-contract.md`, `references/report-rules.md` 전체
+4. 최신 통합 실행의 `manifest.json`, `config.json`, `run_origin.json`, `results.json`, `report_bundle.json`
+5. `runs/<run-id>/analysis/experiment02`부터 최신 Experiment의 보고서·원본·CSV·JSON·그림
 
-```bash
-python scripts/project.py check
-python scripts/project.py init-run --run-id celecoxib-001
-```
+절대경로는 현재 노트북에만 유효하다. 실행 파일·가중치·모델 버전은 각 환경에서 확인하며, GitHub 재현 자료에는 상대경로·설치 안내·해시만 기록한다.
 
-Python이 이미 있는 경우에만 실행하라. 첫 명령은 입력 형식만 검사한다. 두 번째는 **모두 미실행인 빈 기록**을 만든다. 같은 실행 ID를 덮어쓰지 말라. 다른 입력에는 `--target inputs/<target-id>.json`을 추가하라.
+## 3. 현재 환경 사용과 실행 통제
 
-`OPEN_CODE_START.md`의 기존 모델 연결과 Skill 읽기 절차를 사용하라. OpenCode 설치 여부만으로 Solar Pro 4를 사용할 수 있다고 단정하지 말라. `/models`에 실제로 표시되는 모델과 제공자를 확인하되 기존 인증·설정을 덮어쓰지 말라.
+- 기존 노트북 CPU 환경에서 완료한 AiZynthFinder, Parrot, Yield-BERT, DRFP 실험과 기존 WSL2 ASKCOS FP 결과를 이용한다. 설치 검증과 실제 과제 추론 상태는 분리해서 인용한다.
+- SynthEx는 저장된 실패 기록만 쓴다. 교수 안내에 따라 추가 API 호출을 하지 않는다.
+- 모델은 순차 실행하고, 이미 완료한 추론은 반복하지 않는다. 실행 전 목표 InChIKey, 반응 구조, 체크포인트, 입력 형식, CPU/GPU, 저장 공간을 확인한다.
+- 새 설치·다운로드·체크포인트·데이터가 필요하면 공식 출처·크기·라이선스·무결성·호환성을 확인하고 허용 범위를 넘지 않는다. 비용·한도 미확인 상태에서 원격 LLM을 호출하지 않는다.
+- MOPAC의 과거 PM6/COSMO 결과를 유지한다. GNORM≤0.1 미달을 완전 최적화로 바꾸어 쓰지 않는다. 격리된 `mopac-bz.exe`는 절대 복원·실행하지 않는다.
+- Discovery Studio 2025 Client와 EPI Suite는 Experiment06의 실제 실행 범위만 쓴다. EPI는 KOWWIN/MPBPWIN 추정값을 원본 화면과 연결하고 실험 데이터베이스 참고값과 분리한다. 프로그램이 계산·저장하지 않은 결과를 추론하지 않는다. 보안 차단은 우회하지 않는다.
 
-세레콕시브 입력에는 확인한 문헌 비교 자료 `literature/celecoxib_baseline.json`을 사용한다. 실행 폴더가 생긴 후 `python scripts/project.py attach-literature --run-dir runs/<run-id> --source literature/celecoxib_baseline.json`으로 별도 문헌 스냅샷을 붙인다. 다른 물질에는 해당 물질의 문헌을 확인하라. 문헌 첨부로 예측 상태를 완료 처리하지 말라.
+## 4. 합성 경로와 단계
 
-## 학교 또는 선택 분석 환경 확인
+대표 경로 ID는 `AIz-R01-LITEXP`이고 주요 단계 ID는 `AIZ-R01-S01`, `AIZ-R01-S02`이다. 이 경로의 출처를 정확히 설명한다. AiZynthFinder가 제시한 pyrazole 단계와 문헌에 근거해 확장한 Claisen 전구체 단계는 같은 탐색 출처가 아니다.
 
-노트북 ASKCOS FP가 실제 추론까지 `INFERENCE_VERIFIED`이면 조건 예측을 위해 학교 ASKCOS에 다시 연결하지 않는다. 로컬 실행이 `BLOCKED` 또는 `PARTIAL`이면 학교 배포 주소·포트·버전과 인증 방식을 실제 운영자에게 확인한 후에만 요청한다. 기존 검증된 MOPAC 실행 파일이 있는 경우 사용자의 요청 범위에서 CPU 계산을 순차 실행할 수 있다. 보안 프로그램이 격리한 선택적 바이너리를 복원·재다운로드·재추출·실행하거나 백신을 끄거나 예외를 추가하지 않는다. EPI Suite와 Discovery Studio는 설치된 학교 환경에서 확인하고 실행한다. 버전, 입력, 명령, 원본 결과를 기록한다. SynthEx는 교수님 안내에 따라 더 호출하지 않는다.
+원본 tree·반응 SMILES와 문헌 경로를 대조해 원자·결합·작용기 변화를 검증한다. 모델 경로와 hybrid 보완, 문헌 경로를 분리한다. 출발물질 stock 가능성, tautomer, 고리 위치이성질체 및 한 단계에 포함된 복합 변환을 점검한다. 실패 경로는 실패 JSON/로그와 함께 보존한다.
 
-## 경로 예측
+화학 기작은 실제 모델의 출력이 아니다. Claisen 축합에서 염기의 enolate 생성과 친전자성 에스터 carbonyl로의 C–C 결합 형성, acyl substitution 뒤 β-dicarbonyl 형성을 설명한다. Pyrazole 형성에서는 hydrazine의 축차적 carbonyl 첨가·탈수와 고리화·물 제거를 구조 변화에 맞게 설명한다. 근거 없는 정확한 원자 번호나 단계 세부사항은 만들지 않는다.
 
-1. 사용 가능한 기존 RDKit 환경에서 목표 SMILES와 InChIKey를 확인하라. Colab·노트북·학교 결과의 출처를 구분하고 구조 불일치가 있으면 실행을 멈춰라.
-2. AiZynthFinder에는 목표 SMILES와 실제 stock/policy 설정을 넣어라. `config/project.json`의 탐색 횟수·시간·깊이 상한을 사용하라.
-3. `scripts/run_aizynth.py --help`를 확인하고 기존 노트북 CPU 환경 또는 학교 환경에서 실행하라. 원본 tree와 stdout/stderr를 보존하라. 모델 파일을 자동 다운로드하지 말라.
-4. 반환된 경로를 최대 3개까지 비교하라. 원료가 모두 stock에 있는 완성 경로와 일부 전구체가 남은 경로를 구분하라. `solved`를 실험 성공으로 해석하지 말라.
-5. 실제 출력에서 한 대표 경로를 선정하고 근거를 기록하라. 단계를 순방향 `reactants>agents>products`와 `route_id`, `step_id`로 정리하라. 분기 경로의 연결을 보존하라.
-6. SynthEx에서는 목표 구조만 넣은 자동 탐색과 기존 경로·문헌을 참고한 guided 실험을 구분하라. upstream ReactionJSON이 허용하지 않는 방향족 편집을 우회 승인하지 말라. 브랜치·커밋·내부 LLM·도구·API 예산·실제 호출 수를 기록하라. completion의 stock solved 표시는 화학적으로 완성된 경로와 다르다.
-7. 예산 내 미발견은 `no_route`, 실행 오류는 `failed_execution`, 설정 부족은 `blocked`로 남겨라. 로그를 보존하고 경로를 만들어 채우지 말라. 수정 가능한 환경 오류 재시도는 기록을 남겨 한 번으로 제한하라.
+## 5. 조건과 수율
 
-## 단계별 조건과 수율
+- ASKCOS FP와 Parrot의 단계별 원본, 상위 후보, 점수 및 실제 제공 필드를 읽는다. 후보는 모델 출력으로 표시하고 화학적 타당성 평가는 별도 문장으로 쓴다.
+- ASKCOS 원본 온도 단위는 K로 보존한다. Celsius 변환은 별도 산식으로 검산한다. Parrot USPTO 체크포인트가 온도를 제공하지 않으면 문헌 온도를 모델 출력 칸에 넣지 않는다.
+- 후보 시약의 화학종을 구조와 upstream label에 근거해 판단한다. `Cl` 또는 `[ClH]` 표기를 충분한 근거 없이 염화 이온/라디칼로 단정하지 않는다.
+- Yield-BERT의 표준화 원출력을 확인된 대응 train split/scaler가 없으면 역변환하지 않는다. 0%, 미산출, out-of-domain, blocked는 구분한다.
+- DRFP는 fingerprint이다. 회귀기를 따로 확인한다. Experiment05 RandomForest의 split 누출, 내부 평가 수치, 후보 반응군 수, nearest-neighbor 유사도와 학습 범위를 반영한다. S01/S02 및 총 AI 수율은 현재 null이다.
+- 문헌 분리수율 100%와 90%는 `literature` 출처로만 쓴다. 문헌과 AI 출력을 대체하거나 직접 오차 비교하지 않는다.
 
-1. [결과 형식](references/result-contract.md)을 읽어라. 대표 경로의 모든 단계에 조건·수율 상태를 연결하라.
-2. `python scripts/model_io.py --help`로 실제 CLI 인자를 확인하라. 준비된 반응이 모델 입력 형식에 맞는지 확인한 뒤 Parrot 또는 ASKCOS를 해당 격리 CPU 환경에서 순차 실행하라. ASKCOS 요청 JSON에는 실제 endpoint, 실행 revision, 체크포인트 정보를 연결하고 상위 3개 후보와 전체 원본 응답을 보존하라.
-3. 조건 후보의 시약 역할·기질 적합성·용매와 온도 등 모순을 검토하라. 모델 점수와 화학적 타당성을 따로 설명하라. 단위 변환은 원래 값/단위와 변환식을 함께 남겨라.
-4. Yield-BERT 또는 DRFP 회귀 체크포인트의 **반응 종류·기질·조건·학습 데이터·출력 척도**를 확인하라. DRFP 지문만 계산하여 수율을 얻었다고 쓰지 말라.
-5. 적용 범위 밖이면 `value_percent: null`, `applicability: out_of_domain`, 상태 `not_applicable`과 이유를 남겨라. 범위를 확인하지 못하면 `unknown`으로 남겨라. 적합성 근거가 있는 경우에만 수율 숫자를 사용하라. 실제 0%와 결측을 구분하라.
-6. 문헌 수율은 `literature`와 별도 열에 출처·단계·조건·수율 유형을 포함해 적어라. 문헌을 AI 추론으로 표시하지 말라. 모델 수율이 없으면 총수율을 계산하지 말라. 분기 경로의 모든 수율을 무조건 곱하지 말라.
-7. 데이터셋에서 평가한 성능과 본 과제의 단일 분자 결과를 구분하라. 실행 성공률을 예측 정확도라고 쓰거나 이 한 분자로 새 MAE/R²를 만들지 말라.
-8. 대표 경로의 모든 단계에 계획한 각 모델의 실제 결과 또는 미산출 근거를 기록하라. `report_coverage.missing`을 문헌값으로 채워 없애지 말라. 적용 범위가 확인되지 않은 수율은 `unknown`이며, 학습 범위 밖으로 확인된 경우와 구별한다.
+## 6. 추가 분석과 시각화
 
-## 구조 그림과 원본 연결
+`analysis/experiment02`–최신 Experiment 자료를 재사용한다. MOPAC은 생성열·HOMO/LUMO·gap·전하·좌표·GNORM을 원본 출력과 검산하되 반응 장벽/수율의 증거라고 쓰지 않는다. O–H가 없는 Celecoxib에 수업의 O–H pKa 절차를 그대로 적용하지 않는다.
 
-`scripts/draw_structures.py`로 목표 구조와 반응 단계 그림을 생성하라. 실제 SMILES와 RDKit을 사용하라. 합성 구조를 생성형 이미지 모델로 그리지 말라.
+EPI Suite의 Experiment06 실제 출력은 `analysis/experiment06/epi_suite/`에서 확인한다. 관찰된 GUI는 EPI v4.10이며 KOWWIN v1.68과 MPBPWIN v1.43을 실행했다. log Kow, 끓는점, 녹는점, 증기압 및 과냉각 액체 증기압은 소프트웨어 추정값으로 적고 원본 단위·방법을 연결한다. 출력의 `MP (exp database)`는 소프트웨어가 붙인 별도 데이터베이스 참고값이며 예측값이 아니다. 물 용해도는 실행하지 않았으므로 수치를 쓰지 않는다.
 
-경로/단계 ID를 그림·조건 표·수율 표에 공통으로 표시하라. 그림 아래에 해당 단계의 시약·용매·온도·시간·수율 또는 미제공 사유를 붙여라. 분자 이름만 나열하거나 한 화살표에 전체 경로 조건을 몰아 적지 말라. 존재하지 않는 그림을 링크하지 말라.
+Discovery Studio는 실제 화면에서 사용한 기능, 입력 구조, 버전, 화면·출력 파일을 확인한다. Experiment06의 캡처가 프레임 오류로 완전 구조를 보이지 않으면 증거 이미지로만 취급하고 본문 그림에 넣지 않는다. RDKit/Matplotlib 이미지는 DS 결과라고 표시하지 않는다. 접근성 분석을 수행하지 않았다면 입체적 접근성을 DS에서 분석했다고 주장하지 않는다.
 
-강의 `02_반응과_전자이동_개선_v2.pdf` 80쪽에 따라 각 단계의 새 결합·작용기 변화, 전자쌍의 출발/도착·형식전하, 조건 성분의 역할을 근거에 맞게 설명하라. 모델이 기작을 계산하지 않았다면 화학적 해석으로 표시하고 검증된 기작이라고 쓰지 말라. 원자 대응이 없는 반응에서 구체적인 원자 번호를 만들지 말라.
+기존 그림이 충분하면 재생성하지 않는다. 모든 figure는 단계 ID·출처·구조 경로와 연결하고 누락 경로는 검증한다. 서로 다른 점수척도는 같은 축에 비교하지 않으며 미산출 수율을 0으로 그리지 않는다.
 
-## Solar Pro 4 보고서 작성
+## 7. 결과 연결 및 검증
 
-1. 최종 본문을 작성할 모델이 **Solar Pro 4**인지 확인하라. GPT·Claude 등의 역할은 Skill·코드·검증 준비까지이다. 다른 모델이면 작성 요청과 증거를 준비하고 Solar 실행으로 연결하라.
-2. [보고서 규칙](references/report-rules.md)을 읽어라. 실제 결과 또는 근거 있는 실패가 준비되어야 한다. 모든 항목이 미실행인 준비 파일을 최종 보고서로 만들지 말라.
-3. `python scripts/project.py bundle --run-dir runs/<run-id>`로 결과·원본·Skill을 묶어라. `ready_for_report`는 형식상 준비 여부이며 화학 검증이나 제출 완료가 아니다.
-4. 기본 작성 경로는 이미 설치된 **OpenCode + 연결된 Solar Pro 4**다. `OPEN_CODE_START.md`와 `prompts/REPORT_IN_OPEN_CODE.md`를 읽어라. `scripts/opencode_handoff.py prepare`로 전체 Skill·규칙·원본·문헌 스냅샷과 해시가 담긴 요청을 준비하라. `--mode report`는 미실행/기록 누락이면 중단한다. `auto`는 이 경우 준비용 요청만 만든다.
-5. `/models`에서 실제 Solar Pro 4를 선택한 세션이 요청 파일을 읽고 본문을 작성하게 하라. 같은 Skill을 다른 모델이 읽었거나 SynthEx 내부에서 Solar를 호출했다는 사실만으로 최종 보고서 작성 조건을 충족하지 않는다. 보고서 본문 작성을 다른 모델에 위임하지 말라.
-6. 하네스/버전/실제 제공자·모델 ID/설정, Skill과 입력 해시, 세션 export, 파일 작성 기록을 보존하라. `record`는 원문과 해시를 보관하며 모델 인증을 자동 완료하지 않는다. 실제 응답 메타데이터·Skill 읽기·본문 작성 기록을 대조하라. 프롬프트나 모델의 자기소개를 작성자 증거로 삼지 말라.
-7. 직접 API는 선택 경로다. `python scripts/solar_report.py --run-dir runs/<run-id>`는 오프라인 요청 준비이며, `--execute --attempt v1`을 붙일 때만 실제 요청한다. 기존 원격 접근이 있으면 노트북에서도 가능하다. 공식 API 모델 ID는 `solar-pro-4`; 수업 게이트웨이 별칭은 실제 연결 근거와 함께 기록한다. 키를 대화·파일·로그에 기록하지 말고 다른 모델로 자동 대체하지 말라. 잘린 응답은 제출 원문으로 채택하지 말라.
-8. Solar Markdown을 DOCX로 기계 변환하고 PDF로 출력하여 **20쪽 이내**인지 실제 확인하라. 그림·표·한글 폰트·쪽 잘림을 검토하라.
-9. 문체가 어색하면 `references/report-rules.md`를 수정하고 같은 결과로 재생성하라. 사람이 본문을 직접 고치지 말라. 새 보고서 시도 ID와 프롬프트 변경 이력을 남겨라.
+`references/result-contract.md`의 상태와 스키마를 따른다. 실제 원본 경로를 상대경로로 기록하고 다음을 검증한다.
 
-## 출처 — Skill과 함께 보존
+- 목표 SMILES/InChIKey, route/step ID, 입력·생성물 구조 및 반응 방향 일치
+- AI, 문헌, 화학적 해석, 수업용 또는 탐색용 값 구분
+- 원본과 요약 수치·온도 변환·SHA-256 일치
+- 모델 실행/설치/불가/실패/미실행의 정확한 상태
+- 그림·CSV·DOCX bundle 참조 대상의 실제 존재
+- parent run과 후속 Experiment 간 출처·해시 관계
 
-- 경로: https://github.com/MolecularAI/aizynthfinder
-- 경로: https://github.com/schwallergroup/synthex/tree/submission
-- 조건: https://gitlab.com/mlpds_mit/askcosv2/context_recommender
-- 조건: https://github.com/wangxr0526/Parrot
-- 수율: https://github.com/rxn4chemistry/rxn_yields
-- 수율 표현/모델: https://github.com/reymond-group/drfp
+`ready_for_report`는 필수 기록/참조가 연결되었음을 뜻한다. 모델 성능, 구조 타당성, 실험 성공, 인용 정확성을 자동 인증하지 않는다. 실패와 null을 지우지 않는다.
 
-추가점수 분석은 기본 결과를 정리한 뒤 선택하라. 하네스 비교에서는 같은 Skill의 해시와 모델/입력/설정을 기록하라. 같은 원본으로 보고서만 비교했으면 글 작성 비교라고 명시하라. MOPAC·EPI Suite·3D 결과를 수율이나 반응 장벽의 증명으로 과장하지 말라.
+## 8. 보고서 작성 전 준비
 
-MOPAC에서는 PM6와 `EPS=78.4`를 사용해 COSMO를 활성화한다. `COSMO`는 별도의 키워드가 아니다. 원자별 fractional charge는 `OUTPUT(Q)`로 출력하고, `CHARGES`는 Lewis 구조 진단 후 계산을 중단시키므로 계산 키워드로 쓰지 않는다. SCF 수렴·정상 종료·기하 최적화 기준(GNORM)은 각각 따로 보고한다. 종료 문구만으로 지정한 gradient 기준에 도달했다고 판단하지 않는다. 원본 `.mop`, `.out`, `.arc`, 실행 로그와 입력/출력 해시를 보존하고, MMFF 시작 구조와 MOPAC 좌표를 구분한다. MOPAC descriptor는 수율·반응 장벽·실험 성공의 증거가 아니다. O–H 기반 강의 pKa 절차는 O–H가 없는 분자에 적용하지 않는다.
+Solar Pro 4 호출 전 오프라인으로 report bundle과 요청 프롬프트를 최신화하고 검증한다. `OPEN_CODE_START.md`의 실행 절차를 사용해 교수가 선택한 Solar Pro 4 모델이 Skill과 결과를 직접 읽도록 한다. 같은 모델/provider, 비용/사용 한도, 보고서용 호출 예산이 확인되지 않으면 호출하지 않는다.
 
-MOPAC 실행 전에는 기존 `mopac.exe`와 필요한 지원 파일의 승인된 SHA-256을 확인한다. 보안 프로그램이 차단한 선택 실행 파일은 열기·복원·재다운로드·재추출·실행하지 않으며 보안 설정이나 예외를 바꾸지 않는다. `GNORM` target miss는 정상 종료/SCF 성공과 함께 `partial`로 표시하고 좌표 그림과 SDF에도 해당 상태를 연결한다. `LET`나 다른 최적화 키워드가 달라진 재시도는 별도 입력·출력·설정으로 기록하며 target을 낮추지 않는다.
+보고서에 대상 선정 이유, 모델 역할·버전·성능·실패, 대표 경로, 구조 그림, 두 단계 조건·수율 또는 미산출 사유, 유기화학 기작 해석, 추가 분석, 한계·문헌 비교·참고문헌을 포함한다. DOCX 20쪽 이하로 변환하고 페이지 수·그림 배치·참고문헌을 검증한다. 본문 문체가 어색하면 사람이 본문을 고치지 말고 `references/report-rules.md`와 프롬프트를 수정한 뒤 Solar가 같은 원본으로 다시 작성한다.
 
-## Experiment04 execution and approval gates
+## 9. 결과 기록 위치
 
-For the current Celecoxib project, reuse the latest integrated run and its source results. Experiment04 was a historical approval checkpoint; Experiment05 subsequently completed the approved USPTO and EPA downloads and local exploratory analysis. Do not repeat those downloads or training. Remaining approvals are action-specific; historical approvals do not authorize installation or remote calls. Consult `runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment04/approval_queue.json`; proceed only after the user explicitly approves the relevant item. Keep Yield-BERT standardized values separate from percent yield; do not inverse-transform without the exact checkpoint split/scaler. The available DRFP/Buchwald–Hartwig model is out of domain for both target route steps. Do not train on a new dataset until license, train/test integrity, unit and domain checks are complete. Do not run MOPAC again for Experiment04 and never restore or execute `mopac-bz.exe`. Do not call Solar/OpenCode or any other remote model when usage cost/quota is unresolved. Keep notebook, school, and prior-run provenance distinct.
-
-
-## Experiment05 accepted-yield gate
-
-- Before fitting a reaction-yield model, compare canonical reaction structures and labels across every official split. If splits repeat, do not use their published validation/test results as independent performance evidence; construct a deduplicated split and document its limitations.
-- Record the dataset license and upstream provenance separately. When license metadata conflicts, keep raw rows and fitted weights local and do not redistribute them until the rights basis is clear.
-- Treat extracted yield labels outside 0–100% as suspect; retain source values for audit and document any filtering before training. Distinguish percentage points from normalized targets.
-- A generic DRFP model is exploratory. Accept a target yield only when target-reaction class coverage, nearest-neighbor/domain evidence, validation performance, and relevant checkpoint/data provenance support it. Otherwise store `null`; never substitute literature yields.
-- Preserve raw standardized Yield-BERT outputs separately. Do not inverse-transform without the exact checkpoint's matching scaler/training split and official transform.
-- Do not execute downloaded software when official hash/signature or the required scan status is unavailable. Preserve files, report the missing evidence, and ask for a separate decision before execution. Never bypass antivirus controls.
-- Keep raw external datasets, downloadable installers, model weights, and API credentials outside GitHub and handoff ZIPs.
-
-## 최신 Celecoxib 보고서 증거 선택 (Experiment05 이후)
-
-현재 대상에 한하여 `docs/STATUS.md`와 `runs/celecoxib-20261214-experiment01-askcos-local/`의 통합 결과 및 analysis/experiment02, experiment03, experiment04, experiment05의 각 EXPERIMENTxx_REPORT.md와 인접 원본·표·그림을 함께 읽는다. 후속 결과가 이전 상태를 대체하는 경우 최신 근거를 사용하되 역사적 실패 기록은 보존한다. 보고서 요청 묶음에 이 자료가 누락되면 추가하고 해시를 갱신한 후 Solar에 전달한다. 일반 입력에는 해당 입력의 최신 run을 사용한다.
-
-- Experiment05의 USPTO 데이터 다운로드·중복 검산·DRFP RandomForest 탐색적 평가는 완료되었다. 공식 세 split의 행과 라벨이 동일하여 공식 독립 평가로 사용할 수 없다. 내부 holdout 성능과 baseline, 반응군 지원 및 유사도는 Experiment05 원본에서 읽는다. S01/S02 AI 수율은 여전히 null이며 총 AI 수율도 계산하지 않는다.
-- EPI Suite 파일은 다운로드했으나 미서명, 공식 체크섬 부재, 최신 백신 검사 결과 미확인으로 추출·설치·실행하지 않았다. 재다운로드하지 말고 별도 승인과 보안 검증 또는 학교의 기존 설치를 확인한다. Discovery Studio는 미다운로드·미실행이다.
-- Experiment03의 MOPAC 부분 결과를 사용하며 추가 실행하지 않는다. 이미 완료한 경로·조건 추론도 반복하지 않는다. Solar 작성 모델의 실제 ID와 사용 가능 여부는 확인 후 기록한다.
+Celecoxib 최신 통합 결과는 `runs/celecoxib-20261214-experiment01-askcos-local/`이다. Experiment01–05는 과거 원본으로 유지하고 후속 결과는 `analysis/experiment06/` 또는 새 Experiment 기록에 연결한다. 다른 환경에서 얻은 후속 결과는 그 환경의 원본·버전·날짜·입력·명령·종료 코드와 함께 해당 환경에 적절한 상대 경로로 추가한다. `school_handoff/`는 선택적 대체 자료이며 기본 실행 전제가 아니다.

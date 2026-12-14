@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project_title": "AI 기반 세레콕시브 합성 경로·조건·수율 검토",
   "target_file": "inputs/celecoxib.json",
-  "default_mode": "existing_local_cpu_models_including_askcos_fp_then_school_optional_software",
-  "heavy_execution_location": "existing_model_specific_cpu_environments_sequentially; ASKCOS uses isolated existing Ubuntu WSL2 environment",
+  "default_mode": "existing_laptop_cpu_models_and_existing_askcos_wsl2_with_local_optional_analysis",
+  "heavy_execution_location": "notebook-first; reuse verified model-specific CPU environments sequentially and existing isolated Ubuntu WSL2 for ASKCOS FP; no repeat of completed inference",
   "route_search": {
     "iteration_limit": 100,
     "time_limit_seconds": 120,
@@ -49,10 +49,10 @@
     "manual_prose_editing": false
   },
   "optional_analyses": {
-    "harness_comparison": false,
-    "mopac": true,
-    "episuite": false,
-    "discovery_studio": false
+    "harness_comparison": "partial_cli_checks_only; model call pending cost/quota confirmation",
+    "mopac": "existing Experiment03 results only; no Experiment06 recalculation",
+    "episuite": "Experiment06 GUI inference captured: EPI v4.10, KOWWIN v1.68, MPBPWIN v1.43; water solubility not run",
+    "discovery_studio": "installed Client opened six-entry SDF and CPK view; capture framing incomplete, no calculation"
   },
   "execution_policy": {
     "allow_existing_local_cpu_models": [
@@ -64,16 +64,15 @@
       "askcos_context_recommender_fp",
       "mopac_pm6_cosmo"
     ],
-    "school_only": [
+    "optional_local_software": [
+      "episuite",
       "discovery_studio_visualizer"
     ],
     "install_or_download_large_models": false,
     "model_execution_sequential": true,
     "separate_setup_verification_from_target_experiment": true,
     "record_colab_local_school_provenance_separately": true,
-    "school_fallback_if_local_blocked": [
-      "askcos_context_recommender_fp"
-    ],
+    "school_fallback_if_local_blocked": [],
     "askcos_full_platform_install_allowed": false,
     "askcos_attempt": {
       "official_repository": "https://gitlab.com/mlpds_mit/askcosv2/context_recommender",
@@ -87,17 +86,17 @@
       "checkpoint_sha256": "128fa5ef4a03f7bae971c1b72be563dfe3c8b7f0636c46a873d7b1d6431e82bc"
     },
     "mopac_status": "PARTIAL: existing verified mopac.exe executed; mopac-bz.exe excluded; reported geometry gradient norms did not meet requested 0.1 cutoff",
-    "episuite_status": "not installed; EPA files and install pending explicit user approval",
-    "discovery_studio_visualizer_status": "not installed; Windows 11 Home is outside published 2023 SP1 Professional/Enterprise client OS list; official download/registration pending user approval",
+    "episuite_status": "Experiment06 installed to C:\\EPISUITE41 without an observed admin/security prompt; GUI outputs captured; observed window says v4.10",
+    "discovery_studio_visualizer_status": "installed Client v25.1.0.24284 launched; CPK view captured but cropped; no computation",
     "yield_training_status": "Experiment05: local exploratory DRFP RandomForest evaluated; train/validation/test rows and labels are identical across official splits, so use internal train-only holdout metrics and retain target yields as null."
   },
   "mopac_status": "PARTIAL: approved existing executable/support hashes reverified; BZ excluded; two bounded ARC restarts per eligible molecule; none met GNORM 0.1; see Experiment03 report",
-  "school_remaining_tasks": [
-    "request from instructor the exact Yield-BERT checkpoint, matching training split/scaler and license-cleared yield dataset; keep S01/S02 accepted AI yields null unless applicability is supported",
-    "review the downloaded EPA EPI Suite files: installer is unsigned, EPA did not publish SHA-256, and a fresh AhnLab scan result is not confirmed; do not run until separate user decision and scan evidence",
-    "use a school-supported workstation for free Discovery Studio Visualizer; confirm current Visualizer version, OS support and CPK/ball-and-stick features before use",
-    "provide the lecture slide or confirm exact Pi/Feynman projects before any isolated installation; do not make model calls until shared provider, cost and quota are confirmed",
-    "do not repeat AiZynthFinder, ASKCOS FP or Parrot; SynthEx stays closed at documented failure; no MOPAC rerun"
+  "optional_remaining_tasks": [
+    "retain accepted Celecoxib AI yields as null unless the instructor provides a checkpoint with matching training split/scaler or a suitable validated regressor",
+    "EPI Suite: only other property models (for example water solubility) remain unrun; current EPI summary values are in Experiment06",
+    "Discovery Studio: a complete framed structure capture and qualitative accessibility view remain optional; do not relabel the cropped evidence image",
+    "same-model Pi/Feynman/OpenCode comparison only if Solar Pro 4 provider, cost, and remaining quota are verified without compromising final report usage",
+    "do not repeat AiZynthFinder, ASKCOS FP, Parrot, SynthEx, or MOPAC calculations"
   ],
   "experiment04_status": {
     "status": "SOURCE_REVIEW_COMPLETE_APPROVALS_PENDING",
@@ -117,8 +116,8 @@
       "any quota/cost-bearing Solar Pro 4 inference"
     ]
   },
-  "episuite_status": "downloaded for security review; not extracted or run; unsigned/no official checksum/fresh AV result unavailable; separate user decision required",
-  "discovery_studio_visualizer_status": "not installed; gated registration and laptop-specific Visualizer support not established; use school workstation pending confirmation",
+  "episuite_status": "Experiment06 GUI inference captured; see analysis/experiment06/epi_suite; installed directory is C:\\EPISUITE41 (outside project workspace)",
+  "discovery_studio_visualizer_status": "BIOVIA Discovery Studio Client 2025 v25.1.0.24284 already installed and launched; capture is clipped; no computation",
   "experiment05_status": {
     "status": "COMPLETED_PARTIAL_PENDING_SECURITY_AND_COURSE_IDENTITY_DECISIONS",
     "report": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment05/EXPERIMENT05_REPORT.md",
@@ -128,6 +127,15 @@
     },
     "official_split_leakage": true,
     "epi_suite_executed": false,
+    "solar_pro4_called": false
+  },
+  "experiment06_status": {
+    "status": "PARTIAL_FOLLOWUP_WITH_EPISUITE_INFERENCE",
+    "report": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment06/EXPERIMENT06_REPORT.md",
+    "results": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment06/experiment06_results.json",
+    "accepted_ai_yields_percent": {"AIZ-R01-S01": null, "AIZ-R01-S02": null},
+    "epi_suite_gui_inference": true,
+    "discovery_studio_computation": false,
     "solar_pro4_called": false
   }
 }

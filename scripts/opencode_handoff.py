@@ -90,11 +90,9 @@ def source_records(folder: Path, bundle: dict, repo_root: Path) -> list[dict]:
 
 
 def figure_records(folder: Path) -> list[dict]:
-    figures = contained_path(folder, "figures", "figures")
-    if not figures.exists():
-        return []
-    paths = sorted(path for path in figures.rglob("*") if path.is_file()
-                   and path.suffix.lower() in FIGURE_SUFFIXES)
+    paths = sorted(path for path in folder.rglob("*") if path.is_file()
+                   and path.suffix.lower() in FIGURE_SUFFIXES
+                   and "figures" in {part.lower() for part in path.relative_to(folder).parts[:-1]})
     if len(paths) > 100:
         raise ValidationError("More than 100 figures; select the report figures first")
     return [file_record(path, folder, MAX_FIGURE_BYTES) for path in paths]
@@ -111,7 +109,7 @@ def build_prompt(bundle: dict, manifest: dict, relative_folder: str) -> str:
         content = [
             "# 준비·분석 요청 — 최종 보고서 작성 금지\n",
             "지금은 준비 모드다. not_run 단계와 report_coverage.missing의 단계·모델별 기록 누락을 확인하라. 전체 Skill을 읽고 "
-            "수행해. 누락된 입력·근거, 파일 형식의 모순, 학교에서 실행할 다음 단계를 "
+            "수행해. 누락된 입력·근거, 파일 형식의 모순, 실제로 남은 선택 작업을 "
             "정리해. 모델 결과와 문헌 결과를 구분하고 예측값을 채우지 마.\n",
             "설치, 다운로드, 화학 모델 실행, API 호출 코드 실행은 하지 마. "
             "제출용 보고서 본문·report.md·작성 모델 인증 기록을 만들지 마. "
@@ -151,7 +149,8 @@ def build_prompt(bundle: dict, manifest: dict, relative_folder: str) -> str:
         "첫 줄은 대상 물질의 보고서 제목으로 시작하고 한국어 보고서 본문만 저장해. "
         "최대 20쪽에 맞는 구성으로 작성하되 실제 DOCX/PDF 페이지 수는 렌더링 후 확인해야 해. "
         "구조 그림 링크는 저장된 실행 폴더 기준 `figures/...` 경로를 사용해. "
-        "파일이 없는 구조 그림은 첨부했다고 쓰지 마.\n",
+        "파일이 없는 구조 그림은 첨부했다고 쓰지 마. Experiment06 Discovery Studio 화면 캡처는 "
+        "프레임이 완전하지 않다고 표시되어 있으므로 구조 그림으로 인용하지 마.\n",
         "문체 수정은 Skill/보고서 프롬프트를 수정한 다음 새로운 시도 폴더에서 재생성해. "
         "기존 보고서와 근거 파일을 덮어쓰지 마. 작성 후 세션 ID와 실제 세션 export가 "
         "필요하다고 알려주되, 자기 진술로 작성 모델을 인증하거나 provenance를 "

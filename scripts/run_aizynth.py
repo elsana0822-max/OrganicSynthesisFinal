@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run one bounded, local AiZynthFinder attempt on the school computer.
+"""Run one bounded, local AiZynthFinder attempt in a selected existing environment.
 
 No dependency installation, model download, network client or automatic retry.
 CLI/tree format: molecularai.github.io/aizynthfinder/{cli,configuration}.html.
@@ -199,11 +199,9 @@ def bounded_config(source: dict, config_dir: Path, limits: dict) -> dict:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-dir", required=True, type=Path)
-    parser.add_argument("--config", required=True, type=Path, help="Existing local school AiZynthFinder YAML")
-    parser.add_argument("--school", action="store_true", help="Explicitly permit inference on the school computer")
+    parser.add_argument("--config", required=True, type=Path, help="Existing local AiZynthFinder YAML")
+    parser.add_argument("--school", action="store_true", help=argparse.SUPPRESS)  # legacy no-op for saved commands
     args = parser.parse_args(argv)
-    if not args.school:
-        parser.error("School-only command. No work was performed; run with --school on the school computer.")
     run_dir = args.run_dir.resolve()
     raw = run_dir / "raw" / MODEL
     if raw.exists():
@@ -224,8 +222,8 @@ def main(argv=None) -> int:
               "model_repository": "https://github.com/MolecularAI/aizynthfinder"}
     status, reason, routes = "blocked", "", []
     try:
-        import yaml  # school environment only
-        from rdkit import Chem  # school environment only
+        import yaml
+        from rdkit import Chem
 
         smiles = input_data["smiles"]
         if "target_smiles" in results and results["target_smiles"] != smiles:
@@ -237,10 +235,10 @@ def main(argv=None) -> int:
             raise ValueError("Input SMILES and InChIKey disagree")
         executable = shutil.which("aizynthcli")
         if not executable:
-            raise ValueError("aizynthcli is not installed in the selected school environment")
+            raise ValueError("aizynthcli is not installed in the selected Python environment")
         source = args.config.expanduser().resolve()
         if not source.is_file():
-            raise ValueError("School config file does not exist")
+            raise ValueError("AiZynthFinder config file does not exist")
         record["source_config_sha256"] = sha256(source)
         record["source_config_path"] = str(source)
         limits = plan["route_search"]

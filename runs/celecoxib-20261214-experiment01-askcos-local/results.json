@@ -767,12 +767,66 @@
       "bz_used": false
     },
     "episuite": {
-      "status": "not_installed_not_run",
-      "reason": "school environment task"
+      "status": "INFERENCE_VERIFIED_PARTIAL_PROPERTY_SCOPE",
+      "raw_path": "analysis/experiment06/experiment06_results.json",
+      "report_path": "analysis/experiment06/epi_suite/celecoxib_epiw_summary_transcription.txt",
+      "figure_paths": [
+        "analysis/experiment06/epi_suite/celecoxib_epiw_summary_original.png"
+      ],
+      "predictions": {
+        "log_kow": {
+          "value": 3.47,
+          "unit": "dimensionless",
+          "method": "KOWWIN v1.68"
+        },
+        "boiling_point": {
+          "value": 500.04,
+          "unit": "deg C",
+          "method": "MPBPWIN v1.43; adapted Stein & Brown"
+        },
+        "melting_point": {
+          "value": 212.62,
+          "unit": "deg C",
+          "method": "MPBPWIN v1.43; mean of weighted MP"
+        },
+        "vapor_pressure_25C": [
+          {
+            "value": 1.19e-09,
+            "unit": "mm Hg",
+            "method": "MPBPWIN modified Grain"
+          },
+          {
+            "value": 1.59e-07,
+            "unit": "Pa",
+            "method": "MPBPWIN modified Grain"
+          }
+        ],
+        "subcooled_liquid_vapor_pressure_25C": [
+          {
+            "value": 2.74e-08,
+            "unit": "mm Hg",
+            "method": "MPBPWIN Mod-Grain"
+          },
+          {
+            "value": 3.65e-06,
+            "unit": "Pa",
+            "method": "MPBPWIN Mod-Grain"
+          }
+        ],
+        "water_solubility": null,
+        "reported_experimental_database_melting_point": {
+          "value": 158,
+          "unit": "deg C",
+          "note": "EPI output labels this experimental database value; not a model prediction and not independently verified here."
+        }
+      }
     },
     "discovery_studio": {
-      "status": "not_installed_not_run",
-      "reason": "school environment task; generated Matplotlib preview is not Discovery Studio"
+      "status": "partial_visualization_capture_frame_incomplete",
+      "raw_path": "analysis/experiment06/experiment06_results.json",
+      "image": "analysis/experiment06/figures/discovery_studio_2025_cpk_view_evidence.png",
+      "calculations": [],
+      "limitation": "Client capture confirms the CPK view attempt but the molecule is clipped by viewport framing; do not use as a complete report structure image."
     },
     "experiment05_yield_data": {
       "status": "exploratory_only_no_valid_target_yield",
@@ -786,6 +840,18 @@
     "episuite_experiment05": {
       "status": "downloaded_but_not_executed_security_gate",
       "raw_path": "analysis/experiment05/software_security_review.json"
+    },
+    "experiment06_harnesses": {
+      "status": "partial_cli_only_no_model_comparison",
+      "raw_path": "analysis/experiment06/experiment06_results.json"
+    },
+    "experiment06": {
+      "status": "partial_laptop_followup",
+      "raw_path": "analysis/experiment06/experiment06_results.json",
+      "report_path": "analysis/experiment06/EXPERIMENT06_REPORT.md",
+      "figure_paths": [
+        "analysis/experiment06/figures/discovery_studio_2025_cpk_view_evidence.png"
+      ]
     }
   }
 }

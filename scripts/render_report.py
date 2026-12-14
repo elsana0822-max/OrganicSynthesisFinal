@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render existing report Markdown to DOCX without rewriting its prose.
 
-Requires python-docx in the school computer's report environment. This script
+Requires python-docx in the selected local report environment. This script
 does not install packages, call a language model or certify a page count.
 Supported blocks: headings, paragraphs, lists, pipe tables and standalone
 local PNG/JPEG images. Supply --image-root runs/RUN for figures/... links.
@@ -99,7 +99,7 @@ def render(markdown: Path, output: Path, image_root: Path | None = None) -> dict
         from docx.shared import Cm, Pt
         from docx.oxml.ns import qn
     except ImportError as exc:
-        raise ValueError("python-docx is not installed. Use the school computer's report environment.") from exc
+        raise ValueError("python-docx is not installed in the selected report environment.") from exc
 
     markdown = markdown.resolve()
     image_root = (image_root or markdown.parent).resolve()
@@ -201,7 +201,7 @@ def render(markdown: Path, output: Path, image_root: Path | None = None) -> dict
         "docx_file": output.name, "docx_sha256": sha256(output), "images": images,
         "prose_rewritten": False, "writer_identity_verified_by_renderer": False,
         "page_count_verified": False, "submission_ready": False,
-        "next_action": "Convert DOCX to PDF on the school computer; inspect all pages and confirm at most 20 pages.",
+        "next_action": "Convert DOCX to PDF with an available document tool; inspect every page and confirm the course page limit.",
     }
     output.with_suffix(".render.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return metadata

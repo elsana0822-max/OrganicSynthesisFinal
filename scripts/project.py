@@ -84,8 +84,8 @@ def contained_path(base: Path, value: str | Path, label: str,
     raw = Path(value)
     if not allow_absolute and raw.is_absolute():
         raise ValidationError(f"{label}: use a relative path")
-    if ".." in raw.parts or "\\" in str(value):
-        raise ValidationError(f"{label}: parent traversal/backslashes are not allowed")
+    if ".." in raw.parts or (not allow_absolute and "\\" in str(value)):
+        raise ValidationError(f"{label}: parent traversal is not allowed; relative paths must use forward slashes")
     result = (raw if raw.is_absolute() else base / raw).resolve()
     if not result.is_relative_to(base.resolve()):
         raise ValidationError(f"{label}: path escapes its directory")
@@ -385,9 +385,34 @@ def validate_results(results: dict, target: dict, run_dir: Path) -> list[dict]:
     for record in results["models"] + results["literature"]:
         object_value(record, "model/literature record")
         remember(record)
+    # Supplementary analyses are report evidence as well. Their text artifacts
+    # join the evidence bundle; figure files are indexed separately below.
+    figure_paths = set()
+    for key, record in results.get("supplementary_analyses", {}).items():
+        if not isinstance(record, dict):
+            continue
+        for path_key in ("raw_path", "report_path"):
+            value = record.get(path_key)
+            if value:
+                paths.add(nonempty(value, f"supplementary_analyses.{key}.{path_key}"))
+        for value in record.get("figure_paths", []):
+            figure_paths.add(nonempty(value, f"supplementary_analyses.{key}.figure_paths"))
+        image = record.get("image")
+        if isinstance(image, str):
+            figure_paths.add(nonempty(image, f"supplementary_analyses.{key}.image"))
+        elif isinstance(image, dict) and image.get("path"):
+            figure_paths.add(nonempty(image["path"], f"supplementary_analyses.{key}.image.path"))
     evidence = [evidence_entry(run_dir, path) for path in sorted(paths)]
     if sum(len(entry["content"].encode("utf-8")) for entry in evidence) > MAX_EVIDENCE_BYTES:
         raise ValidationError("Referenced evidence exceeds the 4 MiB bundle limit")
+    figures = []
+    for value in sorted(figure_paths):
+        path = contained_path(run_dir, value, "supplementary figure")
+        if not path.is_file() or path.suffix.lower() not in {".png", ".jpg", ".jpeg", ".svg"}:
+            raise ValidationError(f"Missing/unsupported supplementary figure: {value}")
+        data = path.read_bytes()
+        figures.append({"path": value, "sha256": sha256_bytes(data), "bytes": len(data)})
+    results["supplementary_figures"] = figures
     return evidence
 
 
@@ -519,6 +544,9 @@ def build_bundle(run_dir: str | Path, repo_root: Path = ROOT) -> dict:
         data = read_small(contained_path(repo_root, path, "instruction file"))
         instructions.append({"path": path, "sha256": sha256_bytes(data),
                              "content": data.decode("utf-8")})
+    followup_keys = ("experiment02_summary", "experiment03_followup", "experiment04_followup",
+                     "experiment05_followup", "experiment06_followup")
+    experiment_followups = {key: manifest[key] for key in followup_keys if key in manifest}
     return {
         "schema_version": 1, "run_id": manifest.get("run_id", folder.name),
         "created_utc": utc_now(),
@@ -526,6 +554,7 @@ def build_bundle(run_dir: str | Path, repo_root: Path = ROOT) -> dict:
         "report_coverage": coverage,
         "target": target, "config": config, "manifest": manifest,
         "results": results, "instructions": instructions, "evidence": evidence,
+        "experiment_followups": experiment_followups,
         "note": "Readiness checks provenance structure, not chemical validity or experimental success.",
     }
 

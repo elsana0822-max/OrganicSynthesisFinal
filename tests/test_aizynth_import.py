@@ -97,7 +97,7 @@ class RouteImportTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 bounded_config(original, folder, {})
 
-    def test_school_gate_and_existing_attempt_do_not_touch_files(self):
+    def test_default_local_mode_checks_inputs_and_preserves_existing_attempt(self):
         with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stderr(io.StringIO()):
             folder = Path(tmp)
             argv = ["--run-dir", str(folder), "--config", "missing.yml"]

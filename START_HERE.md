@@ -1,59 +1,34 @@
-# 지금 노트북에서 시작하기
+# Celecoxib 프로젝트 시작 안내
 
-**노트북에서도 준비 작업과 원격 Solar Pro 4 보고서 작성을 할 수 있습니다.** 합성 경로·조건·수율 모델의 실제 계산과 새 설치는 학교 컴퓨터에서 진행합니다.
+이 저장소는 Celecoxib 합성 경로·반응 조건·수율 검토와 Solar Pro 4 보고서 작성을 재현한다. 최종 제출물은 20쪽 이하 DOCX이며, 이 작업 단계에서는 Solar Pro 4를 호출하거나 보고서 본문을 작성하지 않는다.
 
-문헌 비교 자료, 모델 입출력 변환 코드, Skill, OpenCode 전달 프롬프트를 마련했습니다. 현재는 실제 예측 실행 전이며 제출용 보고서는 아직 없습니다.
+## 현재 상태
 
-## 지금 읽을 파일 세 개
+- 실제 경로 탐색: AiZynthFinder 원본과 대표 경로 `AIz-R01-LITEXP`를 보존했다. 이 경로는 AiZynthFinder 경로에 문헌의 Claisen 단계를 연결한 hybrid 경로이므로 두 출처를 구분한다.
+- 조건 예측: ASKCOS FP와 Parrot의 두 단계 원본·상위 후보를 보존했다. 모델 점수는 성공 확률이나 수율이 아니다.
+- 수율: Yield-BERT의 척도를 복원할 정확한 scaler가 없고 DRFP 탐색 모델은 평가 누출·희소 반응군·낮은 적용 유사도로 인해 단계별 AI 수율은 미산출(null)이다. 문헌 수율과 구분한다.
+- 추가 분석: Experiment03의 PM6/COSMO는 SCF 및 정상 종료와 GNORM 기준 통과를 별도로 기록했고, 여섯 구조 모두 GNORM 0.1 미달이다. Experiment06 EPI Suite GUI 결과에는 log Kow 3.47, 끓는점 500.04 °C, 녹는점 212.62 °C, 증기압 추정치가 있다. Discovery Studio CPK 캡처는 분자 프레임이 잘렸고 계산은 수행하지 않았다.
+- SynthEx는 교수 안내에 따라 실패 원본을 보존하고 추가 호출하지 않는다.
 
-1. [OPEN_CODE_START.md](OPEN_CODE_START.md): 기존 OpenCode에서 모델을 확인하고 Skill을 읽히는 방법.
-2. [문헌 비교표](docs/LITERATURE_BASELINE.md): 세레콕시브 두 단계의 문헌 조건·분리수율·출처.
-3. [SCHOOL_START.md](SCHOOL_START.md): 학교의 기존 환경에서 실제 결과를 만들고 돌아오는 순서.
+## 재현 순서
 
-대상은 [세레콕시브](inputs/celecoxib.json)로 유지합니다. 선정 이유는 준비 메모이며 제출용 문장은 나중에 Solar Pro 4가 작성합니다.
+1. `skill/synthesis-report/SKILL.md`와 그 `references/` 전체를 읽는다.
+2. `docs/STATUS.md` 및 통합 run `runs/celecoxib-20261214-experiment01-askcos-local/`의 manifest, `results.json`, `report_bundle.json`을 읽는다.
+3. `analysis/experiment02`부터 최신 Experiment06까지 각 보고서와 원본 근거를 읽는다. 완료된 추론은 재실행하지 않는다.
+4. 구조·단계 ID·문헌/모델 구분·표/그림 경로를 검증한다. 오프라인 검증은 `python scripts/project.py check`, `python scripts/project.py bundle --run-dir runs/celecoxib-20261214-experiment01-askcos-local`, 기존 단위 테스트에서 시작한다.
+5. 보고서 직전 OpenCode에서 **Solar Pro 4**를 직접 선택하고 모델 ID/세션을 기록한다. `OPEN_CODE_START.md`와 생성된 요청 파일을 따른다. 비용·한도가 확인되지 않으면 API를 호출하지 않는다.
 
-## 기존 OpenCode와 저장소 폴더가 있을 때
+## 주요 자료
 
-저장소 폴더에서 기존 OpenCode를 열고 `/models`의 실제 목록을 확인합니다. Solar Pro 4가 있으면 선택하고 제공자·모델 ID를 기록합니다. OpenCode 설치만으로 Solar Pro 4 연결이 확인되지는 않습니다.
-
-다음 한 문장을 입력할 수 있습니다.
-
-```text
-prompts/LAPTOP_PREPARE.md를 읽고 이 저장소의 세레콕시브 기말 프로젝트를 준비 모드로 점검해줘. synthesis-report Skill을 실제로 읽고, 설치·다운로드·화학 모델 실행 없이 지금 가능한 파일 준비 작업을 진행해줘.
-```
-
-원격 모델의 대화 사용량은 기존 계정에 발생할 수 있습니다. 이 요청은 새 설치·가중치 다운로드·합성 추론을 지시하지 않습니다. 실제 결과가 없으므로 최종 보고서 본문은 작성하지 않습니다. 준비 작업 자체는 다른 모델도 할 수 있습니다.
-
-로컬 저장소 폴더가 없다면 지금 자동으로 clone하거나 다운로드할 필요는 없습니다. GitHub에서 위 파일을 읽을 수 있으며 완료한 준비 작업은 그대로 남아 있습니다. 로컬 명령은 작은 프로젝트 파일이 있는 환경에서만 실행합니다.
-
-## 이번에 준비한 실제 결과물
-
-| 준비 내용 | 파일 | 의미 |
-|---|---|---|
-| 문헌 단계별 조건·수율 | `literature/celecoxib_baseline.json`, `.csv` | 논문 비교 자료. AI 예측 결과 아님 |
-| 문헌의 별도 보존 | `project.py attach-literature` | 실행 폴더에 문헌 스냅샷·출처·해시 저장 |
-| 조건 모델 입출력 연결 | `scripts/model_io.py` | 실제 AI 경로 → ASKCOS JSON/Parrot TXT, 원본 출력 → 단계별 결과 |
-| 수율 적용 범위 기록 | `scripts/model_io.py` | 체크포인트·조건·학습 범위 검토, 미산출 이유와 실제 출력 연결 |
-| Solar 작성 요청 준비 | `scripts/opencode_handoff.py`, `prompts/` | 전체 Skill·결과·원본을 담은 요청과 작성 기록 |
-| 강의·과제 대조 | [COURSE_ALIGNMENT.md](docs/COURSE_ALIGNMENT.md) | 강의 페이지별 기준과 반영 위치 |
-
-코드는 공식 소스와 작은 테스트 자료로 확인했습니다. 학교 설치와 실제 모델 추론을 끝까지 검증한 것은 아닙니다. [현재 상태](docs/STATUS.md)와 [검증 기록](docs/VALIDATION.md)에 구분해 기록합니다.
-
-## 노트북과 학교의 역할
-
-| 노트북에서 가능 | 학교 컴퓨터에서 진행 |
+| 위치 | 내용 |
 |---|---|
-| GitHub 문서·Skill·코드 읽기/수정 | 기존 환경·모델·가중치 경로 확인 |
-| 문헌 비교표 및 단계별 해석 준비 | 합성 경로·조건 모델 실제 추론 |
-| 기존 Python으로 작은 형식 검사 | 수율 체크포인트 범위 검토 및 적용 가능한 경우 추론 |
-| 기존 OpenCode의 실제 Solar 모델 선택 확인 | RDKit 구조 검증·그림 생성 |
-| 학교 결과가 모인 뒤 원격 Solar Pro 4로 본문 작성 | 새 설치가 필요한 변환·선택적 MOPAC/EPI/3D 분석 |
-| 기존 문서 도구가 있으면 DOCX/PDF 확인 | 노트북에 없는 프로그램·모델·데이터 다운로드 |
+| `inputs/celecoxib.json` | 대상 구조와 선정 이유 |
+| `literature/` | 문헌 경로·조건·분리수율. AI 출력이 아님 |
+| `runs/celecoxib-20261214-experiment01-askcos-local/` | 실제 실행 원본·분석·표·그림·최신 보고서 bundle |
+| `skill/synthesis-report/` | 범용 재현 Skill, 모델/스키마/보고서 규칙 |
+| `scripts/` | 기존 결과 연결·검증·그림·Solar 요청·DOCX 변환 코드 |
+| `report/` | Solar가 작성한 최종 문서만 보관 |
 
-Solar를 원격으로 호출하면 계산은 서비스 측에서 수행합니다. 노트북에 Solar 가중치를 설치하지 않습니다([공식 API 안내](https://console.upstage.ai/docs/getting-started)). 기존 OpenCode 연결을 사용하면 별도의 직접 API 설정이 필수는 아닙니다.
+## 환경 차이
 
-## 학교 결과가 돌아오면
-
-같은 실행 폴더의 원본·조건·수율/실패 기록·구조 그림으로 OpenCode 보고서 요청을 만듭니다. Solar Pro 4가 Skill과 자료를 읽고 작성한 본문을 DOCX/PDF로 변환합니다. 문체 수정은 Skill 지침을 고쳐 다시 작성하게 하며, 그 이유만으로 화학 모델을 재실행하지 않습니다.
-
-**지금 남은 큰 단계는 실제 예측 실행입니다.** 그 전에 할 수 있는 문헌·코드·보고서 전달 준비는 이 저장소에 정리되어 있습니다.
+저장소를 다른 컴퓨터에서 열 때 절대경로를 가정하지 않는다. Python 실행 파일, 설치 폴더 및 체크포인트 경로는 해당 환경에서 다시 확인하고, 실행 기록에는 상대경로와 버전을 적는다. EPI Suite는 현재 노트북에서 실행했으며 설치 위치와 출력 버전은 Experiment06 기록에 있다. Discovery Studio Client는 열었으나 저장 가능한 완전한 구조 이미지는 확보하지 못했다. `SCHOOL_START.md`는 선택적 대체 환경 안내다.

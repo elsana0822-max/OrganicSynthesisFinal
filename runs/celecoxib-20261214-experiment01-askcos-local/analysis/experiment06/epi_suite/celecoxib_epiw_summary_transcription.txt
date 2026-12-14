@@ -1,0 +1,24 @@
+﻿EPI Suite GUI raw-output transcription (source: celecoxib_epiw_summary_original.png)
+
+Executed application window: EPI v4.10
+Estimator modules stated in output: KOWWIN v1.68; MPBPWIN v1.43
+Input SMILES entered:
+CC1=CC=C(C=C1)C2=CC(=NN2C3=CC=C(C=C3)S(=O)(=O)N)C(F)(F)F
+Output canonicalized SMILES shown by EPI:
+Cc1ccc(cc1)c2cc(nn2c3ccc(cc3)S(=O)(=O)N)C(F)(F)F
+Formula: C17 H14 F3 N3 O2 S
+Molecular weight: 381.37
+
+KOWWIN estimated log Kow (octanol-water): 3.47
+MPBPWIN estimated boiling point (adapted Stein & Brown method): 500.04 deg C
+MPBPWIN estimated melting point (mean of weighted MP): 212.62 deg C
+MPBPWIN estimated vapor pressure at 25 deg C (modified Grain method):
+  1.19E-009 mm Hg
+  1.59E-007 Pa
+MPBPWIN subcooled liquid vapor pressure at 25 deg C (Mod-Grain method):
+  2.74E-008 mm Hg
+  3.65E-006 Pa
+
+The EPI summary separately reports “MP (exp database): 158 deg C”. This is an experimental database reference reported by the software, not an EPI estimate and not independently verified here. The physical-property input boxes for water solubility, vapor pressure, Henry constant, log Kow, boiling point, and melting point are blank in the captured summary. Water solubility was not calculated in this run.
+
+This file is a transcription for searchability. The screenshot is the original GUI output evidence. This run used EPIWINNT.exe from C:\EPISUITE41; the window and summary identify v4.10, so do not silently relabel this observed execution as v4.11.

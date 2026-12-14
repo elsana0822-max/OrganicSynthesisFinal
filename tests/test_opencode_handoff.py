@@ -81,7 +81,7 @@ class OpenCodeHandoffTests(unittest.TestCase):
         prompt = (output / "prompt.md").read_text(encoding="utf-8")
         bundle = project.read_json(output / "report_bundle.json")
         for instruction in bundle["instructions"]:
-            self.assertIn(instruction["content"], prompt)
+            self.assertIn(instruction["content"].replace("\r\n", "\n"), prompt)
             self.assertIn(instruction["sha256"], prompt)
         self.assertIn("Synthetic execution error.", prompt)
         self.assertIn("raw/failure.txt", prompt)

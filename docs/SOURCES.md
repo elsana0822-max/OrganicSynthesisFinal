@@ -1,6 +1,6 @@
 # 출처와 읽을 자료
 
-현재 대상과 도구를 준비하기 위한 출처입니다. 문헌의 수치가 이 저장소의 모델 예측값으로 들어가 있지는 않습니다. 학교에서 실제 실행한 소스 커밋·모델 버전·가중치 해시를 별도 기록해야 합니다.
+현재 대상과 도구를 준비하고 실제 실행을 해석하기 위한 출처입니다. 문헌의 수치가 이 저장소의 모델 예측값으로 들어가 있지는 않습니다. 실제 사용한 소스 커밋·모델 버전·가중치 해시는 통합 run과 Experiment06에 기록합니다.
 
 | ID | 자료 | 사용할 위치 |
 |---|---|---|
@@ -10,6 +10,8 @@
 | AIZ-CONFIG | [AiZynthFinder configuration](https://molecularai.github.io/aizynthfinder/configuration.html) | 탐색 예산과 stock/policy 설정 |
 | UPSTAGE | [Upstage getting started](https://console.upstage.ai/docs/getting-started) | 공식 Solar Pro 4 모델 ID와 API |
 | YIELD-DATA | [rxn_yields data](https://rxn4chemistry.github.io/rxn_yields/data/) | 수율 학습 데이터·반응 범위 확인 |
+| EPI-11 | [EPA EPI Suite v4.11 download page](https://www.epa.gov/tsca-screening-tools/download-epi-suitetm-estimation-program-interface-v411) | Experiment06에서 설치한 배포 파일의 출처; 실제 GUI 창은 v4.10을 표시했으므로 그 관찰 버전을 기록 |
+| BIOVIA-DS | [Discovery Studio Visualization](https://www.3ds.com/products/biovia/discovery-studio/visualization/) | 기존 Client의 3D/CPK 시각화 기능 설명; 이번 캡처 프레임은 불완전 |
 
 모델 저장소 6개는 [models.md](../skill/synthesis-report/references/models.md)에 모았습니다. 문헌 수율을 옮길 때는 **반응 단계, 출발물질, 조건, isolated/assay 구분, 표·스킴 번호**까지 기록합니다. 전체 경로 수율을 특정 한 단계의 수율로 옮기지 않습니다.
 

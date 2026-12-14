@@ -1,0 +1,190 @@
+{
+  "format": "experiment06-results-v1",
+  "experiment_id": "experiment06",
+  "target": "Celecoxib",
+  "inchikey": "RZEKVGVHFLEQIL-UHFFFAOYSA-N",
+  "parent_run_id": "celecoxib-20261214-experiment01-askcos-local",
+  "parent_source_run": "Experiment01 integrated run",
+  "created_utc": "2026-12-14T18:01:03+00:00",
+  "workspace_relative_run_path": "runs/celecoxib-20261214-experiment01-askcos-local",
+  "repository_parent_commit": "a7bde2b46139389edfc8dff547136eb0afa5ca88",
+  "environment": {
+    "os": "Windows 11 Home 10.0.26300",
+    "cpu": "Intel Core Ultra 5 226V",
+    "gpu": "Intel Arc 130V; CUDA unavailable",
+    "ram_total_gib_approx": 15.54,
+    "c_drive_free_gib_after": 193.71,
+    "experiment06_node_prefix_bytes": 268462269,
+    "experiment06_npm_cache_bytes": 190481635,
+    "episuite_extract_directory_bytes": 74526720,
+    "python": "3.11.18",
+    "new_python_environment": false,
+    "new_data_or_model_downloads": false
+  },
+  "discovery_studio": {
+    "status": "partial_visualization_capture_frame_incomplete",
+    "product": "BIOVIA Discovery Studio 2025 Client",
+    "version": "25.1.0.24284",
+    "executable": "C:\\Program Files\\BIOVIA\\Discovery Studio 2025\\bin\\DiscoveryStudio2025.exe",
+    "launch_verified": true,
+    "input_sdf": "school_handoff/structures/celecoxib_route_structures_3d.sdf",
+    "input_entries": 6,
+    "input_coordinates": "RDKit ETKDGv3/MMFF visualization conformers; not MOPAC optimized coordinates",
+    "operations_observed": [
+      "SDF opened",
+      "3D graphics view shown",
+      "CPK display style selected"
+    ],
+    "actual_calculations": [],
+    "accessibility_analysis": "not performed",
+    "image": {
+      "path": "analysis/experiment06/figures/discovery_studio_2025_cpk_view_evidence.png",
+      "sha256": "6ea6155ddf13d65bd7fa180e8656867221bb7a05c054b604e1cdcbbc893015e8",
+      "usable_as_final_structure_figure": false,
+      "limitation": "Client capture confirms the CPK view attempt but the molecule is clipped by viewport framing; do not use as a complete report structure image."
+    },
+    "license_or_additional_feature": "Existing installed Client launched; no feature unlock or license change was attempted."
+  },
+  "epi_suite": {
+    "status": "INFERENCE_VERIFIED_PARTIAL_PROPERTY_SCOPE",
+    "official_page": "https://www.epa.gov/tsca-screening-tools/download-epi-suitetm-estimation-program-interface-v411",
+    "installer": {
+      "workspace_relative_path": "installation/episuite/experiment05-downloads/episetup_v411_3.exe",
+      "present": true,
+      "bytes": 73789440,
+      "sha256": "9b1f39d38d2daa5ebc539eccd87acac9d6d12f2a13a67aecb3a8e2d39dfe1b91",
+      "previously_verified_record_sha256": "9b1f39d38d2daa5ebc539eccd87acac9d6d12f2a13a67aecb3a8e2d39dfe1b91"
+    },
+    "update_archive": {
+      "workspace_relative_path": "installation/episuite/experiment05-downloads/epi_2017_july19_update_files.zip",
+      "present": true,
+      "bytes": 19087832,
+      "sha256": "237b878e90a1a0b1990d49e86cfa47c3133b89bab877642be6bbe42555e2e30e",
+      "previously_verified_record_sha256": "237b878e90a1a0b1990d49e86cfa47c3133b89bab877642be6bbe42555e2e30"
+    },
+    "self_extractor_started": true,
+    "extraction_completed": true,
+    "installation_attempted": true,
+    "installation_directory": "C:/EPISUITE41",
+    "installation_location_outside_workspace": true,
+    "installation_tree_bytes": 121081717,
+    "installer_sha256": "9b1f39d38d2daa5ebc539eccd87acac9d6d12f2a13a67aecb3a8e2d39dfe1b91",
+    "setup_exe_sha256": "cb33da561a935d338893b2a9a28fc1644f05403e74676b2c3ebf5c4b30bfab96",
+    "setup_exe_authenticode_status": "NotSigned",
+    "application_sha256": "f91b9f7ce59c1b855c160b159687d6e4e0197ba25bde9a96affbfddd1f5b9a9a",
+    "application": {
+      "path": "C:/EPISUITE41/EPIWINNT.exe",
+      "window_version": "EPI v4.10",
+      "modules": {
+        "KOWWIN": "v1.68",
+        "MPBPWIN": "v1.43"
+      }
+    },
+    "model_execution": true,
+    "execution_method": "EPI Suite GUI: EPIWINNT.exe; Celecoxib SMILES; CALCULATE; confirmed and ran KOWWIN",
+    "execution_started_local": "2026-12-15 02:34:45 Asia/Seoul",
+    "execution_exit_code": null,
+    "input_smiles": "CC1=CC=C(C=C1)C2=CC(=NN2C3=CC=C(C=C3)S(=O)(=O)N)C(F)(F)F",
+    "input_formula_and_mw_as_reported": {
+      "formula": "C17H14F3N3O2S",
+      "molecular_weight": 381.37
+    },
+    "predicted_properties": {
+      "log_kow": {
+        "value": 3.47,
+        "unit": "dimensionless",
+        "method": "KOWWIN v1.68"
+      },
+      "boiling_point": {
+        "value": 500.04,
+        "unit": "deg C",
+        "method": "MPBPWIN v1.43; adapted Stein & Brown"
+      },
+      "melting_point": {
+        "value": 212.62,
+        "unit": "deg C",
+        "method": "MPBPWIN v1.43; mean of weighted MP"
+      },
+      "vapor_pressure_25C": [
+        {
+          "value": 1.19e-09,
+          "unit": "mm Hg",
+          "method": "MPBPWIN modified Grain"
+        },
+        {
+          "value": 1.59e-07,
+          "unit": "Pa",
+          "method": "MPBPWIN modified Grain"
+        }
+      ],
+      "subcooled_liquid_vapor_pressure_25C": [
+        {
+          "value": 2.74e-08,
+          "unit": "mm Hg",
+          "method": "MPBPWIN Mod-Grain"
+        },
+        {
+          "value": 3.65e-06,
+          "unit": "Pa",
+          "method": "MPBPWIN Mod-Grain"
+        }
+      ],
+      "water_solubility": null,
+      "reported_experimental_database_melting_point": {
+        "value": 158,
+        "unit": "deg C",
+        "note": "EPI output labels this experimental database value; not a model prediction and not independently verified here."
+      }
+    },
+    "raw_output_path": "analysis/experiment06/epi_suite/celecoxib_epiw_summary_original.png",
+    "raw_output_sha256": "f3ea21e75ab3a636e61f0300a5392f7a1716647de79a452014d5231b10c80a9a",
+    "transcription_path": "analysis/experiment06/epi_suite/celecoxib_epiw_summary_transcription.txt",
+    "transcription_sha256": "da2de934fb33597a29792385950cb0f0ae756f0c2e2b514a2fb6a1e2c66b555f",
+    "reason": "GUI extraction and installation completed without a displayed security warning or administrator prompt; no new antivirus scan was performed. setup.exe was recorded as NotSigned. EPI summary was captured. The observed GUI says EPI v4.10, so it is recorded as observed rather than relabeled v4.11. Only KOWWIN log Kow and the MPBPWIN outputs shown in the summary were collected. Water solubility was not calculated.",
+    "manual_action": null
+  },
+  "harnesses": {
+    "pi": {
+      "status": "installed_cli_verified_no_model_call",
+      "package": "@earendil-works/pi-coding-agent",
+      "version": "1.10.0",
+      "npm_integrity": "sha512-9300XHCA+1ZeRH8QeDhA2JVKhDhRAtyUZ5/goIzDMy0dfmNH+K4/wtLZczrSy10KyULW3c2a6E8XLmHqr6rArg==",
+      "prefix_relative_to_workspace": "environments/experiment06-node-prefix",
+      "node_version": "v24.18.0",
+      "npm_version": "11.16.0",
+      "install_scripts": "disabled with --ignore-scripts",
+      "version_exit_code": 0,
+      "help_exit_code": 0,
+      "model_call": false
+    },
+    "feynman": {
+      "status": "installed_version_verified_help_timeout_no_model_call",
+      "package": "@companion-ai/feynman",
+      "version": "0.5.83",
+      "npm_integrity": "sha512-+DVxb0beIH4wPLf97P0mIpRYGKUHE9xxcja8TEewaFYmTm04OhxewqXCzoZoMg8rtcuOo5bnCC22fqw9aZhr7A==",
+      "prefix_relative_to_workspace": "environments/experiment06-node-prefix",
+      "node_version": "v24.18.0",
+      "install_scripts": "disabled with --ignore-scripts",
+      "version_exit_code": 0,
+      "help_exit_code": null,
+      "help_result": "did not return during the CLI check; the process was interrupted; no retry",
+      "model_call": false
+    },
+    "same_model_comparison": "not_run; shared model entitlement/cost/quota not verified; preserve Solar Pro 4 budget"
+  },
+  "prior_experiments_reused": [
+    "Experiment01 path/conditions",
+    "Experiment02 yield review and MOPAC",
+    "Experiment03 MOPAC retries and reaction review",
+    "Experiment04 source audit",
+    "Experiment05 USPTO/DRFP audit"
+  ],
+  "prior_inference_repeated": false,
+  "solar_pro4_called": false,
+  "final_report_written": false,
+  "outstanding": [
+    "Optional: run additional EPI property modules such as water solubility if needed",
+    "Capture complete centered Discovery Studio structure figure or use the existing RDKit image without claiming it is DS output",
+    "Optional same-model harness comparison only after cost/quota confirmation"
+  ]
+}
