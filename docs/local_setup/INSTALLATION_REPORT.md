@@ -6,7 +6,7 @@ Captured 2026-12-14 (Asia/Seoul). This report records local environment setup an
 
 - Windows 11 Home, build 26300; Intel Core Ultra 5 226V (8 cores / 8 logical processors), Intel Arc 130V, RAM 16 GiB. No NVIDIA CUDA is available or used.
 - Dedicated workspace: `C:\OrganicSynthesisWorkspace`.
-- C: free before setup: 239,426,105,344 bytes (about 223.0 GiB). After setup: 223,153,602,560 bytes (about 207.8 GiB), a decrease of about 15.2 GiB. More than 100 GiB remains free.
+- C: free before setup: 239,426,105,344 bytes (about 223.0 GiB). After setup: 223,153,242,112 bytes (about 207.8 GiB), a decrease of about 15.2 GiB. More than 100 GiB remains free.
 - Existing system Python 3.12.10, Git 2.54.0, and Anaconda/Conda 25.11.1 were detected. The system Python and Conda base were not modified. New Conda environments are under the workspace.
 - Pip and Conda reused their pre-existing shared caches outside the workspace during initial environment creation. Their contents may also serve other projects, so they are documented and excluded from cleanup. `set_project_env.ps1` sets process-scoped workspace cache locations for future installs without changing persistent Windows settings.
 
@@ -48,4 +48,4 @@ Commands are in `README_LOCAL_SETUP.md`; exact scripts and configs are under `in
 
 ## GitHub status
 
-Local source repository: `repositories/OrganicSynthesisFinal`; starting revision `d1ca05175146ea5fbc87860aa0550d8dbafd3b00`. Review-safe setup records were pushed to `main` (setup publication commit `56fb777`; latest setup-record revision `898ff47e0649edd3437b8a350970cf6a5016d0bc`). Large model files, virtual environments, caches, stock databases, and credentials are excluded from Git.
+Local source repository: `repositories/OrganicSynthesisFinal`; starting revision `d1ca05175146ea5fbc87860aa0550d8dbafd3b00`. Review-safe setup records and handoff metadata were pushed to `main`; commit IDs are preserved in Git history and the installation manifest. Large model files, virtual environments, caches, stock databases, and credentials are excluded from Git.
