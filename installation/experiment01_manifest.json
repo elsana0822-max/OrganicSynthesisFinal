@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "run_id": "celecoxib-20261214-experiment01",
-  "created_utc": "2026-12-14T06:34:31+00:00",
+  "created_utc": "2026-12-14T06:36:00+00:00",
   "workspace": "C:\\OrganicSynthesisWorkspace",
   "project_root": "C:\\OrganicSynthesisWorkspace\\repositories\\OrganicSynthesisFinal",
   "no_new_model_install_or_dataset_download": true,
@@ -77,8 +77,8 @@
   ],
   "github": {
     "experiment_commit": "c15313558d5f570d92c617588c5242ae6fc6c4c5",
-    "verification_commit": "daf00f4b106410cdf2d429a29dc27a2cab100597",
-    "verified_main": "daf00f4b106410cdf2d429a29dc27a2cab100597",
+    "verification_commit": "93cc72138968ad4817b8173adfd6464c0df7de1a",
+    "verified_main": "93cc72138968ad4817b8173adfd6464c0df7de1a",
     "remote_verified": true
   },
   "synthex_api_usage": {
