@@ -6,6 +6,7 @@ $Handoff = Join-Path $Workspace 'handoff'
 $Stage = Join-Path $Handoff '.OrganicSynthesis_LocalSetup_Handoff_contents'
 $Zip = Join-Path $Handoff 'OrganicSynthesis_LocalSetup_Handoff.zip'
 $ZipTemp = Join-Path $Handoff 'OrganicSynthesis_LocalSetup_Handoff.tmp.zip'
+$ZipBackup = Join-Path $Handoff 'OrganicSynthesis_LocalSetup_Handoff.previous.zip'
 
 if (Test-Path -LiteralPath $Zip) {
     if (-not $Replace) { throw "Refusing to overwrite existing handoff ZIP without -Replace: $Zip" }
@@ -43,7 +44,9 @@ foreach ($file in Get-ChildItem -LiteralPath $Stage -Recurse -File) {
 if (Test-Path -LiteralPath $ZipTemp) { throw "Refusing to overwrite existing temp archive: $ZipTemp" }
 Compress-Archive -Path (Join-Path $Stage '*') -DestinationPath $ZipTemp -CompressionLevel Optimal
 if (Test-Path -LiteralPath $Zip) {
-    [IO.File]::Replace($ZipTemp, $Zip, $null)
+    if (Test-Path -LiteralPath $ZipBackup) { throw "Refusing to overwrite backup archive: $ZipBackup" }
+    [IO.File]::Replace($ZipTemp, $Zip, $ZipBackup)
+    Remove-Item -LiteralPath $ZipBackup -Force
 } else {
     Move-Item -LiteralPath $ZipTemp -Destination $Zip
 }
