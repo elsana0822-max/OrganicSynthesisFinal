@@ -1,11 +1,14 @@
 {
   "schema_version": 1,
   "run_id": "celecoxib-20261214-experiment01",
-  "created_utc": "2026-12-14T06:28:48+00:00",
+  "created_utc": "2026-12-14T06:34:31+00:00",
   "workspace": "C:\\OrganicSynthesisWorkspace",
   "project_root": "C:\\OrganicSynthesisWorkspace\\repositories\\OrganicSynthesisFinal",
   "no_new_model_install_or_dataset_download": true,
-  "all_models_run_sequentially_cpu": true,
+  "initial_free_disk_gib_approx": 207.6,
+  "final_free_disk_gib": 207.55,
+  "minimum_free_disk_safety_threshold_gib": 100,
+  "local_model_runs_sequential_cpu": true,
   "target": "Celecoxib",
   "target_inchikey": "RZEKVGVHFLEQIL-UHFFFAOYSA-N",
   "representative_route": "AIz-R01-LITEXP (AiZynthFinder R01 + separately labelled literature Claisen expansion)",
@@ -60,8 +63,24 @@
       "checkpoint_sha256": null,
       "raw_path": "raw/drfp/experiment01.json",
       "reason": "Generated two 2048-bit reaction fingerprints (42 and 68 nonzero bits). Existing trained regressor is specific to Buchwald-Hartwig; no Celecoxib yield prediction was attempted/adopted."
+    },
+    {
+      "model_id": "askcos_context_recommender",
+      "status": "blocked",
+      "version": null,
+      "source": "https://gitlab.com/mlpds_mit/askcosv2/context_recommender",
+      "checkpoint_identity": null,
+      "checkpoint_sha256": null,
+      "raw_path": "raw/conditions/askcos_context_recommender/AIz-R01-LITEXP/AIZ-R01-S01/limitation.json",
+      "reason": "School-only service endpoint, port, deployment version and authentication method not provided; request JSON prepared but no call made."
     }
   ],
+  "github": {
+    "experiment_commit": "c15313558d5f570d92c617588c5242ae6fc6c4c5",
+    "verification_commit": "daf00f4b106410cdf2d429a29dc27a2cab100597",
+    "verified_main": "daf00f4b106410cdf2d429a29dc27a2cab100597",
+    "remote_verified": true
+  },
   "synthex_api_usage": {
     "api_calls": 11,
     "tokens_used": 41278,
