@@ -3,6 +3,7 @@ import hashlib, json, zipfile, sys
 REPO=Path(__file__).resolve().parents[1]
 RUN=REPO/'runs'/'celecoxib-20261214-experiment01-askcos-local'
 OUT=Path(r"C:\OrganicSynthesisWorkspace\handoff\OrganicSynthesis_Experiment05_Handoff.zip")
+SYNC_RECEIPT=Path(r"C:\OrganicSynthesisWorkspace\handoff\experiment05_github_sync.json")
 files=[
  'README.md','SCHOOL_START.md','config/project.json','docs/STATUS.md','docs/MODEL_CONNECTIONS.md','skill/synthesis-report/SKILL.md',
  'scripts/experiment05_download_approved.py','scripts/experiment05_audit_yield_data.py','scripts/experiment05_generate_drfp.py','scripts/experiment05_fit_drfp_rf.py','scripts/experiment05_make_figures.py','scripts/build_experiment05_records.py','scripts/finalize_experiment05_integration.py','scripts/validate_experiment05.py','scripts/package_experiment05_handoff.py',
@@ -17,6 +18,8 @@ with zipfile.ZipFile(OUT,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) a
   # Refuse accidental binary/software payloads and any local raw data/features.
   if p.suffix.lower() in {'.exe','.msi','.parquet','.npz','.pt','.pth','.ckpt','.pkl','.pickle'}: raise ValueError(f'forbidden handoff payload: {p}')
   z.write(p,arcname=name)
+ if SYNC_RECEIPT.is_file():
+  z.write(SYNC_RECEIPT,arcname='handoff/experiment05_github_sync.json')
 with zipfile.ZipFile(OUT) as z:
  bad=z.testzip(); names=z.namelist()
  if bad: raise RuntimeError(f'ZIP integrity failure: {bad}')
