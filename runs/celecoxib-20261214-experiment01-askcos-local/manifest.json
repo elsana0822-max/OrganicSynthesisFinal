@@ -44,5 +44,25 @@
     "mopac_rerun": false,
     "solar_pro4_called": false,
     "final_report_written": false
+  },
+  "experiment05_followup": {
+    "status": "completed_partial_approval_gates_pending",
+    "report": "analysis/experiment05/EXPERIMENT05_REPORT.md",
+    "data_audit": "analysis/experiment05/uspto_yield_audit.json",
+    "drfp_metrics": "analysis/experiment05/drfp_rf_metrics.json",
+    "domain_assessment": "analysis/experiment05/drfp_domain_summary.json",
+    "download_verification": "analysis/experiment05/download_verification.json",
+    "software_security_review": "analysis/experiment05/software_security_review.json",
+    "dataset_downloaded_bytes": 14327237,
+    "epi_downloaded_bytes": 92877272,
+    "official_split_leakage_detected": true,
+    "accepted_ai_yield_percent": {
+      "AIZ-R01-S01": null,
+      "AIZ-R01-S02": null
+    },
+    "epi_executed": false,
+    "pi_feynman_installed": false,
+    "solar_pro4_called": false,
+    "final_report_written": false
   }
 }

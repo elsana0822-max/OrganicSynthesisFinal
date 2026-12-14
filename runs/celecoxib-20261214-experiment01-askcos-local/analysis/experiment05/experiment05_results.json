@@ -1,0 +1,65 @@
+{
+  "format": "experiment05-results-v1",
+  "target": "Celecoxib",
+  "parent_run_id": "celecoxib-20261214-experiment01-askcos-local",
+  "target_structure_check": {
+    "canonical_smiles": "Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+    "inchikey": "RZEKVGVHFLEQIL-UHFFFAOYSA-N",
+    "formula": "C17H14F3N3O2S",
+    "matches_expected_inchikey": true
+  },
+  "reaction_steps": [
+    {
+      "step_id": "AIZ-R01-S01",
+      "reaction_smiles": "CC(=O)c1ccc(C)cc1.CCOC(=O)C(F)(F)F>>Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1",
+      "reaction_class": "Claisen condensation",
+      "input_source": "preexisting verified route manifest; not rewritten"
+    },
+    {
+      "step_id": "AIZ-R01-S02",
+      "reaction_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1.[ClH]>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+      "reaction_class": "pyrazole cyclocondensation",
+      "input_source": "preexisting verified route manifest; not rewritten"
+    }
+  ],
+  "dataset_audit": "uspto_yield_audit.json",
+  "yield_model_assessment": {
+    "status": "exploratory_model_trained_no_target_prediction_adopted",
+    "metrics_file": "drfp_rf_metrics.json",
+    "domain_file": "drfp_domain_summary.json",
+    "accepted_ai_yield_percent": {
+      "AIZ-R01-S01": null,
+      "AIZ-R01-S02": null
+    },
+    "reason": "split leakage invalidates published split evaluation; sparse reaction class counts and weak random holdout metrics; no target-specific numerical yield is supportable"
+  },
+  "yield_bert": {
+    "status": "raw_standardized_outputs_only",
+    "raw_outputs": {
+      "AIZ-R01-S01": 0.00802888534963131,
+      "AIZ-R01-S02": 0.006726166699081659
+    },
+    "valid_yield_percent": {
+      "AIZ-R01-S01": null,
+      "AIZ-R01-S02": null
+    },
+    "matching_scaler_or_checkpoint_training_split": false
+  },
+  "epi_suite": {
+    "status": "downloaded_security_review_blocked_before_execution",
+    "installer_ran": false,
+    "archive_extracted": false,
+    "installation_attempted": false,
+    "sha256_file": "download_verification.json",
+    "security_review_file": "software_security_review.json"
+  },
+  "mopac": {
+    "status": "experiment03_results_preserved_no_new_calculation",
+    "mopac_bz_executed": false
+  },
+  "remote_model_calls": {
+    "solar_pro4": false,
+    "pi": false,
+    "feynman": false
+  }
+}

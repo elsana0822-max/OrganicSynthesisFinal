@@ -1,0 +1,38 @@
+{
+  "format": "experiment05-software-security-review-v1",
+  "epi_suite": {
+    "source_official_page": "https://www.epa.gov/tsca-screening-tools/download-epi-suitetm-estimation-program-interface-v411",
+    "official_published_checksum": false,
+    "authenticode_status": "NotSigned",
+    "authenticode_signer": null,
+    "ahnlav3_service": "V3 Service / AhnLab V3 Lite Service: Running",
+    "ahnlav3_detection_event_for_these_files": "not confirmed; scanned existing local AhnLab logs (0 filename/threat matches, log mtimes precede download), absence is not a clean-scan result",
+    "microsoft_defender_status": "AntivirusEnabled=False; RealTimeProtectionEnabled=False",
+    "admin_context": "current account was not elevated in prior inspection; not tested by launching installer",
+    "default_install_dir_exists": false,
+    "exe_execution": false,
+    "exe_extraction": false,
+    "zip_extraction": false,
+    "install": false,
+    "decision": "withhold execution: no official checksum and unsigned installer; real-time AhnLab scan outcome unavailable. Request separate user approval after providing these findings. Do not infer harmlessness from EPA origin."
+  },
+  "discovery_studio_visualizer": {
+    "status": "not_downloaded",
+    "registration_page": "https://discover.3ds.com/discovery-studio-visualizer-download",
+    "account_or_personal_data_submitted": false,
+    "installer_size_or_signature": "not accessible without gated download; not obtained",
+    "support_note": "latest freely downloadable Visualizer version/requirements were not unambiguously established from official docs; Discovery Studio 2023 SP1 client requirements exclude Windows 11 Home, while newer 2025 full-product overview lists Windows 10/11 64-bit without edition detail; current Visualizer Windows Home support remains unconfirmed",
+    "decision": "no registration, download, or execution; use school workstation and confirm Visualizer-specific system requirements"
+  },
+  "pi_feynman": {
+    "status": "not_installed",
+    "npm_prefix_install_authorized_only_after_identity_check": true,
+    "official_package_repository_linkage": "confirmed from project and npm metadata previously inspected",
+    "course_slide_identity": "not verifiable because the lecture slide/source file was absent in the local workspace",
+    "decision": "no npm download/install; request the professor slide/source or explicit confirmation that these exact packages are intended"
+  },
+  "solar_pro4": {
+    "status": "not_called",
+    "reason": "provider mapping, entitlement, price and remaining quota unverified; reserve usage for final report"
+  }
+}

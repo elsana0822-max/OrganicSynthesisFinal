@@ -246,3 +246,11 @@ DRFP 2048-bit generation is a fingerprint feature step, not a yield regressor. T
 For MOPAC use `scripts/prepare_experiment02_mopac.py`, `scripts/run_experiment02_mopac.ps1`, and `scripts/parse_experiment02_mopac.py`. The production keyword line is `PM6 EPS=78.4 PRECISE GNORM=0.1 OUTPUT(Q)`: `EPS=78.4` activates COSMO, while `OUTPUT(Q)` prints fractional atom charges. Do not add the diagnostic `CHARGES` keyword to calculation inputs. Record SCF convergence, termination message and final gradient norm separately. Do not infer requested GNORM convergence from exit code 0 or “JOB ENDED NORMALLY.” Do not access or execute an antivirus-flagged optional binary, or bypass the scanner. MOPAC descriptors are not yields or reaction barriers.
 
 The actual six-structure inputs, outputs, ARC geometries, execution metadata, charge table and derived figures are under `runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment02/`. The flagged BZ executable was not restored or run. EPI Suite and Discovery Studio were not installed or executed.
+
+
+## Experiment05 yield and optional software status
+
+- DRFP feature generation was verified on the pinned local USPTO subset; an exploratory RandomForest was evaluated on a new train-only random holdout because the dataset's official train/validation/test rows and labels are identical. This model is not accepted for Celecoxib S01/S02; target yields remain null.
+- Yield-BERT raw outputs remain standardized-only without their matching scaler/split; do not inverse-transform.
+- EPA EPI Suite files were downloaded but not extracted, run, or installed because the installer is unsigned, the EPA page did not publish a hash, and the fresh AhnLab scan result was not available.
+- Pi/Feynman packages were not installed because the local lecture source did not establish exact course identity. Solar Pro 4 was not called because cost/quota/provider mapping remain unknown.

@@ -1,0 +1,18 @@
+Experiment05 execution record (2026-12-14; Windows PowerShell)
+
+Workspace free space: before 198.72 GiB; after downloads 198.60 GiB (minimum required 100 GiB).
+Existing Python: aizynth-py311 Python 3.11.18, RDKit 2023.09.6, pandas 2.3.3, pyarrow 19.0.1, scikit-learn 1.9.1. DRFP environment: Python 3.11, DRFP 0.3.7, XGBoost 3.2.0, NumPy 2.4.6.
+
+Actual commands executed (paths are project/workspace absolute):
+- python scripts/experiment05_download_approved.py dataset ; return code 0; 3 files, each recorded SHA-256 and size matched.
+- python scripts/experiment05_download_approved.py epi ; return code 0; official EPA URLs, expected byte counts matched; no extraction or execution.
+- C:\OrganicSynthesisWorkspace\environments\aizynth-py311\python.exe scripts/experiment05_audit_yield_data.py ; return code 0; 36,564 rows, 100% RDKit parsing; 61.25 s.
+- C:\OrganicSynthesisWorkspace\environments\drfp-py311-cpu\python.exe scripts/experiment05_generate_drfp.py ; return code 0; DRFP 2048 matrix 11,955 x 2,048; 286.95 s CPU.
+- C:\OrganicSynthesisWorkspace\environments\aizynth-py311\python.exe scripts/experiment05_fit_drfp_rf.py ; return code 0; RF fit/predict 5.79 s, 2 CPU workers.
+- C:\OrganicSynthesisWorkspace\environments\aizynth-py311\python.exe scripts/experiment05_make_figures.py ; return code 0.
+- C:\OrganicSynthesisWorkspace\environments\aizynth-py311\python.exe scripts/build_experiment05_records.py ; return code 0.
+- C:\OrganicSynthesisWorkspace\environments\aizynth-py311\python.exe scripts/finalize_experiment05_integration.py ; return code 0.
+
+Observed total elapsed for the 3 primary data-analysis stages: 61.25 + 286.95 + 5.79 = 353.99 s, excluding downloads, report generation, and repository operations. The DRFP process sampled working set reached 82.6 MiB; sampling was periodic, not an instrumented peak.
+
+No AiZynthFinder, ASKCOS, Parrot, SynthEx, MOPAC, EPI Suite, Discovery Studio, Pi, Feynman, or Solar Pro 4 inference was executed in this task. No API key was read or written.

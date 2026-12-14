@@ -1,0 +1,74 @@
+{
+  "format": "experiment05-download-verification-v1",
+  "dataset_revision": "6dc5f59536eb7fa882bce73f3e3361452a2d2da0",
+  "files": [
+    {
+      "category": "dataset",
+      "name": "train-00000-of-00001.parquet",
+      "official_source_url": "https://huggingface.co/datasets/jablonkagroup/uspto_yield/resolve/6dc5f59536eb7fa882bce73f3e3361452a2d2da0/raw_data/train-00000-of-00001.parquet",
+      "path_relative_to_workspace": "datasets/experiment05-uspto-yield-6dc5f5/train-00000-of-00001.parquet",
+      "downloaded_utc_mtime": "2026-12-14T13:42:34.121239+00:00",
+      "bytes": 4775758,
+      "expected_bytes": 4775758,
+      "sha256": "d6a2e52c53a13cc7e4d4af67f2aefedb6ea3f2df21692616dc4f91ccd18cca05",
+      "published_sha256": "d6a2e52c53a13cc7e4d4af67f2aefedb6ea3f2df21692616dc4f91ccd18cca05",
+      "size_match": true,
+      "published_hash_match": true
+    },
+    {
+      "category": "dataset",
+      "name": "val-00000-of-00001.parquet",
+      "official_source_url": "https://huggingface.co/datasets/jablonkagroup/uspto_yield/resolve/6dc5f59536eb7fa882bce73f3e3361452a2d2da0/raw_data/val-00000-of-00001.parquet",
+      "path_relative_to_workspace": "datasets/experiment05-uspto-yield-6dc5f5/val-00000-of-00001.parquet",
+      "downloaded_utc_mtime": "2026-12-14T13:42:35.587357+00:00",
+      "bytes": 4775773,
+      "expected_bytes": 4775773,
+      "sha256": "2ea30736f63c06b991435635b1a4aae794f0d5c9b3fe7f90624f0def09965128",
+      "published_sha256": "2ea30736f63c06b991435635b1a4aae794f0d5c9b3fe7f90624f0def09965128",
+      "size_match": true,
+      "published_hash_match": true
+    },
+    {
+      "category": "dataset",
+      "name": "test-00000-of-00001.parquet",
+      "official_source_url": "https://huggingface.co/datasets/jablonkagroup/uspto_yield/resolve/6dc5f59536eb7fa882bce73f3e3361452a2d2da0/raw_data/test-00000-of-00001.parquet",
+      "path_relative_to_workspace": "datasets/experiment05-uspto-yield-6dc5f5/test-00000-of-00001.parquet",
+      "downloaded_utc_mtime": "2026-12-14T13:42:37.018839+00:00",
+      "bytes": 4775706,
+      "expected_bytes": 4775706,
+      "sha256": "3965b4611ca8ca79b4d2c4f7b18b8d828331fd2d7af1714541548010b8d7394f",
+      "published_sha256": "3965b4611ca8ca79b4d2c4f7b18b8d828331fd2d7af1714541548010b8d7394f",
+      "size_match": true,
+      "published_hash_match": true
+    },
+    {
+      "category": "EPA EPI Suite",
+      "name": "episetup_v411_3.exe",
+      "official_source_url": "https://www.epa.gov/sites/default/files/2015-09/episetup_v411_3.exe",
+      "path_relative_to_workspace": "installation/episuite/experiment05-downloads/episetup_v411_3.exe",
+      "downloaded_utc_mtime": "2026-12-14T13:43:05.843957+00:00",
+      "bytes": 73789440,
+      "expected_bytes": 73789440,
+      "sha256": "9b1f39d38d2daa5ebc539eccd87acac9d6d12f2a13a67aecb3a8e2d39dfe1b91",
+      "published_sha256": null,
+      "size_match": true,
+      "published_hash_match": null
+    },
+    {
+      "category": "EPA EPI Suite",
+      "name": "epi_2017_july19_update_files.zip",
+      "official_source_url": "https://www.epa.gov/sites/default/files/2017-10/epi_2017_july19_update_files.zip",
+      "path_relative_to_workspace": "installation/episuite/experiment05-downloads/epi_2017_july19_update_files.zip",
+      "downloaded_utc_mtime": "2026-12-14T13:43:08.600498+00:00",
+      "bytes": 19087832,
+      "expected_bytes": 19087832,
+      "sha256": "237b878e90a1a0b1990d49e86cfa47c3133b89bab877642be6bbe42555e2e30e",
+      "published_sha256": null,
+      "size_match": true,
+      "published_hash_match": null
+    }
+  ],
+  "dataset_total_bytes": 14327237,
+  "epi_total_bytes": 92877272,
+  "no_archive_or_executable_was_run": true
+}

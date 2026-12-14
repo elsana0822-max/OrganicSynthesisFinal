@@ -65,8 +65,7 @@
       "mopac_pm6_cosmo"
     ],
     "school_only": [
-      "episuite",
-      "discovery_studio"
+      "discovery_studio_visualizer"
     ],
     "install_or_download_large_models": false,
     "model_execution_sequential": true,
@@ -89,15 +88,16 @@
     },
     "mopac_status": "PARTIAL: existing verified mopac.exe executed; mopac-bz.exe excluded; reported geometry gradient norms did not meet requested 0.1 cutoff",
     "episuite_status": "not installed; EPA files and install pending explicit user approval",
-    "discovery_studio_visualizer_status": "not installed; Windows 11 Home is outside published 2023 SP1 Professional/Enterprise client OS list; official download/registration pending user approval"
+    "discovery_studio_visualizer_status": "not installed; Windows 11 Home is outside published 2023 SP1 Professional/Enterprise client OS list; official download/registration pending user approval",
+    "yield_training_status": "Experiment05: local exploratory DRFP RandomForest evaluated; train/validation/test rows and labels are identical across official splits, so use internal train-only holdout metrics and retain target yields as null."
   },
   "mopac_status": "PARTIAL: approved existing executable/support hashes reverified; BZ excluded; two bounded ARC restarts per eligible molecule; none met GNORM 0.1; see Experiment03 report",
   "school_remaining_tasks": [
-    "if authorized, audit the 36,564-row USPTO candidate for license, labels, duplicates, reaction-class coverage and target-domain similarity before any DRFP training",
-    "if authorized and no admin/system change is required, install EPA EPI Suite v4.11 and 2017 update, then run MPBPWIN; stop if elevated access or Windows feature changes are requested",
-    "use an existing supported school Windows Pro/Enterprise workstation for Discovery Studio Visualizer unless official newer compatibility confirms Windows Home",
-    "confirm the instructor lecture material identifies the exact Pi/Feynman projects; install only after approval and compare only if the same model/provider can be used without unapproved cost",
-    "do not repeat AiZynthFinder, ASKCOS FP, Parrot or SynthEx; no Experiment04 MOPAC rerun"
+    "request from instructor the exact Yield-BERT checkpoint, matching training split/scaler and license-cleared yield dataset; keep S01/S02 accepted AI yields null unless applicability is supported",
+    "review the downloaded EPA EPI Suite files: installer is unsigned, EPA did not publish SHA-256, and a fresh AhnLab scan result is not confirmed; do not run until separate user decision and scan evidence",
+    "use a school-supported workstation for free Discovery Studio Visualizer; confirm current Visualizer version, OS support and CPK/ball-and-stick features before use",
+    "provide the lecture slide or confirm exact Pi/Feynman projects before any isolated installation; do not make model calls until shared provider, cost and quota are confirmed",
+    "do not repeat AiZynthFinder, ASKCOS FP or Parrot; SynthEx stays closed at documented failure; no MOPAC rerun"
   ],
   "experiment04_status": {
     "status": "SOURCE_REVIEW_COMPLETE_APPROVALS_PENDING",
@@ -116,5 +116,18 @@
       "Pi/Feynman local isolated installation",
       "any quota/cost-bearing Solar Pro 4 inference"
     ]
+  },
+  "episuite_status": "downloaded for security review; not extracted or run; unsigned/no official checksum/fresh AV result unavailable; separate user decision required",
+  "discovery_studio_visualizer_status": "not installed; gated registration and laptop-specific Visualizer support not established; use school workstation pending confirmation",
+  "experiment05_status": {
+    "status": "COMPLETED_PARTIAL_PENDING_SECURITY_AND_COURSE_IDENTITY_DECISIONS",
+    "report": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment05/EXPERIMENT05_REPORT.md",
+    "accepted_ai_yields_percent": {
+      "AIZ-R01-S01": null,
+      "AIZ-R01-S02": null
+    },
+    "official_split_leakage": true,
+    "epi_suite_executed": false,
+    "solar_pro4_called": false
   }
 }

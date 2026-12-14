@@ -29,3 +29,12 @@
 ## Experiment04 update
 
 The outstanding work was reassessed for the current laptop. Do not rerun AiZynthFinder, ASKCOS or Parrot; SynthEx is closed; do not rerun MOPAC. The only candidate dataset and EPI Suite files remain pending explicit user approval. Discovery Studio Visualizer is not installed, and the current Windows 11 Home edition is outside the published Windows 10/11 Professional/Enterprise client list in the 2023 SP1 requirements. Use a supported school computer for that item unless a newer official compatibility statement is provided. Pi/Feynman are absent; do not install them before approval. Details and exact sources: `runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment04/EXPERIMENT04_REPORT.md`.
+
+
+## Experiment05 residual tasks
+
+- Do not repeat AiZynthFinder, ASKCOS, Parrot, or SynthEx runs; their prior results remain in the existing run.
+- Yield-BERT/DRFP provide no accepted Celecoxib step yields. Bring the exact course checkpoint, matching scaler/training split, and a license-cleared reaction yield dataset if the instructor provides one.
+- EPI Suite installer/updates were downloaded to the laptop but not run: unsigned EXE, no official checksum, and no fresh scan confirmation. Do not run them until the user reviews the security evidence. Prefer a school-managed EPI Suite install.
+- Confirm current free Discovery Studio Visualizer version and supported OS on a school workstation. No account was registered from the notebook.
+- Confirm the exact Pi/Feynman projects from lecture slides before installing; no model calls were made.

@@ -1038,5 +1038,46 @@
       "content": "{\r\n  \"source_revision\": \"d9e6b87ce1b881978490d68bfc00021e3b48127a\",\r\n  \"checkpoint_scope\": \"USPTO milligram subset, random test split, 2 epochs, pretrained, randomized SMILES; checkpoint name as provided by official repository\",\r\n  \"outputs\": [\r\n    {\r\n      \"route_id\": \"AIz-R01-LITEXP\",\r\n      \"step_id\": \"AIZ-R01-S01\",\r\n      \"model\": \"Yield-BERT USPTO milligram random split\",\r\n      \"checkpoint\": \"C:\\\\OrganicSynthesisWorkspace\\\\repositories\\\\rxn_yields\\\\trained_models\\\\uspto\\\\uspto_milligram_random_test_epochs_2_pretrained_randomized\\\\checkpoint-30204-epoch-2\",\r\n      \"reaction_smiles\": \"CC(=O)c1ccc(C)cc1.CCOC(=O)C(F)(F)F>>Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1\",\r\n      \"normalized_output\": 0.00802888534963131,\r\n      \"output_scale\": \"standardized regression value; no percent conversion\",\r\n      \"elapsed_seconds\": 0.398,\r\n      \"started_utc\": \"2026-12-14T06:16:19+00:00\",\r\n      \"finished_utc\": \"2026-12-14T06:16:19+00:00\",\r\n      \"device\": \"CPU\",\r\n      \"accepted_yield_percent\": null,\r\n      \"applicability\": \"unknown\",\r\n      \"reason\": \"USPTO patent yield data is noisy and split by gram/milligram product mass. The route reaction family/substrate domain is not documented for this checkpoint; actual experiment scale is unspecified; matching checkpoint training mean/std for reverse standardization is absent. Preserve raw output only; no percent yield is claimed.\"\r\n    },\r\n    {\r\n      \"route_id\": \"AIz-R01-LITEXP\",\r\n      \"step_id\": \"AIZ-R01-S02\",\r\n      \"model\": \"Yield-BERT USPTO milligram random split\",\r\n      \"checkpoint\": \"C:\\\\OrganicSynthesisWorkspace\\\\repositories\\\\rxn_yields\\\\trained_models\\\\uspto\\\\uspto_milligram_random_test_epochs_2_pretrained_randomized\\\\checkpoint-30204-epoch-2\",\r\n      \"reaction_smiles\": \"Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1\",\r\n      \"normalized_output\": 0.006726166699081659,\r\n      \"output_scale\": \"standardized regression value; no percent conversion\",\r\n      \"elapsed_seconds\": 0.39,\r\n      \"started_utc\": \"2026-12-14T06:16:19+00:00\",\r\n      \"finished_utc\": \"2026-12-14T06:16:20+00:00\",\r\n      \"device\": \"CPU\",\r\n      \"accepted_yield_percent\": null,\r\n      \"applicability\": \"unknown\",\r\n      \"reason\": \"USPTO patent yield data is noisy and split by gram/milligram product mass. The route reaction family/substrate domain is not documented for this checkpoint; actual experiment scale is unspecified; matching checkpoint training mean/std for reverse standardization is absent. Preserve raw output only; no percent yield is claimed.\"\r\n    }\r\n  ]\r\n}\r\n"
     }
   ],
-  "note": "Readiness checks provenance structure, not chemical validity or experimental success."
+  "note": "Readiness checks provenance structure, not chemical validity or experimental success.",
+  "experiment_followups": {
+    "experiment05": {
+      "status": "partial_with_pending_user_decisions",
+      "report_path": "analysis/experiment05/EXPERIMENT05_REPORT.md",
+      "analysis_paths": [
+        "analysis/experiment05/uspto_yield_audit.json",
+        "analysis/experiment05/drfp_rf_metrics.json",
+        "analysis/experiment05/drfp_domain_summary.json",
+        "analysis/experiment05/download_verification.json",
+        "analysis/experiment05/software_security_review.json",
+        "analysis/experiment05/model_status.csv",
+        "analysis/experiment05/experiment05_execution.log",
+        "analysis/experiment05/approval_decisions.json",
+        "analysis/experiment05/model_status.csv",
+        "analysis/experiment05/experiment05_execution.log"
+      ],
+      "accepted_ai_yield_percent": {
+        "AIZ-R01-S01": null,
+        "AIZ-R01-S02": null
+      },
+      "note": "ready_for_report remains a record coverage flag only; it does not mean EPI was run or target yields were validated.",
+      "figures": [
+        "analysis/experiment05/drfp_holdout_vs_baseline.png",
+        "analysis/experiment05/drfp_domain_support.png"
+      ],
+      "sha256": {
+        "EXPERIMENT05_REPORT.md": "d2a73f362dcdbda494e6ab6f68c6c9b75617f69b540e8af70ae083e2b2ace00f",
+        "uspto_yield_audit.json": "868158f6d116ca2c3db0e5ecb543d6c7e85af543d6bba08db31846e6cc6f93ed",
+        "drfp_rf_metrics.json": "79147366438b67fe6f1bcc108f0c07ad8748f150956f60eab97b48de6d82ddca",
+        "drfp_domain_summary.json": "3bf57c52a98856c41736f23a580dee79e8ee8c8982834da39606df8cc378bee8",
+        "download_verification.json": "e380ded76580d39db482322e0d8953da8d291643d31a2109db3f53d8636db5d2",
+        "software_security_review.json": "fb4c2e92cb4ce27903f28f7980a1b1fa63e049d3f8f3b1474813d4aff9752951",
+        "experiment05_results.json": "4d33c66adc1036b6fa07829101a576f39c7e090c27508a3dc71758449d1279ab",
+        "drfp_holdout_vs_baseline.png": "0838fc6458a9b2386c1d2bceb06e52c574c7550f4a596c571f4eeb1d8aa943ac",
+        "drfp_domain_support.png": "c1e8eab7b8973d16d7fdb0ae1d80b7d6c2631f4f15c48f6cc330257ba663f767",
+        "model_status.csv": "b679a49df2f621598261358c2feab7a45d89813455f029426d0c211ec258ff52",
+        "experiment05_execution.log": "bf6063caa6ef124d025e358bc9908be37b2f0b893275a0e4663c6fa7227c2691",
+        "approval_decisions.json": "79db166bc34c49f744997d857abce419d95a1092e71c51116c708f4b72b9f6cf"
+      }
+    }
+  }
 }

@@ -66,3 +66,11 @@
 - EPA EPI Suite and BIOVIA Visualizer are not installed. Their official sizes/terms and limitations are in `analysis/experiment04/approval_queue.json`; the notebook is Windows 11 Home, which is outside the published BIOVIA 2023 SP1 client OS list.
 - OpenCode v2.5.1 is installed and its model catalog lists Solar Pro 4 identifiers, but provider entitlement/cost was not verified and no API request was made. Pi and Feynman are absent. Exact lecture implementation is not present in the local project files.
 - See `analysis/experiment04/EXPERIMENT04_REPORT.md`. Final report and Solar Pro 4 generation remain unperformed.
+
+
+## Experiment05 — approved local yield-data audit and pending software gates (2026-12-14)
+
+- Downloaded the pinned USPTO yield Parquet files and EPA EPI Suite v4.11 files to dedicated workspace folders; dataset size/hash checks passed. Raw dataset, installers, and local feature matrix are excluded from GitHub and handoff ZIP.
+- All official USPTO split rows and labels are duplicated across train/validation/test. Official split metrics are unusable. A new train-only DRFP RandomForest exploratory holdout gives MAE 19.99 pp, RMSE 23.83 pp, R² 0.078 versus train-mean baseline MAE 20.95 pp, RMSE 24.83 pp, R² -0.001. S01/S02 accepted AI yields remain null.
+- EPI installer is unsigned, EPA did not publish a checksum, and a fresh AhnLab scan result could not be confirmed; EPI was not extracted or run. Separate decision and a scan result are required.
+- No BIOVIA registration/download, Pi/Feynman installation, or Solar Pro 4 model call was performed. See the Experiment05 report for reasons.

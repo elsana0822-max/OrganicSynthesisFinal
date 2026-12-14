@@ -96,3 +96,14 @@ MOPAC 실행 전에는 기존 `mopac.exe`와 필요한 지원 파일의 승인�
 ## Experiment04 execution and approval gates
 
 For the current Celecoxib project, reuse the latest integrated run and its source results. Experiment04 source/environment checks do not authorize any model call, dataset download or software installation. Consult `runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment04/approval_queue.json`; proceed only after the user explicitly approves the relevant item. Keep Yield-BERT standardized values separate from percent yield; do not inverse-transform without the exact checkpoint split/scaler. The available DRFP/Buchwald?Hartwig model is out of domain for both target route steps. Do not train on a new dataset until license, train/test integrity, unit and domain checks are complete. Do not run MOPAC again for Experiment04 and never restore or execute `mopac-bz.exe`. Do not call Solar/OpenCode or any other remote model when usage cost/quota is unresolved. Keep notebook, school, and prior-run provenance distinct.
+
+
+## Experiment05 accepted-yield gate
+
+- Before fitting a reaction-yield model, compare canonical reaction structures and labels across every official split. If splits repeat, do not use their published validation/test results as independent performance evidence; construct a deduplicated split and document its limitations.
+- Record the dataset license and upstream provenance separately. When license metadata conflicts, keep raw rows and fitted weights local and do not redistribute them until the rights basis is clear.
+- Treat extracted yield labels outside 0–100% as suspect; retain source values for audit and document any filtering before training. Distinguish percentage points from normalized targets.
+- A generic DRFP model is exploratory. Accept a target yield only when target-reaction class coverage, nearest-neighbor/domain evidence, validation performance, and relevant checkpoint/data provenance support it. Otherwise store `null`; never substitute literature yields.
+- Preserve raw standardized Yield-BERT outputs separately. Do not inverse-transform without the exact checkpoint's matching scaler/training split and official transform.
+- Do not execute downloaded software when official hash/signature or the required scan status is unavailable. Preserve files, report the missing evidence, and ask for a separate decision before execution. Never bypass antivirus controls.
+- Keep raw external datasets, downloadable installers, model weights, and API credentials outside GitHub and handoff ZIPs.

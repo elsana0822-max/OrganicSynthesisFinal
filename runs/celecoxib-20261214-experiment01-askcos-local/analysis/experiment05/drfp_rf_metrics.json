@@ -1,0 +1,43 @@
+{
+  "format": "experiment05-drfp-rf-evaluation-v1",
+  "model": "scikit-learn RandomForestRegressor",
+  "settings": {
+    "n_estimators": 120,
+    "max_depth": 20,
+    "min_samples_leaf": 3,
+    "max_features": "sqrt",
+    "n_jobs": 2,
+    "random_state": 42
+  },
+  "fingerprint": "DRFP 2048-bit, default min_radius=0 radius=3 rings=true",
+  "dataset": "train split only; canonical reaction dedup; label 0-100% inclusive",
+  "rows": {
+    "train": 9564,
+    "test": 2391
+  },
+  "seed": 42,
+  "test": {
+    "MAE_percentage_points": 19.985710208757766,
+    "RMSE_percentage_points": 23.830592820675115,
+    "R2": 0.0782459018197108
+  },
+  "baseline_train_mean": 65.47728729248047,
+  "baseline_test": {
+    "MAE_percentage_points": 20.947925567626953,
+    "RMSE_percentage_points": 24.830064528554644,
+    "R2": -0.0006935596466064453
+  },
+  "fit_predict_seconds": 5.79,
+  "peak_working_set_mib": null,
+  "accepted_target_yield": {
+    "S01": null,
+    "S02": null
+  },
+  "target_rejection_reasons": [
+    "official train/validation/test inputs and labels are identical, so official split metrics leak; replaced with seeded internal holdout only",
+    "candidate Claisen screen has 95 unique train rows; pyrazole cyclocondensation has 14, insufficient for target-specific validation",
+    "DRFP nearest-neighbor max Tanimoto is low for S01 and only moderate for S02; no route-specific calibration",
+    "generic patent-derived model is exploratory and does not support adopting reaction-specific yields"
+  ],
+  "memory_note": "Peak working set was not instrumented; sampled working set during CPU fingerprint generation was 61.6–82.6 MiB. Fingerprint matrix is 23.35 MiB as uint8; measured figure is not a peak guarantee."
+}

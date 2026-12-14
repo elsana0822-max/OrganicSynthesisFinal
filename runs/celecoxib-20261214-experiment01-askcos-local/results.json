@@ -773,6 +773,19 @@
     "discovery_studio": {
       "status": "not_installed_not_run",
       "reason": "school environment task; generated Matplotlib preview is not Discovery Studio"
+    },
+    "experiment05_yield_data": {
+      "status": "exploratory_only_no_valid_target_yield",
+      "raw_path": "analysis/experiment05/EXPERIMENT05_REPORT.md",
+      "metrics": "analysis/experiment05/drfp_rf_metrics.json",
+      "accepted_ai_yield_percent": {
+        "AIZ-R01-S01": null,
+        "AIZ-R01-S02": null
+      }
+    },
+    "episuite_experiment05": {
+      "status": "downloaded_but_not_executed_security_gate",
+      "raw_path": "analysis/experiment05/software_security_review.json"
     }
   }
 }

@@ -1,0 +1,11 @@
+﻿item,status,evidence,accepted_target_yield_or_result
+USPTO raw_data,INFERENCE_DATA_AUDITED,3 files downloaded; SHA-256 and sizes match; 36564 rows; all reactions parse; split leakage found,No target yield accepted
+DRFP 2048-bit,FEATURE_EXTRACTION_VERIFIED,"11955 train rows fingerprinted in 286.95 s; maxima Tanimoto S01=0.274, S02=0.386",Feature extraction only; not a yield by itself
+DRFP RandomForest,PARTIAL_EXPLORATORY,"MAE=19.99 pp, RMSE=23.83 pp, R2=0.078; train-mean baseline MAE=20.95 pp, RMSE=24.83 pp, R2=-0.001; internal random split seed 42",S01=null; S02=null; target classes sparse/OOD
+Yield-BERT,PARTIAL_RAW_STANDARDIZED_ONLY,Existing outputs 0.0080288853 and 0.0067261667; exact matching scaler/split absent,S01=null; S02=null
+EPI Suite,BLOCKED_SECURITY_REVIEW,Files downloaded; installer unsigned; no official checksum; fresh AV result unavailable,Not installed or run
+Discovery Studio Visualizer,NOT_INSTALLED,Registration gated; size/signature unavailable; notebook Home-specific support uncertain,No result
+Pi,NOT_INSTALLED,Official npm/GitHub linkage found; professor lecture identity unavailable,No model call
+Feynman,NOT_INSTALLED,Official npm/GitHub linkage found; professor lecture identity unavailable,No model call
+Solar Pro 4,NOT_CALLED,"Entitlement, provider mapping, cost and quota not verified",Reserved for final report
+MOPAC,NOT_RERUN,Experiment03 partial results retained; no new calculation,No new quantum result

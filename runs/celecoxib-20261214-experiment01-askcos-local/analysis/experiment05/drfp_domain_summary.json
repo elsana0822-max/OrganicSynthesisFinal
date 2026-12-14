@@ -1,0 +1,46 @@
+{
+  "format": "experiment05-drfp-domain-v1",
+  "features": "DRFP 2048 folded bits, default min_radius=0 radius=3 rings=true",
+  "train_pool_rows": 11955,
+  "matrix_shape": [
+    11955,
+    2048
+  ],
+  "fingerprint_generation_seconds": 286.95,
+  "target_domain": {
+    "S01": {
+      "top10_drfp_tanimoto": [
+        0.274194,
+        0.253521,
+        0.242424,
+        0.236111,
+        0.231707,
+        0.207317,
+        0.205479,
+        0.198198,
+        0.192982,
+        0.1875
+      ],
+      "max_similarity": 0.27419354838709675,
+      "mean_top5_similarity": 0.24759146915123686,
+      "train_count": 11955
+    },
+    "S02": {
+      "top10_drfp_tanimoto": [
+        0.386207,
+        0.37234,
+        0.299145,
+        0.256637,
+        0.25,
+        0.245902,
+        0.234375,
+        0.233871,
+        0.229508,
+        0.21374
+      ],
+      "max_similarity": 0.38620689655172413,
+      "mean_top5_similarity": 0.3128659578741062,
+      "train_count": 11955
+    }
+  }
+}

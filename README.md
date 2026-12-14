@@ -73,3 +73,8 @@ python scripts/project.py check
 ### Experiment04 status
 
 The laptop-first follow-up has completed source and environment checks only. Yield-BERT AI yields stay null, DRFP's available Buchwald?Hartwig model stays out of domain, and new USPTO data/software downloads are approval-gated. See `runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment04/EXPERIMENT04_REPORT.md` and `approval_queue.json`.
+
+
+## Experiment05 notebook update
+
+The pinned USPTO yield subset was audited and a local-only exploratory DRFP RandomForest was evaluated. Official split leakage was detected; Celecoxib step yields remain `null`. EPI Suite files were downloaded for security review but not executed because the installer is unsigned and no publisher checksum or fresh antivirus scan result was available. See `runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment05/EXPERIMENT05_REPORT.md`. Raw Parquet files, installers, and model weights are kept outside GitHub.
