@@ -9,6 +9,8 @@ description: 분자 이름 또는 SMILES를 받아 합성 경로, 단계별 반�
 
 ## 모드와 입력 결정
 
+기존 run의 보고서 작성 모드에서는 아래 신규 실행 명령을 수행하지 않는다. 최신 통합 run 및 후속 분석을 먼저 읽고, 명시적으로 요청된 미완료 작업만 실행한다.
+
 ## 현재 로컬/학교 실행 범위
 
 - 노트북의 기존 CPU 전용 모델 환경과, 설치 기록이 있는 ASKCOS v2 Context Recommender 전용 환경을 사용할 수 있다. ASKCOS는 공식 FP 모델을 CPU로 호출한다. 설치 상태와 실제 Celecoxib 추론 상태를 `docs/ASKCOS_LOCAL.md`, 실행 원본 및 manifest로 각각 확인한다.
@@ -95,7 +97,7 @@ MOPAC 실행 전에는 기존 `mopac.exe`와 필요한 지원 파일의 승인�
 
 ## Experiment04 execution and approval gates
 
-For the current Celecoxib project, reuse the latest integrated run and its source results. Experiment04 source/environment checks do not authorize any model call, dataset download or software installation. Consult `runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment04/approval_queue.json`; proceed only after the user explicitly approves the relevant item. Keep Yield-BERT standardized values separate from percent yield; do not inverse-transform without the exact checkpoint split/scaler. The available DRFP/Buchwald?Hartwig model is out of domain for both target route steps. Do not train on a new dataset until license, train/test integrity, unit and domain checks are complete. Do not run MOPAC again for Experiment04 and never restore or execute `mopac-bz.exe`. Do not call Solar/OpenCode or any other remote model when usage cost/quota is unresolved. Keep notebook, school, and prior-run provenance distinct.
+For the current Celecoxib project, reuse the latest integrated run and its source results. Experiment04 was a historical approval checkpoint; Experiment05 subsequently completed the approved USPTO and EPA downloads and local exploratory analysis. Do not repeat those downloads or training. Remaining approvals are action-specific; historical approvals do not authorize installation or remote calls. Consult `runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment04/approval_queue.json`; proceed only after the user explicitly approves the relevant item. Keep Yield-BERT standardized values separate from percent yield; do not inverse-transform without the exact checkpoint split/scaler. The available DRFP/Buchwald–Hartwig model is out of domain for both target route steps. Do not train on a new dataset until license, train/test integrity, unit and domain checks are complete. Do not run MOPAC again for Experiment04 and never restore or execute `mopac-bz.exe`. Do not call Solar/OpenCode or any other remote model when usage cost/quota is unresolved. Keep notebook, school, and prior-run provenance distinct.
 
 
 ## Experiment05 accepted-yield gate
@@ -107,3 +109,11 @@ For the current Celecoxib project, reuse the latest integrated run and its sourc
 - Preserve raw standardized Yield-BERT outputs separately. Do not inverse-transform without the exact checkpoint's matching scaler/training split and official transform.
 - Do not execute downloaded software when official hash/signature or the required scan status is unavailable. Preserve files, report the missing evidence, and ask for a separate decision before execution. Never bypass antivirus controls.
 - Keep raw external datasets, downloadable installers, model weights, and API credentials outside GitHub and handoff ZIPs.
+
+## 최신 Celecoxib 보고서 증거 선택 (Experiment05 이후)
+
+현재 대상에 한하여 `docs/STATUS.md`와 `runs/celecoxib-20261214-experiment01-askcos-local/`의 통합 결과 및 analysis/experiment02, experiment03, experiment04, experiment05의 각 EXPERIMENTxx_REPORT.md와 인접 원본·표·그림을 함께 읽는다. 후속 결과가 이전 상태를 대체하는 경우 최신 근거를 사용하되 역사적 실패 기록은 보존한다. 보고서 요청 묶음에 이 자료가 누락되면 추가하고 해시를 갱신한 후 Solar에 전달한다. 일반 입력에는 해당 입력의 최신 run을 사용한다.
+
+- Experiment05의 USPTO 데이터 다운로드·중복 검산·DRFP RandomForest 탐색적 평가는 완료되었다. 공식 세 split의 행과 라벨이 동일하여 공식 독립 평가로 사용할 수 없다. 내부 holdout 성능과 baseline, 반응군 지원 및 유사도는 Experiment05 원본에서 읽는다. S01/S02 AI 수율은 여전히 null이며 총 AI 수율도 계산하지 않는다.
+- EPI Suite 파일은 다운로드했으나 미서명, 공식 체크섬 부재, 최신 백신 검사 결과 미확인으로 추출·설치·실행하지 않았다. 재다운로드하지 말고 별도 승인과 보안 검증 또는 학교의 기존 설치를 확인한다. Discovery Studio는 미다운로드·미실행이다.
+- Experiment03의 MOPAC 부분 결과를 사용하며 추가 실행하지 않는다. 이미 완료한 경로·조건 추론도 반복하지 않는다. Solar 작성 모델의 실제 ID와 사용 가능 여부는 확인 후 기록한다.
