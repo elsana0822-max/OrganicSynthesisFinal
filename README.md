@@ -69,3 +69,7 @@ python scripts/project.py check
 - 구조 그림은 RDKit 등으로 실제 SMILES에서 만듭니다. 단계 ID로 반응 그림과 조건·수율 표를 연결합니다.
 
 저장소 구성은 같은 계정의 [DeeplearningFinal](https://github.com/elsana0822-max/DeeplearningFinal)을 참고했습니다. 그 강의의 BRAF 분석·11pt 서식 등의 별도 조건은 가져오지 않았습니다.
+
+### Experiment04 status
+
+The laptop-first follow-up has completed source and environment checks only. Yield-BERT AI yields stay null, DRFP's available Buchwald?Hartwig model stays out of domain, and new USPTO data/software downloads are approval-gated. See `runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment04/EXPERIMENT04_REPORT.md` and `approval_queue.json`.

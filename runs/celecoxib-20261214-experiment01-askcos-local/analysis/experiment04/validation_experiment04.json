@@ -1,0 +1,20 @@
+{
+  "format": "experiment04-validation-v1",
+  "checks": {
+    "target_is_celecoxib": true,
+    "yieldbert_keeps_null_for_both_steps": true,
+    "yieldbert_inverse_transform_not_claimed": true,
+    "drfp_buchwald_model_is_ood": true,
+    "candidate_parquet_size_and_splits_consistent": true,
+    "candidate_dataset_not_downloaded_or_trained": true,
+    "all_new_software_approval_gated": true,
+    "no_paid_or_quota_api_call": true,
+    "pi_feynman_absence_recorded": true,
+    "minimum_free_space_met": true,
+    "mopac_bz_not_executed": true,
+    "existing_ai_yields_remain_null": true,
+    "literature_values_separate": true
+  },
+  "all_checks_pass": true,
+  "scope": "read-only environment/source and approval-state validation; no AI inference or final report generation"
+}

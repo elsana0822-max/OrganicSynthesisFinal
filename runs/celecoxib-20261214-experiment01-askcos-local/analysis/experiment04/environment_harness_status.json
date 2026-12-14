@@ -1,0 +1,64 @@
+{
+  "format": "experiment04-environment-harness-v1",
+  "as_of": "2026-12-14",
+  "workspace": "C:\\OrganicSynthesisWorkspace",
+  "os": "Microsoft Windows 11 Home 10.0.26300 64-bit",
+  "administrator": false,
+  "free_space_gib": 198.76,
+  "project_minimum_free_space_gib": 100,
+  "node": "v24.18.0",
+  "npm": "11.16.0",
+  "models": {
+    "aizynthfinder": "existing environment, not rerun",
+    "parrot": "existing environment, not rerun",
+    "askcos_fp": "existing WSL2 CPU environment, not rerun",
+    "yield_bert": "existing CPU environment, no repeat inference",
+    "drfp_xgboost": "existing CPU environment, no repeat target inference",
+    "mopac": "Experiment03 outputs preserved, no Experiment04 calculation"
+  },
+  "program_presence": {
+    "opencode": {
+      "installed": true,
+      "version": "2.5.1",
+      "catalog_model_ids_observed": ["factchat/solar-pro4", "opencode/solar-pro4"],
+      "account_entries_observed": true,
+      "authentication_and_usage_entitlement_verified": false,
+      "api_call_made": false
+    },
+    "pi": {
+      "installed": false,
+      "path_command": false,
+      "official_candidate": "https://github.com/earendil-works/pi",
+      "npm_package": "@earendil-works/pi-coding-agent@1.10.0"
+    },
+    "feynman": {
+      "installed": false,
+      "path_command": false,
+      "official_candidate": "https://github.com/Companion-Inc/feynman",
+      "npm_package": "@companion-ai/feynman@0.5.83"
+    },
+    "epi_suite": {
+      "installed": false,
+      "path_checked": "C:\\EPISUITE41",
+      "model": "MPBPWIN not executed"
+    },
+    "discovery_studio_visualizer": {
+      "installed": false,
+      "path_checked": "C:\\Program Files\\BIOVIA; C:\\Program Files\\Dassault Systemes",
+      "notebook_os_in_official_2023_sp1_supported_list": true
+    }
+  },
+  "model_comparison": {
+    "same_provider_model_configured_in_every_harness": false,
+    "same_skill_and_prompt_execution": false,
+    "runs": 0,
+    "reason": "Pi/Feynman absent; exact lecture implementation not found in local materials; API cost/quota and cross-harness Solar provider support not verified; no paid/quota call made"
+  },
+  "safety": {
+    "new_downloads": 0,
+    "new_installs": 0,
+    "mopac_bz_executions": 0,
+    "antivirus_settings_changed": false,
+    "prior_results_overwritten": false
+  }
+}

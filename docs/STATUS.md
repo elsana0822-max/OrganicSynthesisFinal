@@ -56,3 +56,13 @@
 - 학교 남은 작업은 교수님 체크포인트 검증, 기존 EPI Suite/Discovery Studio 사용, 필요한 경우의 MOPAC 추가 확인, OpenCode/pi/Feynman 하네스 설치/모델 확인이다. 완료된 AiZynthFinder/Parrot/ASKCOS를 반복하지 않는다. 통합 프롬프트는 `school_handoff/SCHOOL_START_PROMPT_KO.txt`.
 - 보고서 준비는 기존 run을 재사용한다. `ready_for_report=true`는 기록 충족 여부일 뿐 화학적 검증/보고서 완성을 의미하지 않는다. Solar Pro 4 API를 호출하지 않았고 최종 보고서 본문도 작성하지 않았다.
 - `scripts/project.py bundle --run-dir runs/celecoxib-20261214-experiment01-askcos-local`와 Solar 요청 파일 준비를 검증했다. Windows PowerShell shim을 거쳐 OpenCode `v2.5.1`을 확인하도록 `opencode_handoff.py version`을 보완했고 실제로 검증했다. 정확한 Solar Pro 4 provider/model ID는 `/models`에서 확인하지 않았다. 검증되지 않은 ID를 가장하지 않도록 immutable report handoff 생성은 보류했고, `runs/.../opencode/solar_pro4_request.md`에 요청을 준비했다.
+
+## Experiment04 ? notebook work and explicit approval gates (2026-12-14)
+
+- Existing Experiment03 results remain the source record; MOPAC was not rerun and the BZ executable remains prohibited. AiZynthFinder, ASKCOS FP and Parrot were not rerun; SynthEx remains closed at its documented failure.
+- No new software, package, checkpoint or dataset was downloaded or installed. Free disk was 198.76 GiB.
+- Yield-BERT outputs remain raw standardized values with accepted AI yields `null`; exact split/scaler and applicability to Claisen/pyrazole remain unavailable. DRFP/Buchwald?Hartwig remains out of domain.
+- Public USPTO candidate metadata and checksums were inspected only; the three raw Parquet splits total 14,327,237 bytes and require explicit approval before download. Dataset/parent license labels need reconciliation. Existing environments contain the parser/training dependencies in a sequentially usable arrangement.
+- EPA EPI Suite and BIOVIA Visualizer are not installed. Their official sizes/terms and limitations are in `analysis/experiment04/approval_queue.json`; the notebook is Windows 11 Home, which is outside the published BIOVIA 2023 SP1 client OS list.
+- OpenCode v2.5.1 is installed and its model catalog lists Solar Pro 4 identifiers, but provider entitlement/cost was not verified and no API request was made. Pi and Feynman are absent. Exact lecture implementation is not present in the local project files.
+- See `analysis/experiment04/EXPERIMENT04_REPORT.md`. Final report and Solar Pro 4 generation remain unperformed.

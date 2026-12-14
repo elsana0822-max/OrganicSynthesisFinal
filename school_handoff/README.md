@@ -13,3 +13,7 @@ This folder contains only outstanding school-computer work for the Celecoxib pro
 Begin with `SCHOOL_START_PROMPT_KO.txt`. Run `scripts/check_school_environment.ps1`; this is a presence check, not proof of model or package execution. If a school ASKCOS endpoint is not already confirmed, do not invent it; existing local ASKCOS results already cover the route.
 
 Inputs are in `inputs/`; structures are in `structures/`; logs, requests, outputs, versions, hashes and conclusions go to `results/`. Package results with `scripts/package_school_results.ps1` after actual results exist. No model weights, API keys or installers belong in the package.
+
+## Experiment04 status
+
+Read `school_handoff/EXPERIMENT04_STATUS.md` before school work. It records which analyses are already complete, which outputs remain null, and which new downloads/installations/API calls still require user approval. Do not repeat route/condition inference.

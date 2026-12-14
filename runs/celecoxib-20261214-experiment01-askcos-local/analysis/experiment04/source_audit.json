@@ -1,0 +1,88 @@
+{
+  "format": "experiment04-source-audit-v1",
+  "as_of": "2026-12-14",
+  "yield_bert": {
+    "status": "PARTIAL_RAW_STANDARDIZED_ONLY",
+    "checkpoint": "rxn_yields USPTO milligram random split checkpoint-30204 epoch 2",
+    "raw_output": {
+      "AIZ-R01-S01": 0.00802888534963131,
+      "AIZ-R01-S02": 0.006726166699081659
+    },
+    "accepted_ai_yield_percent": {
+      "AIZ-R01-S01": null,
+      "AIZ-R01-S02": null
+    },
+    "matching_scaler_available": false,
+    "matching_dataset_available_locally": false,
+    "domain_validated_for_claisen_or_pyrazole": false,
+    "inverse_transform_performed": false,
+    "official_box_dataset_endpoint_previous_result": "HTTP 404 in Experiment02 read-only investigation",
+    "official_support": "https://rxn4chemistry.github.io/rxn_yields/uspto_data_exploration/"
+  },
+  "candidate_drpf_training_data": {
+    "dataset": "jablonkagroup/uspto_yield/raw_data",
+    "revision": "6dc5f59536eb7fa882bce73f3e3361452a2d2da0",
+    "dataset_page": "https://huggingface.co/datasets/jablonkagroup/uspto_yield",
+    "parent_page": "https://huggingface.co/datasets/jablonkagroup/chempile-lift",
+    "rows_total": 36564,
+    "rows_each_split": 12188,
+    "download_bytes_total": 14327237,
+    "field_names": [
+      "educts", "products", "canonical_rxn_smiles", "masked_rxn_smiles", "missing_component", "rxn_smiles", "TextMinedYield", "CalculatedYield", "WithinTolerance", "MeanYield", "split", "yield", "educt_string", "product_string", "RXNSMILES", "__index_level_0__"
+    ],
+    "displayed_license_on_dataset_card": "CC0",
+    "card_metadata_license_field": null,
+    "parent_chempile_lift_license": "CC BY-NC-SA 4.0",
+    "license_reconciliation": "not resolved; retain provenance, confirm permitted reuse/derivative model redistribution before use",
+    "downloaded": false,
+    "model_trained": false,
+    "accepted_celecoxib_yield_percent": {
+      "AIZ-R01-S01": null,
+      "AIZ-R01-S02": null
+    },
+    "files": [
+      {
+        "split": "train",
+        "url": "https://huggingface.co/datasets/jablonkagroup/uspto_yield/resolve/6dc5f59536eb7fa882bce73f3e3361452a2d2da0/raw_data/train-00000-of-00001.parquet",
+        "bytes": 4775758,
+        "lfs_sha256": "d6a2e52c53a13cc7e4d4af67f2aefedb6ea3f2df21692616dc4f91ccd18cca05"
+      },
+      {
+        "split": "validation",
+        "url": "https://huggingface.co/datasets/jablonkagroup/uspto_yield/resolve/6dc5f59536eb7fa882bce73f3e3361452a2d2da0/raw_data/val-00000-of-00001.parquet",
+        "bytes": 4775773,
+        "lfs_sha256": "2ea30736f63c06b991435635b1a4aae794f0d5c9b3fe7f90624f0def09965128"
+      },
+      {
+        "split": "test",
+        "url": "https://huggingface.co/datasets/jablonkagroup/uspto_yield/resolve/6dc5f59536eb7fa882bce73f3e3361452a2d2da0/raw_data/test-00000-of-00001.parquet",
+        "bytes": 4775706,
+        "lfs_sha256": "3965b4611ca8ca79b4d2c4f7b18b8d828331fd2d7af1714541548010b8d7394f"
+      }
+    ],
+    "existing_environment_capabilities": {
+      "aizynth_py311": ["pyarrow", "pandas", "scikit-learn", "RDKit"],
+      "drfp_py311_cpu": ["DRFP", "RDKit", "XGBoost"],
+      "new_packages_required_for_candidate_pipeline": false,
+      "suggested_exchange": "AizynthFinder environment parses approved Parquet to a curated CSV; DRFP environment computes fingerprints and trains/evaluates existing XGBoost; run sequentially and do not write labels or model artefacts into GitHub"
+    },
+    "limitations": [
+      "derived instruction-oriented USPTO subset is not the rxn_yields 302,040-row milligram random training split",
+      "the raw_data source is patent-derived and must be checked for reaction-class coverage, duplicate overlap and yield semantics",
+      "any fitted model is exploratory and cannot be treated as Celecoxib in-domain unless S01 and S02 neighborhood/domain evidence supports it"
+    ]
+  },
+  "existing_drfp_regressor": {
+    "status": "OUT_OF_DOMAIN_FOR_TARGET_STEPS",
+    "model": "Buchwald-Hartwig XGBoost checkpoint",
+    "fingerprint_size": 2048,
+    "accepted_ai_yield_percent": {
+      "AIZ-R01-S01": null,
+      "AIZ-R01-S02": null
+    }
+  },
+  "literature_yields_percent_not_ai": {
+    "AIZ-R01-S01": 100,
+    "AIZ-R01-S02": 90
+  }
+}

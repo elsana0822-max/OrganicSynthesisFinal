@@ -88,15 +88,33 @@
       "checkpoint_sha256": "128fa5ef4a03f7bae971c1b72be563dfe3c8b7f0636c46a873d7b1d6431e82bc"
     },
     "mopac_status": "PARTIAL: existing verified mopac.exe executed; mopac-bz.exe excluded; reported geometry gradient norms did not meet requested 0.1 cutoff",
-    "episuite_status": "not installed or executed; retain school environment task",
-    "discovery_studio_visualizer_status": "not installed or executed; official free Visualizer requires registration/download; retain school environment task"
+    "episuite_status": "not installed; EPA files and install pending explicit user approval",
+    "discovery_studio_visualizer_status": "not installed; Windows 11 Home is outside published 2023 SP1 Professional/Enterprise client OS list; official download/registration pending user approval"
   },
   "mopac_status": "PARTIAL: approved existing executable/support hashes reverified; BZ excluded; two bounded ARC restarts per eligible molecule; none met GNORM 0.1; see Experiment03 report",
   "school_remaining_tasks": [
-    "verify instructor yield checkpoint, exact dataset split/scaler and domain before inference",
-    "use existing EPI Suite for supported melting/boiling point properties if installed",
-    "use existing Discovery Studio Visualizer for 3D/CPK qualitative accessibility if installed",
-    "optional MOPAC follow-up only with verified existing installation; never execute BZ",
-    "check OpenCode/pi/Feynman availability and exact Solar Pro 4 model entry"
-  ]
+    "if authorized, audit the 36,564-row USPTO candidate for license, labels, duplicates, reaction-class coverage and target-domain similarity before any DRFP training",
+    "if authorized and no admin/system change is required, install EPA EPI Suite v4.11 and 2017 update, then run MPBPWIN; stop if elevated access or Windows feature changes are requested",
+    "use an existing supported school Windows Pro/Enterprise workstation for Discovery Studio Visualizer unless official newer compatibility confirms Windows Home",
+    "confirm the instructor lecture material identifies the exact Pi/Feynman projects; install only after approval and compare only if the same model/provider can be used without unapproved cost",
+    "do not repeat AiZynthFinder, ASKCOS FP, Parrot or SynthEx; no Experiment04 MOPAC rerun"
+  ],
+  "experiment04_status": {
+    "status": "SOURCE_REVIEW_COMPLETE_APPROVALS_PENDING",
+    "report": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment04/EXPERIMENT04_REPORT.md",
+    "accepted_ai_yields_percent": {
+      "AIZ-R01-S01": null,
+      "AIZ-R01-S02": null
+    },
+    "new_downloads": 0,
+    "new_installs": 0,
+    "new_model_calls": 0,
+    "pending_approvals": [
+      "USPTO raw_data dataset",
+      "EPA EPI Suite official files",
+      "BIOVIA Visualizer download/install attempt on unsupported Windows Home",
+      "Pi/Feynman local isolated installation",
+      "any quota/cost-bearing Solar Pro 4 inference"
+    ]
+  }
 }

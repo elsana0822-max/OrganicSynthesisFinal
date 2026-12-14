@@ -25,3 +25,7 @@
 - 결과 ZIP: 결과가 기록된 뒤 `school_handoff/scripts/package_school_results.ps1` 실행. 기존 결과 ZIP을 덮어쓰지 않는다.
 
 합성 AI 출력, 문헌 수율, 화학적 해석, 적용 불가 및 미실행 결과를 구분한다. 최종 보고서는 저장소 Skill을 읽은 Solar Pro 4가 작성한다. 문체 수정은 보고서 본문을 사람이 직접 고치는 대신 Skill 프롬프트를 고친 뒤 재생성한다.
+
+## Experiment04 update
+
+The outstanding work was reassessed for the current laptop. Do not rerun AiZynthFinder, ASKCOS or Parrot; SynthEx is closed; do not rerun MOPAC. The only candidate dataset and EPI Suite files remain pending explicit user approval. Discovery Studio Visualizer is not installed, and the current Windows 11 Home edition is outside the published Windows 10/11 Professional/Enterprise client list in the 2023 SP1 requirements. Use a supported school computer for that item unless a newer official compatibility statement is provided. Pi/Feynman are absent; do not install them before approval. Details and exact sources: `runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment04/EXPERIMENT04_REPORT.md`.

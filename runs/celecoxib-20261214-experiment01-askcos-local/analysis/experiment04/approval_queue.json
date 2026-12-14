@@ -1,0 +1,134 @@
+{
+  "format": "experiment04-approval-queue-v1",
+  "as_of": "2026-12-14",
+  "workspace_free_gib": 198.76,
+  "no_download_or_install_performed": true,
+  "items": [
+    {
+      "id": "dataset_uspto_yield_raw_data",
+      "action_requested": "approve download of three raw_data Parquet splits for local domain audit and possible DRFP RF/XGBoost training",
+      "official_dataset_page": "https://huggingface.co/datasets/jablonkagroup/uspto_yield",
+      "repository_revision": "6dc5f59536eb7fa882bce73f3e3361452a2d2da0",
+      "source_parent": "https://huggingface.co/datasets/jablonkagroup/chempile-lift",
+      "files": [
+        {
+          "split": "train",
+          "url": "https://huggingface.co/datasets/jablonkagroup/uspto_yield/resolve/6dc5f59536eb7fa882bce73f3e3361452a2d2da0/raw_data/train-00000-of-00001.parquet",
+          "bytes": 4775758,
+          "lfs_sha256": "d6a2e52c53a13cc7e4d4af67f2aefedb6ea3f2df21692616dc4f91ccd18cca05"
+        },
+        {
+          "split": "validation",
+          "url": "https://huggingface.co/datasets/jablonkagroup/uspto_yield/resolve/6dc5f59536eb7fa882bce73f3e3361452a2d2da0/raw_data/val-00000-of-00001.parquet",
+          "bytes": 4775773,
+          "lfs_sha256": "2ea30736f63c06b991435635b1a4aae794f0d5c9b3fe7f90624f0def09965128"
+        },
+        {
+          "split": "test",
+          "url": "https://huggingface.co/datasets/jablonkagroup/uspto_yield/resolve/6dc5f59536eb7fa882bce73f3e3361452a2d2da0/raw_data/test-00000-of-00001.parquet",
+          "bytes": 4775706,
+          "lfs_sha256": "3965b4611ca8ca79b4d2c4f7b18b8d828331fd2d7af1714541548010b8d7394f"
+        }
+      ],
+      "total_bytes": 14327237,
+      "total_mib": 13.66,
+      "rows": 36564,
+      "rows_per_split": 12188,
+      "license_evidence": {
+        "dataset_card_text": "CC0",
+        "card_metadata_license_field": null,
+        "parent_chempile_lift_license": "CC BY-NC-SA 4.0",
+        "resolution": "license provenance is inconsistent/incomplete across the derived dataset and parent card; academic non-commercial use appears contemplated by parent terms, but confirm before reuse or model redistribution"
+      },
+      "estimated_added_disk": "14.33 MB downloaded plus under ~100 MB temporary/export/model artifacts (planning estimate, not measured); current free space leaves >100 GiB",
+      "software_needed": "No new package identified: existing aizynth-py311 has pyarrow/pandas/scikit-learn; existing drfp-py311-cpu has drfp/RDKit/XGBoost. Process through sequential CSV/NumPy handoff.",
+      "risk_and_scope": "not Yield-BERT's matching USPTO milligram split/scaler; patent-derived noisy labels; inspect class coverage, duplicate overlap, reaction parsing and target nearest-neighbor domain before adopting any numeric output",
+      "downloaded": false,
+      "trained": false
+    },
+    {
+      "id": "epa_epi_suite_411",
+      "action_requested": "approve official installer and update downloads; installation attempt only if no admin/system changes are required",
+      "official_page": "https://www.epa.gov/tsca-screening-tools/download-epi-suitetm-estimation-program-interface-v411",
+      "files": [
+        {
+          "name": "EPI Suite v4.11 self-extracting installer",
+          "url": "https://www.epa.gov/sites/default/files/2015-09/episetup_v411_3.exe",
+          "bytes": 73789440,
+          "page_size": "70.37 MB",
+          "official_sha256_or_signature_published": false
+        },
+        {
+          "name": "EPI Suite updated files 2017 ZIP",
+          "url": "https://www.epa.gov/sites/default/files/2017-10/epi_2017_july19_update_files.zip",
+          "bytes": 19087832,
+          "page_size": "18.2 MB",
+          "official_sha256_or_signature_published": false
+        }
+      ],
+      "total_download_bytes": 92877272,
+      "license_and_cost": "EPA terms; page permits personal/business use subject to copyright/usage restrictions; no purchase price stated",
+      "windows": "official install guide uses Windows Start menu and notes Windows 10+; .NET Framework 3.5 may need enablement/reboot if issues arise",
+      "admin_requirement": "not established for a custom user-writable install; default C:\\EPISUITE41 and .NET feature change may require admin; stop if elevated rights or Windows feature/system change is requested",
+      "current_status": "not installed; installer not downloaded; current account is not an administrator",
+      "downloaded": false,
+      "installed": false
+    },
+    {
+      "id": "biovia_discovery_studio_visualizer",
+      "action_requested": "approve account/registration-assisted official download and local install attempt only after accepting Windows Home support limitation",
+      "official_product_page": "https://www.3ds.com/products/biovia/discovery-studio/visualization/",
+      "official_download_page": "https://discover.3ds.com/discovery-studio-visualizer-download",
+      "license_and_cost": "BIOVIA describes Visualizer as free; registration likely requires professional email/contact details; no paid purchase listed for Visualizer",
+      "latest_official_client_disk_requirement_documented": "2023 SP1 approximately 1 GB installed",
+      "installer_download_size": null,
+      "official_checksum": null,
+      "requirements": "BIOVIA 2023 SP1 client requirement lists Windows 10/11 Professional or Enterprise 64-bit; current notebook is Windows 11 Home, outside the published support list",
+      "cpk_ball_and_stick": "features found in BIOVIA-labelled training material; actual installed application output not verified",
+      "admin_requirement": "not established from accessible official download material; installer URL/metadata becomes visible only through the gated registration flow",
+      "current_status": "not installed; no account registration or personal information submitted",
+      "downloaded": false,
+      "installed": false,
+      "recommendation": "prefer existing school workstation with a supported Windows edition; if user approves laptop attempt, do not enter user identity details or continue past unsupported/administrator requirements without a new decision"
+    },
+    {
+      "id": "paid_or_quota_bearing_solar_call",
+      "action_requested": "authorization for a minimal fixed-call harness comparison only after provider cost/quota and same-model support are confirmed",
+      "observed_catalog_models": ["factchat/solar-pro4", "opencode/solar-pro4"],
+      "observed_cli": "opencode v2.5.1",
+      "auth_catalog_check": "OpenCode account entries exist; actual API entitlement, usage charge, remaining quota and provider mapping were not established",
+      "model_call_made": false,
+      "approval_needed_before_call": true
+    },
+    {
+      "id": "pi_and_feynman_npm_install",
+      "action_requested": "approve isolated project-prefix npm installation for local version checks only; model comparison remains separately gated on cost and shared provider support",
+      "packages": [
+        {
+          "name": "@earendil-works/pi-coding-agent",
+          "version": "1.10.0",
+          "url": "https://registry.npmjs.org/@earendil-works/pi-coding-agent/-/pi-coding-agent-1.10.0.tgz",
+          "unpacked_bytes": 25424320,
+          "npm_integrity_sha512": "9300XHCA+1ZeRH8QeDhA2JVKhDhRAtyUZ5/goIzDMy0dfmNH+K4/wtLZczrSy10KyULW3c2a6E8XLmHqr6rArg==",
+          "license": "MIT",
+          "node_requirement": ">=22.19.0"
+        },
+        {
+          "name": "@companion-ai/feynman",
+          "version": "0.5.83",
+          "url": "https://registry.npmjs.org/@companion-ai/feynman/-/feynman-0.5.83.tgz",
+          "unpacked_bytes": 696316,
+          "npm_integrity_sha512": "+DVxb0beIH4wPLf97P0mIpRYGKUHE9xxcja8TEewaFYmTm04OhxewqXCzoZoMg8rtcuOo5bnCC22fqw9aZhr7A==",
+          "license": "MIT",
+          "node_requirement": ">=22.22.0",
+          "peer_dependencies": "@earendil-works/pi-ai 1.10.0, @earendil-works/pi-agent-core 1.10.0, @earendil-works/pi-coding-agent 1.10.0, @earendil-works/pi-tui, typebox"
+        }
+      ],
+      "current_node": "v24.18.0",
+      "transitive_package_size": "not yet calculated; direct package unpacked sizes only",
+      "install_scope": "use C:\\OrganicSynthesisWorkspace\\environments\\experiment04-node-prefix, not global npm, only after approval",
+      "current_status": "not installed; package metadata only queried",
+      "installed": false
+    }
+  ]
+}

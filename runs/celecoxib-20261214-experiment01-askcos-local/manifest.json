@@ -26,5 +26,23 @@
     "school_remaining_tasks": "../../school_handoff/SCHOOL_START_PROMPT_KO.txt",
     "solar_pro4_called": false,
     "final_report_written": false
+  },
+  "experiment04_followup": {
+    "status": "source_review_complete_approvals_pending",
+    "report": "analysis/experiment04/EXPERIMENT04_REPORT.md",
+    "source_audit": "analysis/experiment04/source_audit.json",
+    "approval_queue": "analysis/experiment04/approval_queue.json",
+    "environment": "analysis/experiment04/environment_harness_status.json",
+    "validation": "analysis/experiment04/validation_experiment04.json",
+    "new_downloads": 0,
+    "new_installs": 0,
+    "new_ai_inference_calls": 0,
+    "accepted_ai_yields_percent": {
+      "AIZ-R01-S01": null,
+      "AIZ-R01-S02": null
+    },
+    "mopac_rerun": false,
+    "solar_pro4_called": false,
+    "final_report_written": false
   }
 }
