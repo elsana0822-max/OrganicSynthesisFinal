@@ -54,4 +54,3 @@ The exact tested dependency versions are in `environment_versions.txt`; `verify_
 ```
 
 The source checkout includes the official B?밐 XGBoost model. `verify_drfp.py` creates the 2048-bit DRFP input and runs the model on one HTE example. The model is limited to its B?밐 training domain.
-

@@ -12,5 +12,5 @@ index d077c9e..c102f79 100644
 +            # checkpoint digest on the subsequent read.
 +            path.write_bytes(text.encode("utf-8"))
          return ArtifactReference(path=filename, sha256=digest, parent_sha256=parent_sha256)
- 
+
      def read_checkpoint(self, reference: ArtifactReference) -> Any:
