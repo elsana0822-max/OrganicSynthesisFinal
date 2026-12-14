@@ -1,0 +1,22 @@
+INFO:     Started server process [405]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:9901 (Press CTRL+C to quit)
+ContextConfig(model_path=PosixPath('app/resources/models/context/v1/model.json'), info_path=PosixPath('app/resources/models/context/v1'), weights_path=PosixPath('app/resources/models/context/v1/weights.h5'), ehs_score_path=PosixPath('app/resources/models/context/v1/ehs_solvent_scores.csv'))
+INFO:     127.0.0.1:50350 - "GET /health HTTP/1.1" 200 OK
+{'reagents_score': 0.16961774230003357, 'temperature': 326.2855466723442, 'reagents': {}, 'reactants': {'CC(=O)O': 1.3868687152862549, 'Fc1ccccc1Nc1cccc2ccccc12': 1.0}}
+{'reagents_score': 0.06638716210837892, 'temperature': 318.90699352025985, 'reagents': {'O': 342.39703369140625}, 'reactants': {'CC(=O)O': 1.3615175485610962, 'Fc1ccccc1Nc1cccc2ccccc12': 1.0}}
+{'reagents_score': 0.0561468963340368, 'temperature': 317.5480828464031, 'reagents': {'Cl': 6.7466607093811035}, 'reactants': {'CC(=O)O': 1.4262408018112183, 'Fc1ccccc1Nc1cccc2ccccc12': 1.0}}
+INFO:     127.0.0.1:50354 - "POST /api/v2/condition/FP HTTP/1.1" 200 OK
+{'reagents_score': 0.03480020978320285, 'temperature': 270.73196086585517, 'reagents': {'Cl': 1.8364770412445068, 'COC(C)(C)C': 14.041703224182129, 'CO[Na]': 1.3506088256835938}, 'reactants': {'CC(=O)c1ccc(C)cc1': 1.0, 'CCOC(=O)C(F)(F)F': 1.2264198064804077}}
+{'reagents_score': 0.030121426603923297, 'temperature': 269.9738682568073, 'reagents': {'CO': 12.066587448120117, 'Cl': 1.2866345643997192, 'COC(C)(C)C': 16.897350311279297, 'CO[Na]': 1.4082540273666382}, 'reactants': {'CC(=O)c1ccc(C)cc1': 1.0, 'CCOC(=O)C(F)(F)F': 1.215440034866333}}
+{'reagents_score': 0.014232483170678153, 'temperature': 268.1166935920715, 'reagents': {'COC(C)(C)C': 15.605910301208496, 'CO[Na]': 1.556790828704834}, 'reactants': {'CC(=O)c1ccc(C)cc1': 1.0, 'CCOC(=O)C(F)(F)F': 1.2283375263214111}}
+INFO:     127.0.0.1:41544 - "POST /api/v2/condition/FP HTTP/1.1" 200 OK
+{'reagents_score': 0.28865941850984633, 'temperature': 301.81007832884785, 'reagents': {'CCO': 35.12232208251953}, 'reactants': {'Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1': 1.0, 'NNc1ccc(S(N)(=O)=O)cc1': 1.0, '[ClH]': 1.1013513803482056}}
+{'reagents_score': 0.03330038195842342, 'temperature': 299.1054120361805, 'reagents': {'CCO': 26.834928512573242, 'CCOC(C)=O': 101.86901092529297}, 'reactants': {'Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1': 1.0, 'NNc1ccc(S(N)(=O)=O)cc1': 1.0, '[ClH]': 1.1154550313949585}}
+{'reagents_score': 0.03227580546155031, 'temperature': 298.6392867565155, 'reagents': {'CCO': 28.606857299804688, 'O': 231.06057739257812}, 'reactants': {'Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1': 1.0, 'NNc1ccc(S(N)(=O)=O)cc1': 1.0, '[ClH]': 1.0871354341506958}}
+INFO:     127.0.0.1:41556 - "POST /api/v2/condition/FP HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [405]

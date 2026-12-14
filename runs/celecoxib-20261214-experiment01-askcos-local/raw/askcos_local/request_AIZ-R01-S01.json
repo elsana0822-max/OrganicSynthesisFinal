@@ -1,0 +1,4 @@
+{
+  "smiles": "CC(=O)c1ccc(C)cc1.CCOC(=O)C(F)(F)F>>Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1",
+  "n_conditions": 3
+}

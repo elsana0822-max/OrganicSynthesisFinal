@@ -1,0 +1,5 @@
+{
+  "format": "project-yield-import-v1",
+  "review_sha256": "326a547c5ba93d7592d1bc14ed0cf451fe4558f560966ae9e7b99054806c78d3",
+  "note": "The importer checks completeness, not chemical validity of the domain judgment."
+}

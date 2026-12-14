@@ -1,0 +1,28 @@
+{
+  "format": "project-model-execution-v1",
+  "model_id": "askcos_context_recommender",
+  "executed": true,
+  "exit_code": 0,
+  "source_revision": "d3422bf7681d6dd62abec214ac2ddbb319d6031f",
+  "checkpoint_identity": "ASKCOS Context Recommender v2 FP-small-20191118; 2048-bit Morgan fingerprints, radius 3; official v2 model archive",
+  "checkpoint_sha256": "128fa5ef4a03f7bae971c1b72be563dfe3c8b7f0636c46a873d7b1d6431e82bc",
+  "started_utc": "2026-12-14T08:00:15.755319+00:00",
+  "finished_utc": "2026-12-14T08:00:15.980746+00:00",
+  "argv": [
+    "POST",
+    "http://127.0.0.1:9901/api/v2/condition/FP",
+    "--request-file",
+    "request_body_AIZ-R01-S02.json",
+    "--prepared-input",
+    "C:\\OrganicSynthesisWorkspace\\repositories\\OrganicSynthesisFinal\\runs\\celecoxib-20261214-experiment01-askcos-local\\inputs\\conditions\\AIz-R01-LITEXP\\AIZ-R01-S02.askcos.json"
+  ],
+  "input_sha256": "d44a2710632fe23e548a6ad5a706629b79e853ece20a6fc690547b78ac7e0fd3",
+  "response_sha256": "6e755a450cf119ed7f8d99501e0af9d41936d8ccedb8666510b75ac8918d2f83",
+  "device": "CPU",
+  "duration_seconds": 0.21,
+  "http_status": 200,
+  "transmitted_request_sha256": "1bc0dee088b11baf1855a61d3949f739664e7c4d726fc48dd66d5e8966785aa5",
+  "model_directory": "C:/OrganicSynthesisWorkspace/models/askcos-v2/v2",
+  "python": "3.8.17",
+  "tensorflow": "2.7.4"
+}

@@ -1,0 +1,25 @@
+{
+  "format": "project-yield-review-v1",
+  "route_id": "AIz-R01-LITEXP",
+  "step_id": "AIZ-R01-S01",
+  "reaction_smiles": "CC(=O)c1ccc(C)cc1.CCOC(=O)C(F)(F)F>>Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1",
+  "model_id": "rxn_yields",
+  "applicability": "unknown",
+  "reaction_family": "Claisen acylation / beta-diketone formation",
+  "training_reaction_family": "USPTO patent yields split by gram/milligram scale",
+  "training_substrate_scope": "Broad USPTO patents; checkpoint family and substrate neighborhood unavailable",
+  "training_condition_scope": "Reaction SMILES input; no explicit model condition fields; USPTO yield labels are noisy",
+  "checkpoint_identity": "uspto_milligram_random_test_epochs_2_pretrained_randomized/checkpoint-30204-epoch-2; raw output exploratory only",
+  "checkpoint_sha256": null,
+  "training_sources": [
+    "https://github.com/rxn4chemistry/rxn_yields",
+    "https://github.com/reymond-group/drfp"
+  ],
+  "assessment": {
+    "reaction_family_match": null,
+    "substrate_scope_match": null,
+    "condition_scope_match": null
+  },
+  "reason": "USPTO patent-yield regression split by gram/milligram product mass; broad/noisy corpus with no documented per-checkpoint reaction-family/substrate scope for these reactions. Trial CPU outputs are stored only as standardized raw values in raw/yields/yieldbert_uspto_milligram_exploratory.json; the label mean/std for conversion to percent are absent.",
+  "prediction": null
+}

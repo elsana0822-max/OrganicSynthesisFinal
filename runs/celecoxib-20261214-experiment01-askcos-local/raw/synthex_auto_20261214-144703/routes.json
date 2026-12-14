@@ -1,0 +1,44 @@
+[
+  {
+    "route": {
+      "format_version": "routejson-1.0",
+      "metadata": {},
+      "steps": [
+        {
+          "conditions": "acidic, protic solvent, ambient temperature",
+          "description": "Removal of the arylsulfonamide substituent via sulfonamide cleavage",
+          "id": "S1",
+          "kind": "supporting",
+          "metadata": {},
+          "operations": [
+            {
+              "map_idx": 16,
+              "map_root_idx": 19,
+              "op": "remove_group"
+            }
+          ],
+          "rationale": "Deconstruct the peripheral benzenesulfonamide group to simplify the synthetic precursor while leaving the core intact."
+        },
+        {
+          "conditions": "transition-metal, basic, polar aprotic solvent, high temperature, inert atmosphere",
+          "description": "Disconnection of the N-aryl bond on the pyrazole ring via a cross-coupling disconnection",
+          "id": "S2",
+          "kind": "key",
+          "metadata": {},
+          "operations": [
+            {
+              "map_idx": 12,
+              "map_root_idx": 13,
+              "op": "remove_group"
+            }
+          ],
+          "rationale": "Disconnecting the N-aryl substituent on the pyrazole nitrogen allows the pyrazole core to be formed separately from a hydrazine and a dicarbonyl, with the aryl group introduced via N-arylation."
+        }
+      ],
+      "target": "[CH3:1][c:2]1[cH:3][cH:4][c:5](-[c:8]2[cH:9][c:10]([C:23]([F:24])([F:25])[F:26])[n:11][n:12]2-[c:13]2[cH:14][cH:15][c:16]([S:19](=[O:20])(=[O:21])[NH2:22])[cH:17][cH:18]2)[cH:6][cH:7]1"
+    },
+    "status": "ok",
+    "strategy": "Forming the pyrazole core ring via condensation reaction between a substituted hydrazine and a 1,3-dicarbonyl equivalent.",
+    "termination": "model_finished"
+  }
+]

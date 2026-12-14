@@ -1,0 +1,144 @@
+{
+  "format": "project-condition-import-v1",
+  "execution": {
+    "format": "project-model-execution-v1",
+    "model_id": "askcos_context_recommender",
+    "executed": true,
+    "exit_code": 0,
+    "source_revision": "d3422bf7681d6dd62abec214ac2ddbb319d6031f",
+    "checkpoint_identity": "ASKCOS Context Recommender v2 FP-small-20191118; 2048-bit Morgan fingerprints, radius 3; official v2 model archive",
+    "checkpoint_sha256": "128fa5ef4a03f7bae971c1b72be563dfe3c8b7f0636c46a873d7b1d6431e82bc",
+    "started_utc": "2026-12-14T08:00:15.755319+00:00",
+    "finished_utc": "2026-12-14T08:00:15.980746+00:00",
+    "argv": [
+      "POST",
+      "http://127.0.0.1:9901/api/v2/condition/FP",
+      "--request-file",
+      "request_body_AIZ-R01-S02.json",
+      "--prepared-input",
+      "C:\\OrganicSynthesisWorkspace\\repositories\\OrganicSynthesisFinal\\runs\\celecoxib-20261214-experiment01-askcos-local\\inputs\\conditions\\AIz-R01-LITEXP\\AIZ-R01-S02.askcos.json"
+    ],
+    "input_sha256": "d44a2710632fe23e548a6ad5a706629b79e853ece20a6fc690547b78ac7e0fd3",
+    "response_sha256": "6e755a450cf119ed7f8d99501e0af9d41936d8ccedb8666510b75ac8918d2f83",
+    "device": "CPU",
+    "duration_seconds": 0.21,
+    "http_status": 200,
+    "transmitted_request_sha256": "1bc0dee088b11baf1855a61d3949f739664e7c4d726fc48dd66d5e8966785aa5",
+    "model_directory": "C:/OrganicSynthesisWorkspace/models/askcos-v2/v2",
+    "python": "3.8.17",
+    "tensorflow": "2.7.4"
+  },
+  "source_revision": "d3422bf7681d6dd62abec214ac2ddbb319d6031f",
+  "request": {
+    "step_id": "AIZ-R01-S02",
+    "reaction_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1.[ClH]>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+    "inputs": {
+      "parrot": {
+        "path": "inputs/conditions/AIz-R01-LITEXP/AIZ-R01-S02.parrot.txt",
+        "sha256": "b868080f0d666176b07a9def670bd501d6375747657b0a70c1df01ceea48c800",
+        "execution_template_path": "inputs/conditions/AIz-R01-LITEXP/AIZ-R01-S02.parrot.execution.template.json"
+      },
+      "askcos_context_recommender": {
+        "path": "inputs/conditions/AIz-R01-LITEXP/AIZ-R01-S02.askcos.json",
+        "sha256": "d44a2710632fe23e548a6ad5a706629b79e853ece20a6fc690547b78ac7e0fd3",
+        "execution_template_path": "inputs/conditions/AIz-R01-LITEXP/AIZ-R01-S02.askcos_context_recommender.execution.template.json"
+      }
+    }
+  },
+  "response_sha256": "6e755a450cf119ed7f8d99501e0af9d41936d8ccedb8666510b75ac8918d2f83",
+  "parser_format": "askcos-v2-condition",
+  "parser_sources": {
+    "path": "config/model_sources.json",
+    "sha256": "aa3b69e5f3731632df0dc0e815ab012c6dd073640a73daa1d989d5dbc8d3b68a",
+    "verified_on": "2026-12-14",
+    "model": {
+      "model_id": "askcos_context_recommender",
+      "repository": "https://gitlab.com/mlpds_mit/askcosv2/context_recommender",
+      "gitlab_project_id": 46793576,
+      "inspected_ref": "main",
+      "inspected_commit": "d3422bf7681d6dd62abec214ac2ddbb319d6031f",
+      "files": [
+        {
+          "path": "app/common/schemas/request.py",
+          "blob_sha": "9a4bdc45189de20704aea9ee9c2a0abe89510bff",
+          "purpose": "smiles:str; optional reagents:list[str]; n_conditions:int."
+        },
+        {
+          "path": "app/common/schemas/condition.py",
+          "blob_sha": "60b2e18e718fa087ee025d1155ebeda0415d1539",
+          "purpose": "agents, nullable temperature and score; agent smi_or_name/role/amt; role defaults UNKNOWN; no amount unit field."
+        },
+        {
+          "path": "app/common/utils/utils.py",
+          "blob_sha": "8870a58c9017ddc9d11157a2d9945257a7ac3a10",
+          "purpose": "Role enumeration serializes uppercase names."
+        },
+        {
+          "path": "app/v2/api/endpoints.py",
+          "blob_sha": "17396d8cb5361b4a4840a06d7b831279b415a916",
+          "purpose": "condition endpoint converts reactants/reagents dictionaries into agents; omitted reagent roles remain UNKNOWN. predict endpoint returns raw dictionaries."
+        },
+        {
+          "path": "app/v2/schemas/conditions.py",
+          "blob_sha": "a2eac8341638d59448628a3d2073bb7a1df6e5e5",
+          "purpose": "Raw reactants/reagents dictionaries, temperature, reagents_score."
+        },
+        {
+          "path": "app/v2/services/recommender.py",
+          "blob_sha": "460f481254a39b7ab3c0a63eb5a2ebd43d1780a4",
+          "purpose": "predict_temperature returns the model value times 273.15; recommend explicitly labels its temperature as Kelvin. Do not infer Celsius from the field name."
+        },
+        {
+          "path": "README.md",
+          "blob_sha": "f615ca0260f324f727661c500bb53c40935787d3",
+          "purpose": "MIT license declaration; official FP endpoint example and Docker/Singularity deployment instructions."
+        },
+        {
+          "path": "Dockerfile",
+          "blob_sha": "2fa56c55441ac20120e23ed7aad723fd4d1cb908",
+          "purpose": "Documented CPU service stack: Python 3.8.17, RDKit 2020.09.5 and TensorFlow CPU 2.7.4; Linux container recipe."
+        },
+        {
+          "path": "app/v2/api/deps.py",
+          "blob_sha": "5bc9e58cc7c302c856598055ed3320add343a408",
+          "purpose": "Default FP model paths and service dependency; get_models eagerly loads FP and GRAPH."
+        },
+        {
+          "path": "app/v2/services/config/config.py",
+          "blob_sha": "d1c54bbba4dc0c187dbf86aefa63dd6a65de066b",
+          "purpose": "Default FP-small 2048-bit Morgan fingerprint configuration and v2 model paths."
+        },
+        {
+          "path": "scripts/download_trained_models.sh",
+          "blob_sha": "28897abd52d40d3ef99b10a13f5a22ff2e693444",
+          "purpose": "Official model download script; v1 and v2 Dropbox archives; v2 archive only used for this FP run."
+        }
+      ],
+      "implemented_endpoints": [
+        "POST /api/v2/condition/FP",
+        "POST /api/v2/predict/FP"
+      ],
+      "unsupported_without_separate_mapping": [
+        "v1 condition endpoints",
+        "API gateway wrappers",
+        "other revised output schemas"
+      ],
+      "school_execution_tested": false,
+      "model_license": "MIT (README states models are released under source license)",
+      "model_archive": {
+        "source": "Official scripts/download_trained_models.sh v2.tar.gz URL",
+        "expected_size_bytes": 2233152940,
+        "downloaded": true,
+        "archive_sha256": "pending archive completion"
+      },
+      "windows_native_support": "Not documented; Dockerfile and Singularity recipe are Linux-based. Existing Ubuntu WSL2 used; no new Docker/WSL install.",
+      "local_setup_status": "IMPORT_VERIFIED; model archive downloading; target inference pending"
+    },
+    "note": "Inspected adapter-source snapshot; not the installed school code/checkpoint version."
+  },
+  "notes": {
+    "raw_candidate_count": 3,
+    "temperature_note": "Verified v2 implementation returns kelvin; no Celsius conversion applied.",
+    "agent_note": "Omitted roles remain UNKNOWN. amt is retained without an invented unit."
+  }
+}

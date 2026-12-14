@@ -13,7 +13,7 @@
 | 역할 | 실제 사용 형식 | 지금 준비한 연결 | 학교에서 확인할 것 |
 |---|---|---|---|
 | Parrot | **입력 TXT**, 출력 CSV | 단계별 TXT와 공식 CSV 파서 | 기존 가상환경, 실제 체크포인트·설정·코드 버전, 실행 성공 여부 |
-| ASKCOS v2 FP | `smiles`, `n_conditions` JSON → 후보 JSON 배열 | 단계별 요청 JSON, `condition/FP` 및 `predict/FP` 파서 | 실제 서비스 주소·버전·가중치, 게이트웨이 사용 여부 |
+| ASKCOS v2 FP | `smiles`, `n_conditions` JSON → 후보 JSON 배열 | 노트북의 격리된 Ubuntu WSL2 CPU 환경에서 공식 FastAPI `/api/v2/condition/FP` 연결을 검증; 원본 입력·응답·manifest 보존 | [ASKCOS 로컬 실행 기록](ASKCOS_LOCAL.md)의 실제 상태. 실패 시에만 학교 배포 주소·버전 확인 |
 | Yield-BERT | 실제 Python/노트북 실행 출력 | 적용 가능성 검토와 실제 출력의 프로젝트 기록 형식 | 체크포인트 학습 반응·기질·조건·표준화 계수 |
 | DRFP + 회귀 모델 | DRFP 지문 + 별도 학습된 회귀 모델 | 적용 가능성 검토와 실제 출력의 프로젝트 기록 형식 | 회귀 모델의 존재, 학습 데이터와 지문 설정·출력 척도 |
 
@@ -70,7 +70,7 @@ rxn_smiles,top-k,catalyst1,solvent1,solvent2,reagent1,reagent2,scores
 
 ### ASKCOS v2 FP
 
-확인한 직접 서비스 엔드포인트는 `POST /api/v2/condition/FP` 또는 `POST /api/v2/predict/FP`입니다. 준비한 JSON을 요청 본문으로 사용합니다. 실제 학교 호스트·포트는 현장에서 확인합니다. ASKCOS 전체 시스템의 게이트웨이 응답은 이 직접 서비스 형식과 다를 수 있습니다.
+노트북의 격리된 Ubuntu WSL2 환경에서는 upstream 직접 endpoint `POST /api/v2/condition/FP`를 localhost:9901에서 실제 검증했습니다. 학교 호스트·포트는 별개이며 현장에서 확인해야 합니다. 준비한 JSON을 요청 본문으로 사용합니다. ASKCOS 전체 시스템의 게이트웨이 응답은 이 직접 서비스 형식과 다를 수 있습니다. 실제 로컬 입력·응답은 [`ASKCOS_LOCAL.md`](ASKCOS_LOCAL.md)와 후속 run의 raw 자료를 참조합니다.
 
 | 엔드포인트 | 파서에서 확인하는 실제 출력 |
 |---|---|

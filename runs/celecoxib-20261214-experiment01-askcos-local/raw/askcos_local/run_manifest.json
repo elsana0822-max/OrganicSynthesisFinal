@@ -1,0 +1,950 @@
+{
+  "format": "askcos-local-run-v1",
+  "service": "official upstream app.main:app",
+  "endpoint": "POST http://127.0.0.1:9901/api/v2/condition/FP",
+  "model_type": "FP",
+  "server_argv": [
+    "/home/elsan/OrganicSynthesisWorkspace/mamba/envs/askcos-v2-fp/bin/python",
+    "-m",
+    "uvicorn",
+    "app.main:app",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "9901",
+    "--workers",
+    "1"
+  ],
+  "server_cwd": "/mnt/c/OrganicSynthesisWorkspace/repositories/context_recommender",
+  "model_directory": "/mnt/c/OrganicSynthesisWorkspace/models/askcos-v2/v2",
+  "upstream_revision": "d3422bf7681d6dd62abec214ac2ddbb319d6031f",
+  "python_version": "3.8.17 | packaged by conda-forge | (default, Jun 16 2023, 07:06:00) \n[GCC 11.4.0]",
+  "started_utc": "2026-12-14T07:58:38.929929+00:00",
+  "finished_utc": "2026-12-14T08:00:17.609747+00:00",
+  "server_exit_code": 0,
+  "requests": {
+    "official_example": {
+      "http_status": 200,
+      "started_utc": "2026-12-14T07:58:59.060297+00:00",
+      "finished_utc": "2026-12-14T08:00:15.417843+00:00",
+      "duration_seconds": 76.336,
+      "candidate_count": 3,
+      "prepared_input_sha256": "041553382bb9ac68d8d5b428f8d86740a850047fd9f6e5034c182f4c7e9f9e43",
+      "request_file": "request_body_official_example.json",
+      "transmitted_request_sha256": "751a6138c8763491b8417fdf527e54bdea587b1f10ed845876e4a9eef762320d",
+      "response_file": "response_official_example.json",
+      "response_sha256": "ef90e7fb35850ba119695b06af4fca1da6058b80360236f56427cbee5ab51e71"
+    },
+    "AIZ-R01-S01": {
+      "http_status": 200,
+      "started_utc": "2026-12-14T08:00:15.421069+00:00",
+      "finished_utc": "2026-12-14T08:00:15.755210+00:00",
+      "duration_seconds": 0.315,
+      "candidate_count": 3,
+      "prepared_input_sha256": "4385ba952fe308f005055c1cb202ee125377a4a1e6836bead62736d09f6945e6",
+      "request_file": "request_body_AIZ-R01-S01.json",
+      "transmitted_request_sha256": "02e56dee64de9edb26e7573783f1a3474273915e5e0f3bee1cc7e6f326ce6510",
+      "response_file": "response_AIZ-R01-S01.json",
+      "response_sha256": "add12d44008a54b940383a4884aba4aeb080432a5e7d18176a7ab8c71d0a401f"
+    },
+    "AIZ-R01-S02": {
+      "http_status": 200,
+      "started_utc": "2026-12-14T08:00:15.755319+00:00",
+      "finished_utc": "2026-12-14T08:00:15.980746+00:00",
+      "duration_seconds": 0.21,
+      "candidate_count": 3,
+      "prepared_input_sha256": "d44a2710632fe23e548a6ad5a706629b79e853ece20a6fc690547b78ac7e0fd3",
+      "request_file": "request_body_AIZ-R01-S02.json",
+      "transmitted_request_sha256": "1bc0dee088b11baf1855a61d3949f739664e7c4d726fc48dd66d5e8966785aa5",
+      "response_file": "response_AIZ-R01-S02.json",
+      "response_sha256": "6e755a450cf119ed7f8d99501e0af9d41936d8ccedb8666510b75ac8918d2f83"
+    }
+  },
+  "resource_samples": [
+    {
+      "utc": "2026-12-14T07:58:38.952896+00:00",
+      "mem_available_gib": 6.925556182861328,
+      "process_tree_rss_gib": 0.007,
+      "process_tree_cpu_pct_sum": 100.0,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:58:39.988465+00:00",
+      "mem_available_gib": 6.925636291503906,
+      "process_tree_rss_gib": 0.029,
+      "process_tree_cpu_pct_sum": 40.3,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:58:40.996554+00:00",
+      "mem_available_gib": 6.9431304931640625,
+      "process_tree_rss_gib": 0.036,
+      "process_tree_cpu_pct_sum": 31.8,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:58:42.004738+00:00",
+      "mem_available_gib": 6.92376708984375,
+      "process_tree_rss_gib": 0.076,
+      "process_tree_cpu_pct_sum": 41.1,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:58:43.013631+00:00",
+      "mem_available_gib": 6.909721374511719,
+      "process_tree_rss_gib": 0.105,
+      "process_tree_cpu_pct_sum": 43.7,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:58:44.020972+00:00",
+      "mem_available_gib": 6.883930206298828,
+      "process_tree_rss_gib": 0.244,
+      "process_tree_cpu_pct_sum": 48.9,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:58:45.027638+00:00",
+      "mem_available_gib": 6.860260009765625,
+      "process_tree_rss_gib": 0.27,
+      "process_tree_cpu_pct_sum": 50.6,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:58:46.035139+00:00",
+      "mem_available_gib": 6.843662261962891,
+      "process_tree_rss_gib": 0.289,
+      "process_tree_cpu_pct_sum": 51.9,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:58:47.042108+00:00",
+      "mem_available_gib": 6.824810028076172,
+      "process_tree_rss_gib": 0.315,
+      "process_tree_cpu_pct_sum": 53.1,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:58:48.050339+00:00",
+      "mem_available_gib": 6.820194244384766,
+      "process_tree_rss_gib": 0.321,
+      "process_tree_cpu_pct_sum": 52.0,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:58:49.058894+00:00",
+      "mem_available_gib": 6.814582824707031,
+      "process_tree_rss_gib": 0.329,
+      "process_tree_cpu_pct_sum": 50.4,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:58:50.068665+00:00",
+      "mem_available_gib": 6.8059234619140625,
+      "process_tree_rss_gib": 0.337,
+      "process_tree_cpu_pct_sum": 50.0,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:58:51.077168+00:00",
+      "mem_available_gib": 6.79400634765625,
+      "process_tree_rss_gib": 0.359,
+      "process_tree_cpu_pct_sum": 50.3,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:58:52.086061+00:00",
+      "mem_available_gib": 6.784385681152344,
+      "process_tree_rss_gib": 0.367,
+      "process_tree_cpu_pct_sum": 49.4,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:58:53.094707+00:00",
+      "mem_available_gib": 6.789196014404297,
+      "process_tree_rss_gib": 0.373,
+      "process_tree_cpu_pct_sum": 47.7,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:58:54.105639+00:00",
+      "mem_available_gib": 6.791103363037109,
+      "process_tree_rss_gib": 0.374,
+      "process_tree_cpu_pct_sum": 45.0,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:58:55.115257+00:00",
+      "mem_available_gib": 6.792713165283203,
+      "process_tree_rss_gib": 0.374,
+      "process_tree_cpu_pct_sum": 42.5,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:58:56.124099+00:00",
+      "mem_available_gib": 6.793312072753906,
+      "process_tree_rss_gib": 0.374,
+      "process_tree_cpu_pct_sum": 40.3,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:58:57.134277+00:00",
+      "mem_available_gib": 6.792797088623047,
+      "process_tree_rss_gib": 0.375,
+      "process_tree_cpu_pct_sum": 38.4,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:58:58.143240+00:00",
+      "mem_available_gib": 6.793800354003906,
+      "process_tree_rss_gib": 0.375,
+      "process_tree_cpu_pct_sum": 36.6,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:58:59.153027+00:00",
+      "mem_available_gib": 6.7946014404296875,
+      "process_tree_rss_gib": 0.376,
+      "process_tree_cpu_pct_sum": 35.2,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:00.162673+00:00",
+      "mem_available_gib": 6.728950500488281,
+      "process_tree_rss_gib": 0.441,
+      "process_tree_cpu_pct_sum": 37.8,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:01.171066+00:00",
+      "mem_available_gib": 6.313297271728516,
+      "process_tree_rss_gib": 0.857,
+      "process_tree_cpu_pct_sum": 40.4,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:02.178477+00:00",
+      "mem_available_gib": 6.290931701660156,
+      "process_tree_rss_gib": 0.874,
+      "process_tree_cpu_pct_sum": 39.3,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:03.185704+00:00",
+      "mem_available_gib": 6.289833068847656,
+      "process_tree_rss_gib": 0.874,
+      "process_tree_cpu_pct_sum": 38.0,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:04.193701+00:00",
+      "mem_available_gib": 6.221530914306641,
+      "process_tree_rss_gib": 0.89,
+      "process_tree_cpu_pct_sum": 37.0,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:05.204116+00:00",
+      "mem_available_gib": 6.221427917480469,
+      "process_tree_rss_gib": 0.89,
+      "process_tree_cpu_pct_sum": 35.7,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:06.213293+00:00",
+      "mem_available_gib": 6.228649139404297,
+      "process_tree_rss_gib": 0.89,
+      "process_tree_cpu_pct_sum": 34.5,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:07.224717+00:00",
+      "mem_available_gib": 6.303794860839844,
+      "process_tree_rss_gib": 0.827,
+      "process_tree_cpu_pct_sum": 33.5,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:08.234224+00:00",
+      "mem_available_gib": 6.23992919921875,
+      "process_tree_rss_gib": 0.89,
+      "process_tree_cpu_pct_sum": 32.6,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:09.243506+00:00",
+      "mem_available_gib": 6.243717193603516,
+      "process_tree_rss_gib": 0.89,
+      "process_tree_cpu_pct_sum": 31.6,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:10.249679+00:00",
+      "mem_available_gib": 6.286960601806641,
+      "process_tree_rss_gib": 0.82,
+      "process_tree_cpu_pct_sum": 30.8,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:11.254606+00:00",
+      "mem_available_gib": 6.214267730712891,
+      "process_tree_rss_gib": 0.929,
+      "process_tree_cpu_pct_sum": 30.3,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:12.260186+00:00",
+      "mem_available_gib": 6.163368225097656,
+      "process_tree_rss_gib": 0.984,
+      "process_tree_cpu_pct_sum": 29.9,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:13.266529+00:00",
+      "mem_available_gib": 6.119167327880859,
+      "process_tree_rss_gib": 1.027,
+      "process_tree_cpu_pct_sum": 29.3,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:14.275680+00:00",
+      "mem_available_gib": 6.123973846435547,
+      "process_tree_rss_gib": 1.027,
+      "process_tree_cpu_pct_sum": 28.6,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:15.284522+00:00",
+      "mem_available_gib": 5.865528106689453,
+      "process_tree_rss_gib": 1.294,
+      "process_tree_cpu_pct_sum": 31.2,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:16.290800+00:00",
+      "mem_available_gib": 5.743492126464844,
+      "process_tree_rss_gib": 1.376,
+      "process_tree_cpu_pct_sum": 31.5,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:17.297785+00:00",
+      "mem_available_gib": 5.729343414306641,
+      "process_tree_rss_gib": 1.401,
+      "process_tree_cpu_pct_sum": 31.2,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:18.304894+00:00",
+      "mem_available_gib": 5.688098907470703,
+      "process_tree_rss_gib": 1.446,
+      "process_tree_cpu_pct_sum": 30.6,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:19.316180+00:00",
+      "mem_available_gib": 5.693592071533203,
+      "process_tree_rss_gib": 1.446,
+      "process_tree_cpu_pct_sum": 29.9,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:20.326402+00:00",
+      "mem_available_gib": 5.705715179443359,
+      "process_tree_rss_gib": 1.446,
+      "process_tree_cpu_pct_sum": 29.4,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:21.337886+00:00",
+      "mem_available_gib": 5.707023620605469,
+      "process_tree_rss_gib": 1.446,
+      "process_tree_cpu_pct_sum": 28.7,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:22.347705+00:00",
+      "mem_available_gib": 5.710868835449219,
+      "process_tree_rss_gib": 1.446,
+      "process_tree_cpu_pct_sum": 28.2,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:23.358745+00:00",
+      "mem_available_gib": 5.7889862060546875,
+      "process_tree_rss_gib": 1.376,
+      "process_tree_cpu_pct_sum": 27.7,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:24.370176+00:00",
+      "mem_available_gib": 5.6101837158203125,
+      "process_tree_rss_gib": 1.54,
+      "process_tree_cpu_pct_sum": 27.6,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:25.376878+00:00",
+      "mem_available_gib": 5.610893249511719,
+      "process_tree_rss_gib": 1.54,
+      "process_tree_cpu_pct_sum": 27.2,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:26.385497+00:00",
+      "mem_available_gib": 5.599903106689453,
+      "process_tree_rss_gib": 1.558,
+      "process_tree_cpu_pct_sum": 27.6,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:27.391261+00:00",
+      "mem_available_gib": 5.1316680908203125,
+      "process_tree_rss_gib": 2.013,
+      "process_tree_cpu_pct_sum": 28.9,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:28.400062+00:00",
+      "mem_available_gib": 5.135631561279297,
+      "process_tree_rss_gib": 2.013,
+      "process_tree_cpu_pct_sum": 28.4,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:29.407301+00:00",
+      "mem_available_gib": 5.118053436279297,
+      "process_tree_rss_gib": 2.03,
+      "process_tree_cpu_pct_sum": 27.9,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:30.412894+00:00",
+      "mem_available_gib": 5.116706848144531,
+      "process_tree_rss_gib": 2.03,
+      "process_tree_cpu_pct_sum": 27.5,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:31.418538+00:00",
+      "mem_available_gib": 5.167396545410156,
+      "process_tree_rss_gib": 1.975,
+      "process_tree_cpu_pct_sum": 27.1,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:32.424685+00:00",
+      "mem_available_gib": 5.089221954345703,
+      "process_tree_rss_gib": 2.046,
+      "process_tree_cpu_pct_sum": 26.7,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:33.438155+00:00",
+      "mem_available_gib": 5.0959320068359375,
+      "process_tree_rss_gib": 2.046,
+      "process_tree_cpu_pct_sum": 26.3,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:34.445710+00:00",
+      "mem_available_gib": 5.097377777099609,
+      "process_tree_rss_gib": 2.046,
+      "process_tree_cpu_pct_sum": 26.0,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:35.454924+00:00",
+      "mem_available_gib": 5.098567962646484,
+      "process_tree_rss_gib": 2.046,
+      "process_tree_cpu_pct_sum": 25.6,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:36.463242+00:00",
+      "mem_available_gib": 5.10772705078125,
+      "process_tree_rss_gib": 2.019,
+      "process_tree_cpu_pct_sum": 25.2,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:37.472269+00:00",
+      "mem_available_gib": 5.11065673828125,
+      "process_tree_rss_gib": 2.019,
+      "process_tree_cpu_pct_sum": 24.9,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:38.480912+00:00",
+      "mem_available_gib": 5.043060302734375,
+      "process_tree_rss_gib": 2.054,
+      "process_tree_cpu_pct_sum": 24.7,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:39.489614+00:00",
+      "mem_available_gib": 5.000022888183594,
+      "process_tree_rss_gib": 2.14,
+      "process_tree_cpu_pct_sum": 24.6,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:40.495531+00:00",
+      "mem_available_gib": 5.007900238037109,
+      "process_tree_rss_gib": 2.14,
+      "process_tree_cpu_pct_sum": 24.3,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:41.505211+00:00",
+      "mem_available_gib": 4.965507507324219,
+      "process_tree_rss_gib": 2.183,
+      "process_tree_cpu_pct_sum": 24.1,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:42.511559+00:00",
+      "mem_available_gib": 4.905570983886719,
+      "process_tree_rss_gib": 2.247,
+      "process_tree_cpu_pct_sum": 24.7,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:43.518256+00:00",
+      "mem_available_gib": 4.8687744140625,
+      "process_tree_rss_gib": 2.273,
+      "process_tree_cpu_pct_sum": 25.0,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:44.531054+00:00",
+      "mem_available_gib": 4.6114654541015625,
+      "process_tree_rss_gib": 2.542,
+      "process_tree_cpu_pct_sum": 26.0,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:45.539408+00:00",
+      "mem_available_gib": 4.606315612792969,
+      "process_tree_rss_gib": 2.567,
+      "process_tree_cpu_pct_sum": 25.8,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:46.544674+00:00",
+      "mem_available_gib": 4.577098846435547,
+      "process_tree_rss_gib": 2.595,
+      "process_tree_cpu_pct_sum": 25.5,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:47.553494+00:00",
+      "mem_available_gib": 4.577091217041016,
+      "process_tree_rss_gib": 2.595,
+      "process_tree_cpu_pct_sum": 25.2,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:48.560747+00:00",
+      "mem_available_gib": 4.580127716064453,
+      "process_tree_rss_gib": 2.567,
+      "process_tree_cpu_pct_sum": 24.9,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:49.570345+00:00",
+      "mem_available_gib": 4.5650634765625,
+      "process_tree_rss_gib": 2.61,
+      "process_tree_cpu_pct_sum": 24.7,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:50.576890+00:00",
+      "mem_available_gib": 4.565174102783203,
+      "process_tree_rss_gib": 2.61,
+      "process_tree_cpu_pct_sum": 24.4,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:51.585458+00:00",
+      "mem_available_gib": 4.572807312011719,
+      "process_tree_rss_gib": 2.597,
+      "process_tree_cpu_pct_sum": 24.2,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:52.591306+00:00",
+      "mem_available_gib": 4.573310852050781,
+      "process_tree_rss_gib": 2.597,
+      "process_tree_cpu_pct_sum": 23.9,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:53.598498+00:00",
+      "mem_available_gib": 4.569759368896484,
+      "process_tree_rss_gib": 2.606,
+      "process_tree_cpu_pct_sum": 23.7,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:54.603374+00:00",
+      "mem_available_gib": 4.492031097412109,
+      "process_tree_rss_gib": 2.68,
+      "process_tree_cpu_pct_sum": 23.7,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:55.607491+00:00",
+      "mem_available_gib": 4.2848968505859375,
+      "process_tree_rss_gib": 2.885,
+      "process_tree_cpu_pct_sum": 24.7,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:56.612456+00:00",
+      "mem_available_gib": 4.220207214355469,
+      "process_tree_rss_gib": 2.941,
+      "process_tree_cpu_pct_sum": 24.6,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:57.620012+00:00",
+      "mem_available_gib": 4.189426422119141,
+      "process_tree_rss_gib": 2.968,
+      "process_tree_cpu_pct_sum": 24.4,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:58.624973+00:00",
+      "mem_available_gib": 4.150722503662109,
+      "process_tree_rss_gib": 3.011,
+      "process_tree_cpu_pct_sum": 24.2,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T07:59:59.631334+00:00",
+      "mem_available_gib": 4.158416748046875,
+      "process_tree_rss_gib": 2.968,
+      "process_tree_cpu_pct_sum": 24.1,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T08:00:00.639774+00:00",
+      "mem_available_gib": 4.158447265625,
+      "process_tree_rss_gib": 2.996,
+      "process_tree_cpu_pct_sum": 23.8,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T08:00:01.647005+00:00",
+      "mem_available_gib": 4.119636535644531,
+      "process_tree_rss_gib": 3.04,
+      "process_tree_cpu_pct_sum": 23.8,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T08:00:02.653156+00:00",
+      "mem_available_gib": 3.9025650024414062,
+      "process_tree_rss_gib": 3.266,
+      "process_tree_cpu_pct_sum": 24.7,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T08:00:03.660172+00:00",
+      "mem_available_gib": 3.8138465881347656,
+      "process_tree_rss_gib": 3.345,
+      "process_tree_cpu_pct_sum": 24.6,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T08:00:04.667336+00:00",
+      "mem_available_gib": 3.7753639221191406,
+      "process_tree_rss_gib": 3.388,
+      "process_tree_cpu_pct_sum": 24.4,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T08:00:05.674561+00:00",
+      "mem_available_gib": 3.7522926330566406,
+      "process_tree_rss_gib": 3.403,
+      "process_tree_cpu_pct_sum": 24.3,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T08:00:06.680796+00:00",
+      "mem_available_gib": 3.751544952392578,
+      "process_tree_rss_gib": 3.404,
+      "process_tree_cpu_pct_sum": 24.1,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T08:00:07.689845+00:00",
+      "mem_available_gib": 3.7513046264648438,
+      "process_tree_rss_gib": 3.407,
+      "process_tree_cpu_pct_sum": 23.9,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T08:00:08.699370+00:00",
+      "mem_available_gib": 3.7046775817871094,
+      "process_tree_rss_gib": 3.447,
+      "process_tree_cpu_pct_sum": 23.7,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T08:00:09.711153+00:00",
+      "mem_available_gib": 3.6740264892578125,
+      "process_tree_rss_gib": 3.476,
+      "process_tree_cpu_pct_sum": 23.6,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T08:00:10.717016+00:00",
+      "mem_available_gib": 3.67431640625,
+      "process_tree_rss_gib": 3.481,
+      "process_tree_cpu_pct_sum": 24.1,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T08:00:11.724124+00:00",
+      "mem_available_gib": 3.6578750610351562,
+      "process_tree_rss_gib": 3.499,
+      "process_tree_cpu_pct_sum": 24.9,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T08:00:12.729237+00:00",
+      "mem_available_gib": 3.475250244140625,
+      "process_tree_rss_gib": 3.672,
+      "process_tree_cpu_pct_sum": 25.2,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T08:00:13.736379+00:00",
+      "mem_available_gib": 3.442127227783203,
+      "process_tree_rss_gib": 3.704,
+      "process_tree_cpu_pct_sum": 25.1,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T08:00:14.741605+00:00",
+      "mem_available_gib": 3.4096412658691406,
+      "process_tree_rss_gib": 3.754,
+      "process_tree_cpu_pct_sum": 24.9,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T08:00:15.746397+00:00",
+      "mem_available_gib": 3.40362548828125,
+      "process_tree_rss_gib": 3.766,
+      "process_tree_cpu_pct_sum": 25.4,
+      "pids": [
+        405
+      ]
+    },
+    {
+      "utc": "2026-12-14T08:00:16.752974+00:00",
+      "mem_available_gib": 3.40362548828125,
+      "process_tree_rss_gib": 3.765,
+      "process_tree_cpu_pct_sum": 26.0,
+      "pids": [
+        405
+      ]
+    }
+  ],
+  "max_process_tree_rss_gib": 3.766,
+  "min_mem_available_gib": 3.40362548828125,
+  "error": null
+}

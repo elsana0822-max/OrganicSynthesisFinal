@@ -1,6 +1,6 @@
 # 학교 컴퓨터에서 이어서 하기
 
-> 업데이트: 노트북에서 기존 검증 CPU 환경을 이용한 AiZynthFinder·SynthEx·Parrot·Yield-BERT·DRFP 실행을 허용합니다. 최신 Celecoxib 입력과 단계 ID는 [school_handoff](school_handoff/README.md)에 있습니다. 학교 ASKCOS 서버 주소·포트·버전은 제공 전까지 미확인이므로 확인된 값 없이 호출하지 않습니다.
+> 업데이트(2026-12-14): 노트북의 기존 CPU 모델 환경을 사용합니다. ASKCOS v2 Context Recommender FP는 공식 소스로 별도 CPU 환경에 설치했고 공식 예제와 Celecoxib 두 단계 추론을 검증했습니다. 결과는 [ASKCOS 로컬 실행 기록](docs/ASKCOS_LOCAL.md)과 후속 run `runs/celecoxib-20261214-experiment01-askcos-local/`에서 확인합니다. 학교 ASKCOS는 로컬 검증 결과가 충분하지 않다고 판단될 때만 대안으로 사용하고, 주소·포트·버전은 실제 배포에서 확인합니다. MOPAC/EPI Suite/Discovery Studio는 학교 환경에서 확인합니다. SynthEx는 교수님 안내에 따라 추가 실행하지 않습니다.
 
 
 먼저 아래 프롬프트를 학교 코딩 에이전트에 붙여 넣습니다. 모델 설치부터 반복하지 않습니다. 이 문서는 처음부터 끝까지 자동 연결이 검증된 실행 완료 기록이 아니라, 준비 파일을 실제 학교 환경에 연결하는 안내입니다.
@@ -11,13 +11,12 @@
 이 저장소는 OrganicSynthesisFinal이며 유기합성 기말 프로젝트 대상은 세레콕시브로 확정했다.
 AGENTS.md, README.md, config/project.json, skill/synthesis-report/SKILL.md를 먼저 읽어라.
 지금은 학교 컴퓨터이며 수업 프로그램은 이미 설치되어 있다.
-우선 기존 학교 Python/conda 환경, ASKCOS 서비스 endpoint/version, 수업 수율 체크포인트,
-선택 프로그램(MOPAC/EPI Suite/Discovery Studio)을 확인하라. 노트북에서 완료된 CPU 모델 결과를 다시 덮어쓰지 말라. 전체 디스크를 재귀 탐색하거나
+우선 기존 학교 Python/conda 환경, 수업 수율 체크포인트, 선택 프로그램(MOPAC/EPI Suite/Discovery Studio)을 확인하라. 노트북 ASKCOS가 INFERENCE_VERIFIED면 ASKCOS를 다시 호출하지 말라. 로컬 ASKCOS가 BLOCKED/PARTIAL일 때만 서비스 endpoint/version을 확인하라. SynthEx는 교수님 안내에 따라 추가 호출하지 말라. 노트북에서 완료된 CPU 모델 결과를 다시 덮어쓰지 말라. 전체 디스크를 재귀 탐색하거나
 대용량 파일을 내려받지 말고 수업의 작업 폴더와 현재 환경부터 확인하라.
 templates/school_inventory.csv 형식으로 확인한 사실과 미확인 항목을 기록하라.
 기존 설치를 활용하여 경로→단계별 조건→수율 적용 가능성 검토를 진행하라.
 docs/MODEL_CONNECTIONS.md와 config/model_sources.json을 읽고 준비된 입출력 코드를 활용하라.
-학교 실제 호출 방법과 달라 수정한 조건/수율/SynthEx 연결 코드는 저장소에 보존하고
+학교에서 실제 실행한 조건/수율 분석 코드와 결과는 저장소에 보존하고
 버전·입력·명령·원본·실패를 보존하라. 미확인 부분을 작동한다고 가정하지 말라.
 config/project.json의 범위로 제한하고 성공할 때까지 반복하지 말라.
 최종 보고서 본문은 Solar Pro 4가 이 Skill을 읽고 작성해야 한다.

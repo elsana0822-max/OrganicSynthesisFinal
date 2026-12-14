@@ -1,0 +1,746 @@
+{
+  "schema_version": 1,
+  "target_id": "celecoxib",
+  "target_smiles": "CC1=CC=C(C=C1)C2=CC(=NN2C3=CC=C(C=C3)S(=O)(=O)N)C(F)(F)F",
+  "stage_status": {
+    "routes": "partial",
+    "conditions": "ok",
+    "yields": "blocked"
+  },
+  "routes": [
+    {
+      "route_id": "AIz-R01-LITEXP",
+      "model_id": "aizynthfinder",
+      "status": "partial",
+      "selection_reason": "R01 directly matches a literature-supported pyrazole cyclocondensation; its stock diketone leaf was expanded with a separately labelled literature Claisen step. R02 is the same diketone tautomer; R03 compresses several transformations; R04/R05 lack baseline condition validation.",
+      "raw_path": "raw/aizynthfinder/route_reactions.json",
+      "steps": [
+        {
+          "step_id": "AIZ-R01-S01",
+          "reaction_smiles": "CC(=O)c1ccc(C)cc1.CCOC(=O)C(F)(F)F>>Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1",
+          "reactants": [
+            "CC(=O)c1ccc(C)cc1",
+            "CCOC(=O)C(F)(F)F"
+          ],
+          "product_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1",
+          "source_type": "literature_expansion_not_ai_prediction",
+          "literature_source": "SR2021",
+          "literature_conditions": {
+            "base": "sodium ethoxide in situ from sodium",
+            "equiv": 1.4,
+            "solvent": "absolute ethanol",
+            "temperature_c": 25,
+            "duration_h": 3,
+            "reactant_equiv": {
+              "4-methylacetophenone": 1.0,
+              "ethyl trifluoroacetate": 1.1
+            }
+          },
+          "literature_yield": {
+            "value_percent": 100,
+            "type": "isolated",
+            "not_ai_prediction": true
+          }
+        },
+        {
+          "step_id": "AIZ-R01-S02",
+          "reaction_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1.[ClH]>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+          "reactants": [
+            "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1",
+            "NNc1ccc(S(N)(=O)=O)cc1",
+            "[ClH]"
+          ],
+          "product_smiles": "Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+          "source_type": "AiZynthFinder_R01_literature_matched",
+          "literature_source": "SR2021",
+          "literature_conditions": {
+            "reactant_salt": "4-sulfamidophenylhydrazine hydrochloride",
+            "reactant_equiv": {
+              "diketone": 1.1,
+              "hydrazine_hydrochloride": 1.0
+            },
+            "solvent": "absolute ethanol",
+            "temperature_c": 80,
+            "duration_h": 17,
+            "concentration_m": 0.08,
+            "base": "not specified"
+          },
+          "literature_yield": {
+            "value_percent": 90,
+            "type": "isolated",
+            "not_ai_prediction": true
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "route_id": "AIz-R01-LITEXP",
+      "step_id": "AIZ-R01-S01",
+      "model_id": "parrot",
+      "status": "ok",
+      "candidates": [
+        {
+          "rank": 1,
+          "catalyst": null,
+          "solvents": [
+            "CCOCC"
+          ],
+          "reagents": [
+            "Cl",
+            "C[O-].[Na+]"
+          ],
+          "temperature_original": null,
+          "temperature_unit": null,
+          "temperature_scope": null,
+          "time_original": null,
+          "time_unit": null,
+          "score": -2.2676,
+          "score_name": "scores",
+          "raw_row": 2
+        },
+        {
+          "rank": 2,
+          "catalyst": null,
+          "solvents": [
+            "COC(C)(C)C"
+          ],
+          "reagents": [
+            "Cl",
+            "C[O-].[Na+]"
+          ],
+          "temperature_original": null,
+          "temperature_unit": null,
+          "temperature_scope": null,
+          "time_original": null,
+          "time_unit": null,
+          "score": -2.5014,
+          "score_name": "scores",
+          "raw_row": 3
+        },
+        {
+          "rank": 3,
+          "catalyst": null,
+          "solvents": [
+            "C1CCOC1"
+          ],
+          "reagents": [
+            "[H-].[Na+]"
+          ],
+          "temperature_original": null,
+          "temperature_unit": null,
+          "temperature_scope": null,
+          "time_original": null,
+          "time_unit": null,
+          "score": -2.9515,
+          "score_name": "scores",
+          "raw_row": 4
+        }
+      ],
+      "response_format": "parrot-csv",
+      "normalization_notes": {
+        "canonical_reaction_smiles": "CC(=O)c1ccc(C)cc1.CCOC(=O)C(F)(F)F>>Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1",
+        "raw_candidate_count": 15,
+        "temperature_note": "No unit is encoded in CSV. USPTO config has use_temperature=false. Do not infer a unit or fill other rows."
+      },
+      "score_note": "Original model score; not a yield or calibrated experimental success probability.",
+      "raw_path": "raw/conditions/parrot/AIz-R01-LITEXP/AIZ-R01-S01/response.csv"
+    },
+    {
+      "route_id": "AIz-R01-LITEXP",
+      "step_id": "AIZ-R01-S02",
+      "model_id": "parrot",
+      "status": "ok",
+      "candidates": [
+        {
+          "rank": 1,
+          "catalyst": null,
+          "solvents": [
+            "CCO"
+          ],
+          "reagents": [],
+          "temperature_original": null,
+          "temperature_unit": null,
+          "temperature_scope": null,
+          "time_original": null,
+          "time_unit": null,
+          "score": -1.2558,
+          "score_name": "scores",
+          "raw_row": 2
+        },
+        {
+          "rank": 2,
+          "catalyst": null,
+          "solvents": [
+            "CCO"
+          ],
+          "reagents": [
+            "Cl"
+          ],
+          "temperature_original": null,
+          "temperature_unit": null,
+          "temperature_scope": null,
+          "time_original": null,
+          "time_unit": null,
+          "score": -2.1196,
+          "score_name": "scores",
+          "raw_row": 3
+        },
+        {
+          "rank": 3,
+          "catalyst": null,
+          "solvents": [
+            "CO"
+          ],
+          "reagents": [],
+          "temperature_original": null,
+          "temperature_unit": null,
+          "temperature_scope": null,
+          "time_original": null,
+          "time_unit": null,
+          "score": -2.5905,
+          "score_name": "scores",
+          "raw_row": 4
+        }
+      ],
+      "response_format": "parrot-csv",
+      "normalization_notes": {
+        "canonical_reaction_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.Cl.NNc1ccc(S(N)(=O)=O)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+        "raw_candidate_count": 15,
+        "temperature_note": "No unit is encoded in CSV. USPTO config has use_temperature=false. Do not infer a unit or fill other rows."
+      },
+      "score_note": "Original model score; not a yield or calibrated experimental success probability.",
+      "raw_path": "raw/conditions/parrot/AIz-R01-LITEXP/AIZ-R01-S02/response.csv"
+    },
+    {
+      "route_id": "AIz-R01-LITEXP",
+      "step_id": "AIZ-R01-S01",
+      "model_id": "askcos_context_recommender",
+      "status": "ok",
+      "candidates": [
+        {
+          "rank": 1,
+          "agents": [
+            {
+              "smi_or_name": "CC(=O)c1ccc(C)cc1",
+              "role": "REACTANT",
+              "amt": 1.0,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "CCOC(=O)C(F)(F)F",
+              "role": "REACTANT",
+              "amt": 1.2264198064804077,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "Cl",
+              "role": "UNKNOWN",
+              "amt": 1.8364770412445068,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "COC(C)(C)C",
+              "role": "UNKNOWN",
+              "amt": 14.041703224182129,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "CO[Na]",
+              "role": "UNKNOWN",
+              "amt": 1.3506088256835938,
+              "amt_unit": null
+            }
+          ],
+          "catalyst": [],
+          "solvents": [],
+          "reagents": [],
+          "unassigned_agents": [
+            "Cl",
+            "COC(C)(C)C",
+            "CO[Na]"
+          ],
+          "temperature_original": 270.73196086585517,
+          "temperature_unit": "K",
+          "time_original": null,
+          "time_unit": null,
+          "score": 0.03480020978320285,
+          "score_name": "score",
+          "raw_index": 0
+        },
+        {
+          "rank": 2,
+          "agents": [
+            {
+              "smi_or_name": "CC(=O)c1ccc(C)cc1",
+              "role": "REACTANT",
+              "amt": 1.0,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "CCOC(=O)C(F)(F)F",
+              "role": "REACTANT",
+              "amt": 1.215440034866333,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "CO",
+              "role": "UNKNOWN",
+              "amt": 12.066587448120117,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "Cl",
+              "role": "UNKNOWN",
+              "amt": 1.2866345643997192,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "COC(C)(C)C",
+              "role": "UNKNOWN",
+              "amt": 16.897350311279297,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "CO[Na]",
+              "role": "UNKNOWN",
+              "amt": 1.4082540273666382,
+              "amt_unit": null
+            }
+          ],
+          "catalyst": [],
+          "solvents": [],
+          "reagents": [],
+          "unassigned_agents": [
+            "CO",
+            "Cl",
+            "COC(C)(C)C",
+            "CO[Na]"
+          ],
+          "temperature_original": 269.9738682568073,
+          "temperature_unit": "K",
+          "time_original": null,
+          "time_unit": null,
+          "score": 0.030121426603923297,
+          "score_name": "score",
+          "raw_index": 1
+        },
+        {
+          "rank": 3,
+          "agents": [
+            {
+              "smi_or_name": "CC(=O)c1ccc(C)cc1",
+              "role": "REACTANT",
+              "amt": 1.0,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "CCOC(=O)C(F)(F)F",
+              "role": "REACTANT",
+              "amt": 1.2283375263214111,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "COC(C)(C)C",
+              "role": "UNKNOWN",
+              "amt": 15.605910301208496,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "CO[Na]",
+              "role": "UNKNOWN",
+              "amt": 1.556790828704834,
+              "amt_unit": null
+            }
+          ],
+          "catalyst": [],
+          "solvents": [],
+          "reagents": [],
+          "unassigned_agents": [
+            "COC(C)(C)C",
+            "CO[Na]"
+          ],
+          "temperature_original": 268.1166935920715,
+          "temperature_unit": "K",
+          "time_original": null,
+          "time_unit": null,
+          "score": 0.014232483170678153,
+          "score_name": "score",
+          "raw_index": 2
+        }
+      ],
+      "response_format": "askcos-v2-condition",
+      "normalization_notes": {
+        "raw_candidate_count": 3,
+        "temperature_note": "Verified v2 implementation returns kelvin; no Celsius conversion applied.",
+        "agent_note": "Omitted roles remain UNKNOWN. amt is retained without an invented unit."
+      },
+      "score_note": "Original model score; not a yield or calibrated experimental success probability.",
+      "raw_path": "raw/conditions/askcos_context_recommender/AIz-R01-LITEXP/AIZ-R01-S01/response.json"
+    },
+    {
+      "route_id": "AIz-R01-LITEXP",
+      "step_id": "AIZ-R01-S02",
+      "model_id": "askcos_context_recommender",
+      "status": "ok",
+      "candidates": [
+        {
+          "rank": 1,
+          "agents": [
+            {
+              "smi_or_name": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1",
+              "role": "REACTANT",
+              "amt": 1.0,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "NNc1ccc(S(N)(=O)=O)cc1",
+              "role": "REACTANT",
+              "amt": 1.0,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "[ClH]",
+              "role": "REACTANT",
+              "amt": 1.1013513803482056,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "CCO",
+              "role": "UNKNOWN",
+              "amt": 35.12232208251953,
+              "amt_unit": null
+            }
+          ],
+          "catalyst": [],
+          "solvents": [],
+          "reagents": [],
+          "unassigned_agents": [
+            "CCO"
+          ],
+          "temperature_original": 301.81007832884785,
+          "temperature_unit": "K",
+          "time_original": null,
+          "time_unit": null,
+          "score": 0.28865941850984633,
+          "score_name": "score",
+          "raw_index": 0
+        },
+        {
+          "rank": 2,
+          "agents": [
+            {
+              "smi_or_name": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1",
+              "role": "REACTANT",
+              "amt": 1.0,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "NNc1ccc(S(N)(=O)=O)cc1",
+              "role": "REACTANT",
+              "amt": 1.0,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "[ClH]",
+              "role": "REACTANT",
+              "amt": 1.1154550313949585,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "CCO",
+              "role": "UNKNOWN",
+              "amt": 26.834928512573242,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "CCOC(C)=O",
+              "role": "UNKNOWN",
+              "amt": 101.86901092529297,
+              "amt_unit": null
+            }
+          ],
+          "catalyst": [],
+          "solvents": [],
+          "reagents": [],
+          "unassigned_agents": [
+            "CCO",
+            "CCOC(C)=O"
+          ],
+          "temperature_original": 299.1054120361805,
+          "temperature_unit": "K",
+          "time_original": null,
+          "time_unit": null,
+          "score": 0.03330038195842342,
+          "score_name": "score",
+          "raw_index": 1
+        },
+        {
+          "rank": 3,
+          "agents": [
+            {
+              "smi_or_name": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1",
+              "role": "REACTANT",
+              "amt": 1.0,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "NNc1ccc(S(N)(=O)=O)cc1",
+              "role": "REACTANT",
+              "amt": 1.0,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "[ClH]",
+              "role": "REACTANT",
+              "amt": 1.0871354341506958,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "CCO",
+              "role": "UNKNOWN",
+              "amt": 28.606857299804688,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "O",
+              "role": "UNKNOWN",
+              "amt": 231.06057739257812,
+              "amt_unit": null
+            }
+          ],
+          "catalyst": [],
+          "solvents": [],
+          "reagents": [],
+          "unassigned_agents": [
+            "CCO",
+            "O"
+          ],
+          "temperature_original": 298.6392867565155,
+          "temperature_unit": "K",
+          "time_original": null,
+          "time_unit": null,
+          "score": 0.03227580546155031,
+          "score_name": "score",
+          "raw_index": 2
+        }
+      ],
+      "response_format": "askcos-v2-condition",
+      "normalization_notes": {
+        "raw_candidate_count": 3,
+        "temperature_note": "Verified v2 implementation returns kelvin; no Celsius conversion applied.",
+        "agent_note": "Omitted roles remain UNKNOWN. amt is retained without an invented unit."
+      },
+      "score_note": "Original model score; not a yield or calibrated experimental success probability.",
+      "raw_path": "raw/conditions/askcos_context_recommender/AIz-R01-LITEXP/AIZ-R01-S02/response.json"
+    }
+  ],
+  "yields": [
+    {
+      "route_id": "AIz-R01-LITEXP",
+      "step_id": "AIZ-R01-S01",
+      "model_id": "rxn_yields",
+      "status": "blocked",
+      "value_percent": null,
+      "applicability": "unknown",
+      "applicable_as_yield_prediction": false,
+      "reason": "USPTO patent-yield regression split by gram/milligram product mass; broad/noisy corpus with no documented per-checkpoint reaction-family/substrate scope for these reactions. Trial CPU outputs are stored only as standardized raw values in raw/yields/yieldbert_uspto_milligram_exploratory.json; the label mean/std for conversion to percent are absent.",
+      "raw_path": "raw/yields/rxn_yields/AIz-R01-LITEXP/AIZ-R01-S01/review.json"
+    },
+    {
+      "route_id": "AIz-R01-LITEXP",
+      "step_id": "AIZ-R01-S01",
+      "model_id": "drfp_regressor",
+      "status": "not_applicable",
+      "value_percent": null,
+      "applicability": "out_of_domain",
+      "applicable_as_yield_prediction": false,
+      "reason": "The only existing DRFP XGBoost regressor is trained for Buchwald-Hartwig HTE C-N coupling. Claisen acylation and pyrazole cyclocondensation are outside that explicitly specialized reaction family. DRFP fingerprints were generated, but no yield was predicted or adopted.",
+      "raw_path": "raw/yields/drfp_regressor/AIz-R01-LITEXP/AIZ-R01-S01/review.json"
+    },
+    {
+      "route_id": "AIz-R01-LITEXP",
+      "step_id": "AIZ-R01-S02",
+      "model_id": "rxn_yields",
+      "status": "blocked",
+      "value_percent": null,
+      "applicability": "unknown",
+      "applicable_as_yield_prediction": false,
+      "reason": "USPTO patent-yield regression split by gram/milligram product mass; broad/noisy corpus with no documented per-checkpoint reaction-family/substrate scope for these reactions. Trial CPU outputs are stored only as standardized raw values in raw/yields/yieldbert_uspto_milligram_exploratory.json; the label mean/std for conversion to percent are absent.",
+      "raw_path": "raw/yields/rxn_yields/AIz-R01-LITEXP/AIZ-R01-S02/review.json"
+    },
+    {
+      "route_id": "AIz-R01-LITEXP",
+      "step_id": "AIZ-R01-S02",
+      "model_id": "drfp_regressor",
+      "status": "not_applicable",
+      "value_percent": null,
+      "applicability": "out_of_domain",
+      "applicable_as_yield_prediction": false,
+      "reason": "The only existing DRFP XGBoost regressor is trained for Buchwald-Hartwig HTE C-N coupling. Claisen acylation and pyrazole cyclocondensation are outside that explicitly specialized reaction family. DRFP fingerprints were generated, but no yield was predicted or adopted.",
+      "raw_path": "raw/yields/drfp_regressor/AIz-R01-LITEXP/AIZ-R01-S02/review.json"
+    }
+  ],
+  "failures": [
+    {
+      "stage": "routes",
+      "model_id": "synthex",
+      "status": "failed_execution",
+      "reason": "Analyst exhausted three response attempts without required <reaction_conditions> section. Reviewed route also contained unsupported generic sulfonamide cleavage and bare-H N-arylation fragments; do not adopt as a chemical route.",
+      "raw_path": "raw/synthex_auto_20261214-144703/manifest.json"
+    },
+    {
+      "stage": "routes",
+      "model_id": "synthex",
+      "status": "partial",
+      "reason": "ReactionJSON-valid exocyclic remove_group operations were not sufficient to represent chemically complete transformations: no aryl leaving group/coupling handle for N-arylation and generic C-S cleavage. Critic's satisfactory verdict was a false positive against these chemical constraints; retain raw route, reject as experimental plan.",
+      "raw_path": "raw/synthex_auto_20261214-144703/reviewed_routes.json"
+    },
+    {
+      "route_id": "AIz-R01-LITEXP",
+      "step_id": "AIZ-R01-S01",
+      "model_id": "rxn_yields",
+      "status": "blocked",
+      "reason": "USPTO patent-yield regression split by gram/milligram product mass; broad/noisy corpus with no documented per-checkpoint reaction-family/substrate scope for these reactions. Trial CPU outputs are stored only as standardized raw values in raw/yields/yieldbert_uspto_milligram_exploratory.json; the label mean/std for conversion to percent are absent.",
+      "raw_path": "raw/yields/rxn_yields/AIz-R01-LITEXP/AIZ-R01-S01/review.json",
+      "stage": "yields",
+      "created_by": "model_io_v1"
+    },
+    {
+      "route_id": "AIz-R01-LITEXP",
+      "step_id": "AIZ-R01-S01",
+      "model_id": "drfp_regressor",
+      "status": "not_applicable",
+      "reason": "The only existing DRFP XGBoost regressor is trained for Buchwald-Hartwig HTE C-N coupling. Claisen acylation and pyrazole cyclocondensation are outside that explicitly specialized reaction family. DRFP fingerprints were generated, but no yield was predicted or adopted.",
+      "raw_path": "raw/yields/drfp_regressor/AIz-R01-LITEXP/AIZ-R01-S01/review.json",
+      "stage": "yields",
+      "created_by": "model_io_v1"
+    },
+    {
+      "route_id": "AIz-R01-LITEXP",
+      "step_id": "AIZ-R01-S02",
+      "model_id": "rxn_yields",
+      "status": "blocked",
+      "reason": "USPTO patent-yield regression split by gram/milligram product mass; broad/noisy corpus with no documented per-checkpoint reaction-family/substrate scope for these reactions. Trial CPU outputs are stored only as standardized raw values in raw/yields/yieldbert_uspto_milligram_exploratory.json; the label mean/std for conversion to percent are absent.",
+      "raw_path": "raw/yields/rxn_yields/AIz-R01-LITEXP/AIZ-R01-S02/review.json",
+      "stage": "yields",
+      "created_by": "model_io_v1"
+    },
+    {
+      "route_id": "AIz-R01-LITEXP",
+      "step_id": "AIZ-R01-S02",
+      "model_id": "drfp_regressor",
+      "status": "not_applicable",
+      "reason": "The only existing DRFP XGBoost regressor is trained for Buchwald-Hartwig HTE C-N coupling. Claisen acylation and pyrazole cyclocondensation are outside that explicitly specialized reaction family. DRFP fingerprints were generated, but no yield was predicted or adopted.",
+      "raw_path": "raw/yields/drfp_regressor/AIz-R01-LITEXP/AIZ-R01-S02/review.json",
+      "stage": "yields",
+      "created_by": "model_io_v1"
+    }
+  ],
+  "literature": [
+    {
+      "source_id": "SR2021",
+      "evidence_type": "literature",
+      "target_id": "celecoxib",
+      "literature_route_id": "LIT-SR2021-BATCH",
+      "doi": "10.1039/D0RE00346H",
+      "url": "https://pubs.rsc.org/en/content/articlehtml/2021/re/d0re00346h",
+      "scope": "두 주요 반응 단계. 4-sulfamidophenylhydrazine hydrochloride는 투입물로 취급하며 그 전구체 제조는 이 경로의 수율에 합산하지 않는다.",
+      "step_ids": [
+        "LIT-SR2021-BATCH-S1",
+        "LIT-SR2021-BATCH-S2"
+      ],
+      "raw_path": "raw/literature/a05b8787bf0bb1b744287434083ffb92a5e9345a87fb6237ed528726c8949d20.json",
+      "sha256": "a05b8787bf0bb1b744287434083ffb92a5e9345a87fb6237ed528726c8949d20",
+      "ai_inference_executed": false,
+      "ai_step_mapping": [],
+      "mapping_note": "No automatic equivalence to AI route steps; compare structures and conditions after inference."
+    }
+  ],
+  "models": [
+    {
+      "model_id": "aizynthfinder",
+      "status": "INFERENCE_VERIFIED",
+      "version": "4.4.1; revision 9859f5bc6c04c342b828aff20001504c238d7ac1",
+      "python": "3.11.18",
+      "device": "CPU",
+      "raw_path": "raw/aizynthfinder/execution.json",
+      "reason": "Reused verified local search raw output: five Celecoxib trees, 100-iteration search, all five top leaves marked in stock. R01 selected; expanded stock diketone precursor with independent literature evidence.",
+      "source": "https://github.com/MolecularAI/aizynthfinder"
+    },
+    {
+      "model_id": "synthex",
+      "status": "partial",
+      "version": "submission; revision e4ff392ef0e9bdd58799922444901d6e76e5e6fd; local prompt/budget patch",
+      "raw_path": "raw/synthex_auto_20261214-144703/manifest.json",
+      "reason": "Strategies/routes/reviewed_routes and local completion ran, but Analyst format validation failed; automatic route disconnections lack credible coupling handles. Completion reported solved stock leaf without adding steps; graph-valid is not chemically actionable.",
+      "source": "https://github.com/schwallergroup/synthex/tree/submission"
+    },
+    {
+      "model_id": "parrot",
+      "status": "INFERENCE_VERIFIED",
+      "version": "0fb2325567e21011589641544e32427c8244e2a9",
+      "python": "3.9.25",
+      "device": "CPU",
+      "checkpoint_identity": "Parrot_train_in_USPTO_Condition_enhance",
+      "checkpoint_sha256": "f226fcea2f9bbb510e9a2053991f50374fd3a2427391bdc0b4c7e0b59974f816",
+      "raw_path": "raw/parrot/AIZ-R01-S01.summary.json",
+      "reason": "Official inference.py run for both representative-route steps; exit code 0; 15 condition candidates per step. Setup verification and Celecoxib experiment outputs are separately preserved. USPTO config does not predict temperature.",
+      "source": "https://github.com/wangxr0526/Parrot"
+    },
+    {
+      "model_id": "rxn_yields",
+      "status": "PARTIAL",
+      "version": "d9e6b87ce1b881978490d68bfc00021e3b48127a",
+      "python": "3.8.20",
+      "device": "CPU",
+      "checkpoint_identity": "uspto_milligram_random_test_epochs_2_pretrained_randomized/checkpoint-30204-epoch-2",
+      "checkpoint_sha256": "89f5151910977bc8a0065608cde00b51bfc53d7dab34e8039b389c282008af7d",
+      "raw_path": "raw/yields/yieldbert_uspto_milligram_exploratory.json",
+      "reason": "Official SimpleTransformers inference ran on both steps. Raw outputs 0.0080288853 and 0.0067261667 are standardized regression values with no matching checkpoint mean/std or verified reaction-domain scope; no percent-yield prediction is adopted. Initial Windows multiprocessing failure log is preserved.",
+      "source": "https://github.com/rxn4chemistry/rxn_yields"
+    },
+    {
+      "model_id": "drfp_regressor",
+      "status": "PARTIAL",
+      "version": "DRFP 0.3.7; XGBoost 3.2.0",
+      "python": "3.11.18",
+      "device": "CPU",
+      "checkpoint_identity": "Buchwald-Hartwig XGBoost regressor available, but not applied because both reactions are out of domain",
+      "raw_path": "raw/drfp/experiment01.json",
+      "reason": "Generated two 2048-bit reaction fingerprints (42 and 68 nonzero bits). Existing trained regressor is specific to Buchwald-Hartwig; no Celecoxib yield prediction was attempted/adopted.",
+      "source": "https://github.com/reymond-group/drfp"
+    },
+    {
+      "model_id": "askcos_context_recommender",
+      "status": "blocked",
+      "version": null,
+      "source": "https://gitlab.com/mlpds_mit/askcosv2/context_recommender",
+      "checkpoint_identity": null,
+      "checkpoint_sha256": null,
+      "raw_path": "raw/askcos_local/preexisting_limitations/AIZ-R01-S01/limitation.json",
+      "reason": "School-only service endpoint, port, deployment version and authentication method not provided; request JSON prepared but no call made.",
+      "parent_run_raw_path": "raw/conditions/askcos_context_recommender/AIz-R01-LITEXP/AIZ-R01-S01/limitation.json"
+    },
+    {
+      "model_id": "askcos_context_recommender",
+      "route_id": "AIz-R01-LITEXP",
+      "step_id": "AIZ-R01-S01",
+      "raw_path": "raw/conditions/askcos_context_recommender/AIz-R01-LITEXP/AIZ-R01-S01/provenance.json",
+      "source_revision": "d3422bf7681d6dd62abec214ac2ddbb319d6031f",
+      "note": "Recorded school execution/review metadata, not verified by executing the model here."
+    },
+    {
+      "model_id": "askcos_context_recommender",
+      "route_id": "AIz-R01-LITEXP",
+      "step_id": "AIZ-R01-S02",
+      "raw_path": "raw/conditions/askcos_context_recommender/AIz-R01-LITEXP/AIZ-R01-S02/provenance.json",
+      "source_revision": "d3422bf7681d6dd62abec214ac2ddbb319d6031f",
+      "note": "Recorded school execution/review metadata, not verified by executing the model here."
+    }
+  ],
+  "selected_route_id": "AIz-R01-LITEXP",
+  "selected_route_reason": "AiZynthFinder R01 directly matches the published pyrazole cyclocondensation; one stock diketone precursor is expanded as a separately labelled literature Claisen step. This hybrid route is not an entirely AI-predicted route.",
+  "condition_request_manifest": "inputs/conditions/AIz-R01-LITEXP/manifest.json"
+}

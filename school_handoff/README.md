@@ -1,10 +1,10 @@
-﻿# 학교 컴퓨터 실행 패키지
+# 학교 컴퓨터 실행 패키지
 
 ## 목적과 범위
 
 이 패키지는 노트북에서 보존한 Celecoxib 대표 경로를 학교 컴퓨터로 전달합니다. 대표 경로는 AiZynthFinder R01과 문헌 기반 Claisen 선행 단계를 결합한 **혼합 경로**입니다. S01은 논문 단계이지 AiZynthFinder 예측이 아닙니다. S02는 모델의 역합성 연결을 문헌 경로와 대조했습니다. 경로·단계 식별자와 순방향 reaction SMILES는 `inputs/route_reactions.json` 및 `inputs/step_mapping.csv`를 사용하십시오.
 
-현재 ASKCOS 서버 주소, 포트, 모델 버전은 확인되지 않았으므로 임의로 입력하지 않았습니다. 실제 학교 담당자가 제공한 endpoint와 배포 버전을 확인한 뒤 요청 JSON을 사용하십시오. 파일 생성은 ASKCOS 실행을 의미하지 않습니다.
+노트북의 ASKCOS v2 FP 로컬 설치·추론 상태는 [docs/ASKCOS_LOCAL.md](../docs/ASKCOS_LOCAL.md)와 run 원본에서 확인하십시오. 이 학교용 요청 패키지는 로컬 실행이 막힌 경우의 대안입니다. 학교 endpoint·포트·버전은 담당자가 제공한 배포 정보로 확인하기 전에는 임의로 입력하지 마십시오. 요청 JSON 준비는 ASKCOS 실행을 의미하지 않습니다.
 
 ## 포함 파일
 

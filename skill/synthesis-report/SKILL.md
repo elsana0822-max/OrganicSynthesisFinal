@@ -11,19 +11,13 @@ description: 분자 이름 또는 SMILES를 받아 합성 경로, 단계별 반�
 
 ## 현재 로컬/학교 실행 범위
 
-- 기존 검증된 노트북 CPU 환경에서 AiZynthFinder, SynthEx, Parrot, Yield-BERT, DRFP를 실행할 수 있다. 모델 환경은 기존 것만 재사용하고 하나씩 실행한다.
-- ASKCOS Context Recommender와 MOPAC, EPI Suite, Discovery Studio는 학교 환경에서만 실행한다. 학교 서버 주소·포트·버전은 확인된 정보만 사용한다.
-- 모델 설치 검증 결과와 물질 본실험 결과를 다른 디렉터리와 상태로 기록한다. `INFERENCE_VERIFIED`는 setup 예제 검증이고 과제 물질의 추론 완료를 뜻하지 않는다.
-- Colab, 노트북, 학교에서 생성된 원본은 각각 출처를 명시한다. 원본이 없는 실행은 수행 여부를 추정하지 않는다.
-- SynthEx의 목표 구조 전용 자동 탐색과 기존 경로·문헌을 준 guided 실행은 분리한다. ReactionJSON 검증과 화학적 경로 검토를 통과하지 않은 연결을 합성 경로로 채택하지 않는다. Completion의 stock solved 표시는 반응 경로 완성의 증거가 아니다.
-- 수율 체크포인트마다 데이터·반응 범위·기질·조건·출력 척도를 확인한다. 범위 밖 또는 범위 불명 출력은 별도 raw 탐색 자료이며 유효한 수율로 보고하지 않는다.
-
-1. `config/project.json`, 대상 입력 JSON, `docs/STATUS.md`를 읽어라. 기본 예시는 세레콕시브이며 사용자 요청 없이 후보를 다시 고르지 말라.
-2. 이름만 입력받으면 신뢰할 수 있는 구조 데이터베이스에서 구조를 확인하고 출처와 분자 형태를 기록하라. 염·수화물·입체이성질체가 모호하면 그 부분만 확인하라. 이미 정해진 구조를 다시 질문하지 말라.
-3. 다른 물질은 `inputs/<target-id>.json`으로 만들고 `project.py`의 `--target` 옵션을 사용하라. 과제의 실제 대상 변경은 사용자 지시에 따라라.
-4. **prepare**, **local-run**, **school-run**, **report**를 구분하라. 이미 검증된 노트북 CPU 환경의 추론은 허용한다. ASKCOS·MOPAC·EPI Suite·Discovery Studio는 실제 설치가 확인된 학교 환경에서만 사용한다.
-5. 기존 환경과 체크포인트를 먼저 확인하고 모델을 순차 실행하라. 새 대규모 설치·재학습·데이터셋 다운로드를 하지 말라. 대상은 Celecoxib로 유지하고 사용자 지시 없이 변경하지 말라.
-6. 최종 본문은 Solar Pro 4가 이 Skill을 읽고 작성해야 한다. setup 검증, 본실험 추론, 원격 SynthEx 호출, 보고서 작성은 서로 다른 실행으로 기록하라.
+- 노트북의 기존 CPU 전용 모델 환경과, 설치 기록이 있는 ASKCOS v2 Context Recommender 전용 환경을 사용할 수 있다. ASKCOS는 공식 FP 모델을 CPU로 호출한다. 설치 상태와 실제 Celecoxib 추론 상태를 `docs/ASKCOS_LOCAL.md`, 실행 원본 및 manifest로 각각 확인한다.
+- ASKCOS의 로컬 실행이 현재 기록상 `INFERENCE_VERIFIED`가 아닐 때만 학교 환경을 대안으로 고려한다. 학교 주소·포트·버전은 확인된 정보만 사용한다. MOPAC, EPI Suite, Discovery Studio는 해당 프로그램이 설치된 학교 환경에서 실행한다.
+- 모델 설치 검증과 과제 대상 추론을 서로 다른 상태로 기록한다. Colab, Windows, WSL2, 학교 실행 원본은 출처·실행 환경·코드/체크포인트 버전으로 구분한다.
+- SynthEx는 교수님의 2026-12-14 안내에 따라 추가 실행하지 않는다. 기존 API 호출 및 실패 원본은 보존하고, 해결되지 않은 오류와 미완료 경로를 그대로 정리한다.
+- 자동 경로와 문헌을 참고한 guided 또는 literature-expanded 경로를 구분한다. ASKCOS·Parrot의 실제 요청, 응답 JSON/CSV, 실행 로그, 응답 해시를 조건 후보와 연결한다. 모델에 없는 시약·촉매·온도·시간은 채워 넣지 않는다.
+- ASKCOS 점수는 순위 점수이며 수율이나 반응 성공 확률이 아니다. 공식 출력 온도는 Kelvin 원본과 섭씨 환산값을 함께 남기고, 후보의 화학적 타당성은 모델 출력과 별도 해석으로 표시한다.
+- 수율 모델은 체크포인트와 학습 범위가 해당 반응에 맞는지 확인한 경우에만 수치로 채택한다. 조건 예측, 지문 계산, OOD/unknown 추론은 실험 수율로 취급하지 않는다.
 
 ## 준비 확인
 
@@ -38,11 +32,9 @@ Python이 이미 있는 경우에만 실행하라. 첫 명령은 입력 형식�
 
 세레콕시브 입력에는 확인한 문헌 비교 자료 `literature/celecoxib_baseline.json`을 사용한다. 실행 폴더가 생긴 후 `python scripts/project.py attach-literature --run-dir runs/<run-id> --source literature/celecoxib_baseline.json`으로 별도 문헌 스냅샷을 붙인다. 다른 물질에는 해당 물질의 문헌을 확인하라. 문헌 첨부로 예측 상태를 완료 처리하지 말라.
 
-## 학교에서 환경 확인
+## 학교 또는 선택 분석 환경 확인
 
-`SCHOOL_START.md`와 [모델별 실행·한계](references/models.md)를 읽어라. 기존 환경, 실제 실행 명령, 코드 커밋, 체크포인트, 학습 데이터 범위를 `templates/school_inventory.csv` 형식으로 기록하라. 가중치 해시는 학교에서 계산하라. 미확인 버전이나 학습 범위를 추측하지 말라.
-
-AiZynthFinder 실행 도구와 `scripts/model_io.py`의 ASKCOS·Parrot 입출력 변환, 수율 적용 범위 기록 도구를 제공한다. [연결 안내](../../docs/MODEL_CONNECTIONS.md)와 `config/model_sources.json`에 확인한 upstream 소스와 실제 지원 형식을 기록한다. 이는 학교의 설치 버전과 실제 추론 연결 검증을 대신하지 않는다. SynthEx와 수율 회귀의 실제 진입점도 학교에서 확인하라. 기존 환경을 확인하지 않고 설치하거나 가짜 추론으로 대체하지 말라. 연결 미확인은 실행 실패가 아니다.
+노트북 ASKCOS FP가 실제 추론까지 `INFERENCE_VERIFIED`이면 조건 예측을 위해 학교 ASKCOS에 다시 연결하지 않는다. 로컬 실행이 `BLOCKED` 또는 `PARTIAL`이면 학교 배포 주소·포트·버전과 인증 방식을 실제 운영자에게 확인한 후에만 요청한다. MOPAC, EPI Suite, Discovery Studio는 설치된 학교 환경에서 확인하고 실행한다. 버전, 입력, 명령, 원본 결과를 기록한다. SynthEx는 교수님 안내에 따라 더 호출하지 않는다.
 
 ## 경로 예측
 
@@ -57,7 +49,7 @@ AiZynthFinder 실행 도구와 `scripts/model_io.py`의 ASKCOS·Parrot 입출력
 ## 단계별 조건과 수율
 
 1. [결과 형식](references/result-contract.md)을 읽어라. 대표 경로의 모든 단계에 조건·수율 상태를 연결하라.
-2. `scripts/model_io.py --help`? ?? ??? ?? ??? ?? ???? ??? ????. ?? ?? Parrot? ??? CPU ???? ??? ? ??. ?? ASKCOS? ?? endpoint?port?version? ??? ? ????. ?? ??? ??? ?? 3? ??? ???? ???? ?? ????????? ??? ???.
+2. `python scripts/model_io.py --help`로 실제 CLI 인자를 확인하라. 준비된 반응이 모델 입력 형식에 맞는지 확인한 뒤 Parrot 또는 ASKCOS를 해당 격리 CPU 환경에서 순차 실행하라. ASKCOS 요청 JSON에는 실제 endpoint, 실행 revision, 체크포인트 정보를 연결하고 상위 3개 후보와 전체 원본 응답을 보존하라.
 3. 조건 후보의 시약 역할·기질 적합성·용매와 온도 등 모순을 검토하라. 모델 점수와 화학적 타당성을 따로 설명하라. 단위 변환은 원래 값/단위와 변환식을 함께 남겨라.
 4. Yield-BERT 또는 DRFP 회귀 체크포인트의 **반응 종류·기질·조건·학습 데이터·출력 척도**를 확인하라. DRFP 지문만 계산하여 수율을 얻었다고 쓰지 말라.
 5. 적용 범위 밖이면 `value_percent: null`, `applicability: out_of_domain`, 상태 `not_applicable`과 이유를 남겨라. 범위를 확인하지 못하면 `unknown`으로 남겨라. 적합성 근거가 있는 경우에만 수율 숫자를 사용하라. 실제 0%와 결측을 구분하라.

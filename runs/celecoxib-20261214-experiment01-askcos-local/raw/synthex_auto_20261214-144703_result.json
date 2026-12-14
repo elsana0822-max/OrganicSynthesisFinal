@@ -1,0 +1,41 @@
+{
+  "started_at_unknown": false,
+  "finished_utc": "2026-12-14T05:47:56.892116+00:00",
+  "status": "failed",
+  "exit_code": 2,
+  "target_id": "celecoxib",
+  "model": "gemini-3.5-flash-lite",
+  "config": "C:\\OrganicSynthesisWorkspace\\installation\\synthex-experiment01.yml",
+  "run_dir": "C:\\OrganicSynthesisWorkspace\\repositories\\OrganicSynthesisFinal\\runs\\celecoxib-20261214-experiment01\\raw\\synthex_auto_20261214-144703",
+  "manifest": "C:\\OrganicSynthesisWorkspace\\repositories\\OrganicSynthesisFinal\\runs\\celecoxib-20261214-experiment01\\raw\\synthex_auto_20261214-144703\\manifest.json",
+  "log": "C:\\OrganicSynthesisWorkspace\\repositories\\OrganicSynthesisFinal\\runs\\celecoxib-20261214-experiment01\\raw\\synthex_auto_20261214-144703.log",
+  "api_budget_ledger": "C:\\OrganicSynthesisWorkspace\\repositories\\OrganicSynthesisFinal\\runs\\celecoxib-20261214-experiment01\\raw\\synthex_gemini_budget_20261214-144703.json",
+  "api_key_value_written": false,
+  "llm_usage": {
+    "calls": 11,
+    "input_tokens": 37015,
+    "cached_input_tokens": 2029,
+    "output_tokens": 4263,
+    "thought_tokens": 0,
+    "total_tokens": 41278
+  },
+  "budget": {
+    "calls_used": 11,
+    "tokens_used": 41278,
+    "reserved_tokens": 0,
+    "max_api_calls": 20,
+    "max_total_tokens": 60000,
+    "max_output_tokens_per_call": 768,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "completed_stages": [
+    "strategies",
+    "routes",
+    "reviewed_routes"
+  ],
+  "failure": {
+    "stage": "analyses",
+    "category": "ValueError",
+    "message": "every item in stage 'analyses' failed; first failure was ValueError: Analyst returned no readable analysis in 3 attempts: Analyst response is missing <reaction_conditions>"
+  }
+}

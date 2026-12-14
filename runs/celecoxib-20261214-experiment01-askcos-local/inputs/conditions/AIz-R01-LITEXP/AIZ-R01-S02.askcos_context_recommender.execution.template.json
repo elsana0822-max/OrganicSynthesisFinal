@@ -1,0 +1,14 @@
+{
+  "format": "project-model-execution-v1",
+  "model_id": "askcos_context_recommender",
+  "executed": false,
+  "exit_code": null,
+  "source_revision": null,
+  "checkpoint_identity": null,
+  "checkpoint_sha256": null,
+  "started_utc": null,
+  "finished_utc": null,
+  "argv": [],
+  "input_sha256": "d44a2710632fe23e548a6ad5a706629b79e853ece20a6fc690547b78ac7e0fd3",
+  "response_sha256": null
+}

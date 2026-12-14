@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "verified_on": "2026-12-05",
+  "verified_on": "2026-12-14",
   "purpose": "Upstream source evidence for offline input/output adapters; these are inspected source revisions, not claims about the installed school environment.",
   "models": [
     {
@@ -9,13 +9,36 @@
       "inspected_ref": "master",
       "inspected_commit": "0fb2325567e21011589641544e32427c8244e2a9",
       "files": [
-        {"path": "inference.py", "blob_sha": "162261d7361e23fca878aca0bbb507d51349576b", "purpose": "Reads a headerless one-reaction-per-line TXT; canonicalizes reactions, removes invalid inputs; writes CSV. The current implementation hardcodes inference batch size 8 inside condition_beam_search."},
-        {"path": "models/utils.py", "blob_sha": "f925631192762a3fde192be4e03788dc7ced08c4", "purpose": "get_output_results defines rxn_smiles/top-k/catalyst1/solvent1/solvent2/reagent1/reagent2/scores and optional temperatures. Reaction and temperature appear only on each group's first row."},
-        {"path": "configs/config_inference_use_uspto.yaml", "blob_sha": "4d388b17c94dca09cc76b077f9c0490176beba9c", "purpose": "USPTO inference configuration sets use_temperature: false."},
-        {"path": "test_files/predicted_conditions.csv", "blob_sha": "90836bc152f4fd56a328f2bbc26c1e1f3b2c4188", "purpose": "Inspected official example only to verify the CSV layout; never copied to project prediction results."},
-        {"path": "README.md", "blob_sha": "21786e2655d28607c64f6ee7549c0146697ea915", "purpose": "Official command options and USPTO versus Reaxys temperature-capable configurations."}
+        {
+          "path": "inference.py",
+          "blob_sha": "162261d7361e23fca878aca0bbb507d51349576b",
+          "purpose": "Reads a headerless one-reaction-per-line TXT; canonicalizes reactions, removes invalid inputs; writes CSV. The current implementation hardcodes inference batch size 8 inside condition_beam_search."
+        },
+        {
+          "path": "models/utils.py",
+          "blob_sha": "f925631192762a3fde192be4e03788dc7ced08c4",
+          "purpose": "get_output_results defines rxn_smiles/top-k/catalyst1/solvent1/solvent2/reagent1/reagent2/scores and optional temperatures. Reaction and temperature appear only on each group's first row."
+        },
+        {
+          "path": "configs/config_inference_use_uspto.yaml",
+          "blob_sha": "4d388b17c94dca09cc76b077f9c0490176beba9c",
+          "purpose": "USPTO inference configuration sets use_temperature: false."
+        },
+        {
+          "path": "test_files/predicted_conditions.csv",
+          "blob_sha": "90836bc152f4fd56a328f2bbc26c1e1f3b2c4188",
+          "purpose": "Inspected official example only to verify the CSV layout; never copied to project prediction results."
+        },
+        {
+          "path": "README.md",
+          "blob_sha": "21786e2655d28607c64f6ee7549c0146697ea915",
+          "purpose": "Official command options and USPTO versus Reaxys temperature-capable configurations."
+        }
       ],
-      "implemented_formats": ["parrot-headerless-txt", "parrot-csv-single-reaction"],
+      "implemented_formats": [
+        "parrot-headerless-txt",
+        "parrot-csv-single-reaction"
+      ],
       "school_execution_tested": false
     },
     {
@@ -25,16 +48,104 @@
       "inspected_ref": "main",
       "inspected_commit": "d3422bf7681d6dd62abec214ac2ddbb319d6031f",
       "files": [
-        {"path": "app/common/schemas/request.py", "blob_sha": "9a4bdc45189de20704aea9ee9c2a0abe89510bff", "purpose": "smiles:str; optional reagents:list[str]; n_conditions:int."},
-        {"path": "app/common/schemas/condition.py", "blob_sha": "60b2e18e718fa087ee025d1155ebeda0415d1539", "purpose": "agents, nullable temperature and score; agent smi_or_name/role/amt; role defaults UNKNOWN; no amount unit field."},
-        {"path": "app/common/utils/utils.py", "blob_sha": "8870a58c9017ddc9d11157a2d9945257a7ac3a10", "purpose": "Role enumeration serializes uppercase names."},
-        {"path": "app/v2/api/endpoints.py", "blob_sha": "17396d8cb5361b4a4840a06d7b831279b415a916", "purpose": "condition endpoint converts reactants/reagents dictionaries into agents; omitted reagent roles remain UNKNOWN. predict endpoint returns raw dictionaries."},
-        {"path": "app/v2/schemas/conditions.py", "blob_sha": "a2eac8341638d59448628a3d2073bb7a1df6e5e5", "purpose": "Raw reactants/reagents dictionaries, temperature, reagents_score."},
-        {"path": "app/v2/services/recommender.py", "blob_sha": "460f481254a39b7ab3c0a63eb5a2ebd43d1780a4", "purpose": "predict_temperature returns the model value times 273.15; recommend explicitly labels its temperature as Kelvin. Do not infer Celsius from the field name."}
+        {
+          "path": "app/common/schemas/request.py",
+          "blob_sha": "9a4bdc45189de20704aea9ee9c2a0abe89510bff",
+          "purpose": "smiles:str; optional reagents:list[str]; n_conditions:int."
+        },
+        {
+          "path": "app/common/schemas/condition.py",
+          "blob_sha": "60b2e18e718fa087ee025d1155ebeda0415d1539",
+          "purpose": "agents, nullable temperature and score; agent smi_or_name/role/amt; role defaults UNKNOWN; no amount unit field."
+        },
+        {
+          "path": "app/common/utils/utils.py",
+          "blob_sha": "8870a58c9017ddc9d11157a2d9945257a7ac3a10",
+          "purpose": "Role enumeration serializes uppercase names."
+        },
+        {
+          "path": "app/v2/api/endpoints.py",
+          "blob_sha": "17396d8cb5361b4a4840a06d7b831279b415a916",
+          "purpose": "condition endpoint converts reactants/reagents dictionaries into agents; omitted reagent roles remain UNKNOWN. predict endpoint returns raw dictionaries."
+        },
+        {
+          "path": "app/v2/schemas/conditions.py",
+          "blob_sha": "a2eac8341638d59448628a3d2073bb7a1df6e5e5",
+          "purpose": "Raw reactants/reagents dictionaries, temperature, reagents_score."
+        },
+        {
+          "path": "app/v2/services/recommender.py",
+          "blob_sha": "460f481254a39b7ab3c0a63eb5a2ebd43d1780a4",
+          "purpose": "predict_temperature returns the model value times 273.15; recommend explicitly labels its temperature as Kelvin. Do not infer Celsius from the field name."
+        },
+        {
+          "path": "README.md",
+          "blob_sha": "f615ca0260f324f727661c500bb53c40935787d3",
+          "purpose": "MIT license declaration; official FP endpoint example and Docker/Singularity deployment instructions."
+        },
+        {
+          "path": "Dockerfile",
+          "blob_sha": "2fa56c55441ac20120e23ed7aad723fd4d1cb908",
+          "purpose": "Documented CPU service stack: Python 3.8.17, RDKit 2020.09.5 and TensorFlow CPU 2.7.4; Linux container recipe."
+        },
+        {
+          "path": "app/v2/api/deps.py",
+          "blob_sha": "5bc9e58cc7c302c856598055ed3320add343a408",
+          "purpose": "Default FP model paths and service dependency; get_models eagerly loads FP and GRAPH."
+        },
+        {
+          "path": "app/v2/services/config/config.py",
+          "blob_sha": "d1c54bbba4dc0c187dbf86aefa63dd6a65de066b",
+          "purpose": "Default FP-small 2048-bit Morgan fingerprint configuration and v2 model paths."
+        },
+        {
+          "path": "scripts/download_trained_models.sh",
+          "blob_sha": "28897abd52d40d3ef99b10a13f5a22ff2e693444",
+          "purpose": "Official model download script; v1 and v2 Dropbox archives; v2 archive only used for this FP run."
+        }
       ],
-      "implemented_endpoints": ["POST /api/v2/condition/FP", "POST /api/v2/predict/FP"],
-      "unsupported_without_separate_mapping": ["v1 condition endpoints", "API gateway wrappers", "other revised output schemas"],
-      "school_execution_tested": false
+      "implemented_endpoints": [
+        "POST /api/v2/condition/FP",
+        "POST /api/v2/predict/FP"
+      ],
+      "unsupported_without_separate_mapping": [
+        "v1 condition endpoints",
+        "API gateway wrappers",
+        "other revised output schemas"
+      ],
+      "school_execution_tested": false,
+      "model_license": "MIT (README states models are released under source license)",
+      "model_archive": {
+        "source": "Official scripts/download_trained_models.sh v2.tar.gz URL",
+        "expected_size_bytes": 2233152940,
+        "actual_size_bytes": 2233152940,
+        "sha256": "128fa5ef4a03f7bae971c1b72be563dfe3c8b7f0636c46a873d7b1d6431e82bc",
+        "downloaded": true,
+        "license": "MIT per official README"
+      },
+      "windows_native_support": "Not documented; Dockerfile and Singularity recipe are Linux-based. Existing Ubuntu WSL2 used; no new Docker/WSL install.",
+      "local_setup_status": "INFERENCE_VERIFIED; official FastAPI FP endpoint successfully returned official example and both Celecoxib step responses in existing Ubuntu WSL2 CPU environment",
+      "local_execution": {
+        "source_revision": "d3422bf7681d6dd62abec214ac2ddbb319d6031f",
+        "python": "3.8.17",
+        "tensorflow_cpu": "2.7.4",
+        "rdkit": "2020.09.5",
+        "numpy": "1.22.4",
+        "scipy": "1.7.3",
+        "environment": "/home/elsan/OrganicSynthesisWorkspace/mamba/envs/askcos-v2-fp",
+        "device": "CPU",
+        "endpoint": "POST /api/v2/condition/FP",
+        "target_run": "runs/celecoxib-20261214-experiment01-askcos-local",
+        "official_example_exit_code": 0,
+        "celecoxib_step_exit_codes": [
+          0,
+          0
+        ],
+        "candidates_per_request": 3,
+        "score_note": "Rank score; not a calibrated probability or yield.",
+        "temperature_unit": "K (Celsius derived separately)",
+        "amount_unit": "not returned"
+      }
     },
     {
       "model_id": "rxn_yields",
@@ -42,8 +153,16 @@
       "inspected_ref": "master",
       "inspected_commit": "d9e6b87ce1b881978490d68bfc00021e3b48127a",
       "files": [
-        {"path": "README.md", "blob_sha": "88bab0a7d33762526c4489ff61c5c48c0e123659", "purpose": "Separate Buchwald–Hartwig and Suzuki–Miyaura experiments and USPTO analysis; repository scope is not every checkpoint's domain."},
-        {"path": "nbs/05_model_training.ipynb", "blob_sha": "6168645bcadbd8a40de92ebcd46785437c137b42", "purpose": "Buchwald–Hartwig FullCV_01 example calls trained_yield_bert.predict(...)[0], then transforms outputs by prediction * training_std + training_mean. This notebook does not define a universal inference CSV API."}
+        {
+          "path": "README.md",
+          "blob_sha": "88bab0a7d33762526c4489ff61c5c48c0e123659",
+          "purpose": "Separate Buchwald–Hartwig and Suzuki–Miyaura experiments and USPTO analysis; repository scope is not every checkpoint's domain."
+        },
+        {
+          "path": "nbs/05_model_training.ipynb",
+          "blob_sha": "6168645bcadbd8a40de92ebcd46785437c137b42",
+          "purpose": "Buchwald–Hartwig FullCV_01 example calls trained_yield_bert.predict(...)[0], then transforms outputs by prediction * training_std + training_mean. This notebook does not define a universal inference CSV API."
+        }
       ],
       "implemented_format": "project-yield-review-v1 (project-defined evidence interchange, not an upstream inference API)",
       "checkpoint_domain_must_be_checked_per_step": true,
@@ -55,8 +174,16 @@
       "inspected_ref": "main",
       "inspected_commit": "f3b713446a3c869d56d1f40ae4884e5ade796c83",
       "files": [
-        {"path": "README.md", "blob_sha": "5214c77e9d41617a706289d3c1885a558403381a", "purpose": "DrfpEncoder.encode returns fingerprints; trained regression is an additional step."},
-        {"path": "scripts/training/yield_prediction_az_rf.py", "blob_sha": "6ee69b3b2f146262589dc8f9c0751dd1a31a27e1", "purpose": "AZ train and validation splits are combined, RandomForestRegressor is fitted, then predicts test values. This is a training/evaluation script, not a universal pretrained yield CLI."}
+        {
+          "path": "README.md",
+          "blob_sha": "5214c77e9d41617a706289d3c1885a558403381a",
+          "purpose": "DrfpEncoder.encode returns fingerprints; trained regression is an additional step."
+        },
+        {
+          "path": "scripts/training/yield_prediction_az_rf.py",
+          "blob_sha": "6ee69b3b2f146262589dc8f9c0751dd1a31a27e1",
+          "purpose": "AZ train and validation splits are combined, RandomForestRegressor is fitted, then predicts test values. This is a training/evaluation script, not a universal pretrained yield CLI."
+        }
       ],
       "implemented_format": "project-yield-review-v1 (requires a separately identified trained regressor)",
       "fingerprint_alone_produces_yield": false,
@@ -64,7 +191,15 @@
     }
   ],
   "course_cross_checks": [
-    {"file": "w13_수율과_반응조건_코딩에이전트_활용_실습용 (1).pdf", "pages": "4–7", "topic": "Parrot TXT, per-step candidates, ASKCOS v2 Kelvin / missing agent roles / unspecified amt units"},
-    {"file": "w13_수율과_반응조건_코딩에이전트_활용_실습용 (1).pdf", "pages": "10–16", "topic": "Yield applicability before inference, course BH versus AZ ELN checkpoints, separate raw outputs and adopted claims, honest failure records and Skill reproducibility"}
+    {
+      "file": "w13_수율과_반응조건_코딩에이전트_활용_실습용 (1).pdf",
+      "pages": "4–7",
+      "topic": "Parrot TXT, per-step candidates, ASKCOS v2 Kelvin / missing agent roles / unspecified amt units"
+    },
+    {
+      "file": "w13_수율과_반응조건_코딩에이전트_활용_실습용 (1).pdf",
+      "pages": "10–16",
+      "topic": "Yield applicability before inference, course BH versus AZ ELN checkpoints, separate raw outputs and adopted claims, honest failure records and Skill reproducibility"
+    }
   ]
 }

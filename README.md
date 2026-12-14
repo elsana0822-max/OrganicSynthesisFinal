@@ -12,7 +12,7 @@
 2. **학교 컴퓨터:** [SCHOOL_START.md](SCHOOL_START.md)의 시작 프롬프트를 사용합니다. 기존 설치와 모델 파일부터 확인합니다.
 3. **재현용 Skill:** [skill/synthesis-report/SKILL.md](skill/synthesis-report/SKILL.md)를 에이전트가 읽게 합니다.
 
-로컬 모델 설치 검증과 별도로 Celecoxib 본실험 1차를 실행했습니다. AiZynthFinder 원본 경로 검토, Parrot USPTO 조건 추론(대표 경로 두 단계), Yield-BERT 표준화 점수 탐색 및 DRFP 특징 생성 결과는 `runs/celecoxib-20261214-experiment01/`에 있습니다. 체크포인트 범위와 출력을 검토해 백분율 수율을 채택하지 않았습니다. SynthEx는 제한된 Gemini 자동 실행에서 완전하고 화학적으로 타당한 경로를 만들지 못했습니다. 학교 전용 ASKCOS·MOPAC·EPI Suite·Discovery Studio는 `school_handoff/`에서 이어갑니다. 최종 Solar Pro 4 보고서는 아직 작성하지 않았습니다. 현재 상태는 [docs/STATUS.md](docs/STATUS.md)를 확인합니다.
+로컬 모델 설치 검증과 별도로 Celecoxib 본실험 1차를 실행했습니다. AiZynthFinder 원본 경로 검토, Parrot USPTO 조건 추론(대표 경로 두 단계), Yield-BERT 표준화 점수 탐색 및 DRFP 특징 생성 결과는 `runs/celecoxib-20261214-experiment01/`에 있습니다. 체크포인트 범위와 출력을 검토해 백분율 수율을 채택하지 않았습니다. SynthEx는 제한된 Gemini 자동 실행에서 완전하고 화학적으로 타당한 경로를 만들지 못했습니다. ASKCOS v2 Context Recommender의 로컬 CPU 설치·Celecoxib 조건 추론은 [`docs/ASKCOS_LOCAL.md`](docs/ASKCOS_LOCAL.md)와 후속 run `runs/celecoxib-20261214-experiment01-askcos-local/`에서 확인합니다. 부모 run의 기존 blocked 기록은 보존했습니다. SynthEx는 교수님 안내에 따라 추가 실행하지 않습니다. MOPAC·EPI Suite·Discovery Studio는 학교 환경에서 진행합니다. 최종 Solar Pro 4 보고서는 아직 작성하지 않았습니다. 현재 상태는 [docs/STATUS.md](docs/STATUS.md)를 확인합니다.
 
 ## 파일 안내
 

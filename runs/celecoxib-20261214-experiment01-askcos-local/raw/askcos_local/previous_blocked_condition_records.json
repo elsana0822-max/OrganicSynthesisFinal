@@ -1,0 +1,27 @@
+{
+  "source_run": "celecoxib-20261214-experiment01",
+  "parent_results_sha256": "7145c523277af7383eea11b43e0048f9dc6b3b71248307be3600a73ff22055c9",
+  "records": [
+    {
+      "route_id": "AIz-R01-LITEXP",
+      "step_id": "AIZ-R01-S01",
+      "model_id": "askcos_context_recommender",
+      "status": "blocked",
+      "reason": "School ASKCOS endpoint, port, deployed version and authentication method were not provided. Only request JSON was prepared in school_handoff; no ASKCOS model call was made.",
+      "candidates": [],
+      "raw_path": "raw/askcos_local/preexisting_limitations/AIZ-R01-S01/limitation.json",
+      "parent_run_raw_path": "raw/conditions/askcos_context_recommender/AIz-R01-LITEXP/AIZ-R01-S01/limitation.json"
+    },
+    {
+      "route_id": "AIz-R01-LITEXP",
+      "step_id": "AIZ-R01-S02",
+      "model_id": "askcos_context_recommender",
+      "status": "blocked",
+      "reason": "School ASKCOS endpoint, port, deployed version and authentication method were not provided. Only request JSON was prepared in school_handoff; no ASKCOS model call was made.",
+      "candidates": [],
+      "raw_path": "raw/askcos_local/preexisting_limitations/AIZ-R01-S02/limitation.json",
+      "parent_run_raw_path": "raw/conditions/askcos_context_recommender/AIz-R01-LITEXP/AIZ-R01-S02/limitation.json"
+    }
+  ],
+  "note": "Original blocked records and their limitation files remain unchanged in the parent run; these entries were cleared only in this follow-on copy before importing actual local inference. The copied limitation files were moved within this follow-on run to raw/askcos_local/preexisting_limitations so the importer can create its new evidence paths; the parent run paths and files remain unchanged."
+}

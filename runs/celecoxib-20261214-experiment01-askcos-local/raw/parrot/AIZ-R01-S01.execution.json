@@ -1,0 +1,32 @@
+{
+  "format": "project-model-execution-v1",
+  "model_id": "parrot",
+  "executed": true,
+  "exit_code": 0,
+  "source_revision": "0fb2325567e21011589641544e32427c8244e2a9",
+  "checkpoint_identity": "Parrot_train_in_USPTO_Condition_enhance; official trained checkpoint; USPTO condition dataset",
+  "checkpoint_sha256": "f226fcea2f9bbb510e9a2053991f50374fd3a2427391bdc0b4c7e0b59974f816",
+  "started_utc": "Launch timestamp not captured by initial PowerShell wrapper; run was after request preparation at 2026-12-14T06:00:15Z",
+  "finished_utc": "2026-12-14T06:02:10+00:00",
+  "argv": [
+    "python.exe",
+    "inference.py",
+    "--config_path",
+    "installation/parrot_uspto_cpu.yaml",
+    "--input_path",
+    "inputs/conditions/AIz-R01-LITEXP/AIZ-R01-S01.parrot.txt",
+    "--output_path",
+    "raw/parrot/AIZ-R01-S01.official.csv",
+    "--num_workers",
+    "2",
+    "--inference_batch_size",
+    "1",
+    "--gpu",
+    "-1"
+  ],
+  "input_sha256": "175b1246d17592997bb5aba77bb16d6e7cece1e729236e97de6e32008e5c9f70",
+  "response_sha256": "cccb15644267a934f91a928086066b21b92f4477804b5ddf5989ababe3c1818f",
+  "device": "CPU",
+  "duration_seconds": null,
+  "duration_note": "Wall time not captured; official progress output reports condition generation 14.69 sec for S01 and corresponding beam-search phase in execution log."
+}

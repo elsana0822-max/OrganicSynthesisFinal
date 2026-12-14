@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project_title": "AI 기반 세레콕시브 합성 경로·조건·수율 검토",
   "target_file": "inputs/celecoxib.json",
-  "default_mode": "existing_local_cpu_then_school_for_askcos_and_optional_software",
-  "heavy_execution_location": "existing_model_specific_cpu_environments_sequentially",
+  "default_mode": "existing_local_cpu_models_including_askcos_fp_then_school_optional_software",
+  "heavy_execution_location": "existing_model_specific_cpu_environments_sequentially; ASKCOS uses isolated existing Ubuntu WSL2 environment",
   "route_search": {
     "iteration_limit": 100,
     "time_limit_seconds": 120,
@@ -60,10 +60,10 @@
       "synthex",
       "parrot",
       "rxn_yields",
-      "drfp"
+      "drfp",
+      "askcos_context_recommender_fp"
     ],
     "school_only": [
-      "askcos_context_recommender",
       "mopac",
       "episuite",
       "discovery_studio"
@@ -71,6 +71,21 @@
     "install_or_download_large_models": false,
     "model_execution_sequential": true,
     "separate_setup_verification_from_target_experiment": true,
-    "record_colab_local_school_provenance_separately": true
+    "record_colab_local_school_provenance_separately": true,
+    "school_fallback_if_local_blocked": [
+      "askcos_context_recommender_fp"
+    ],
+    "askcos_full_platform_install_allowed": false,
+    "askcos_attempt": {
+      "official_repository": "https://gitlab.com/mlpds_mit/askcosv2/context_recommender",
+      "official_docs": "https://askcos-docs.mit.edu/guide/4-Deployment/4.2-Standalone-deployment-of-individual-modules.html",
+      "model_type": "FP",
+      "device": "CPU",
+      "environment": "dedicated Ubuntu WSL2 environment; no Docker/WSL installation",
+      "task_status": "INFERENCE_VERIFIED",
+      "source_revision": "d3422bf7681d6dd62abec214ac2ddbb319d6031f",
+      "follow_on_run": "runs/celecoxib-20261214-experiment01-askcos-local",
+      "checkpoint_sha256": "128fa5ef4a03f7bae971c1b72be563dfe3c8b7f0636c46a873d7b1d6431e82bc"
+    }
   }
 }

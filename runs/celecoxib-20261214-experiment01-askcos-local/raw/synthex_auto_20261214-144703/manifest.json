@@ -1,0 +1,323 @@
+{
+  "format_version": "run-manifest-1.0",
+  "run_id": "d37165ed6031ed3d",
+  "target": "CC1=CC=C(C=C1)C2=CC(=NN2C3=CC=C(C=C3)S(=O)(=O)N)C(F)(F)F",
+  "target_id": "celecoxib",
+  "constraint": null,
+  "input_sha256": "d385ff63cef5d879ed8e7ce1713fb6c04da4b878d79a75ff35b062d576a3e25c",
+  "config": {
+    "format_version": "synthex-config-1.0",
+    "profile": "manuscript",
+    "llm": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "use_vertex_ai": false,
+      "timeout_seconds": 90.0,
+      "max_attempts": 1,
+      "max_output_tokens": 768,
+      "max_api_calls": 20,
+      "max_total_tokens": 60000,
+      "thinking_level": "minimal"
+    },
+    "agents": {
+      "strategy_count": 1,
+      "route_step_limit": 3,
+      "route_proposal_attempts": 2,
+      "edit_iteration_limit": 1,
+      "editor_turn_limit": 5,
+      "strategy_temperature": 0.1,
+      "route_temperature": 0.1,
+      "critic_temperature": 0.1,
+      "editor_temperature": 0.1,
+      "analyst_temperature": 0.1,
+      "strategy_thinking_level": "minimal",
+      "route_thinking_level": "minimal",
+      "critic_thinking_level": "minimal",
+      "editor_thinking_level": "minimal",
+      "analyst_thinking_level": "minimal"
+    },
+    "completion": {
+      "enabled": true,
+      "aizynthfinder_config": "C:\\OrganicSynthesisWorkspace\\models\\aizynth-data\\config.yml",
+      "stocks": null,
+      "expansion_policies": null,
+      "filter_policies": null,
+      "budget": {
+        "max_transforms": 3,
+        "iteration_limit": 20,
+        "time_limit": 60,
+        "return_first": true
+      }
+    },
+    "external_asset_manifest": null
+  },
+  "config_sha256": "45f84679296321be52e1dc8d50e4f587d4e1f58364bba22000097f1efb48d5bd",
+  "code_revision": "e4ff392ef0e9bdd58799922444901d6e76e5e6fd+dirty",
+  "dependency_versions": {
+    "synthex": "0.1.0",
+    "aizynthfinder": "4.4.1",
+    "google-genai": "1.75.0",
+    "pydantic": "2.14.4",
+    "rdkit": "2023.9.6"
+  },
+  "dependency_lock_sha256": "73279d5062067ab4c36eeb665882128fac1351a0a43bba3b3accfc53c5d4fc3f",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_versions": {
+    "strategy_generator": "strategy-generator-v2-supported-ops",
+    "route_builder": "route-builder-reactionjson-v3-aromatic-safety",
+    "critic": "critic-v2-atom-accounting",
+    "editor": "editor-v1",
+    "analyst": "analyst-v1"
+  },
+  "prompt_sha256": {
+    "strategy_generator": "652baab0c2307ef061d103c1753d9a37fd329bb9e1cac0df62bf2c874a42e49c",
+    "route_builder": "9df1f9633b484ecaa317652ff73ada8cb4e5c5724f6c3720d6274ab3e20763aa",
+    "critic": "7a22d3f990d6973926d4daf6f0bffed06197a1c5ac72025c9ebd728c83513f9d",
+    "editor": "071f9055b023b0f2443f59d36ada60819841e923f1102a7710675059ed28b023",
+    "analyst": "66287e23f36fa03d13839cbd0a81046fb820f6772321a0105b141e0e03ea6d5d"
+  },
+  "external_assets": {
+    "aizynthfinder_config": "76820e46dfaf6c393854bd0634dd2e2be71b9ce515248287aa0ed5959c4f3ba0"
+  },
+  "stage_configs": {
+    "strategies": {
+      "format_version": "synthex-config-1.0",
+      "profile": "manuscript",
+      "llm": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "use_vertex_ai": false,
+        "timeout_seconds": 90.0,
+        "max_attempts": 1,
+        "max_output_tokens": 768,
+        "max_api_calls": 20,
+        "max_total_tokens": 60000,
+        "thinking_level": "minimal"
+      },
+      "agents": {
+        "strategy_count": 1,
+        "route_step_limit": 3,
+        "route_proposal_attempts": 2,
+        "edit_iteration_limit": 1,
+        "editor_turn_limit": 5,
+        "strategy_temperature": 0.1,
+        "route_temperature": 0.1,
+        "critic_temperature": 0.1,
+        "editor_temperature": 0.1,
+        "analyst_temperature": 0.1,
+        "strategy_thinking_level": "minimal",
+        "route_thinking_level": "minimal",
+        "critic_thinking_level": "minimal",
+        "editor_thinking_level": "minimal",
+        "analyst_thinking_level": "minimal"
+      },
+      "completion": {
+        "enabled": true,
+        "aizynthfinder_config": "C:\\OrganicSynthesisWorkspace\\models\\aizynth-data\\config.yml",
+        "stocks": null,
+        "expansion_policies": null,
+        "filter_policies": null,
+        "budget": {
+          "max_transforms": 3,
+          "iteration_limit": 20,
+          "time_limit": 60,
+          "return_first": true
+        }
+      },
+      "external_asset_manifest": null
+    },
+    "routes": {
+      "format_version": "synthex-config-1.0",
+      "profile": "manuscript",
+      "llm": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "use_vertex_ai": false,
+        "timeout_seconds": 90.0,
+        "max_attempts": 1,
+        "max_output_tokens": 768,
+        "max_api_calls": 20,
+        "max_total_tokens": 60000,
+        "thinking_level": "minimal"
+      },
+      "agents": {
+        "strategy_count": 1,
+        "route_step_limit": 3,
+        "route_proposal_attempts": 2,
+        "edit_iteration_limit": 1,
+        "editor_turn_limit": 5,
+        "strategy_temperature": 0.1,
+        "route_temperature": 0.1,
+        "critic_temperature": 0.1,
+        "editor_temperature": 0.1,
+        "analyst_temperature": 0.1,
+        "strategy_thinking_level": "minimal",
+        "route_thinking_level": "minimal",
+        "critic_thinking_level": "minimal",
+        "editor_thinking_level": "minimal",
+        "analyst_thinking_level": "minimal"
+      },
+      "completion": {
+        "enabled": true,
+        "aizynthfinder_config": "C:\\OrganicSynthesisWorkspace\\models\\aizynth-data\\config.yml",
+        "stocks": null,
+        "expansion_policies": null,
+        "filter_policies": null,
+        "budget": {
+          "max_transforms": 3,
+          "iteration_limit": 20,
+          "time_limit": 60,
+          "return_first": true
+        }
+      },
+      "external_asset_manifest": null
+    },
+    "reviewed_routes": {
+      "format_version": "synthex-config-1.0",
+      "profile": "manuscript",
+      "llm": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "use_vertex_ai": false,
+        "timeout_seconds": 90.0,
+        "max_attempts": 1,
+        "max_output_tokens": 768,
+        "max_api_calls": 20,
+        "max_total_tokens": 60000,
+        "thinking_level": "minimal"
+      },
+      "agents": {
+        "strategy_count": 1,
+        "route_step_limit": 3,
+        "route_proposal_attempts": 2,
+        "edit_iteration_limit": 1,
+        "editor_turn_limit": 5,
+        "strategy_temperature": 0.1,
+        "route_temperature": 0.1,
+        "critic_temperature": 0.1,
+        "editor_temperature": 0.1,
+        "analyst_temperature": 0.1,
+        "strategy_thinking_level": "minimal",
+        "route_thinking_level": "minimal",
+        "critic_thinking_level": "minimal",
+        "editor_thinking_level": "minimal",
+        "analyst_thinking_level": "minimal"
+      },
+      "completion": {
+        "enabled": true,
+        "aizynthfinder_config": "C:\\OrganicSynthesisWorkspace\\models\\aizynth-data\\config.yml",
+        "stocks": null,
+        "expansion_policies": null,
+        "filter_policies": null,
+        "budget": {
+          "max_transforms": 3,
+          "iteration_limit": 20,
+          "time_limit": 60,
+          "return_first": true
+        }
+      },
+      "external_asset_manifest": null
+    },
+    "stitched_routes": {
+      "format_version": "synthex-config-1.0",
+      "profile": "manuscript",
+      "llm": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "use_vertex_ai": false,
+        "timeout_seconds": 90.0,
+        "max_attempts": 1,
+        "max_output_tokens": 768,
+        "max_api_calls": 20,
+        "max_total_tokens": 60000,
+        "thinking_level": "minimal"
+      },
+      "agents": {
+        "strategy_count": 1,
+        "route_step_limit": 3,
+        "route_proposal_attempts": 2,
+        "edit_iteration_limit": 1,
+        "editor_turn_limit": 5,
+        "strategy_temperature": 0.1,
+        "route_temperature": 0.1,
+        "critic_temperature": 0.1,
+        "editor_temperature": 0.1,
+        "analyst_temperature": 0.1,
+        "strategy_thinking_level": "minimal",
+        "route_thinking_level": "minimal",
+        "critic_thinking_level": "minimal",
+        "editor_thinking_level": "minimal",
+        "analyst_thinking_level": "minimal"
+      },
+      "completion": {
+        "enabled": true,
+        "aizynthfinder_config": "C:\\OrganicSynthesisWorkspace\\models\\aizynth-data\\config.yml",
+        "stocks": null,
+        "expansion_policies": null,
+        "filter_policies": null,
+        "budget": {
+          "max_transforms": 3,
+          "iteration_limit": 20,
+          "time_limit": 60,
+          "return_first": true
+        }
+      },
+      "external_asset_manifest": null
+    }
+  },
+  "stage_config_sha256": {
+    "strategies": "45f84679296321be52e1dc8d50e4f587d4e1f58364bba22000097f1efb48d5bd",
+    "routes": "45f84679296321be52e1dc8d50e4f587d4e1f58364bba22000097f1efb48d5bd",
+    "reviewed_routes": "45f84679296321be52e1dc8d50e4f587d4e1f58364bba22000097f1efb48d5bd",
+    "stitched_routes": "45f84679296321be52e1dc8d50e4f587d4e1f58364bba22000097f1efb48d5bd"
+  },
+  "llm_usage": {
+    "calls": 11,
+    "input_tokens": 37015,
+    "cached_input_tokens": 2029,
+    "output_tokens": 4263,
+    "thought_tokens": 0,
+    "total_tokens": 41278
+  },
+  "stage_durations_seconds": {
+    "strategies": 3.965578,
+    "routes": 8.726128,
+    "reviewed_routes": 2.489848,
+    "analyses": 7.050067,
+    "stitched_routes": 0.029404
+  },
+  "status": "partial",
+  "current_stage": "stitched_routes",
+  "completed_stages": [
+    "strategies",
+    "routes",
+    "reviewed_routes",
+    "stitched_routes"
+  ],
+  "artifacts": {
+    "strategies": {
+      "path": "strategies.json",
+      "sha256": "4e82050e15172d92f8daad1e469774347cb94d809ac22901feea3223b4137092",
+      "parent_sha256": null
+    },
+    "routes": {
+      "path": "routes.json",
+      "sha256": "edf1d761615745f35844899310cba7a98bbc7abc40f1867805464a124c559170",
+      "parent_sha256": "4e82050e15172d92f8daad1e469774347cb94d809ac22901feea3223b4137092"
+    },
+    "reviewed_routes": {
+      "path": "reviewed_routes.json",
+      "sha256": "6c28b152cd4d3f933459f2dba82e608ae22b220c0883b8a1c0014833f50963dc",
+      "parent_sha256": "edf1d761615745f35844899310cba7a98bbc7abc40f1867805464a124c559170"
+    },
+    "stitched_routes": {
+      "path": "stitched_routes.json",
+      "sha256": "e4df5dfcb9d0b7d06dcf0d14294b2283fb05450a2d709825c2000ebc7642c2db",
+      "parent_sha256": "6c28b152cd4d3f933459f2dba82e608ae22b220c0883b8a1c0014833f50963dc"
+    }
+  },
+  "failure": null,
+  "created_at": "2026-12-14T05:47:31.204722+00:00",
+  "updated_at": "2026-12-14T05:49:22.359830+00:00"
+}
