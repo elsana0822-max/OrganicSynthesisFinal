@@ -3,9 +3,10 @@ param([switch]$Replace)
 $ErrorActionPreference = 'Stop'
 $Workspace = [System.IO.Path]::GetFullPath('C:\OrganicSynthesisWorkspace').TrimEnd('\')
 $Handoff = Join-Path $Workspace 'handoff'
-$Stage = Join-Path $Handoff '.OrganicSynthesis_LocalSetup_Handoff_contents'
+$BuildId = [guid]::NewGuid().ToString('N')
+$Stage = Join-Path $Handoff ('.OrganicSynthesis_LocalSetup_Handoff_contents_' + $BuildId)
 $Zip = Join-Path $Handoff 'OrganicSynthesis_LocalSetup_Handoff.zip'
-$ZipTemp = Join-Path $Handoff 'OrganicSynthesis_LocalSetup_Handoff.tmp.zip'
+$ZipTemp = Join-Path $Handoff ('OrganicSynthesis_LocalSetup_Handoff_' + $BuildId + '.tmp.zip')
 $ZipBackup = Join-Path $Handoff 'OrganicSynthesis_LocalSetup_Handoff.previous.zip'
 
 if (Test-Path -LiteralPath $Zip) {
