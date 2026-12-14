@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T13:03:20.382615+09:00",
+  "generated_at": "2026-12-14T13:08:04.094601+09:00",
   "workspace": "C:\\OrganicSynthesisWorkspace",
   "project": {
     "name": "OrganicSynthesisFinal local setup",
@@ -10,7 +10,7 @@
   "disk": {
     "drive": "C:",
     "free_before_bytes": 239426105344,
-    "free_after_bytes": 223154810880,
+    "free_after_bytes": 223153602560,
     "workspace_bytes": 15701594214
   },
   "created_managed_paths": [
@@ -59,8 +59,8 @@
     {
       "path": "C:\\OrganicSynthesisWorkspace\\handoff",
       "exists": true,
-      "file_count": 0,
-      "bytes": 0
+      "file_count": 1,
+      "bytes": 156187
     }
   ],
   "external_shared_caches": [
@@ -84,7 +84,7 @@
   "source_repositories": {
     "OrganicSynthesisFinal": {
       "path": "C:\\OrganicSynthesisWorkspace\\repositories\\OrganicSynthesisFinal",
-      "commit": "56fb7778943ffaca0bf7c58c974713faf7aecae0",
+      "commit": "898ff47e0649edd3437b8a350970cf6a5016d0bc",
       "preserve": true
     },
     "synthex": {
@@ -297,6 +297,12 @@
     "branch": "main",
     "initial_commit": "d1ca05175146ea5fbc87860aa0550d8dbafd3b00",
     "setup_docs_commit": "56fb777",
-    "pushed": true
+    "pushed": true,
+    "manifest_update_commit": "898ff47e0649edd3437b8a350970cf6a5016d0bc"
+  },
+  "handoff_archive": {
+    "path": "C:\\OrganicSynthesisWorkspace\\handoff\\OrganicSynthesis_LocalSetup_Handoff.zip",
+    "generated_by": "C:\\OrganicSynthesisWorkspace\\installation\\build_handoff.ps1",
+    "contents_exclude_weights_envs_and_credentials": true
   }
 }

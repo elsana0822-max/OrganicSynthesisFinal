@@ -1,3 +1,5 @@
+param([switch]$Replace)
+
 $ErrorActionPreference = 'Stop'
 $Workspace = [System.IO.Path]::GetFullPath('C:\OrganicSynthesisWorkspace').TrimEnd('\')
 $Handoff = Join-Path $Workspace 'handoff'
@@ -5,7 +7,12 @@ $Stage = Join-Path $Handoff '.OrganicSynthesis_LocalSetup_Handoff_contents'
 $Zip = Join-Path $Handoff 'OrganicSynthesis_LocalSetup_Handoff.zip'
 $ZipTemp = Join-Path $Handoff 'OrganicSynthesis_LocalSetup_Handoff.tmp.zip'
 
-if (Test-Path -LiteralPath $Zip) { throw "Refusing to overwrite existing handoff ZIP: $Zip" }
+if (Test-Path -LiteralPath $Zip) {
+    if (-not $Replace) { throw "Refusing to overwrite existing handoff ZIP without -Replace: $Zip" }
+    $existing = Get-Item -LiteralPath $Zip -Force
+    if (($existing.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { throw 'Refusing to replace a reparse point.' }
+    Remove-Item -LiteralPath $Zip -Force
+}
 if (Test-Path -LiteralPath $Stage) { throw "Refusing to overwrite existing staging directory: $Stage" }
 if (-not ([System.IO.Path]::GetFullPath($Stage).StartsWith($Workspace + '\', [StringComparison]::OrdinalIgnoreCase))) { throw 'Staging directory escaped workspace.' }
 

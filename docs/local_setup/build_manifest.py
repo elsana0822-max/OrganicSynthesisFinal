@@ -73,6 +73,7 @@ manifest = {
     "environments": [path_inventory("environments/" + p) for p in ["aizynth-py311", "synthex-py311", "parrot-py310-cpu", "parrot-py39-cpu", "yields-py38-cpu", "drfp-py311-cpu"]],
     "model_assets": assets,
     "verification_outputs": [str(p) for p in sorted((ROOT / "verification").rglob("*")) if p.is_file()],
+    "handoff_archive": {"path": str(ROOT / "handoff/OrganicSynthesis_LocalSetup_Handoff.zip"), "generated_by": str(ROOT / "installation/build_handoff.ps1"), "contains_itself_in_manifest": False},
     "scripts_and_configs": [str(p) for p in sorted((ROOT / "installation").rglob("*")) if p.is_file()],
     "safe_cleanup": {"dry_run_by_default": True, "script": str(ROOT / "installation/cleanup.ps1"), "never_delete": [str(ROOT / "repositories/OrganicSynthesisFinal"), str(ROOT / "installation"), str(ROOT / "handoff")], "repositories_require_explicit_switch": "-IncludeRepositories", "script_executed": False},
     "excluded_from_handoff_zip": ["model weights", "virtual environments", "ZINC stock HDF5", "Parrot dataset archives", "large training datasets", "API keys/tokens", "temporary signed download URLs"],
