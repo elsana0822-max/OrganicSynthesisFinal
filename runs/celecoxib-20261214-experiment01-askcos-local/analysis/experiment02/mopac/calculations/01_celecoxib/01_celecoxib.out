@@ -1,0 +1,48 @@
+ *******************************************************************************
+ **                                                                           **
+ **                              MOPAC v23.2.6                                **
+ **                                                                           **
+ *******************************************************************************
+ ** MOPAC's Digital Object Identifier: https://doi.org/10.5281/zenodo.6511958 **
+ **                                                                           **
+ ** Please cite the open-source release paper for use of this MOPAC version:  **
+ ** J. E. Moussa and J. J. P. Stewart (2026)                                  **
+ ** MOPAC: An open-source semiempirical molecular orbital program             **
+ ** J. Open Source Softw., 11(119), 8025, https://doi.org/10.21105/joss.08025 **
+ *******************************************************************************
+
+                              PM6 CALCULATION RESULTS
+
+ *******************************************************************************
+ *  CALCULATION DONE: (MAX THREADS = 8)              Mon Dec 14 19:28:50 2026  *
+ *  PM6        - The PM6 Hamiltonian to be used
+ *  CHARGES    - IDENTIFY AND PRINT CHARGED ATOMS
+ *  EPS=78.4   - USE ANDREAS KLAMT'S COSMO IMPLICIT SOLVATION MODEL
+ *  PRECISE    - TIGHTER CRITERIA TO BE USED
+ *  T=         - A TIME OF 172800.0 SECONDS REQUESTED
+ *  DUMP=N     - RESTART FILE WRITTEN EVERY 7200.0 SECONDS REQUESTED
+ *  GNORM      - EXIT WHEN GRADIENT NORM DROPS BELOW 0.100
+
+          UNRECOGNIZED KEY-WORDS: (COSMO)
+
+          IF THESE ARE DEBUG KEYWORDS, ADD THE KEYWORD "DEBUG".
+ *
+ *  Errors detected in keywords.  Job stopped here to avoid wasting time.
+ *
+ *******************************************************************************
+
+ ******************************************************************************
+ *                                                                            *
+ *     Error and normal termination messages reported in this calculation     *
+ *                                                                            *
+ * UNRECOGNIZED KEY-WORDS: (COSMO)                                            *
+ * IF THESE ARE DEBUG KEYWORDS, ADD THE KEYWORD "DEBUG".                      *
+ * JOB ENDED NORMALLY                                                         *
+ *                                                                            *
+ ******************************************************************************
+
+
+
+ TOTAL JOB TIME:             0.00 SECONDS
+
+ == MOPAC DONE ==

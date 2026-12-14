@@ -12,7 +12,7 @@ description: 분자 이름 또는 SMILES를 받아 합성 경로, 단계별 반�
 ## 현재 로컬/학교 실행 범위
 
 - 노트북의 기존 CPU 전용 모델 환경과, 설치 기록이 있는 ASKCOS v2 Context Recommender 전용 환경을 사용할 수 있다. ASKCOS는 공식 FP 모델을 CPU로 호출한다. 설치 상태와 실제 Celecoxib 추론 상태를 `docs/ASKCOS_LOCAL.md`, 실행 원본 및 manifest로 각각 확인한다.
-- ASKCOS의 로컬 실행이 현재 기록상 `INFERENCE_VERIFIED`가 아닐 때만 학교 환경을 대안으로 고려한다. 학교 주소·포트·버전은 확인된 정보만 사용한다. MOPAC, EPI Suite, Discovery Studio는 해당 프로그램이 설치된 학교 환경에서 실행한다.
+- ASKCOS의 로컬 실행이 현재 기록상 `INFERENCE_VERIFIED`가 아닐 때만 학교 환경을 대안으로 고려한다. 학교 주소·포트·버전은 확인된 정보만 사용한다. 기존에 설치·무결성이 확인된 MOPAC CPU 실행 파일이 있고 사용자가 해당 계산을 요청하면 노트북에서 순차 실행할 수 있다. EPI Suite와 Discovery Studio는 학교에서 기존 설치·실행 가능성을 확인한다.
 - 모델 설치 검증과 과제 대상 추론을 서로 다른 상태로 기록한다. Colab, Windows, WSL2, 학교 실행 원본은 출처·실행 환경·코드/체크포인트 버전으로 구분한다.
 - SynthEx는 교수님의 2026-12-14 안내에 따라 추가 실행하지 않는다. 기존 API 호출 및 실패 원본은 보존하고, 해결되지 않은 오류와 미완료 경로를 그대로 정리한다.
 - 자동 경로와 문헌을 참고한 guided 또는 literature-expanded 경로를 구분한다. ASKCOS·Parrot의 실제 요청, 응답 JSON/CSV, 실행 로그, 응답 해시를 조건 후보와 연결한다. 모델에 없는 시약·촉매·온도·시간은 채워 넣지 않는다.
@@ -34,7 +34,7 @@ Python이 이미 있는 경우에만 실행하라. 첫 명령은 입력 형식�
 
 ## 학교 또는 선택 분석 환경 확인
 
-노트북 ASKCOS FP가 실제 추론까지 `INFERENCE_VERIFIED`이면 조건 예측을 위해 학교 ASKCOS에 다시 연결하지 않는다. 로컬 실행이 `BLOCKED` 또는 `PARTIAL`이면 학교 배포 주소·포트·버전과 인증 방식을 실제 운영자에게 확인한 후에만 요청한다. MOPAC, EPI Suite, Discovery Studio는 설치된 학교 환경에서 확인하고 실행한다. 버전, 입력, 명령, 원본 결과를 기록한다. SynthEx는 교수님 안내에 따라 더 호출하지 않는다.
+노트북 ASKCOS FP가 실제 추론까지 `INFERENCE_VERIFIED`이면 조건 예측을 위해 학교 ASKCOS에 다시 연결하지 않는다. 로컬 실행이 `BLOCKED` 또는 `PARTIAL`이면 학교 배포 주소·포트·버전과 인증 방식을 실제 운영자에게 확인한 후에만 요청한다. 기존 검증된 MOPAC 실행 파일이 있는 경우 사용자의 요청 범위에서 CPU 계산을 순차 실행할 수 있다. 보안 프로그램이 격리한 선택적 바이너리를 복원·재다운로드·재추출·실행하거나 백신을 끄거나 예외를 추가하지 않는다. EPI Suite와 Discovery Studio는 설치된 학교 환경에서 확인하고 실행한다. 버전, 입력, 명령, 원본 결과를 기록한다. SynthEx는 교수님 안내에 따라 더 호출하지 않는다.
 
 ## 경로 예측
 
@@ -87,3 +87,5 @@ Python이 이미 있는 경우에만 실행하라. 첫 명령은 입력 형식�
 - 수율 표현/모델: https://github.com/reymond-group/drfp
 
 추가점수 분석은 기본 결과를 정리한 뒤 선택하라. 하네스 비교에서는 같은 Skill의 해시와 모델/입력/설정을 기록하라. 같은 원본으로 보고서만 비교했으면 글 작성 비교라고 명시하라. MOPAC·EPI Suite·3D 결과를 수율이나 반응 장벽의 증명으로 과장하지 말라.
+
+MOPAC에서는 PM6와 `EPS=78.4`를 사용해 COSMO를 활성화한다. `COSMO`는 별도의 키워드가 아니다. 원자별 fractional charge는 `OUTPUT(Q)`로 출력하고, `CHARGES`는 Lewis 구조 진단 후 계산을 중단시키므로 계산 키워드로 쓰지 않는다. SCF 수렴·정상 종료·기하 최적화 기준(GNORM)은 각각 따로 보고한다. 종료 문구만으로 지정한 gradient 기준에 도달했다고 판단하지 않는다. 원본 `.mop`, `.out`, `.arc`, 실행 로그와 입력/출력 해시를 보존하고, MMFF 시작 구조와 MOPAC 좌표를 구분한다. MOPAC descriptor는 수율·반응 장벽·실험 성공의 증거가 아니다. O–H 기반 강의 pKa 절차는 O–H가 없는 분자에 적용하지 않는다.

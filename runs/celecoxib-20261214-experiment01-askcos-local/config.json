@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project_title": "AI 기반 세레콕시브 합성 경로·조건·수율 검토",
   "target_file": "inputs/celecoxib.json",
-  "default_mode": "prepare",
-  "heavy_execution_location": "school_computer",
+  "default_mode": "existing_local_cpu_models_with_school_optional_software",
+  "heavy_execution_location": "existing model-specific CPU environments sequentially; ASKCOS FP in isolated Ubuntu WSL2; MOPAC on Windows CPU",
   "route_search": {
     "iteration_limit": 100,
     "time_limit_seconds": 120,
@@ -50,7 +50,7 @@
   },
   "optional_analyses": {
     "harness_comparison": false,
-    "mopac": false,
+    "mopac": true,
     "episuite": false,
     "discovery_studio": false
   }

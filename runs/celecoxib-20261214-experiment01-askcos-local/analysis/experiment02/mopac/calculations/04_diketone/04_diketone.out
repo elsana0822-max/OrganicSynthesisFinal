@@ -1,0 +1,210 @@
+ *******************************************************************************
+ **                                                                           **
+ **                              MOPAC v23.2.6                                **
+ **                                                                           **
+ *******************************************************************************
+ ** MOPAC's Digital Object Identifier: https://doi.org/10.5281/zenodo.6511958 **
+ **                                                                           **
+ ** Please cite the open-source release paper for use of this MOPAC version:  **
+ ** J. E. Moussa and J. J. P. Stewart (2026)                                  **
+ ** MOPAC: An open-source semiempirical molecular orbital program             **
+ ** J. Open Source Softw., 11(119), 8025, https://doi.org/10.21105/joss.08025 **
+ *******************************************************************************
+
+                              PM6 CALCULATION RESULTS
+
+ *******************************************************************************
+ *  CALCULATION DONE: (MAX THREADS = 8)              Mon Dec 14 19:31:16 2026  *
+ *  PM6        - The PM6 Hamiltonian to be used
+ *  EPS=78.4   - USE ANDREAS KLAMT'S COSMO IMPLICIT SOLVATION MODEL
+ *  PRECISE    - TIGHTER CRITERIA TO BE USED
+ *  T=         - A TIME OF 172800.0 SECONDS REQUESTED
+ *  DUMP=N     - RESTART FILE WRITTEN EVERY 7200.0 SECONDS REQUESTED
+ *  GNORM      - EXIT WHEN GRADIENT NORM DROPS BELOW 0.100
+ *  OUTPUT     - REDUCE OUTPUT, BUT PRINT:
+ *           Q - FRACTIONAL ATOMIC CHARGES
+ *******************************************************************************
+PM6 EPS=78.4 PRECISE GNORM=0.1 OUTPUT(Q)
+ 4,4,4-trifluoro-1-(4-methylphenyl)butane-1,3-dione; neutral component as represented in saved route SDF; RDKit MMFF94 starting geometry
+ All Cartesian coordinates are free to optimize; COSMO dielectric constant is water-like EPS=78.4.
+ 
+
+ General Reference for PM6:
+ "Optimization of Parameters for Semiempirical Methods V: Modification of NDDO Approximations
+ and Application to 70 Elements", J. J. P. Stewart, J. Mol. Mod., 13, 1173-1213 (2007)
+ URL: https://link.springer.com/article/10.1007/s00894-007-0233-4
+
+           Empirical Formula: C11 H9 O2 F3  =    25 atoms
+
+
+
+      MOLECULAR POINT GROUP   :   C1  
+
+
+      RHF CALCULATION, NO. OF DOUBLY OCCUPIED LEVELS = 43
+
+
+          Geometry optimization using EF
+
+          DIAGONAL MATRIX USED AS START HESSIAN
+
+ CYCLE:     1 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:   133.780 HEAT: -214.2917
+ CYCLE:     2 TIME:   0.078 TIME LEFT:  2.00D  GRAD.:    60.734 HEAT: -217.7139
+ CYCLE:     3 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:    82.779 HEAT: -218.1618
+ CYCLE:     4 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:    52.287 HEAT: -219.2551
+ CYCLE:     5 TIME:   0.094 TIME LEFT:  2.00D  GRAD.:    27.103 HEAT: -219.8106
+ CYCLE:     6 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:    33.125 HEAT: -219.8601
+ CYCLE:     7 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:    25.604 HEAT: -220.0243
+ CYCLE:     8 TIME:   0.055 TIME LEFT:  2.00D  GRAD.:    13.345 HEAT: -220.2001
+ CYCLE:     9 TIME:   0.055 TIME LEFT:  2.00D  GRAD.:    12.308 HEAT: -220.2348
+ CYCLE:    10 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     9.756 HEAT: -220.2973
+ CYCLE:    11 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:    14.377 HEAT: -220.3160
+ CYCLE:    12 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:    13.114 HEAT: -220.3533
+ CYCLE:    13 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:    11.346 HEAT: -220.4028
+ CYCLE:    14 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:    13.020 HEAT: -220.4142
+ CYCLE:    15 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:     8.545 HEAT: -220.4506
+ CYCLE:    16 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:     8.349 HEAT: -220.4814
+ CYCLE:    17 TIME:   0.055 TIME LEFT:  2.00D  GRAD.:     5.209 HEAT: -220.5020
+ CYCLE:    18 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:     5.493 HEAT: -220.5299
+ CYCLE:    19 TIME:   0.133 TIME LEFT:  2.00D  GRAD.:     2.718 HEAT: -220.5305
+ CYCLE:    20 TIME:   0.094 TIME LEFT:  2.00D  GRAD.:     2.482 HEAT: -220.5406
+ CYCLE:    21 TIME:   0.047 TIME LEFT:  2.00D  GRAD.:     2.391 HEAT: -220.5409
+ CYCLE:    22 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:    12.134 HEAT: -220.5424
+ CYCLE:    23 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     7.235 HEAT: -220.5760
+ CYCLE:    24 TIME:   0.047 TIME LEFT:  2.00D  GRAD.:     7.661 HEAT: -220.5878
+ CYCLE:    25 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:     6.027 HEAT: -220.6058
+ CYCLE:    26 TIME:   0.047 TIME LEFT:  2.00D  GRAD.:     2.395 HEAT: -220.6067
+ CYCLE:    27 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:     1.285 HEAT: -220.6099
+ CYCLE:    28 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:     3.299 HEAT: -220.6129
+ CYCLE:    29 TIME:   0.016 TIME LEFT:  2.00D  GRAD.:     2.149 HEAT: -220.6216
+ CYCLE:    30 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:     2.002 HEAT: -220.6195
+ CYCLE:    31 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     2.100 HEAT: -220.6217
+ CYCLE:    32 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:     3.747 HEAT: -220.6206
+ CYCLE:    33 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     1.411 HEAT: -220.6255
+ CYCLE:    34 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     1.164 HEAT: -220.6275
+ CYCLE:    35 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:     1.169 HEAT: -220.6327
+ CYCLE:    36 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:     1.691 HEAT: -220.6324
+ CYCLE:    37 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     1.243 HEAT: -220.6355
+ CYCLE:    38 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     1.167 HEAT: -220.6375
+ CYCLE:    39 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     1.254 HEAT: -220.6388
+ CYCLE:    40 TIME:   0.039 TIME LEFT:  2.00D  GRAD.:     1.542 HEAT: -220.6478
+ CYCLE:    41 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:     1.513 HEAT: -220.6566
+ CYCLE:    42 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:     1.785 HEAT: -220.6642
+ CYCLE:    43 TIME:   0.039 TIME LEFT:  2.00D  GRAD.:     2.134 HEAT: -220.6771
+ CYCLE:    44 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:     2.065 HEAT: -220.7237
+ CYCLE:    45 TIME:   0.094 TIME LEFT:  2.00D  GRAD.:     1.747 HEAT: -220.7248
+ CYCLE:    46 TIME:   0.148 TIME LEFT:  2.00D  GRAD.:     1.270 HEAT: -220.7264
+
+     TRUST RADIUS NOW LESS THAN  0.00010 OPTIMIZATION TERMINATING
+      THE GEOMETRY MAY NOT BE COMPLETELY OPTIMIZED
+      (TO CONTINUE, ADD 'LET DDMIN=0.0' TO THE KEYWORD LINE)
+
+ -------------------------------------------------------------------------------
+ PM6 EPS=78.4 PRECISE GNORM=0.1 OUTPUT(Q)
+ 4,4,4-trifluoro-1-(4-methylphenyl)butane-1,3-dione; neutral component as represented in saved route SDF; RDKit MMFF94 starting geometry
+ All Cartesian coordinates are free to optimize; COSMO dielectric constant is water-like EPS=78.4.
+
+
+     GEOMETRY OPTIMISED USING EIGENVECTOR FOLLOWING (EF).     
+     SCF FIELD WAS ACHIEVED                                   
+
+
+                              PM6 CALCULATION
+                                                       MOPAC v23.2.6 Windows
+                                                       Mon Dec 14 19:31:18 2026
+
+
+
+
+          FINAL HEAT OF FORMATION =       -220.72638 KCAL/MOL =    -923.51917 KJ/MOL
+          VAN DER WAALS AREA      =        232.89 SQUARE ANGSTROMS
+
+
+
+          DIELECTRIC ENERGY       =         -0.55987 EV
+          COSMO AREA              =        232.89 SQUARE ANGSTROMS
+          COSMO VOLUME            =        250.63 CUBIC ANGSTROMS
+
+          GRADIENT NORM           =          1.26959          =       0.25392 PER ATOM
+          IONIZATION POTENTIAL    =          9.944904 EV
+          HOMO LUMO ENERGIES (EV) =         -9.945 -1.157
+          NO. OF FILLED LEVELS    =         43
+          MOLECULAR WEIGHT        =        230.1861         POINT GROUP:  C1  
+
+          MOLECULAR DIMENSIONS (Angstroms)
+
+            Atom       Atom       Distance
+            H    19    F    12     9.79798
+            H    25    H    21     4.82605
+            H    18    H    23     4.39772
+
+
+          SCF CALCULATIONS        =         83
+ 
+          WALL-CLOCK TIME         =      2.305 SECONDS
+          COMPUTATION TIME        =      2.844 SECONDS
+
+           Empirical Formula: C11 H9 O2 F3  =    25 atoms
+
+
+
+      MOLECULAR POINT GROUP   :   C1  
+
+
+                  EIGENVALUES  
+ -43.07838 -42.91009 -42.84237 -33.63226 -32.42952 -30.37553 -28.63868 -27.63656
+ -26.44619 -25.87817 -24.74799 -22.41554 -21.84111 -21.36236 -20.19864 -19.77659
+ -19.64103 -19.07906 -17.72463 -17.41823 -17.35547 -17.04472 -16.91861 -16.69583
+ -16.13777 -16.07826 -15.91652 -15.88650 -15.72889 -15.05282 -15.01724 -14.82199
+ -14.67003 -14.61678 -13.63699 -13.39447 -13.04296 -12.85626 -12.18343 -11.74545
+ -11.12288 -10.24728  -9.94490  -1.15661  -0.97422  -0.06591   0.28277   0.59355
+   1.63976   1.88813   2.10557   2.12645   2.16162   2.40250   2.98877   3.30437
+   3.49905   3.80324   4.04102   4.35332   4.44236   4.46257   4.64031   4.77416
+   5.19920   5.34308   5.48534   5.52125   5.57665   5.69046   6.00722   6.06613
+   6.57710
+
+
+              NET ATOMIC CHARGES AND DIPOLE CONTRIBUTIONS
+
+  ATOM NO.   TYPE          CHARGE      No. of ELECS.   s-Pop       p-Pop       
+    1          C          -0.551747        4.5517     1.08737     3.46437
+    2          C           0.249620        3.7504     1.09320     2.65718
+    3          C          -0.318766        4.3188     1.11480     3.20396
+    4          C           0.030495        3.9695     1.11166     2.85785
+    5          C          -0.328118        4.3281     1.10302     3.22510
+    6          C           0.646661        3.3533     1.09430     2.25904
+    7          O          -0.562001        6.5620     1.85156     4.71044
+    8          C          -0.633472        4.6335     1.12984     3.50364
+    9          C           0.557753        3.4422     1.11735     2.32490
+   10          O          -0.414868        6.4149     1.84827     4.56659
+   11          C           0.332331        3.6677     1.22081     2.44686
+   12          F          -0.167730        7.1677     1.97045     5.19728
+   13          F          -0.159625        7.1596     1.97039     5.18924
+   14          F          -0.164274        7.1643     1.97064     5.19363
+   15          C           0.015521        3.9845     1.10889     2.87559
+   16          C          -0.312472        4.3125     1.11476     3.19771
+   17          H           0.187694        0.8123     0.81231
+   18          H           0.187564        0.8124     0.81244
+   19          H           0.195845        0.8042     0.80416
+   20          H           0.184933        0.8151     0.81507
+   21          H           0.163434        0.8366     0.83657
+   22          H           0.256758        0.7432     0.74324
+   23          H           0.263138        0.7369     0.73686
+   24          H           0.155991        0.8440     0.84401
+   25          H           0.185337        0.8147     0.81466
+ DIPOLE           X         Y         Z       TOTAL
+ POINT-CHG.    -7.564    -1.801     0.774     7.814
+ HYBRID         0.584     0.027    -0.068     0.588
+ SUM           -6.980    -1.774     0.706     7.236
+
+ **********************
+ *                    *
+ * JOB ENDED NORMALLY *
+ *                    *
+ **********************
+
+
+
+ TOTAL JOB TIME:             2.31 SECONDS
+
+ == MOPAC DONE ==

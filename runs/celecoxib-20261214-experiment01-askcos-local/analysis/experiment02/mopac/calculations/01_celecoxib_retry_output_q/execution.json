@@ -1,0 +1,15 @@
+﻿{
+    "executable":  "C:\\OrganicSynthesisWorkspace\\tools\\mopac-23.2.6\\mopac-23.2.6-win\\bin\\mopac.exe",
+    "executable_sha256":  "0ee4912349f32755b92808a362a4dea543dc7405e0f2f43995d3953f4e849967",
+    "command":  "mopac.exe 01_celecoxib.mop",
+    "working_directory":  "C:\\OrganicSynthesisWorkspace\\repositories\\OrganicSynthesisFinal\\runs\\celecoxib-20261214-experiment01-askcos-local\\analysis\\experiment02\\mopac\\calculations\\01_celecoxib_retry_output_q",
+    "start_local":  "2026-12-14T19:29:49.5056988+09:00",
+    "end_local":  "2026-12-14T19:30:22.2839837+09:00",
+    "elapsed_seconds":  32.766,
+    "exit_code":  0,
+    "calculation_done":  true,
+    "normal_termination":  true,
+    "mopac_bz_used":  false,
+    "corrected_keyword":  "PM6 EPS=78.4 PRECISE GNORM=0.1 OUTPUT(Q)",
+    "input_sha256":  "3f0987bb2ec30e38c0ebaaf640e131dc4cc546eca8d5dbe04e73a4df73232ad9"
+}

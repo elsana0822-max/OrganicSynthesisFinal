@@ -13,14 +13,14 @@
 | DRFP / XGBoost | `PARTIAL_FINGERPRINT_ONLY` | 두 단계의 2048-bit 지문 생성. 보유 Buchwald–Hartwig 회귀기는 대상 반응과 범위가 달라 OOD |
 | AI 예측 수율 | 미채택 | 유효성·도메인이 확인된 적용 가능 수율 모델 없음. 문헌 수율과 구분 |
 | 문헌 비교 | 완료 | RSC 2021 DOI 10.1039/D0RE00346H; S01 100%, S02 90% isolated yield는 문헌 결과 |
-| 학교 전용 추가 분석 | 대기 | MOPAC, EPI Suite, Discovery Studio는 노트북에서 실행하지 않음 |
+| 추가 분석 | 부분 완료 | MOPAC v23.2.6 PM6/COSMO 6개 구조 계산을 기존 검증된 mopac.exe로 수행. 요청 GNORM=0.1 기준은 6개 모두 미달하여 부분 결과로 표시. EPI Suite·Discovery Studio 미설치·미실행 |
 | Solar Pro 4 최종 보고서 | 미작성 | 통합 run evidence를 사용하여 이후 Skill 절차에 따라 작성 |
 
 ## ASKCOS 로컬 본실험
 
 공식 저장소 revision `d3422bf7681d6dd62abec214ac2ddbb319d6031f`에서 전용 Ubuntu WSL2 CPU 환경을 구성했다. Python 3.8.17, TensorFlow CPU 2.7.4, RDKit 2020.09.5 환경에서 의존성 검사와 import를 통과했다. 공식 v2 체크포인트 archive의 SHA-256은 `128fa5ef4a03f7bae971c1b72be563dfe3c8b7f0636c46a873d7b1d6431e82bc`이다. 공식 FP API의 모델 초기화가 GRAPH 가중치도 적재하지만 GRAPH 추론 endpoint는 실행하지 않았다.
 
-공식 README 예제와 `AIZ-R01-S01`, `AIZ-R01-S02`가 각각 HTTP 200과 세 후보를 반환했다. 이는 추론 성공이지 화학적 조건 검증이나 수율 예측이 아니다. S01의 염소 원자 표기와 비현실적으로 낮은 온도, S02의 문헌 온도와의 차이를 검토 기록했다. 모델 score는 수율/성공확률이 아니고 Parrot 점수와 직접 비교하지 않는다. 상세 결과와 정확한 원본 경로는 [`ASKCOS_LOCAL.md`](ASKCOS_LOCAL.md), `runs/celecoxib-20261214-experiment01-askcos-local/`을 참조한다.
+공식 README 예제와 `AIZ-R01-S01`, `AIZ-R01-S02`가 각각 HTTP 200과 세 후보를 반환했다. 이는 추론 성공이지 화학적 조건 검증이나 수율 예측이 아니다. S01의 `Cl` 토큰과 비현실적으로 낮은 온도, S02의 문헌 온도와의 차이를 검토 기록했다. RDKit은 bare `Cl`을 implicit H를 가진 중성 HCl로 해석한다. 모델 역할 표시는 그대로 보존하며 chloride로 단정하지 않는다. 모델 score는 수율/성공확률이 아니고 Parrot 점수와 직접 비교하지 않는다. 상세 결과와 정확한 원본 경로는 [`ASKCOS_LOCAL.md`](ASKCOS_LOCAL.md), `runs/celecoxib-20261214-experiment01-askcos-local/`을 참조한다.
 
 설치 전 C: 가용 공간은 207.43 GiB, 실행 후 199.20 GiB로 100 GiB 안전 기준을 유지했다. 실행 중 process tree 최대 RSS 3.766 GiB, Windows 가용 메모리 최저 표본 약 1.08 GiB였다. CPU 서비스는 순차 사용한다. 신규 WSL/Docker, 관리자 설치는 없었다.
 
@@ -28,5 +28,19 @@
 
 - 부모 run `runs/celecoxib-20261214-experiment01/`의 기존 ASKCOS blocked 기록을 변경하지 않았다. 실제 로컬 응답은 분리된 `runs/celecoxib-20261214-experiment01-askcos-local/`에 이어 붙였다.
 - SynthEx 실패는 보존하고 추가 호출하지 않는다. 교수님 2026-12-14 안내에 맞춘다.
-- 학교에서는 설치된 MOPAC/EPI Suite/Discovery Studio와 수업용 수율 체크포인트를 확인한다. 노트북 ASKCOS 결과가 충분하면 학교에서 중복 호출하지 않는다.
+- 학교에서는 수업용 수율 체크포인트와 EPI Suite/Discovery Studio의 설치 여부를 확인한다. MOPAC 로컬 결과는 GNORM 미달을 포함해 검토한다. 노트북 ASKCOS 결과가 충분하면 학교에서 중복 호출하지 않는다.
 - 보고서 작성 모델은 Solar Pro 4로 유지한다. 근거가 모이면 저장소 Skill을 읽혀 20쪽 이하 DOCX/PDF를 작성하고, 사람이 본문을 직접 수정하지 말고 Skill prompt를 조정한다.
+
+## Experiment02 후속 분석 (2026-12-14)
+
+- `runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment02/EXPERIMENT02_REPORT.md`에 Yield-BERT scaler/domain 검토, DRFP 모델 범위, 온도·조건 비교, 구조 검산, MOPAC 결과를 정리했다.
+- Yield-BERT USPTO milligram 체크포인트의 출력은 standardized regression values다. 체크포인트에 일치하는 split scaler와 학습 데이터가 확보되지 않아 역표준화하지 않았다. S01/S02 채택 AI 수율은 `null`이다.
+- DRFP fingerprints are features; the available Buchwald–Hartwig regressor is out-of-domain for both route steps. No eligible broad-domain pretrained regressor was found in existing artifacts; no training or download was performed.
+- MOPAC 23.2.6 PM6 `EPS=78.4` runs were carried out for Celecoxib, two Claisen starting materials, the diketone, sulfamidophenylhydrazine, and separately represented HCl. Only the verified `mopac.exe` was used. The alert-targeted `mopac-bz.exe` was not restored or executed. All six SCF calculations produced outputs, but none reached the requested final gradient norm ≤0.1 kcal mol⁻¹ Å⁻¹; treat geometries/descriptors as partial and do not present them as converged to that threshold.
+- RDKit verified the target formula and InChIKey. MOPAC ARC atom order/count matched the input SDF for all six records. Figures and charge tables are in the Experiment02 analysis folder. EPI Suite and Discovery Studio remain school tasks; they were not installed or run.
+- The follow-on manifest and bundle now identify the follow-on run. `ready_for_report` is a record-coverage flag only, not chemical validation or completed experiments. The final Solar Pro 4 report has not been written.
+- On resume, free C: space was 199.14 GiB in the previous recorded check; the current observation is 198.72 GiB. No software or model checkpoint was downloaded during Experiment02; the space difference is not attributed solely to the MOPAC outputs.
+
+### Updated next steps
+
+- At school, check the course yield checkpoint and existing EPI Suite/Discovery Studio access. Do not rerun ASKCOS or Parrot: local target inference already exists. Review the MOPAC results with the unmet gradient criterion clearly stated; if the course requires tighter optimization, use a new school run with separately documented settings.

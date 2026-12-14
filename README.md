@@ -12,7 +12,7 @@
 2. **학교 컴퓨터:** [SCHOOL_START.md](SCHOOL_START.md)의 시작 프롬프트를 사용합니다. 기존 설치와 모델 파일부터 확인합니다.
 3. **재현용 Skill:** [skill/synthesis-report/SKILL.md](skill/synthesis-report/SKILL.md)를 에이전트가 읽게 합니다.
 
-로컬 모델 설치 검증과 별도로 Celecoxib 본실험 1차를 실행했습니다. AiZynthFinder 원본 경로 검토, Parrot USPTO 조건 추론(대표 경로 두 단계), Yield-BERT 표준화 점수 탐색 및 DRFP 특징 생성 결과는 `runs/celecoxib-20261214-experiment01/`에 있습니다. 체크포인트 범위와 출력을 검토해 백분율 수율을 채택하지 않았습니다. SynthEx는 제한된 Gemini 자동 실행에서 완전하고 화학적으로 타당한 경로를 만들지 못했습니다. ASKCOS v2 Context Recommender의 로컬 CPU 설치·Celecoxib 조건 추론은 [`docs/ASKCOS_LOCAL.md`](docs/ASKCOS_LOCAL.md)와 후속 run `runs/celecoxib-20261214-experiment01-askcos-local/`에서 확인합니다. 부모 run의 기존 blocked 기록은 보존했습니다. SynthEx는 교수님 안내에 따라 추가 실행하지 않습니다. MOPAC·EPI Suite·Discovery Studio는 학교 환경에서 진행합니다. 최종 Solar Pro 4 보고서는 아직 작성하지 않았습니다. 현재 상태는 [docs/STATUS.md](docs/STATUS.md)를 확인합니다.
+로컬 모델 설치 검증과 별도로 Celecoxib 본실험을 수행했습니다. AiZynthFinder 경로 검토, Parrot 및 ASKCOS 조건 추론, Yield-BERT·DRFP 수율 적용 범위는 후속 run에 보존되어 있습니다. Yield-BERT 출력 척도를 복원할 데이터가 확보되지 않았고, DRFP의 보유 Buchwald–Hartwig 회귀 모델은 대상 반응과 범위가 달라 AI 수율은 채택하지 않았습니다. SynthEx는 제한된 Gemini 자동 실행에서 완전하고 화학적으로 타당한 경로를 만들지 못해 교수님 안내에 따라 추가 호출하지 않습니다. MOPAC은 기존 바이너리의 SHA-256을 확인한 뒤 BZ 프로그램을 제외하고 6개 구조에 PM6/COSMO 계산을 수행했습니다. 전자구조 출력은 확보했으나 요청한 GNORM 기준을 충족하지 않아 부분 결과로 표시합니다. EPI Suite와 Discovery Studio는 학교에서 확인합니다. 최종 Solar Pro 4 보고서는 아직 작성하지 않았습니다. 현재 상태는 [docs/STATUS.md](docs/STATUS.md), Experiment02 분석은 [`runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment02/EXPERIMENT02_REPORT.md`](runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment02/EXPERIMENT02_REPORT.md)를 확인합니다.
 
 ## 파일 안내
 
@@ -29,7 +29,7 @@
 | `scripts/` | 준비 확인, 문헌 첨부, 경로 실행, 조건 입출력/수율 범위 기록, 그림, OpenCode 전달, 선택적 Solar API, DOCX 변환 |
 | `config/model_sources.json`, `docs/MODEL_CONNECTIONS.md` | 변환 코드가 확인한 upstream 소스와 지원 입출력 형식 |
 | `templates/` | 단계별 조건·수율, 실패, 학교 환경 기록용 빈 표 |
-| `runs/` | 학교에서 생성할 실행별 입력·설정·원본·결과·그림·Solar 작성 기록 |
+| `runs/` | 실행별 입력·설정·원본·결과·그림·Solar 작성 기록; 본실험 로컬 결과도 포함 |
 | `report/` | 검토를 마친 제출용 DOCX/PDF를 둘 위치 |
 | `docs/local_setup/` | 이번 Windows CPU 환경의 설치·예제 추론 기록과 재현 자료 |
 
@@ -58,7 +58,7 @@
 python scripts/project.py check
 ```
 
-준비·입출력 변환·OpenCode 전달 도구는 Python 표준 라이브러리를 사용합니다. 이미 검증된 노트북의 CPU 모델 환경은 `C:\OrganicSynthesisWorkspace`에서 재사용할 수 있습니다. ASKCOS·MOPAC·EPI Suite·Discovery Studio는 확인된 학교 환경에서 실행합니다. 모델 가중치·학습 데이터·환경은 GitHub에 포함하지 않습니다.
+준비·입출력 변환·OpenCode 전달 도구는 Python 표준 라이브러리를 사용합니다. 이미 검증된 노트북 CPU 모델 환경은 `C:\OrganicSynthesisWorkspace`에서 재사용할 수 있습니다. 검증된 로컬 MOPAC 바이너리로 PM6/COSMO 실험을 기록했고, EPI Suite·Discovery Studio는 학교 환경에서 확인합니다. 모델 가중치·학습 데이터·환경은 GitHub에 포함하지 않습니다.
 
 ## 결과를 읽는 원칙
 

@@ -50,7 +50,7 @@
   },
   "optional_analyses": {
     "harness_comparison": false,
-    "mopac": false,
+    "mopac": true,
     "episuite": false,
     "discovery_studio": false
   },
@@ -61,10 +61,10 @@
       "parrot",
       "rxn_yields",
       "drfp",
-      "askcos_context_recommender_fp"
+      "askcos_context_recommender_fp",
+      "mopac_pm6_cosmo"
     ],
     "school_only": [
-      "mopac",
       "episuite",
       "discovery_studio"
     ],
@@ -86,6 +86,9 @@
       "source_revision": "d3422bf7681d6dd62abec214ac2ddbb319d6031f",
       "follow_on_run": "runs/celecoxib-20261214-experiment01-askcos-local",
       "checkpoint_sha256": "128fa5ef4a03f7bae971c1b72be563dfe3c8b7f0636c46a873d7b1d6431e82bc"
-    }
+    },
+    "mopac_status": "PARTIAL: existing verified mopac.exe executed; mopac-bz.exe excluded; reported geometry gradient norms did not meet requested 0.1 cutoff",
+    "episuite_status": "not installed or executed; retain school environment task",
+    "discovery_studio_visualizer_status": "not installed or executed; official free Visualizer requires registration/download; retain school environment task"
   }
 }

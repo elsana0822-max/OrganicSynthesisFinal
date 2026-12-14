@@ -1,0 +1,5 @@
+﻿Preparation attempt 1 stopped before any MOPAC run.
+Command: C:\OrganicSynthesisWorkspace\environments\aizynth-py311\python.exe scripts\prepare_experiment02_mopac.py --input-sdf school_handoff\structures\celecoxib_route_structures_3d.sdf --output-dir runs\celecoxib-20261214-experiment01-askcos-local\analysis\experiment02\mopac
+Exit status: 1
+Error: MMFF94 parameters unavailable for hydrogen chloride
+Partial artifacts: five MOPAC input decks and five starting-structure SDFs were written before the failure; no MOPAC process was launched by this preparation attempt. These files are preserved and not used for execution.

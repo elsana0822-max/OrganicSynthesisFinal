@@ -1,0 +1,5 @@
+PM6 COSMO EPS=78.4 PRECISE GNORM=0.1 CHARGES
+hydrogen chloride; neutral component as represented in saved route SDF; RDKit MMFF94 starting geometry
+All Cartesian coordinates are free to optimize; COSMO dielectric constant is water-like EPS=78.4.
+Cl     0.68710000 1     0.00000000 1     0.00000000 1
+H     -0.68710000 1     0.00000000 1     0.00000000 1

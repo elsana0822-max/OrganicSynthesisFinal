@@ -1,0 +1,11 @@
+{
+  "input_smiles": "Cl",
+  "rdkit_canonical_smiles": "Cl",
+  "atomic_number": 17,
+  "formal_charge": 0,
+  "radical_electrons": 0,
+  "explicit_hydrogens": 0,
+  "implicit_hydrogens": 1,
+  "rdkit_formula": "HCl",
+  "interpretation": "In the installed RDKit, bare SMILES Cl canonicalizes to Cl with one implicit H (neutral HCl formula), not chloride [Cl-] and not a radical. Preserve the source model role and do not infer reagent identity from the token alone."
+}

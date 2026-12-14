@@ -1,0 +1,22 @@
+{
+  "checks": {
+    "run_identity_consistent": true,
+    "parent_result_hash_preserved": true,
+    "bundle_id_matches_follow_on": true,
+    "bundle_coverage_complete": true,
+    "bundle_note_is_record_coverage_only": true,
+    "target_rdkit_identity": true,
+    "chlorine_token_rdkit_parses_as_hcl": true,
+    "six_mopac_structures": true,
+    "six_scf_outputs_and_atom_maps": true,
+    "gnorm_misses_remain_explicit": true,
+    "all_mopac_records_exclude_bz": true,
+    "charges_cover_all_atoms": true,
+    "ai_yield_values_remain_null": true,
+    "literature_yield_values_separate": true,
+    "required_analysis_files_present": true,
+    "mopac_security_hashes_match_live_executable": true
+  },
+  "all_checks_pass": true,
+  "checked_on_local_date": "2026-12-14"
+}

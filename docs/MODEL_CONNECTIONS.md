@@ -236,3 +236,13 @@ python -m unittest discover -s tests -p test_model_io.py -v
 Parrot USPTO 공식 inference.py를 기존 Python 3.9 CPU 환경에서 대표 경로의 두 순방향 reaction SMILES로 실행했다. 공식 CSV(각 15개 후보), 상위 3개 추출, 체크포인트 SHA-256, 코드 revision, 입력 해시 및 CPU 명령은 runs/celecoxib-20261214-experiment01/raw/parrot/에 있다. 이 체크포인트의 use_temperature=false이므로 온도는 제공되지 않았다.
 
 USPTO Yield-BERT는 공개 자료상 특허 수율을 gram/milligram 질량 규모로 나눈 회귀 모델이다. 이 프로젝트는 단계의 모델 output이 표준화 척도인지 확인하고 정확한 체크포인트별 역정규화 통계를 확보하기 전까지 백분율로 변환하거나 보고하지 않는다. Buchwald-Hartwig/Suzuki HTE와 DRFP Buchwald-Hartwig 회귀는 Celecoxib 단계의 적용 근거가 확인되지 않으면 out_of_domain으로 표시한다.
+
+## Experiment02: yield review and MOPAC
+
+The existing Yield-BERT USPTO milligram checkpoint returns standardized regression values. Its matching random-split training mean and sample standard deviation are calculated by the upstream training script but are not bundled in the checkpoint, and the documented dataset download was unavailable during the recorded check. Do not apply the whole-dataset scaler or another split's values. The stored raw outputs are exploratory only and accepted percent yields remain `null`.
+
+DRFP 2048-bit generation is a fingerprint feature step, not a yield regressor. The only local pretrained XGBoost model is Buchwald–Hartwig-specific and does not cover the Claisen or pyrazole-cyclocondensation route. The local AstraZeneca artifacts are training data/features; no eligible pretrained broad-domain model was identified and no model was trained.
+
+For MOPAC use `scripts/prepare_experiment02_mopac.py`, `scripts/run_experiment02_mopac.ps1`, and `scripts/parse_experiment02_mopac.py`. The production keyword line is `PM6 EPS=78.4 PRECISE GNORM=0.1 OUTPUT(Q)`: `EPS=78.4` activates COSMO, while `OUTPUT(Q)` prints fractional atom charges. Do not add the diagnostic `CHARGES` keyword to calculation inputs. Record SCF convergence, termination message and final gradient norm separately. Do not infer requested GNORM convergence from exit code 0 or “JOB ENDED NORMALLY.” Do not access or execute an antivirus-flagged optional binary, or bypass the scanner. MOPAC descriptors are not yields or reaction barriers.
+
+The actual six-structure inputs, outputs, ARC geometries, execution metadata, charge table and derived figures are under `runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment02/`. The flagged BZ executable was not restored or run. EPI Suite and Discovery Studio were not installed or executed.

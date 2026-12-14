@@ -1,10 +1,10 @@
-# ASKCOS–Parrot–문헌 조건 비교
+﻿# ASKCOS–Parrot–문헌 조건 비교
 
 대상 경로: `AIz-R01-LITEXP`. AI 경로의 두 단계에 기존 Parrot 결과, 실제 ASKCOS v2 FP 응답, 문헌 조건을 단계별로 나란히 기록했다. 이 비교는 합성 실험 결과가 아니다.
 
 | 단계 | 출처 | 상위 1 조건/온도 | 점수 | 문헌 대비 해석 |
 |---|---|---|---:|---|
-| AIZ-R01-S01 | ASKCOS FP rank 1 | Cl (neutral chlorine atom SMILES; chemically suspect here) (`Cl`), role UNKNOWN; MTBE (`COC(C)(C)C`), role UNKNOWN; sodium methoxide (`CO[Na]`), role UNKNOWN; 270.73 K / -2.42 °C | 0.034800 | score는 보정된 성공확률/수율이 아니다. |
+| AIZ-R01-S01 | ASKCOS FP rank 1 | Cl (RDKit parses neutral HCl; original role unclear) (`Cl`), role UNKNOWN; MTBE (`COC(C)(C)C`), role UNKNOWN; sodium methoxide (`CO[Na]`), role UNKNOWN; 270.73 K / -2.42 °C | 0.034800 | score는 보정된 성공확률/수율이 아니다. |
 | AIZ-R01-S01 | Parrot USPTO rank 1 | `CCOCC; Cl; C[O-].[Na+]`; 온도 미지원 | -2.2676 | Parrot 점수 척도는 ASKCOS와 직접 비교하지 않는다. |
 | AIZ-R01-S01 | 문헌 (RSC 2021) | base=sodium ethoxide in situ from sodium; solvent=absolute ethanol; temperature_c=25; duration_h=3 | — | isolated yield 100%; 문헌 실험값이다. |
 | AIZ-R01-S02 | ASKCOS FP rank 1 | ethanol (`CCO`), role UNKNOWN; 301.81 K / 28.66 °C | 0.288659 | score는 보정된 성공확률/수율이 아니다. |
@@ -18,8 +18,8 @@
 ### AIZ-R01-S01
 | Rank | Predicted agents (`SMILES`, role, amt raw) | Temperature (K / °C) | Score |
 |---:|---|---:|---:|
-| 1 | Cl (neutral chlorine atom SMILES; chemically suspect here) (`Cl`, UNKNOWN, 1.8364770412445068); MTBE (`COC(C)(C)C`, UNKNOWN, 14.041703224182129); sodium methoxide (`CO[Na]`, UNKNOWN, 1.3506088256835938) | 270.73 / -2.42 | 0.03480021 |
-| 2 | methanol (`CO`, UNKNOWN, 12.066587448120117); Cl (neutral chlorine atom SMILES; chemically suspect here) (`Cl`, UNKNOWN, 1.2866345643997192); MTBE (`COC(C)(C)C`, UNKNOWN, 16.897350311279297); sodium methoxide (`CO[Na]`, UNKNOWN, 1.4082540273666382) | 269.97 / -3.18 | 0.03012143 |
+| 1 | Cl (RDKit parses neutral HCl; original role unclear) (`Cl`, UNKNOWN, 1.8364770412445068); MTBE (`COC(C)(C)C`, UNKNOWN, 14.041703224182129); sodium methoxide (`CO[Na]`, UNKNOWN, 1.3506088256835938) | 270.73 / -2.42 | 0.03480021 |
+| 2 | methanol (`CO`, UNKNOWN, 12.066587448120117); Cl (RDKit parses neutral HCl; original role unclear) (`Cl`, UNKNOWN, 1.2866345643997192); MTBE (`COC(C)(C)C`, UNKNOWN, 16.897350311279297); sodium methoxide (`CO[Na]`, UNKNOWN, 1.4082540273666382) | 269.97 / -3.18 | 0.03012143 |
 | 3 | MTBE (`COC(C)(C)C`, UNKNOWN, 15.605910301208496); sodium methoxide (`CO[Na]`, UNKNOWN, 1.556790828704834) | 268.12 / -5.03 | 0.01423248 |
 ### AIZ-R01-S02
 | Rank | Predicted agents (`SMILES`, role, amt raw) | Temperature (K / °C) | Score |
@@ -54,3 +54,4 @@ Parrot USPTO CSV는 온도를 지원하지 않는 설정이었다. 아래 점수
 - 실제 반응 실험은 수행하지 않았다. 후보를 최종 실험 조건으로 확정하려면 지도교수/문헌 검토와 안전·반응성 평가가 필요하다. 이 문서는 조건 예측 원본과 해석을 분리한다.
 
 원본 request/response, execution metadata, response SHA-256은 `raw/askcos_local/`에 보존되어 있다. ASKCOS record는 `scripts/model_io.py import-conditions`로 follow-on run에 가져왔다.
+

@@ -1,0 +1,4 @@
+
+
+          MOPAC Job: "06_hcl.mop" ended normally on Dec 14, 2026, at 19:31.
+

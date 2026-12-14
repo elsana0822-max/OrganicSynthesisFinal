@@ -1,0 +1,54 @@
+ethyl trifluoroacetate
+     RDKit          3D
+
+ 14 13  0  0  0  0  0  0  0  0999 V2000
+    2.0894   -0.0500   -0.5320 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.0619    0.8295    0.1549 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.2205    0.6745   -0.4717 O   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.9988   -0.3559   -0.0088 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.6536   -1.1290    0.8802 O   0  0  0  0  0  0  0  0  0  0  0  0
+   -2.3276   -0.4011   -0.7621 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -3.0110    0.7769   -0.6828 F   0  0  0  0  0  0  0  0  0  0  0  0
+   -2.1598   -0.6535   -2.0922 F   0  0  0  0  0  0  0  0  0  0  0  0
+   -3.1747   -1.3623   -0.2974 F   0  0  0  0  0  0  0  0  0  0  0  0
+    2.1315    0.1728   -1.6033 H   0  0  0  0  0  0  0  0  0  0  0  0
+    3.0824    0.1039   -0.1003 H   0  0  0  0  0  0  0  0  0  0  0  0
+    1.8274   -1.1085   -0.4372 H   0  0  0  0  0  0  0  0  0  0  0  0
+    1.3457    1.8813    0.0455 H   0  0  0  0  0  0  0  0  0  0  0  0
+    1.0079    0.6212    1.2295 H   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0
+  2  3  1  0
+  3  4  1  0
+  4  5  2  0
+  4  6  1  0
+  6  7  1  0
+  6  8  1  0
+  6  9  1  0
+  1 10  1  0
+  1 11  1  0
+  1 12  1  0
+  2 13  1  0
+  2 14  1  0
+M  END
+>  <ID>  (1) 
+ethyl_trifluoroacetate
+
+>  <SMILES>  (1) 
+CCOC(=O)C(F)(F)F
+
+>  <SOURCE>  (1) 
+AiZynthFinder R01 / literature-linked reaction inputs; generated 3D conformer for software visualization only; no molecular dynamics or quantum calculation
+
+>  <Preparation>  (1) 
+RDKit MMFF94 minimized from supplied route SDF coordinates; not MOPAC output
+
+>  <MMFF94_optimization_status>  (1) 
+0
+
+>  <MMFF94_energy_before_kcal_mol>  (1) 
+71.1760223026
+
+>  <MMFF94_energy_after_kcal_mol>  (1) 
+71.1760083130
+
+$$$$

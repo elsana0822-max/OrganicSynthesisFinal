@@ -1,5 +1,7 @@
 # ASKCOS v2 Context Recommender — 로컬 설치 및 본실험
 
+Experiment02 후속 조건 비교와 온도 환산 검산은 `runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment02/EXPERIMENT02_REPORT.md` 및 `askcos_literature_temperature_comparison.png`에 기록했다. 원본 Kelvin을 보존하고 `°C = K − 273.15`로 변환했다. RDKit 2023.09.6은 모델의 bare `Cl` SMILES를 중성 HCl 표현(암묵적 H 1개)으로 해석한다. 원본 역할을 보존하고 chloride `[Cl-]`로 바꾸어 부르지 않는다. AI 출력은 문헌 조건이나 실험 검증과 별도다.
+
 업데이트: 2026-12-14. 공식 v2 FP endpoint를 기존 Ubuntu WSL2의 CPU 환경에서 실행했다. 공식 README 예제와 Celecoxib 대표 경로의 두 반응 모두 HTTP 200, 조건 후보 3개를 반환했다. 이 기록은 모델 출력과 화학적 검토를 구분하며 Solar Pro 4 최종 보고서는 작성하지 않는다.
 
 ## 출처와 설치
@@ -46,13 +48,13 @@ README의 입력 `CC(=O)O.Fc1ccccc1Nc1cccc2ccccc12>>Cc1c2cccc(F)c2nc2c1ccc1ccccc
 | S02 | 2 | ethanol; ethyl acetate `CCOC(C)=O` | 299.11 (25.96) | 0.03330038 |
 | S02 | 3 | ethanol; water `O` | 298.64 (25.49) | 0.03227581 |
 
-점수는 후보 순위용 원점수이며 성공 확률이나 수율이 아니다. 특히 `Cl`은 중성 염소 원자 SMILES로 나타나 화학적으로 의심스럽다. 자동 제안 전체를 실험 조건으로 채택하지 않았다.
+점수는 후보 순위용 원점수이며 성공 확률이나 수율이 아니다. `Cl` 토큰은 RDKit의 실제 SMILES 파싱 결과와 원본 모델 역할을 함께 검토하며, 자동 제안 전체를 실험 조건으로 채택하지 않았다. (후속 RDKit 검산은 아래 Experiment02 비교 기록 참조.)
 
 ## Parrot 및 문헌과 비교
 
 상세 순위표는 [단계별 비교 문서](../runs/celecoxib-20261214-experiment01-askcos-local/analysis/askcos_condition_comparison.md)에 있다. 문헌 조건은 RSC 2021, DOI [10.1039/D0RE00346H](https://pubs.rsc.org/en/content/articlehtml/2021/re/d0re00346h)다.
 
-- S01 문헌 조건은 sodium ethoxide를 sodium으로 in situ 생성, absolute ethanol, 25 °C, 3 h, 문헌 isolated yield 100%다. Parrot rank 1은 diethyl ether와 `Cl`, sodium methoxide를 반환했고 온도는 지원하지 않았다. ASKCOS rank 1은 MTBE, sodium methoxide, `Cl` 및 −2.42 °C를 반환했다. 문헌 조건과 용매·온도가 맞지 않고 염소 원자 후보가 있어 모델 조건을 채택하지 않았다.
+- S01 문헌 조건은 sodium ethoxide를 sodium으로 in situ 생성, absolute ethanol, 25 °C, 3 h, 문헌 isolated yield 100%다. Parrot rank 1은 diethyl ether와 `Cl`, sodium methoxide를 반환했고 온도는 지원하지 않았다. ASKCOS rank 1은 MTBE, sodium methoxide, `Cl` 및 −2.42 °C를 반환했다. 문헌 조건과 용매·온도가 맞지 않아 모델 조건을 채택하지 않았다. RDKit bare `Cl`의 해석은 후속 Experiment02에서 확인했다.
 - S02 문헌은 4-sulfamidophenylhydrazine hydrochloride를 absolute ethanol에서 80 °C, 17 h 반응해 isolated yield 90%를 보고한다. ASKCOS와 Parrot 모두 ethanol을 상위 1 용매로 제안했지만 ASKCOS 온도는 28.66 °C이며 Parrot은 온도를 주지 않았다. ASKCOS의 추가 용매 후보는 문헌에 없는 제안이다.
 - ASKCOS와 Parrot 점수는 척도가 달라 직접 비교하지 않는다. 여기의 100%/90%는 문헌 산출율이며 AI 예측 수율이 아니다. 새 합성 실험은 수행하지 않았다.
 

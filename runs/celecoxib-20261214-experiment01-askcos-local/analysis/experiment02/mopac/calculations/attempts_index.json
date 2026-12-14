@@ -1,0 +1,73 @@
+﻿[
+    {
+        "mopac_output":  "01_celecoxib.out",
+        "stdout":  "stdout.txt",
+        "attempt":  "target_initial_invalid_keyword",
+        "folder":  "01_celecoxib",
+        "stderr":  "stderr.txt",
+        "reason":  "Output says UNRECOGNIZED KEY-WORDS: COSMO; MOPAC stopped before calculation",
+        "command":  "mopac.exe 01_celecoxib.mop",
+        "exit_code":  0,
+        "calculation_completed":  false
+    },
+    {
+        "mopac_output":  "01_celecoxib.out",
+        "stdout":  "stdout.txt",
+        "attempt":  "target_retry_diagnostic_keyword",
+        "folder":  "01_celecoxib_retry_eps_only",
+        "stderr":  "stderr.txt",
+        "reason":  "Output says JOB STOPPED HERE BECAUSE KEYWORD CHARGES WAS USED; MOPAC CHARGES is a structural diagnostic that terminates",
+        "command":  "mopac.exe 01_celecoxib.mop",
+        "exit_code":  0,
+        "calculation_completed":  false
+    },
+    {
+        "exit_code":  0,
+        "normal_termination":  true,
+        "calculation_completed":  true,
+        "gradient_target":  0.1,
+        "gradient_norm":  6.35967,
+        "gradient_target_met":  false,
+        "wall_clock_seconds":  32.172,
+        "mopac_output":  "01_celecoxib.out",
+        "stdout":  "stdout.txt",
+        "attempt":  "target_selected_l_bfgs",
+        "command":  "mopac.exe 01_celecoxib.mop",
+        "stderr":  "stderr.txt",
+        "scf_converged":  true,
+        "geometry":  "01_celecoxib.arc",
+        "folder":  "01_celecoxib_retry_output_q"
+    },
+    {
+        "exit_code":  0,
+        "normal_termination":  true,
+        "calculation_completed":  true,
+        "gradient_target":  0.1,
+        "gradient_norm":  8.94774,
+        "gradient_target_met":  false,
+        "mopac_output":  "01_celecoxib_ef.out",
+        "stdout":  "stdout.txt",
+        "attempt":  "target_optimizer_retry_ef",
+        "command":  "mopac.exe 01_celecoxib_ef.mop",
+        "stderr":  "stderr.txt",
+        "scf_converged":  true,
+        "geometry":  "01_celecoxib_ef.arc",
+        "folder":  "01_celecoxib_ef_retry"
+    },
+    {
+        "exit_code":  0,
+        "normal_termination":  true,
+        "calculation_completed":  true,
+        "gradient_target":  0.1,
+        "gradient_norm":  9.56671,
+        "gradient_target_met":  false,
+        "mopac_output":  "01_celecoxib_bfgs.out",
+        "stdout":  "stdout.txt",
+        "attempt":  "target_optimizer_retry_bfgs",
+        "command":  "mopac.exe 01_celecoxib_bfgs.mop",
+        "stderr":  "stderr.txt",
+        "scf_converged":  true,
+        "geometry":  "01_celecoxib_bfgs.arc",
+        "folder":  "01_celecoxib_bfgs_retry"
+    }
+]

@@ -1,0 +1,13 @@
+﻿{
+    "executable":  "C:\\OrganicSynthesisWorkspace\\tools\\mopac-23.2.6\\mopac-23.2.6-win\\bin\\mopac.exe",
+    "executable_sha256":  "0ee4912349f32755b92808a362a4dea543dc7405e0f2f43995d3953f4e849967",
+    "command":  "mopac.exe 01_celecoxib.mop",
+    "working_directory":  "C:\\OrganicSynthesisWorkspace\\repositories\\OrganicSynthesisFinal\\runs\\celecoxib-20261214-experiment01-askcos-local\\analysis\\experiment02\\mopac\\calculations\\01_celecoxib",
+    "start_local":  "2026-12-14T19:28:50.5481958+09:00",
+    "end_local":  "2026-12-14T19:28:51.6156815+09:00",
+    "elapsed_seconds":  1.057,
+    "exit_code":  0,
+    "mopac_bz_used":  false,
+    "full_scan_user_report":  "user reports Windows full scan completed with no additional detections",
+    "input_sha256":  "0d9a90136926a967f44da8f9467351f45faadc2915d5caecce05c70b7ebc8090"
+}

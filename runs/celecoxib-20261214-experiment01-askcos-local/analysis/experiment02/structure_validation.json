@@ -1,0 +1,13 @@
+{
+  "tool": "RDKit",
+  "tool_version": "2023.09.6",
+  "input_smiles": "CC1=CC=C(C=C1)C2=CC(=NN2C3=CC=C(C=C3)S(=O)(=O)N)C(F)(F)F",
+  "canonical_smiles": "Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+  "molecular_formula": "C17H14F3N3O2S",
+  "inchikey": "RZEKVGVHFLEQIL-UHFFFAOYSA-N",
+  "expected_formula": "C17H14F3N3O2S",
+  "expected_inchikey": "RZEKVGVHFLEQIL-UHFFFAOYSA-N",
+  "formula_match": true,
+  "inchikey_match": true,
+  "validated_at_local": "2026-12-14"
+}

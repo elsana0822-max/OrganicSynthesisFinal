@@ -1,6 +1,6 @@
 # 모델 출처와 학교 실행 준비
 
-이 문서는 도구별 역할과 기록 지침이다. setup status는 `docs/local_setup/model_status.csv`, 본실험 상태·출력은 해당 run의 `model_status.csv`와 `results.json`에서 확인한다. 기존 노트북 CPU 환경은 재사용하고 모델을 순차 실행한다. ASKCOS·MOPAC·EPI Suite·Discovery Studio는 학교에서만 실행한다.
+이 문서는 도구별 역할과 기록 지침이다. setup status는 `docs/local_setup/model_status.csv`, 본실험 상태·출력은 해당 run의 `model_status.csv`와 `results.json`에서 확인한다. 기존 노트북 CPU 환경은 재사용하고 모델을 순차 실행한다. ASKCOS는 격리된 기존 WSL2 CPU 환경에서 실행할 수 있다. MOPAC은 설치·해시가 확인된 기존 CPU 실행 파일을 사용자가 요청한 경우에만 실행한다. EPI Suite와 Discovery Studio는 학교에서 기존 설치·접근 가능성을 확인한다.
 
 ## 공통 기록
 

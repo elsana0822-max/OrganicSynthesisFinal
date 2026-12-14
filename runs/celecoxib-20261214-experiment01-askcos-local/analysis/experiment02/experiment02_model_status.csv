@@ -1,0 +1,6 @@
+﻿model_or_tool,status,verified_scope,limitation,evidence
+Yield-BERT USPTO milligram,PARTIAL_RAW_STANDARDIZED_ONLY,two stored route-step CPU calls,matching scaler unavailable; route-domain applicability unknown; no accepted percent yield,../raw/yields/yieldbert_uspto_milligram_exploratory.json; yield_model_assessment.json
+DRFP + XGBoost,PARTIAL_FINGERPRINT_ONLY,2048-bit features created for two route steps,local Buchwald-Hartwig regressor out of domain; AZ artifacts are not pretrained broad-domain regressor,../raw/drfp/; yield_model_assessment.json
+MOPAC v23.2.6,PARTIAL_GNORM_NOT_MET,PM6 EPS=78.4 SCF and output for six isolated structures,all final gradient norms >0.1; BZ excluded; no yield/barrier or pKa inference,mopac/parsed/mopac_results.json; mopac/calculations/
+EPI Suite,NOT_INSTALLED_NOT_RUN,official distribution reviewed,deferred to school environment; legacy Windows requirements,EXPERIMENT02_REPORT.md
+Discovery Studio Visualizer,NOT_INSTALLED_NOT_RUN,official free visualizer download page reviewed,registration/download not performed; Matplotlib preview is not Discovery Studio,EXPERIMENT02_REPORT.md

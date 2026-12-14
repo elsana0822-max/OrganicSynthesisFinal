@@ -1,0 +1,39 @@
+{
+  "rxn_yields": {
+    "source_revision": "d9e6b87ce1b881978490d68bfc00021e3b48127a",
+    "checkpoint": "uspto_milligram_random_test_epochs_2_pretrained_randomized/checkpoint-30204-epoch-2",
+    "checkpoint_pytorch_model_sha256": "89f5151910977bc8a0065608cde00b51bfc53d7dab34e8039b389c282008af7d",
+    "checkpoint_file_hash_manifest": "yieldbert_checkpoint_files.sha256",
+    "source": "https://github.com/rxn4chemistry/rxn_yields",
+    "task_data": "USPTO patent milligram-scale yield subset; raw yield entered as percent, then scaled_yield=calc_yield/100; training script standardizes train labels with that exact random-split train mean and sample std; seed 42.",
+    "checkpoint_scaler": "No matching scaler values stored in checkpoint model_args.json or local checkpoint metadata; matching milligram random train split is absent locally.",
+    "public_data_source_status": "Documented IBM Box URL https://ibm.ent.box.com/v/uspto-yields-data was checked; it returned HTTP 404 during the earlier read-only check. Dataset was not downloaded.",
+    "raw_standardized_predictions": {
+      "AIZ-R01-S01": 0.00802888534963131,
+      "AIZ-R01-S02": 0.006726166699081659
+    },
+    "accepted_yield_percent": {
+      "AIZ-R01-S01": null,
+      "AIZ-R01-S02": null
+    },
+    "domain_applicability": "unknown / not validated for Claisen condensation or pyrazole cyclocondensation; no numeric yield claim adopted.",
+    "inverse_standardization": "not performed; do not substitute whole-dataset or other checkpoint statistics."
+  },
+  "drfp": {
+    "source_revision": "f3b713446a3c869d56d1f40ae4884e5ade796c83",
+    "source": "https://github.com/reymond-group/drfp",
+    "fingerprint": "2048-bit DRFP generation is a feature representation, not yield prediction.",
+    "available_regressor": "buchwald-hartwig-xgb-model.json; local pretrained model limited to Buchwald-Hartwig coupling and out of domain for both selected route steps.",
+    "checkpoint_sha256": "fb3180492262c0c331b59c64f605b9a2aefb7a219dbede18cc94fc7b942464b5",
+    "astra_zeneca_data": "Local AZ ELN dataset and feature pickles are training data/features; repository instructions generate features and train the AZ regressor. No pretrained broad-domain AZ regressor found in the existing artifacts; no training performed.",
+    "accepted_yield_percent": {
+      "AIZ-R01-S01": null,
+      "AIZ-R01-S02": null
+    }
+  },
+  "literature_yields_percent_not_ai": {
+    "AIZ-R01-S01": 100,
+    "AIZ-R01-S02": 90
+  },
+  "interpretation": "AI yield missing/out-of-domain is not 0%; literature isolated yields remain separate evidence."
+}

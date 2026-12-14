@@ -1,0 +1,159 @@
+ *******************************************************************************
+ **                                                                           **
+ **                              MOPAC v23.2.6                                **
+ **                                                                           **
+ *******************************************************************************
+ ** MOPAC's Digital Object Identifier: https://doi.org/10.5281/zenodo.6511958 **
+ **                                                                           **
+ ** Please cite the open-source release paper for use of this MOPAC version:  **
+ ** J. E. Moussa and J. J. P. Stewart (2026)                                  **
+ ** MOPAC: An open-source semiempirical molecular orbital program             **
+ ** J. Open Source Softw., 11(119), 8025, https://doi.org/10.21105/joss.08025 **
+ *******************************************************************************
+
+                              PM6 CALCULATION RESULTS
+
+ *******************************************************************************
+ *  CALCULATION DONE: (MAX THREADS = 8)              Mon Dec 14 19:31:21 2026  *
+ *  PM6        - The PM6 Hamiltonian to be used
+ *  EPS=78.4   - USE ANDREAS KLAMT'S COSMO IMPLICIT SOLVATION MODEL
+ *  PRECISE    - TIGHTER CRITERIA TO BE USED
+ *  T=         - A TIME OF 172800.0 SECONDS REQUESTED
+ *  DUMP=N     - RESTART FILE WRITTEN EVERY 7200.0 SECONDS REQUESTED
+ *  GNORM      - EXIT WHEN GRADIENT NORM DROPS BELOW 0.100
+ *  OUTPUT     - REDUCE OUTPUT, BUT PRINT:
+ *           Q - FRACTIONAL ATOMIC CHARGES
+ *******************************************************************************
+PM6 EPS=78.4 PRECISE GNORM=0.1 OUTPUT(Q)
+ hydrogen chloride; neutral component as represented in saved route SDF; RDKit MMFF94 starting geometry
+ All Cartesian coordinates are free to optimize; COSMO dielectric constant is water-like EPS=78.4.
+ 
+
+ General Reference for PM6:
+ "Optimization of Parameters for Semiempirical Methods V: Modification of NDDO Approximations
+ and Application to 70 Elements", J. J. P. Stewart, J. Mol. Mod., 13, 1173-1213 (2007)
+ URL: https://link.springer.com/article/10.1007/s00894-007-0233-4
+
+           Empirical Formula: H Cl  =     2 atoms
+
+
+
+      MOLECULAR POINT GROUP   :   C*v 
+
+
+      RHF CALCULATION, NO. OF DOUBLY OCCUPIED LEVELS = 4
+
+
+          Geometry optimization using EF
+
+          DIAGONAL MATRIX USED AS START HESSIAN
+
+ CYCLE:     1 TIME:   0.008 TIME LEFT:  2.00D  GRAD.:    55.314 HEAT: -35.08064
+ CYCLE:     2 TIME:   0.008 TIME LEFT:  2.00D  GRAD.:    16.254 HEAT: -36.14481
+ CYCLE:     3 TIME:   0.008 TIME LEFT:  2.00D  GRAD.:     2.318 HEAT: -36.25451
+ CYCLE:     4 TIME:   0.000 TIME LEFT:  2.00D  GRAD.:     0.448 HEAT: -36.25160
+ CYCLE:     5 TIME:   0.008 TIME LEFT:  2.00D  GRAD.:     0.621 HEAT: -36.25027
+ CYCLE:     6 TIME:   0.008 TIME LEFT:  2.00D  GRAD.:     2.593 HEAT: -36.24544
+ CYCLE:     7 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:     2.612 HEAT: -36.24440
+ CYCLE:     8 TIME:   0.000 TIME LEFT:  2.00D  GRAD.:     1.742 HEAT: -36.24589
+ CYCLE:     9 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     4.627 HEAT: -36.24687
+ CYCLE:    10 TIME:   0.008 TIME LEFT:  2.00D  GRAD.:     1.654 HEAT: -36.24785
+ CYCLE:    11 TIME:   0.008 TIME LEFT:  2.00D  GRAD.:     1.846 HEAT: -36.24774
+ CYCLE:    12 TIME:   0.008 TIME LEFT:  2.00D  GRAD.:     1.121 HEAT: -36.24460
+ CYCLE:    13 TIME:   0.039 TIME LEFT:  2.00D  GRAD.:     1.155 HEAT: -36.23885
+ CYCLE:    14 TIME:   0.000 TIME LEFT:  2.00D  GRAD.:     1.089 HEAT: -36.23909
+ CYCLE:    15 TIME:   0.008 TIME LEFT:  2.00D  GRAD.:     2.466 HEAT: -36.24355
+ CYCLE:    16 TIME:   0.016 TIME LEFT:  2.00D  GRAD.:     0.689 HEAT: -36.24081
+ CYCLE:    17 TIME:   0.008 TIME LEFT:  2.00D  GRAD.:     2.667 HEAT: -36.24107
+ CYCLE:    18 TIME:   0.000 TIME LEFT:  2.00D  GRAD.:     1.957 HEAT: -36.24050
+ CYCLE:    19 TIME:   0.047 TIME LEFT:  2.00D  GRAD.:     1.269 HEAT: -36.23547
+ CYCLE:    20 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     2.532 HEAT: -36.23835
+ CYCLE:    21 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:     1.836 HEAT: -36.23786
+ CYCLE:    22 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:     1.567 HEAT: -36.23274
+ CYCLE:    23 TIME:   0.039 TIME LEFT:  2.00D  GRAD.:     2.323 HEAT: -36.23654
+ CYCLE:    24 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:     1.738 HEAT: -36.23616
+ CYCLE:    25 TIME:   0.039 TIME LEFT:  2.00D  GRAD.:     1.948 HEAT: -36.23294
+ CYCLE:    26 TIME:   0.008 TIME LEFT:  2.00D  GRAD.:     2.671 HEAT: -36.23535
+ CYCLE:    27 TIME:   0.016 TIME LEFT:  2.00D  GRAD.:     1.808 HEAT: -36.23526
+
+
+ HEAT OF FORMATION IS ESSENTIALLY STATIONARY
+
+ -------------------------------------------------------------------------------
+ PM6 EPS=78.4 PRECISE GNORM=0.1 OUTPUT(Q)
+ hydrogen chloride; neutral component as represented in saved route SDF; RDKit MMFF94 starting geometry
+ All Cartesian coordinates are free to optimize; COSMO dielectric constant is water-like EPS=78.4.
+
+
+     GEOMETRY OPTIMISED USING EIGENVECTOR FOLLOWING (EF).     
+     SCF FIELD WAS ACHIEVED                                   
+
+
+                              PM6 CALCULATION
+                                                       MOPAC v23.2.6 Windows
+                                                       Mon Dec 14 19:31:22 2026
+
+
+
+
+          FINAL HEAT OF FORMATION =        -36.23526 KCAL/MOL =    -151.60833 KJ/MOL
+          VAN DER WAALS AREA      =         54.74 SQUARE ANGSTROMS
+
+
+
+          DIELECTRIC ENERGY       =         -0.23049 EV
+          COSMO AREA              =         54.74 SQUARE ANGSTROMS
+          COSMO VOLUME            =         37.74 CUBIC ANGSTROMS
+
+          GRADIENT NORM           =          1.80826          =       1.27863 PER ATOM
+          IONIZATION POTENTIAL    =         11.744492 EV
+          HOMO LUMO ENERGIES (EV) =        -11.744  2.561
+          NO. OF FILLED LEVELS    =          4
+          MOLECULAR WEIGHT        =         36.4609         POINT GROUP:  C*v 
+
+          MOLECULAR DIMENSIONS (Angstroms)
+
+            Atom       Atom       Distance
+            H     2   Cl     1     1.31359
+            H     2   Cl     1     0.00000
+            H     2   Cl     1     0.00000
+
+
+          SCF CALCULATIONS        =         70
+ 
+          WALL-CLOCK TIME         =      0.508 SECONDS
+          COMPUTATION TIME        =      0.422 SECONDS
+
+           Empirical Formula: H Cl  =     2 atoms
+
+
+
+      MOLECULAR POINT GROUP   :   C*v 
+
+
+                  EIGENVALUES  
+ -27.22020 -16.03073 -11.74633 -11.74449   2.56082  89.62144  89.83292  89.83303
+  90.83758  90.83758
+
+
+              NET ATOMIC CHARGES AND DIPOLE CONTRIBUTIONS
+
+  ATOM NO.   TYPE          CHARGE      No. of ELECS.   s-Pop       p-Pop       d-Pop       
+    1         Cl          -0.307685        7.3077     1.98825     5.31767     0.00177
+    2          H           0.307685        0.6923     0.69231
+ DIPOLE           X         Y         Z       TOTAL
+ POINT-CHG.    -1.682     0.243    -0.938     1.941
+ HYBRID        -0.073     0.011    -0.041     0.084
+ SUM           -1.755     0.253    -0.979     2.026
+
+ **********************
+ *                    *
+ * JOB ENDED NORMALLY *
+ *                    *
+ **********************
+
+
+
+ TOTAL JOB TIME:             0.52 SECONDS
+
+ == MOPAC DONE ==

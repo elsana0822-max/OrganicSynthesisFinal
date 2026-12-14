@@ -1,0 +1,10 @@
+﻿{
+    "command":  "mopac.exe 01_celecoxib_bfgs.mop",
+    "start_local":  "2026-12-14T19:33:02.9223201+09:00",
+    "elapsed_seconds":  8.517,
+    "exit_code":  0,
+    "scf":  true,
+    "final_heat":  true,
+    "job_normal":  true,
+    "gnorm":  "GRADIENT NORM           =          9.56671          =       1.51263 PER ATOM"
+}

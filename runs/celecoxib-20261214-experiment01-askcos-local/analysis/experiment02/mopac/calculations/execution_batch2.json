@@ -1,0 +1,50 @@
+﻿[
+    {
+        "name":  "04_diketone",
+        "executable_sha256":  "0ee4912349f32755b92808a362a4dea543dc7405e0f2f43995d3953f4e849967",
+        "command":  "mopac.exe 04_diketone.mop",
+        "working_directory":  "C:\\OrganicSynthesisWorkspace\\repositories\\OrganicSynthesisFinal\\runs\\celecoxib-20261214-experiment01-askcos-local\\analysis\\experiment02\\mopac\\calculations\\04_diketone",
+        "start_local":  "2026-12-14T19:31:15.9336639+09:00",
+        "end_local":  "2026-12-14T19:31:19.4331889+09:00",
+        "elapsed_seconds":  3.489,
+        "exit_code":  0,
+        "calculation_success":  true,
+        "mopac_bz_used":  false,
+        "input_sha256":  "7abdc5741f26451bf29a3f7756015f205ba1d3a887b6498e6fc7bcfb79368ea4",
+        "stdout_file":  "stdout.txt",
+        "stderr_file":  "stderr.txt",
+        "output_file":  "04_diketone.out"
+    },
+    {
+        "name":  "05_hydrazine",
+        "executable_sha256":  "0ee4912349f32755b92808a362a4dea543dc7405e0f2f43995d3953f4e849967",
+        "command":  "mopac.exe 05_hydrazine.mop",
+        "working_directory":  "C:\\OrganicSynthesisWorkspace\\repositories\\OrganicSynthesisFinal\\runs\\celecoxib-20261214-experiment01-askcos-local\\analysis\\experiment02\\mopac\\calculations\\05_hydrazine",
+        "start_local":  "2026-12-14T19:31:19.6837548+09:00",
+        "end_local":  "2026-12-14T19:31:21.0817197+09:00",
+        "elapsed_seconds":  1.397,
+        "exit_code":  0,
+        "calculation_success":  true,
+        "mopac_bz_used":  false,
+        "input_sha256":  "663966f7146df8cb9fd80db7c89bfa7e1cb2f99b91688a433590e50de100f454",
+        "stdout_file":  "stdout.txt",
+        "stderr_file":  "stderr.txt",
+        "output_file":  "05_hydrazine.out"
+    },
+    {
+        "name":  "06_hcl",
+        "executable_sha256":  "0ee4912349f32755b92808a362a4dea543dc7405e0f2f43995d3953f4e849967",
+        "command":  "mopac.exe 06_hcl.mop",
+        "working_directory":  "C:\\OrganicSynthesisWorkspace\\repositories\\OrganicSynthesisFinal\\runs\\celecoxib-20261214-experiment01-askcos-local\\analysis\\experiment02\\mopac\\calculations\\06_hcl",
+        "start_local":  "2026-12-14T19:31:21.1003896+09:00",
+        "end_local":  "2026-12-14T19:31:22.5809489+09:00",
+        "elapsed_seconds":  1.478,
+        "exit_code":  0,
+        "calculation_success":  true,
+        "mopac_bz_used":  false,
+        "input_sha256":  "a9e6a28329bfe0f6242aa7c50227a7faf93caf8211adc409f951c8d15aae12f0",
+        "stdout_file":  "stdout.txt",
+        "stderr_file":  "stderr.txt",
+        "output_file":  "06_hcl.out"
+    }
+]

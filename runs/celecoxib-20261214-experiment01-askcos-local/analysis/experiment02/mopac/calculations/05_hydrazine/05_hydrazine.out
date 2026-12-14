@@ -1,0 +1,168 @@
+ *******************************************************************************
+ **                                                                           **
+ **                              MOPAC v23.2.6                                **
+ **                                                                           **
+ *******************************************************************************
+ ** MOPAC's Digital Object Identifier: https://doi.org/10.5281/zenodo.6511958 **
+ **                                                                           **
+ ** Please cite the open-source release paper for use of this MOPAC version:  **
+ ** J. E. Moussa and J. J. P. Stewart (2026)                                  **
+ ** MOPAC: An open-source semiempirical molecular orbital program             **
+ ** J. Open Source Softw., 11(119), 8025, https://doi.org/10.21105/joss.08025 **
+ *******************************************************************************
+
+                              PM6 CALCULATION RESULTS
+
+ *******************************************************************************
+ *  CALCULATION DONE: (MAX THREADS = 8)              Mon Dec 14 19:31:20 2026  *
+ *  PM6        - The PM6 Hamiltonian to be used
+ *  EPS=78.4   - USE ANDREAS KLAMT'S COSMO IMPLICIT SOLVATION MODEL
+ *  PRECISE    - TIGHTER CRITERIA TO BE USED
+ *  T=         - A TIME OF 172800.0 SECONDS REQUESTED
+ *  DUMP=N     - RESTART FILE WRITTEN EVERY 7200.0 SECONDS REQUESTED
+ *  GNORM      - EXIT WHEN GRADIENT NORM DROPS BELOW 0.100
+ *  OUTPUT     - REDUCE OUTPUT, BUT PRINT:
+ *           Q - FRACTIONAL ATOMIC CHARGES
+ *******************************************************************************
+PM6 EPS=78.4 PRECISE GNORM=0.1 OUTPUT(Q)
+ 4-sulfamidophenylhydrazine; neutral component as represented in saved route SDF; RDKit MMFF94 starting geometry
+ All Cartesian coordinates are free to optimize; COSMO dielectric constant is water-like EPS=78.4.
+ 
+
+ General Reference for PM6:
+ "Optimization of Parameters for Semiempirical Methods V: Modification of NDDO Approximations
+ and Application to 70 Elements", J. J. P. Stewart, J. Mol. Mod., 13, 1173-1213 (2007)
+ URL: https://link.springer.com/article/10.1007/s00894-007-0233-4
+
+           Empirical Formula: C6 H9 N3 O2 S  =    21 atoms
+
+
+
+      MOLECULAR POINT GROUP   :   C1  
+
+
+      RHF CALCULATION, NO. OF DOUBLY OCCUPIED LEVELS = 33
+
+
+          Geometry optimization using EF
+
+          DIAGONAL MATRIX USED AS START HESSIAN
+
+ CYCLE:     1 TIME:   0.102 TIME LEFT:  2.00D  GRAD.:   120.828 HEAT: -52.04164
+ CYCLE:     2 TIME:   0.070 TIME LEFT:  2.00D  GRAD.:    74.622 HEAT: -56.31114
+ CYCLE:     3 TIME:   0.039 TIME LEFT:  2.00D  GRAD.:    80.540 HEAT: -57.47219
+ CYCLE:     4 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:   101.495 HEAT: -57.54193
+ CYCLE:     5 TIME:   0.078 TIME LEFT:  2.00D  GRAD.:    40.513 HEAT: -59.52478
+ CYCLE:     6 TIME:   0.070 TIME LEFT:  2.00D  GRAD.:    25.835 HEAT: -59.92500
+ CYCLE:     7 TIME:   0.039 TIME LEFT:  2.00D  GRAD.:    21.987 HEAT: -60.15968
+ CYCLE:     8 TIME:   0.070 TIME LEFT:  2.00D  GRAD.:    18.423 HEAT: -60.26848
+ CYCLE:     9 TIME:   0.102 TIME LEFT:  2.00D  GRAD.:     9.819 HEAT: -60.32932
+ CYCLE:    10 TIME:   0.164 TIME LEFT:  2.00D  GRAD.:     9.287 HEAT: -60.33245
+
+     TRUST RADIUS NOW LESS THAN  0.00010 OPTIMIZATION TERMINATING
+      THE GEOMETRY MAY NOT BE COMPLETELY OPTIMIZED
+      (TO CONTINUE, ADD 'LET DDMIN=0.0' TO THE KEYWORD LINE)
+
+ -------------------------------------------------------------------------------
+ PM6 EPS=78.4 PRECISE GNORM=0.1 OUTPUT(Q)
+ 4-sulfamidophenylhydrazine; neutral component as represented in saved route SDF; RDKit MMFF94 starting geometry
+ All Cartesian coordinates are free to optimize; COSMO dielectric constant is water-like EPS=78.4.
+
+
+     GEOMETRY OPTIMISED USING EIGENVECTOR FOLLOWING (EF).     
+     SCF FIELD WAS ACHIEVED                                   
+
+
+                              PM6 CALCULATION
+                                                       MOPAC v23.2.6 Windows
+                                                       Mon Dec 14 19:31:20 2026
+
+
+
+
+          FINAL HEAT OF FORMATION =        -60.33245 KCAL/MOL =    -252.43099 KJ/MOL
+          VAN DER WAALS AREA      =        200.54 SQUARE ANGSTROMS
+
+
+
+          DIELECTRIC ENERGY       =         -1.34894 EV
+          COSMO AREA              =        200.54 SQUARE ANGSTROMS
+          COSMO VOLUME            =        203.25 CUBIC ANGSTROMS
+
+          GRADIENT NORM           =          9.28653          =       2.02649 PER ATOM
+          IONIZATION POTENTIAL    =          8.858478 EV
+          HOMO LUMO ENERGIES (EV) =         -8.858 -0.546
+          NO. OF FILLED LEVELS    =         33
+          MOLECULAR WEIGHT        =        187.2160         POINT GROUP:  C1  
+
+          MOLECULAR DIMENSIONS (Angstroms)
+
+            Atom       Atom       Distance
+            H    18    H    13     9.00016
+            H    20    H    16     4.72978
+            H    19    O    10     2.57116
+
+
+          SCF CALCULATIONS        =         25
+ 
+          WALL-CLOCK TIME         =      0.820 SECONDS
+          COMPUTATION TIME        =      1.000 SECONDS
+
+           Empirical Formula: C6 H9 N3 O2 S  =    21 atoms
+
+
+
+      MOLECULAR POINT GROUP   :   C1  
+
+
+                  EIGENVALUES  
+ -33.47218 -32.67757 -30.25464 -29.44632 -28.34198 -28.20908 -26.43575 -25.33808
+ -22.40224 -21.82062 -20.16272 -18.81229 -17.76549 -16.95642 -16.82023 -16.42832
+ -15.77172 -15.38347 -14.80844 -14.68385 -14.62727 -14.51528 -13.56116 -13.11654
+ -12.90788 -12.39000 -12.23591 -12.07476 -11.96657 -10.87529 -10.64118 -10.32010
+  -8.85848  -0.54634   0.01050   0.58460   1.55991   1.93791   2.97129   2.99807
+   3.44468   3.62817   3.98466   4.00955   4.31725   4.61226   4.81868   5.09170
+   5.29212   5.49070   5.51450   5.53086   5.79867   6.02686   6.07320   6.35828
+   6.38437   8.69842   8.71179   8.74670   9.01698   9.53966
+
+
+              NET ATOMIC CHARGES AND DIPOLE CONTRIBUTIONS
+
+  ATOM NO.   TYPE          CHARGE      No. of ELECS.   s-Pop       p-Pop       d-Pop       
+    1          N          -0.432766        5.4328     1.63970     3.79306
+    2          N          -0.328477        5.3285     1.56405     3.76443
+    3          C           0.336071        3.6639     1.09062     2.57331
+    4          C          -0.408169        4.4082     1.11031     3.29786
+    5          C           0.150047        3.8500     1.10226     2.74769
+    6          C          -0.746826        4.7468     1.14002     3.60681
+    7          S           2.593988        3.4060     1.17458     1.88609     0.34534
+    8          N          -0.923634        5.9236     1.63703     4.28661
+    9          O          -1.045475        7.0455     1.88306     5.16241
+   10          O          -1.040549        7.0405     1.88267     5.15787
+   11          C           0.153748        3.8463     1.10400     2.74225
+   12          C          -0.401631        4.4016     1.10821     3.29342
+   13          H           0.250772        0.7492     0.74923
+   14          H           0.245723        0.7543     0.75428
+   15          H           0.295862        0.7041     0.70414
+   16          H           0.195487        0.8045     0.80451
+   17          H           0.157890        0.8421     0.84211
+   18          H           0.297505        0.7025     0.70250
+   19          H           0.296980        0.7030     0.70302
+   20          H           0.156996        0.8430     0.84300
+   21          H           0.196458        0.8035     0.80354
+ DIPOLE           X         Y         Z       TOTAL
+ POINT-CHG.     7.282    -3.845     3.779     9.061
+ HYBRID        -0.044     0.025    -0.359     0.363
+ SUM            7.239    -3.820     3.420     8.871
+
+ **********************
+ *                    *
+ * JOB ENDED NORMALLY *
+ *                    *
+ **********************
+
+
+
+ TOTAL JOB TIME:             0.83 SECONDS
+
+ == MOPAC DONE ==

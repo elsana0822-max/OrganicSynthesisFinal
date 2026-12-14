@@ -1,0 +1,4 @@
+
+
+          MOPAC Job: "02_4_methylacetophenone.mop" ended normally on Dec 14, 2026, at 19:30.
+

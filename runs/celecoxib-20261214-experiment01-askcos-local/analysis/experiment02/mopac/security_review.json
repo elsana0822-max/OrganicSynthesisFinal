@@ -1,0 +1,35 @@
+{
+  "date_local": "2026-12-14",
+  "user_reported_full_scan": "User reports Windows full scan completed with no additional detections; V3 UI was not independently accessed.",
+  "prior_detection": {
+    "diagnosis": "Malware/Win.Generic.C5806058",
+    "file": "mopac-bz.exe",
+    "records": 2,
+    "file_restored_or_executed": false
+  },
+  "flagged_file_policy": "mopac-bz.exe was not opened, restored, downloaded, re-extracted, or executed. No antivirus setting was changed and no exception was created.",
+  "official_release_url": "https://github.com/openmopac/mopac/releases/download/v23.2.6/mopac-23.2.6-win.zip",
+  "official_release_zip_sha256": "7a6ff27cfd3b7653ca6c60798bba6a0bbd36c9a65d3e18efb0975ab7f3d97da5",
+  "release_archive_digest_match": true,
+  "verified_mopac_exe_sha256": "0ee4912349f32755b92808a362a4dea543dc7405e0f2f43995d3953f4e849967",
+  "verified_support_file_sha256_archive_matches": {
+    "mopac.dll": "130fd27c7a5f9918b431affe3ff8d5bc110b96d246ff9459ecf49f037bdd5bae",
+    "libiomp5md.dll": "8a90e1e81634eae33d65d34a1bc9e02a8f424df2f3ef203069c4f2e632e6fe65",
+    "mopac-param.exe": "ece1b9028e4739114cb4014f7f1dac0ebbc23550ec2844f26fad26ba6d5e930a",
+    "mopac-makpol.exe": "82d02a05dc50d2204114814b7dd27cfac13c2cd6ceb8ecb802af1c30d050e54c"
+  },
+  "optional_bz_source_review": {
+    "official_cmake": "https://github.com/openmopac/mopac/blob/v23.2.6/CMakeLists.txt",
+    "build_option": "BUILD_BZ defaults OFF; BZ target is conditional.",
+    "manual_bz_run": "https://openmopac.net/Manual/How_to_run_BZ.html",
+    "manual_brz_generation": "https://openmopac.net/Manual/Making_a_BRZ_file.html",
+    "scope_note": "BZ is for Brillouin-zone/band analysis of periodic systems, not needed for the molecular PM6/COSMO jobs recorded here."
+  },
+  "executed_programs_this_followup": [
+    "existing mopac.exe v23.2.6 only"
+  ],
+  "new_program_or_model_downloads": [],
+  "previous_recorded_free_gib_before_resume": 199.14,
+  "current_c_drive_free_gib": 198.68,
+  "storage_change_note": "No new software or checkpoint was downloaded. The observed free-space difference is not attributed solely to these MOPAC outputs."
+}

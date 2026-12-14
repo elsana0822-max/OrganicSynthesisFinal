@@ -742,5 +742,37 @@
   ],
   "selected_route_id": "AIz-R01-LITEXP",
   "selected_route_reason": "AiZynthFinder R01 directly matches the published pyrazole cyclocondensation; one stock diketone precursor is expanded as a separately labelled literature Claisen step. This hybrid route is not an entirely AI-predicted route.",
-  "condition_request_manifest": "inputs/conditions/AIz-R01-LITEXP/manifest.json"
+  "condition_request_manifest": "inputs/conditions/AIz-R01-LITEXP/manifest.json",
+  "supplementary_analyses": {
+    "yield_assessment": {
+      "status": "partial_no_valid_ai_yield",
+      "raw_path": "analysis/experiment02/yield_model_assessment.json"
+    },
+    "condition_comparison": {
+      "status": "reviewed",
+      "raw_path": "analysis/experiment02/condition_candidates_comparison.csv",
+      "temperature_figure": "analysis/experiment02/askcos_literature_temperature_comparison.png"
+    },
+    "structure_validation": {
+      "status": "verified",
+      "raw_path": "analysis/experiment02/structure_validation.json"
+    },
+    "mopac": {
+      "status": "partial_gradient_threshold_not_met",
+      "method": "PM6 COSMO EPS=78.4",
+      "structure_count": 6,
+      "gnorm_target": 0.1,
+      "gnorm_target_met_count": 0,
+      "raw_path": "analysis/experiment02/mopac/parsed/mopac_results.json",
+      "bz_used": false
+    },
+    "episuite": {
+      "status": "not_installed_not_run",
+      "reason": "school environment task"
+    },
+    "discovery_studio": {
+      "status": "not_installed_not_run",
+      "reason": "school environment task; generated Matplotlib preview is not Discovery Studio"
+    }
+  }
 }
