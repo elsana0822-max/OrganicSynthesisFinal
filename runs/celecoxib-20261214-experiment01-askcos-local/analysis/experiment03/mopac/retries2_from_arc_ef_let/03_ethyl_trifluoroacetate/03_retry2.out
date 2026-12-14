@@ -1,0 +1,174 @@
+ *******************************************************************************
+ **                                                                           **
+ **                              MOPAC v23.2.6                                **
+ **                                                                           **
+ *******************************************************************************
+ ** MOPAC's Digital Object Identifier: https://doi.org/10.5281/zenodo.6511958 **
+ **                                                                           **
+ ** Please cite the open-source release paper for use of this MOPAC version:  **
+ ** J. E. Moussa and J. J. P. Stewart (2026)                                  **
+ ** MOPAC: An open-source semiempirical molecular orbital program             **
+ ** J. Open Source Softw., 11(119), 8025, https://doi.org/10.21105/joss.08025 **
+ *******************************************************************************
+
+                              PM6 CALCULATION RESULTS
+
+ *******************************************************************************
+ *  CALCULATION DONE: (MAX THREADS = 8)              Mon Dec 14 20:16:52 2026  *
+ *  PM6        - The PM6 Hamiltonian to be used
+ *  EPS=78.4   - USE ANDREAS KLAMT'S COSMO IMPLICIT SOLVATION MODEL
+ *  LET        - OVERRIDE SOME SAFETY CHECKS
+ *  PRECISE    - TIGHTER CRITERIA TO BE USED
+ *  EF         - USE EF ROUTINE FOR MINIMUM SEARCH
+ *  T=         - A TIME OF 172800.0 SECONDS REQUESTED
+ *  DUMP=N     - RESTART FILE WRITTEN EVERY 7200.0 SECONDS REQUESTED
+ *  DDMIN=     - MINIMUM TRUST RADIUS  0.000 ANG/RAD
+ *  GNORM      - EXIT WHEN GRADIENT NORM DROPS BELOW 0.100
+ *  OUTPUT     - REDUCE OUTPUT, BUT PRINT:
+ *           Q - FRACTIONAL ATOMIC CHARGES
+ *******************************************************************************
+PM6 EPS=78.4 PRECISE GNORM=0.1 OUTPUT(Q) EF LET DDMIN=0
+ Experiment03 retry 2 from ARC: ethyl trifluoroacetate
+ All Cartesian coordinates free; same atom ordering and composition
+ 
+
+ General Reference for PM6:
+ "Optimization of Parameters for Semiempirical Methods V: Modification of NDDO Approximations
+ and Application to 70 Elements", J. J. P. Stewart, J. Mol. Mod., 13, 1173-1213 (2007)
+ URL: https://link.springer.com/article/10.1007/s00894-007-0233-4
+
+           Empirical Formula: C4 H5 O2 F3  =    14 atoms
+
+
+
+      MOLECULAR POINT GROUP   :   C1  
+
+
+      RHF CALCULATION, NO. OF DOUBLY OCCUPIED LEVELS = 27
+
+
+          Geometry optimization using EF
+
+          DIAGONAL MATRIX USED AS START HESSIAN
+
+ CYCLE:     1 TIME:   0.039 TIME LEFT:  2.00D  GRAD.:     0.418 HEAT: -250.8935
+ CYCLE:     2 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     1.939 HEAT: -250.8728
+ CYCLE:     3 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     0.926 HEAT: -250.8735
+ CYCLE:     4 TIME:   0.016 TIME LEFT:  2.00D  GRAD.:     2.811 HEAT: -250.8896
+ CYCLE:     5 TIME:   0.016 TIME LEFT:  2.00D  GRAD.:     2.357 HEAT: -250.8730
+ CYCLE:     6 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     2.099 HEAT: -250.8919
+ CYCLE:     7 TIME:   0.008 TIME LEFT:  2.00D  GRAD.:     0.947 HEAT: -250.8737
+ CYCLE:     8 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:     1.059 HEAT: -250.8738
+ CYCLE:     9 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     0.528 HEAT: -250.8918
+ CYCLE:    10 TIME:   0.016 TIME LEFT:  2.00D  GRAD.:     0.637 HEAT: -250.8739
+ CYCLE:    11 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     0.349 HEAT: -250.8740
+ CYCLE:    12 TIME:   0.016 TIME LEFT:  2.00D  GRAD.:     0.897 HEAT: -250.8732
+ CYCLE:    13 TIME:   0.016 TIME LEFT:  2.00D  GRAD.:     0.884 HEAT: -250.8720
+ CYCLE:    14 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     0.871 HEAT: -250.8893
+ CYCLE:    15 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     0.753 HEAT: -250.8534
+ CYCLE:    16 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:     0.987 HEAT: -250.8538
+ CYCLE:    17 TIME:   0.039 TIME LEFT:  2.00D  GRAD.:     0.492 HEAT: -250.8628
+ CYCLE:    18 TIME:   0.016 TIME LEFT:  2.00D  GRAD.:     0.498 HEAT: -250.8631
+ CYCLE:    19 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     1.216 HEAT: -250.8645
+ CYCLE:    20 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     1.381 HEAT: -250.8551
+ CYCLE:    21 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     1.110 HEAT: -250.8564
+ CYCLE:    22 TIME:   0.016 TIME LEFT:  2.00D  GRAD.:     0.780 HEAT: -250.8573
+ CYCLE:    23 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:     1.140 HEAT: -250.8715
+
+
+ HEAT OF FORMATION IS ESSENTIALLY STATIONARY
+
+ -------------------------------------------------------------------------------
+ PM6 EPS=78.4 PRECISE GNORM=0.1 OUTPUT(Q) EF LET DDMIN=0
+ Experiment03 retry 2 from ARC: ethyl trifluoroacetate
+ All Cartesian coordinates free; same atom ordering and composition
+
+
+     GEOMETRY OPTIMISED USING EIGENVECTOR FOLLOWING (EF).     
+     SCF FIELD WAS ACHIEVED                                   
+
+
+                              PM6 CALCULATION
+                                                       MOPAC v23.2.6 Windows
+                                                       Mon Dec 14 20:16:52 2026
+
+
+
+
+          FINAL HEAT OF FORMATION =       -250.87145 KCAL/MOL =   -1049.64615 KJ/MOL
+          VAN DER WAALS AREA      =        152.41 SQUARE ANGSTROMS
+
+
+
+          DIELECTRIC ENERGY       =         -0.27295 EV
+          COSMO AREA              =        152.41 SQUARE ANGSTROMS
+          COSMO VOLUME            =        143.46 CUBIC ANGSTROMS
+
+          GRADIENT NORM           =          1.14022          =       0.30474 PER ATOM
+          IONIZATION POTENTIAL    =         11.939327 EV
+          HOMO LUMO ENERGIES (EV) =        -11.939 -0.608
+          NO. OF FILLED LEVELS    =         27
+          MOLECULAR WEIGHT        =        142.0775         POINT GROUP:  C1  
+
+          MOLECULAR DIMENSIONS (Angstroms)
+
+            Atom       Atom       Distance
+            H    11    F     9     6.46624
+            H    14    F     8     3.39001
+            H    13    H    12     3.02545
+
+
+          SCF CALCULATIONS        =         25
+ 
+          WALL-CLOCK TIME         =      0.570 SECONDS
+          COMPUTATION TIME        =      0.547 SECONDS
+
+           Empirical Formula: C4 H5 O2 F3  =    14 atoms
+
+
+
+      MOLECULAR POINT GROUP   :   C1  
+
+
+                  EIGENVALUES  
+ -43.27774 -43.10597 -43.09554 -33.26142 -31.86033 -28.23951 -26.32689 -23.45947
+ -21.59815 -20.02657 -19.92796 -19.65187 -17.85530 -17.52598 -17.40069 -17.17923
+ -17.07042 -16.86712 -16.06084 -16.01001 -15.36564 -14.89601 -14.21062 -13.33563
+ -12.64785 -12.24896 -11.93933  -0.60819  -0.27817   1.07220   1.80731   1.89133
+   2.05690   2.48404   3.55139   3.66093   4.92086   5.20035   5.50698   5.62263
+   6.49971
+
+
+              NET ATOMIC CHARGES AND DIPOLE CONTRIBUTIONS
+
+  ATOM NO.   TYPE          CHARGE      No. of ELECS.   s-Pop       p-Pop       
+    1          C          -0.543172        4.5432     1.08985     3.45332
+    2          C           0.060169        3.9398     1.11845     2.82138
+    3          O          -0.415781        6.4158     1.84506     4.57072
+    4          C           0.587124        3.4129     1.09451     2.31837
+    5          O          -0.492553        6.4926     1.84842     4.64413
+    6          C           0.372359        3.6276     1.19558     2.43206
+    7          F          -0.147188        7.1472     1.97068     5.17650
+    8          F          -0.146317        7.1463     1.97088     5.17544
+    9          F          -0.149014        7.1490     1.97069     5.17832
+   10          H           0.183949        0.8161     0.81605
+   11          H           0.191468        0.8085     0.80853
+   12          H           0.181861        0.8181     0.81814
+   13          H           0.166240        0.8338     0.83376
+   14          H           0.150854        0.8491     0.84915
+ DIPOLE           X         Y         Z       TOTAL
+ POINT-CHG.     4.054     2.354     0.114     4.690
+ HYBRID        -0.356    -0.147    -0.181     0.425
+ SUM            3.699     2.207    -0.067     4.308
+
+ **********************
+ *                    *
+ * JOB ENDED NORMALLY *
+ *                    *
+ **********************
+
+
+
+ TOTAL JOB TIME:             0.59 SECONDS
+
+ == MOPAC DONE ==

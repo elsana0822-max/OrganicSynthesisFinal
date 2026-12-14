@@ -90,5 +90,13 @@
     "mopac_status": "PARTIAL: existing verified mopac.exe executed; mopac-bz.exe excluded; reported geometry gradient norms did not meet requested 0.1 cutoff",
     "episuite_status": "not installed or executed; retain school environment task",
     "discovery_studio_visualizer_status": "not installed or executed; official free Visualizer requires registration/download; retain school environment task"
-  }
+  },
+  "mopac_status": "PARTIAL: approved existing executable/support hashes reverified; BZ excluded; two bounded ARC restarts per eligible molecule; none met GNORM 0.1; see Experiment03 report",
+  "school_remaining_tasks": [
+    "verify instructor yield checkpoint, exact dataset split/scaler and domain before inference",
+    "use existing EPI Suite for supported melting/boiling point properties if installed",
+    "use existing Discovery Studio Visualizer for 3D/CPK qualitative accessibility if installed",
+    "optional MOPAC follow-up only with verified existing installation; never execute BZ",
+    "check OpenCode/pi/Feynman availability and exact Solar Pro 4 model entry"
+  ]
 }

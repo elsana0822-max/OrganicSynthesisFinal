@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -49,8 +50,17 @@ def parse_version(value: str) -> str:
 def probe_version(repo_root: Path = ROOT) -> dict:
     """Explicit local command only; never starts a session or selects a model."""
     try:
-        result = subprocess.run(["opencode", "--version"], cwd=repo_root,
-                                capture_output=True, text=True, timeout=5, check=False)
+        try:
+            result = subprocess.run(["opencode", "--version"], cwd=repo_root,
+                                    capture_output=True, text=True, timeout=5, check=False)
+        except FileNotFoundError:
+            if os.name != "nt":
+                raise
+            # Windows deployments may expose only the npm PowerShell shim.
+            # Invoke the fixed version command through PowerShell; no session or API call.
+            result = subprocess.run(
+                ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", "opencode --version"],
+                cwd=repo_root, capture_output=True, text=True, timeout=5, check=False)
     except FileNotFoundError:
         return {"status": "not_available", "model_called": False,
                 "note": "OpenCode was not found here; no installation was attempted."}

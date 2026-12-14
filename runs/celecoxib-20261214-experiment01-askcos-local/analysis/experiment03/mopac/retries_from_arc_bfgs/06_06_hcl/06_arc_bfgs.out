@@ -1,0 +1,321 @@
+ *******************************************************************************
+ **                                                                           **
+ **                              MOPAC v23.2.6                                **
+ **                                                                           **
+ *******************************************************************************
+ ** MOPAC's Digital Object Identifier: https://doi.org/10.5281/zenodo.6511958 **
+ **                                                                           **
+ ** Please cite the open-source release paper for use of this MOPAC version:  **
+ ** J. E. Moussa and J. J. P. Stewart (2026)                                  **
+ ** MOPAC: An open-source semiempirical molecular orbital program             **
+ ** J. Open Source Softw., 11(119), 8025, https://doi.org/10.21105/joss.08025 **
+ *******************************************************************************
+
+                              PM6 CALCULATION RESULTS
+
+ *******************************************************************************
+ *  CALCULATION DONE: (MAX THREADS = 8)              Mon Dec 14 20:12:41 2026  *
+ *  PM6        - The PM6 Hamiltonian to be used
+ *  EPS=78.4   - USE ANDREAS KLAMT'S COSMO IMPLICIT SOLVATION MODEL
+ *  PRECISE    - TIGHTER CRITERIA TO BE USED
+ *  BFGS       - USE THE BFGS GEOMETRY OPTIMIZER
+ *  T=         - A TIME OF 172800.0 SECONDS REQUESTED
+ *  DUMP=N     - RESTART FILE WRITTEN EVERY 7200.0 SECONDS REQUESTED
+ *  GNORM      - EXIT WHEN GRADIENT NORM DROPS BELOW 0.100
+ *  OUTPUT     - REDUCE OUTPUT, BUT PRINT:
+ *           Q - FRACTIONAL ATOMIC CHARGES
+ *******************************************************************************
+PM6 EPS=78.4 PRECISE GNORM=0.1 OUTPUT(Q) BFGS
+ Experiment03 ARC restart BFGS: hydrogen chloride
+ Coordinates copied from prior ARC: 06_hcl.arc; flags all free
+ 
+
+ General Reference for PM6:
+ "Optimization of Parameters for Semiempirical Methods V: Modification of NDDO Approximations
+ and Application to 70 Elements", J. J. P. Stewart, J. Mol. Mod., 13, 1173-1213 (2007)
+ URL: https://link.springer.com/article/10.1007/s00894-007-0233-4
+
+           Empirical Formula: H Cl  =     2 atoms
+
+
+
+      MOLECULAR POINT GROUP   :   C*v 
+
+
+      RHF CALCULATION, NO. OF DOUBLY OCCUPIED LEVELS = 4
+
+
+          Geometry optimization using BFGS
+ CYCLE:     1 TIME:   0.016 TIME LEFT:  2.00D  GRAD.:     2.002 HEAT: -36.23531
+ CYCLE:     2 TIME:   0.016 TIME LEFT:  2.00D  GRAD.:     2.071 HEAT: -36.23532
+ CYCLE:     3 TIME:   0.008 TIME LEFT:  2.00D  GRAD.:     2.099 HEAT: -36.23532
+ CYCLE:     4 TIME:   0.008 TIME LEFT:  2.00D  GRAD.:     2.123 HEAT: -36.23532
+ CYCLE:     5 TIME:   0.016 TIME LEFT:  2.00D  GRAD.:     2.149 HEAT: -36.23532
+ CYCLE:     6 TIME:   0.008 TIME LEFT:  2.00D  GRAD.:     2.286 HEAT: -36.23532
+ CYCLE:     7 TIME:   0.016 TIME LEFT:  2.00D  GRAD.:     2.182 HEAT: -36.23532
+ CYCLE:     8 TIME:   0.039 TIME LEFT:  2.00D  GRAD.:     2.240 HEAT: -36.23532
+ CYCLE:     9 TIME:   0.047 TIME LEFT:  2.00D  GRAD.:     2.242 HEAT: -36.23532
+ CYCLE:    10 TIME:   0.055 TIME LEFT:  2.00D  GRAD.:     2.245 HEAT: -36.23532
+ CYCLE:    11 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:     2.248 HEAT: -36.23532
+ CYCLE:    12 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:     2.263 HEAT: -36.23532
+ CYCLE:    13 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     2.278 HEAT: -36.23532
+ CYCLE:    14 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:     2.282 HEAT: -36.23532
+
+                    NO POINT LOWER IN ENERGY THAN THE STARTING POINT 
+                    COULD BE FOUND IN THE LINE MINIMIZATION
+ CYCLE:    15 TIME:   0.055 TIME LEFT:  2.00D  GRAD.:     2.256 HEAT: -36.23532
+ CYCLE:    16 TIME:   0.016 TIME LEFT:  2.00D  GRAD.:     2.145 HEAT: -36.23533
+ CYCLE:    17 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     2.181 HEAT: -36.23533
+ CYCLE:    18 TIME:   0.016 TIME LEFT:  2.00D  GRAD.:     2.160 HEAT: -36.23533
+ CYCLE:    19 TIME:   0.016 TIME LEFT:  2.00D  GRAD.:     2.130 HEAT: -36.23533
+ CYCLE:    20 TIME:   0.016 TIME LEFT:  2.00D  GRAD.:     2.099 HEAT: -36.23533
+ CYCLE:    21 TIME:   0.016 TIME LEFT:  2.00D  GRAD.:     2.088 HEAT: -36.23533
+ CYCLE:    22 TIME:   0.008 TIME LEFT:  2.00D  GRAD.:     2.078 HEAT: -36.23533
+ CYCLE:    23 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     2.037 HEAT: -36.23533
+ CYCLE:    24 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     1.997 HEAT: -36.23533
+ CYCLE:    25 TIME:   0.016 TIME LEFT:  2.00D  GRAD.:     1.984 HEAT: -36.23533
+ CYCLE:    26 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     1.949 HEAT: -36.23533
+ CYCLE:    27 TIME:   0.016 TIME LEFT:  2.00D  GRAD.:     1.931 HEAT: -36.23533
+ CYCLE:    28 TIME:   0.016 TIME LEFT:  2.00D  GRAD.:     1.952 HEAT: -36.23533
+ CYCLE:    29 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:     1.919 HEAT: -36.23533
+ CYCLE:    30 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     1.917 HEAT: -36.23533
+ CYCLE:    31 TIME:   0.047 TIME LEFT:  2.00D  GRAD.:     1.884 HEAT: -36.23533
+ CYCLE:    32 TIME:   0.055 TIME LEFT:  2.00D  GRAD.:     1.761 HEAT: -36.23533
+
+                    NO POINT LOWER IN ENERGY THAN THE STARTING POINT 
+                    COULD BE FOUND IN THE LINE MINIMIZATION
+ CYCLE:    33 TIME:   0.078 TIME LEFT:  2.00D  GRAD.:     1.760 HEAT: -36.23533
+ CYCLE:    34 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:     1.985 HEAT: -36.23539
+ CYCLE:    35 TIME:   0.016 TIME LEFT:  2.00D  GRAD.:     2.060 HEAT: -36.23540
+ CYCLE:    36 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     2.090 HEAT: -36.23540
+ CYCLE:    37 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     2.114 HEAT: -36.23541
+ CYCLE:    38 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:     2.142 HEAT: -36.23541
+ CYCLE:    39 TIME:   0.016 TIME LEFT:  2.00D  GRAD.:     2.290 HEAT: -36.23541
+ CYCLE:    40 TIME:   0.047 TIME LEFT:  2.00D  GRAD.:     2.249 HEAT: -36.23541
+ CYCLE:    41 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:     2.245 HEAT: -36.23541
+
+                    NO POINT LOWER IN ENERGY THAN THE STARTING POINT 
+                    COULD BE FOUND IN THE LINE MINIMIZATION
+ CYCLE:    42 TIME:   0.047 TIME LEFT:  2.00D  GRAD.:     2.246 HEAT: -36.23541
+ CYCLE:    43 TIME:   0.047 TIME LEFT:  2.00D  GRAD.:     2.204 HEAT: -36.23541
+ CYCLE:    44 TIME:   0.039 TIME LEFT:  2.00D  GRAD.:     2.180 HEAT: -36.23541
+ CYCLE:    45 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     2.149 HEAT: -36.23541
+ CYCLE:    46 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     2.119 HEAT: -36.23541
+ CYCLE:    47 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:     2.088 HEAT: -36.23541
+ CYCLE:    48 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:     2.080 HEAT: -36.23541
+ CYCLE:    49 TIME:   0.039 TIME LEFT:  2.00D  GRAD.:     2.071 HEAT: -36.23541
+ CYCLE:    50 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:     2.002 HEAT: -36.23541
+ CYCLE:    51 TIME:   0.047 TIME LEFT:  2.00D  GRAD.:     2.002 HEAT: -36.23541
+ CYCLE:    52 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     1.960 HEAT: -36.23581
+ CYCLE:    53 TIME:   0.016 TIME LEFT:  2.00D  GRAD.:     1.962 HEAT: -36.23612
+ CYCLE:    54 TIME:   0.008 TIME LEFT:  2.00D  GRAD.:     2.011 HEAT: -36.23663
+ CYCLE:    55 TIME:   0.008 TIME LEFT:  2.00D  GRAD.:     2.184 HEAT: -36.23746
+ CYCLE:    56 TIME:   0.000 TIME LEFT:  2.00D  GRAD.:     2.666 HEAT: -36.23876
+ CYCLE:    57 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     3.871 HEAT: -36.24024
+ CYCLE:    58 TIME:   0.016 TIME LEFT:  2.00D  GRAD.:     4.719 HEAT: -36.24061
+ CYCLE:    59 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     5.403 HEAT: -36.24086
+ CYCLE:    60 TIME:   0.016 TIME LEFT:  2.00D  GRAD.:     5.613 HEAT: -36.24143
+ CYCLE:    61 TIME:   0.016 TIME LEFT:  2.00D  GRAD.:     5.795 HEAT: -36.24345
+ CYCLE:    62 TIME:   0.055 TIME LEFT:  2.00D  GRAD.:     5.782 HEAT: -36.24367
+
+                    NO POINT LOWER IN ENERGY THAN THE STARTING POINT 
+                    COULD BE FOUND IN THE LINE MINIMIZATION
+ CYCLE:    63 TIME:   0.094 TIME LEFT:  2.00D  GRAD.:     6.283 HEAT: -36.24367
+ CYCLE:    64 TIME:   0.016 TIME LEFT:  2.00D  GRAD.:     0.758 HEAT: -36.24665
+ CYCLE:    65 TIME:   0.008 TIME LEFT:  2.00D  GRAD.:     1.079 HEAT: -36.24804
+ CYCLE:    66 TIME:   0.008 TIME LEFT:  2.00D  GRAD.:     1.474 HEAT: -36.24861
+
+                    NO POINT LOWER IN ENERGY THAN THE STARTING POINT 
+                    COULD BE FOUND IN THE LINE MINIMIZATION
+ CYCLE:    67 TIME:   0.055 TIME LEFT:  2.00D  GRAD.:     1.456 HEAT: -36.24861
+ CYCLE:    68 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     1.597 HEAT: -36.24867
+ CYCLE:    69 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     1.939 HEAT: -36.24875
+ CYCLE:    70 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     1.982 HEAT: -36.24875
+
+                    NO POINT LOWER IN ENERGY THAN THE STARTING POINT 
+                    COULD BE FOUND IN THE LINE MINIMIZATION
+ CYCLE:    71 TIME:   0.070 TIME LEFT:  2.00D  GRAD.:     1.983 HEAT: -36.24875
+ CYCLE:    72 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     2.148 HEAT: -36.24876
+ CYCLE:    73 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:     2.100 HEAT: -36.24876
+
+                    NO POINT LOWER IN ENERGY THAN THE STARTING POINT 
+                    COULD BE FOUND IN THE LINE MINIMIZATION
+ CYCLE:    74 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:     2.103 HEAT: -36.24876
+ CYCLE:    75 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     2.152 HEAT: -36.24876
+ CYCLE:    76 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     2.104 HEAT: -36.24876
+ CYCLE:    77 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     2.055 HEAT: -36.24876
+
+                    NO POINT LOWER IN ENERGY THAN THE STARTING POINT 
+                    COULD BE FOUND IN THE LINE MINIMIZATION
+ CYCLE:    78 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:     2.056 HEAT: -36.24876
+ CYCLE:    79 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:     2.150 HEAT: -36.24877
+ CYCLE:    80 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     2.102 HEAT: -36.24877
+
+                    NO POINT LOWER IN ENERGY THAN THE STARTING POINT 
+                    COULD BE FOUND IN THE LINE MINIMIZATION
+ CYCLE:    81 TIME:   0.070 TIME LEFT:  2.00D  GRAD.:     2.106 HEAT: -36.24877
+ CYCLE:    82 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:     2.152 HEAT: -36.24877
+ CYCLE:    83 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     2.104 HEAT: -36.24877
+ CYCLE:    84 TIME:   0.055 TIME LEFT:  2.00D  GRAD.:     2.103 HEAT: -36.24877
+ CYCLE:    85 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:     2.100 HEAT: -36.24877
+ CYCLE:    86 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:     2.099 HEAT: -36.24877
+
+                    NO POINT LOWER IN ENERGY THAN THE STARTING POINT 
+                    COULD BE FOUND IN THE LINE MINIMIZATION
+ CYCLE:    87 TIME:   0.078 TIME LEFT:  2.00D  GRAD.:     2.100 HEAT: -36.24877
+ CYCLE:    88 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:     2.152 HEAT: -36.24877
+ CYCLE:    89 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     2.106 HEAT: -36.24877
+ CYCLE:    90 TIME:   0.078 TIME LEFT:  2.00D  GRAD.:     2.105 HEAT: -36.24877
+ CYCLE:    91 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:     2.102 HEAT: -36.24877
+ CYCLE:    92 TIME:   0.047 TIME LEFT:  2.00D  GRAD.:     2.101 HEAT: -36.24877
+ CYCLE:    93 TIME:   0.070 TIME LEFT:  2.00D  GRAD.:     2.097 HEAT: -36.24877
+ CYCLE:    94 TIME:   0.047 TIME LEFT:  2.00D  GRAD.:     2.085 HEAT: -36.24878
+ CYCLE:    95 TIME:   0.055 TIME LEFT:  2.00D  GRAD.:     2.066 HEAT: -36.24878
+
+                    NO POINT LOWER IN ENERGY THAN THE STARTING POINT 
+                    COULD BE FOUND IN THE LINE MINIMIZATION
+ CYCLE:    96 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:     2.195 HEAT: -36.24878
+ CYCLE:    97 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:     2.151 HEAT: -36.24878
+ CYCLE:    98 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     2.103 HEAT: -36.24878
+
+                    NO POINT LOWER IN ENERGY THAN THE STARTING POINT 
+                    COULD BE FOUND IN THE LINE MINIMIZATION
+ CYCLE:    99 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:     2.106 HEAT: -36.24878
+ CYCLE:   100 TIME:   0.039 TIME LEFT:  2.00D  GRAD.:     2.152 HEAT: -36.24878
+ CYCLE:   101 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     2.104 HEAT: -36.24878
+ CYCLE:   102 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:     2.102 HEAT: -36.24878
+ CYCLE:   103 TIME:   0.047 TIME LEFT:  2.00D  GRAD.:     2.100 HEAT: -36.24878
+ CYCLE:   104 TIME:   0.055 TIME LEFT:  2.00D  GRAD.:     2.099 HEAT: -36.24878
+ CYCLE:   105 TIME:   0.055 TIME LEFT:  2.00D  GRAD.:     2.099 HEAT: -36.24878
+
+                    NO POINT LOWER IN ENERGY THAN THE STARTING POINT 
+                    COULD BE FOUND IN THE LINE MINIMIZATION
+ CYCLE:   106 TIME:   0.055 TIME LEFT:  2.00D  GRAD.:     2.097 HEAT: -36.24878
+ CYCLE:   107 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:     2.152 HEAT: -36.24879
+ CYCLE:   108 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     2.104 HEAT: -36.24879
+ CYCLE:   109 TIME:   0.070 TIME LEFT:  2.00D  GRAD.:     2.103 HEAT: -36.24879
+ CYCLE:   110 TIME:   0.055 TIME LEFT:  2.00D  GRAD.:     2.100 HEAT: -36.24879
+ CYCLE:   111 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:     2.099 HEAT: -36.24879
+ CYCLE:   112 TIME:   0.070 TIME LEFT:  2.00D  GRAD.:     2.098 HEAT: -36.24879
+
+                    NO POINT LOWER IN ENERGY THAN THE STARTING POINT 
+                    COULD BE FOUND IN THE LINE MINIMIZATION
+ CYCLE:   113 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:     2.100 HEAT: -36.24879
+ CYCLE:   114 TIME:   0.016 TIME LEFT:  2.00D  GRAD.:     2.152 HEAT: -36.24879
+ CYCLE:   115 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:     2.104 HEAT: -36.24879
+ CYCLE:   116 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:     2.103 HEAT: -36.24879
+ CYCLE:   117 TIME:   0.055 TIME LEFT:  2.00D  GRAD.:     2.100 HEAT: -36.24879
+ CYCLE:   118 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:     2.099 HEAT: -36.24879
+ CYCLE:   119 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:     2.098 HEAT: -36.24879
+ CYCLE:   120 TIME:   0.055 TIME LEFT:  2.00D  GRAD.:     2.091 HEAT: -36.24879
+ CYCLE:   121 TIME:   0.047 TIME LEFT:  2.00D  GRAD.:     2.077 HEAT: -36.24879
+ CYCLE:   122 TIME:   0.055 TIME LEFT:  2.00D  GRAD.:     2.076 HEAT: -36.24879
+
+                    NO POINT LOWER IN ENERGY THAN THE STARTING POINT 
+                    COULD BE FOUND IN THE LINE MINIMIZATION
+ CYCLE:   123 TIME:   0.039 TIME LEFT:  2.00D  GRAD.:     2.183 HEAT: -36.24879
+ CYCLE:   124 TIME:   0.047 TIME LEFT:  2.00D  GRAD.:     2.151 HEAT: -36.24879
+
+                    NO POINT LOWER IN ENERGY THAN THE STARTING POINT 
+                    COULD BE FOUND IN THE LINE MINIMIZATION
+ CYCLE:   125 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:     2.151 HEAT: -36.24879
+ CYCLE:   126 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:     2.153 HEAT: -36.24879
+
+                    NO POINT LOWER IN ENERGY THAN THE STARTING POINT 
+                    COULD BE FOUND IN THE LINE MINIMIZATION
+ CYCLE:   127 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:     2.154 HEAT: -36.24879
+ CYCLE:   128 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:     2.153 HEAT: -36.24879
+
+                    NO POINT LOWER IN ENERGY THAN THE STARTING POINT 
+                    COULD BE FOUND IN THE LINE MINIMIZATION
+ CYCLE:   129 TIME:   0.070 TIME LEFT:  2.00D  GRAD.:     2.154 HEAT: -36.24879
+ CYCLE:   130 TIME:   0.039 TIME LEFT:  2.00D  GRAD.:     2.153 HEAT: -36.24879
+
+                    NO POINT LOWER IN ENERGY THAN THE STARTING POINT 
+                    COULD BE FOUND IN THE LINE MINIMIZATION
+ CYCLE:   131 TIME:   0.055 TIME LEFT:  2.00D  GRAD.:     2.158 HEAT: -36.24879
+
+                    NO POINT LOWER IN ENERGY THAN THE STARTING POINT 
+                    COULD BE FOUND IN THE LINE MINIMIZATION
+ 
+
+                    SINCE COS WAS JUST RESET,THE SEARCH IS BEING ENDED
+
+ -------------------------------------------------------------------------------
+ PM6 EPS=78.4 PRECISE GNORM=0.1 OUTPUT(Q) BFGS
+ Experiment03 ARC restart BFGS: hydrogen chloride
+ Coordinates copied from prior ARC: 06_hcl.arc; flags all free
+
+
+     THE LINE MINIMIZATION FAILED TWICE IN A ROW.   TAKE CARE!
+     SCF FIELD WAS ACHIEVED                                   
+
+
+                              PM6 CALCULATION
+                                                       MOPAC v23.2.6 Windows
+                                                       Mon Dec 14 20:12:46 2026
+
+
+
+
+          FINAL HEAT OF FORMATION =        -36.24879 KCAL/MOL =    -151.66495 KJ/MOL
+          VAN DER WAALS AREA      =         54.74 SQUARE ANGSTROMS
+
+
+
+          DIELECTRIC ENERGY       =         -0.23173 EV
+          COSMO AREA              =         54.74 SQUARE ANGSTROMS
+          COSMO VOLUME            =         37.74 CUBIC ANGSTROMS
+
+          GRADIENT NORM           =          2.15326          =       1.52258 PER ATOM
+          IONIZATION POTENTIAL    =         11.743682 EV
+          HOMO LUMO ENERGIES (EV) =        -11.744  2.562
+          NO. OF FILLED LEVELS    =          4
+          MOLECULAR WEIGHT        =         36.4609         POINT GROUP:  C*v 
+
+          MOLECULAR DIMENSIONS (Angstroms)
+
+            Atom       Atom       Distance
+            H     2   Cl     1     1.31413
+            H     2   Cl     1     0.00000
+           Cl     1    H     2     0.00000
+
+
+          SCF CALCULATIONS        =        806
+ 
+          WALL-CLOCK TIME         =      4.875 SECONDS
+          COMPUTATION TIME        =      4.422 SECONDS
+
+           Empirical Formula: H Cl  =     2 atoms
+
+
+
+      MOLECULAR POINT GROUP   :   C*v 
+
+
+                  EIGENVALUES  
+ -27.21924 -16.02557 -11.74530 -11.74368   2.56168  89.62877  89.84050  89.84057
+  90.84573  90.84574
+
+
+              NET ATOMIC CHARGES AND DIPOLE CONTRIBUTIONS
+
+  ATOM NO.   TYPE          CHARGE      No. of ELECS.   s-Pop       p-Pop       d-Pop       
+    1         Cl          -0.308226        7.3082     1.98826     5.31820     0.00177
+    2          H           0.308226        0.6918     0.69177
+ DIPOLE           X         Y         Z       TOTAL
+ POINT-CHG.    -1.610     0.477    -0.982     1.946
+ HYBRID        -0.069     0.021    -0.043     0.084
+ SUM           -1.680     0.498    -1.025     2.030
+
+ **********************
+ *                    *
+ * JOB ENDED NORMALLY *
+ *                    *
+ **********************
+
+
+
+ TOTAL JOB TIME:             4.88 SECONDS
+
+ == MOPAC DONE ==

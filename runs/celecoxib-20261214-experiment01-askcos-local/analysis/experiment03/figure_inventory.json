@@ -1,0 +1,93 @@
+{
+  "format": "experiment03-figure-inventory-v1",
+  "figures": [
+    {
+      "label": "Celecoxib 2D",
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment03/figures/celecoxib_2d_structure.png",
+      "exists": true,
+      "size_bytes": 60945,
+      "sha256": "01c227a75fd25f24390b98881de1a0ebb822786a34c6d771b8af4c8b3dd4ac97",
+      "description": "New RDKit depiction of verified target structure"
+    },
+    {
+      "label": "AiZynthFinder raw routes",
+      "path": "runs/celecoxib-20261214-experiment01/raw/aizynthfinder/route_structures.png",
+      "exists": true,
+      "size_bytes": 61939,
+      "sha256": "23a1ca7381464da483cfd27132a400a99d23a8603cfce0d45dd74d0532ad9b56",
+      "description": "Existing saved raw-route structure diagram; original model routes"
+    },
+    {
+      "label": "Representative literature-expanded two-step route",
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment03/figures/representative_two_step_route.png",
+      "exists": true,
+      "size_bytes": 164356,
+      "sha256": "20560a4dc45a80916b25b8a89b88e2bf3c4c7d47799a01b2a2080ba09b72966b",
+      "description": "New diagram; step 1 literature expansion, step 2 AIz R01 disconnection"
+    },
+    {
+      "label": "Condition comparison table",
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment03/figures/condition_candidates_comparison_table.png",
+      "exists": true,
+      "size_bytes": 95229,
+      "sha256": "9d7249a873584bbdb97cc58f04eaa4c8b51fc9103c2fe0ff2b0664d5003f7b65",
+      "description": "New top-ranked output table; scores not merged"
+    },
+    {
+      "label": "Temperature comparison graph",
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment02/askcos_literature_temperature_comparison.png",
+      "exists": true,
+      "size_bytes": 95931,
+      "sha256": "57fe016b6edb970935a824c9a7e1dcca927626f0e029361b2430270b9fd5c804",
+      "description": "Existing Kelvin→Celsius plot, data retained"
+    },
+    {
+      "label": "Yield availability table",
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment03/figures/yield_evidence_status.png",
+      "exists": true,
+      "size_bytes": 51389,
+      "sha256": "c0a9556aed67446ad2444a3cf19c771ea809f094f5bffe9042d9c63619479cfd",
+      "description": "New; accepted AI yields null"
+    },
+    {
+      "label": "MOPAC initial descriptor figure",
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment02/mopac_descriptors_and_convergence.png",
+      "exists": true,
+      "size_bytes": 115784,
+      "sha256": "e76421c0c5ae5d71e733413f5001a166aead0881a0528922c3970294499c4d9b",
+      "description": "Existing original outputs"
+    },
+    {
+      "label": "MOPAC Experiment03 GNORM and descriptors",
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment03/figures/mopac_experiment03_best_descriptors_and_gnorm.png",
+      "exists": true,
+      "size_bytes": 136726,
+      "sha256": "850c5091d184f78b02df1a476af011b1fbd1b57ce315009ffcb3df093ffa2df1",
+      "description": "New retry comparison; no result meets target"
+    },
+    {
+      "label": "Model execution/partial/failure status table",
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment03/figures/model_and_analysis_status.png",
+      "exists": true,
+      "size_bytes": 117671,
+      "sha256": "80187e0b44cb0c687fd5120da101ec8e52ae5d70e3ef833b26a16a53a8418d36",
+      "description": "New; distinguishes successful inference, partial, OOD, and not-run work"
+    },
+    {
+      "label": "MOPAC Experiment02 final geometry preview",
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment02/celecoxib_pm6_cosmo_final_geometry_preview.png",
+      "exists": true,
+      "size_bytes": 200766,
+      "sha256": "6247d0281eabd45391f5d2e0c92fa615c0ad50e049ede24a80a10d67136fbc86",
+      "description": "Existing ARC rendering from Experiment02; partial GNORM status"
+    },
+    {
+      "label": "MOPAC Experiment03 best ARC 3D",
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment03/figures/celecoxib_mopac_experiment03_best_arc_3d.png",
+      "exists": true,
+      "size_bytes": 76662,
+      "sha256": "ee0c4ef4e73c849edb90a9ce0fb945d265c82753ea7ce699237f3100484113de",
+      "description": "New Matplotlib projection of best ARC coordinates; partial, not Discovery Studio"
+    }
+  ]
+}

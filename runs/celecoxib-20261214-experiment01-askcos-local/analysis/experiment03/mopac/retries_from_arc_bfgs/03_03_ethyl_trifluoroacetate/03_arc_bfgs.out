@@ -1,0 +1,168 @@
+ *******************************************************************************
+ **                                                                           **
+ **                              MOPAC v23.2.6                                **
+ **                                                                           **
+ *******************************************************************************
+ ** MOPAC's Digital Object Identifier: https://doi.org/10.5281/zenodo.6511958 **
+ **                                                                           **
+ ** Please cite the open-source release paper for use of this MOPAC version:  **
+ ** J. E. Moussa and J. J. P. Stewart (2026)                                  **
+ ** MOPAC: An open-source semiempirical molecular orbital program             **
+ ** J. Open Source Softw., 11(119), 8025, https://doi.org/10.21105/joss.08025 **
+ *******************************************************************************
+
+                              PM6 CALCULATION RESULTS
+
+ *******************************************************************************
+ *  CALCULATION DONE: (MAX THREADS = 8)              Mon Dec 14 20:12:36 2026  *
+ *  PM6        - The PM6 Hamiltonian to be used
+ *  EPS=78.4   - USE ANDREAS KLAMT'S COSMO IMPLICIT SOLVATION MODEL
+ *  PRECISE    - TIGHTER CRITERIA TO BE USED
+ *  BFGS       - USE THE BFGS GEOMETRY OPTIMIZER
+ *  T=         - A TIME OF 172800.0 SECONDS REQUESTED
+ *  DUMP=N     - RESTART FILE WRITTEN EVERY 7200.0 SECONDS REQUESTED
+ *  GNORM      - EXIT WHEN GRADIENT NORM DROPS BELOW 0.100
+ *  OUTPUT     - REDUCE OUTPUT, BUT PRINT:
+ *           Q - FRACTIONAL ATOMIC CHARGES
+ *******************************************************************************
+PM6 EPS=78.4 PRECISE GNORM=0.1 OUTPUT(Q) BFGS
+ Experiment03 ARC restart BFGS: ethyl trifluoroacetate
+ Coordinates copied from prior ARC: 03_ethyl_trifluoroacetate.arc; flags all free
+ 
+
+ General Reference for PM6:
+ "Optimization of Parameters for Semiempirical Methods V: Modification of NDDO Approximations
+ and Application to 70 Elements", J. J. P. Stewart, J. Mol. Mod., 13, 1173-1213 (2007)
+ URL: https://link.springer.com/article/10.1007/s00894-007-0233-4
+
+           Empirical Formula: C4 H5 O2 F3  =    14 atoms
+
+
+
+      MOLECULAR POINT GROUP   :   C1  
+
+
+      RHF CALCULATION, NO. OF DOUBLY OCCUPIED LEVELS = 27
+
+
+          Geometry optimization using BFGS
+ CYCLE:     1 TIME:   0.070 TIME LEFT:  2.00D  GRAD.:     1.051 HEAT: -250.8915
+ CYCLE:     2 TIME:   0.039 TIME LEFT:  2.00D  GRAD.:     1.125 HEAT: -250.8920
+
+                    NO POINT LOWER IN ENERGY THAN THE STARTING POINT 
+                    COULD BE FOUND IN THE LINE MINIMIZATION
+ CYCLE:     3 TIME:   0.070 TIME LEFT:  2.00D  GRAD.:     1.253 HEAT: -250.8920
+ CYCLE:     4 TIME:   0.047 TIME LEFT:  2.00D  GRAD.:     1.565 HEAT: -250.8920
+ CYCLE:     5 TIME:   0.039 TIME LEFT:  2.00D  GRAD.:     1.390 HEAT: -250.8923
+ CYCLE:     6 TIME:   0.031 TIME LEFT:  2.00D  GRAD.:     1.274 HEAT: -250.8924
+ CYCLE:     7 TIME:   0.039 TIME LEFT:  2.00D  GRAD.:     1.183 HEAT: -250.8925
+ CYCLE:     8 TIME:   0.109 TIME LEFT:  2.00D  GRAD.:     0.813 HEAT: -250.8928
+ CYCLE:     9 TIME:   0.039 TIME LEFT:  2.00D  GRAD.:     0.759 HEAT: -250.8928
+ CYCLE:    10 TIME:   0.109 TIME LEFT:  2.00D  GRAD.:     0.753 HEAT: -250.8928
+ CYCLE:    11 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:     0.462 HEAT: -250.8935
+ CYCLE:    12 TIME:   0.047 TIME LEFT:  2.00D  GRAD.:     0.421 HEAT: -250.8935
+
+                    NO POINT LOWER IN ENERGY THAN THE STARTING POINT 
+                    COULD BE FOUND IN THE LINE MINIMIZATION
+ CYCLE:    13 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:     0.401 HEAT: -250.8935
+
+                    NO POINT LOWER IN ENERGY THAN THE STARTING POINT 
+                    COULD BE FOUND IN THE LINE MINIMIZATION
+ 
+
+                    SINCE COS WAS JUST RESET,THE SEARCH IS BEING ENDED
+
+ -------------------------------------------------------------------------------
+ PM6 EPS=78.4 PRECISE GNORM=0.1 OUTPUT(Q) BFGS
+ Experiment03 ARC restart BFGS: ethyl trifluoroacetate
+ Coordinates copied from prior ARC: 03_ethyl_trifluoroacetate.arc; flags all free
+
+
+     THE LINE MINIMIZATION FAILED TWICE IN A ROW.   TAKE CARE!
+     SCF FIELD WAS ACHIEVED                                   
+
+
+                              PM6 CALCULATION
+                                                       MOPAC v23.2.6 Windows
+                                                       Mon Dec 14 20:12:37 2026
+
+
+
+
+          FINAL HEAT OF FORMATION =       -250.89355 KCAL/MOL =   -1049.73861 KJ/MOL
+          VAN DER WAALS AREA      =        152.07 SQUARE ANGSTROMS
+
+
+
+          DIELECTRIC ENERGY       =         -0.27267 EV
+          COSMO AREA              =        152.07 SQUARE ANGSTROMS
+          COSMO VOLUME            =        143.31 CUBIC ANGSTROMS
+
+          GRADIENT NORM           =          0.41486          =       0.11088 PER ATOM
+          IONIZATION POTENTIAL    =         11.946834 EV
+          HOMO LUMO ENERGIES (EV) =        -11.947 -0.610
+          NO. OF FILLED LEVELS    =         27
+          MOLECULAR WEIGHT        =        142.0775         POINT GROUP:  C1  
+
+          MOLECULAR DIMENSIONS (Angstroms)
+
+            Atom       Atom       Distance
+            H    11    F     9     6.45574
+            H    14    F     8     3.37220
+            H    13    H    12     3.03342
+
+
+          SCF CALCULATIONS        =         51
+ 
+          WALL-CLOCK TIME         =      0.969 SECONDS
+          COMPUTATION TIME        =      1.031 SECONDS
+
+           Empirical Formula: C4 H5 O2 F3  =    14 atoms
+
+
+
+      MOLECULAR POINT GROUP   :   C1  
+
+
+                  EIGENVALUES  
+ -43.27792 -43.10822 -43.09718 -33.27136 -31.86451 -28.24699 -26.32598 -23.44880
+ -21.60144 -20.03183 -19.93121 -19.65505 -17.85879 -17.52767 -17.40307 -17.18069
+ -17.08129 -16.85684 -16.06104 -16.01194 -15.35973 -14.89859 -14.22011 -13.33805
+ -12.63515 -12.25489 -11.94683  -0.60956  -0.27139   1.06915   1.80838   1.89251
+   2.05461   2.48045   3.54791   3.66420   4.91918   5.19894   5.50893   5.62110
+   6.49938
+
+
+              NET ATOMIC CHARGES AND DIPOLE CONTRIBUTIONS
+
+  ATOM NO.   TYPE          CHARGE      No. of ELECS.   s-Pop       p-Pop       
+    1          C          -0.542701        4.5427     1.08988     3.45283
+    2          C           0.060111        3.9399     1.11857     2.82132
+    3          O          -0.417410        6.4174     1.84516     4.57225
+    4          C           0.587136        3.4129     1.09443     2.31844
+    5          O          -0.491116        6.4911     1.84831     4.64280
+    6          C           0.372409        3.6276     1.19534     2.43225
+    7          F          -0.147416        7.1474     1.97072     5.17670
+    8          F          -0.146180        7.1462     1.97085     5.17533
+    9          F          -0.148629        7.1486     1.97069     5.17794
+   10          H           0.183974        0.8160     0.81603
+   11          H           0.191307        0.8087     0.80869
+   12          H           0.181661        0.8183     0.81834
+   13          H           0.166154        0.8338     0.83385
+   14          H           0.150702        0.8493     0.84930
+ DIPOLE           X         Y         Z       TOTAL
+ POINT-CHG.     4.048     2.295     0.073     4.654
+ HYBRID        -0.356    -0.146    -0.181     0.425
+ SUM            3.692     2.149    -0.108     4.273
+
+ **********************
+ *                    *
+ * JOB ENDED NORMALLY *
+ *                    *
+ **********************
+
+
+
+ TOTAL JOB TIME:             0.98 SECONDS
+
+ == MOPAC DONE ==

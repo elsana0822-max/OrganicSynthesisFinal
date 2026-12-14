@@ -15,5 +15,16 @@
     "DRFP 2048-bit features; Buchwald-Hartwig regressor out of domain",
     "MOPAC v23.2.6 PM6 EPS=78.4 CPU, six isolated route components; flagged BZ excluded"
   ],
-  "experiment02_summary": "See analysis/experiment02/EXPERIMENT02_REPORT.md and analysis/experiment02/mopac/parsed/mopac_results.json"
+  "experiment02_summary": "See analysis/experiment02/EXPERIMENT02_REPORT.md and analysis/experiment02/mopac/parsed/mopac_results.json",
+  "experiment03_followup": {
+    "status": "completed_partial",
+    "report": "analysis/experiment03/EXPERIMENT03_REPORT.md",
+    "mopac_comparison": "analysis/experiment03/mopac_best_results.json",
+    "mopac_additional_attempts_per_molecule_max": 2,
+    "mopac_total_additional_runtime_seconds": 43.969,
+    "mopac_gnorm_target_met_count": 0,
+    "school_remaining_tasks": "../../school_handoff/SCHOOL_START_PROMPT_KO.txt",
+    "solar_pro4_called": false,
+    "final_report_written": false
+  }
 }

@@ -1,0 +1,223 @@
+ *******************************************************************************
+ **                                                                           **
+ **                              MOPAC v23.2.6                                **
+ **                                                                           **
+ *******************************************************************************
+ ** MOPAC's Digital Object Identifier: https://doi.org/10.5281/zenodo.6511958 **
+ **                                                                           **
+ ** Please cite the open-source release paper for use of this MOPAC version:  **
+ ** J. E. Moussa and J. J. P. Stewart (2026)                                  **
+ ** MOPAC: An open-source semiempirical molecular orbital program             **
+ ** J. Open Source Softw., 11(119), 8025, https://doi.org/10.21105/joss.08025 **
+ *******************************************************************************
+
+                              PM6 CALCULATION RESULTS
+
+ *******************************************************************************
+ *  CALCULATION DONE: (MAX THREADS = 8)              Mon Dec 14 20:12:23 2026  *
+ *  PM6        - The PM6 Hamiltonian to be used
+ *  EPS=78.4   - USE ANDREAS KLAMT'S COSMO IMPLICIT SOLVATION MODEL
+ *  PRECISE    - TIGHTER CRITERIA TO BE USED
+ *  BFGS       - USE THE BFGS GEOMETRY OPTIMIZER
+ *  T=         - A TIME OF 172800.0 SECONDS REQUESTED
+ *  DUMP=N     - RESTART FILE WRITTEN EVERY 7200.0 SECONDS REQUESTED
+ *  GNORM      - EXIT WHEN GRADIENT NORM DROPS BELOW 0.100
+ *  OUTPUT     - REDUCE OUTPUT, BUT PRINT:
+ *           Q - FRACTIONAL ATOMIC CHARGES
+ *******************************************************************************
+PM6 EPS=78.4 PRECISE GNORM=0.1 OUTPUT(Q) BFGS
+ Experiment03 ARC restart BFGS: celecoxib
+ Coordinates copied from prior ARC: 01_celecoxib.arc; flags all free
+ 
+
+ General Reference for PM6:
+ "Optimization of Parameters for Semiempirical Methods V: Modification of NDDO Approximations
+ and Application to 70 Elements", J. J. P. Stewart, J. Mol. Mod., 13, 1173-1213 (2007)
+ URL: https://link.springer.com/article/10.1007/s00894-007-0233-4
+
+           Empirical Formula: C17 H14 N3 O2 F3 S  =    40 atoms
+
+
+
+      MOLECULAR POINT GROUP   :   C1  
+
+
+      RHF CALCULATION, NO. OF DOUBLY OCCUPIED LEVELS = 68
+
+
+          Geometry optimization using BFGS
+ CYCLE:     1 TIME:   0.289 TIME LEFT:  2.00D  GRAD.:     5.541 HEAT: -173.3210
+ CYCLE:     2 TIME:   0.352 TIME LEFT:  2.00D  GRAD.:     5.112 HEAT: -173.3227
+ CYCLE:     3 TIME:   0.500 TIME LEFT:  2.00D  GRAD.:     4.950 HEAT: -173.3236
+ CYCLE:     4 TIME:   0.383 TIME LEFT:  2.00D  GRAD.:     4.881 HEAT: -173.3238
+
+                    NO POINT LOWER IN ENERGY THAN THE STARTING POINT 
+                    COULD BE FOUND IN THE LINE MINIMIZATION
+ CYCLE:     5 TIME:   0.398 TIME LEFT:  2.00D  GRAD.:     5.759 HEAT: -173.3238
+ CYCLE:     6 TIME:   0.562 TIME LEFT:  2.00D  GRAD.:     4.861 HEAT: -173.3238
+
+                    NO POINT LOWER IN ENERGY THAN THE STARTING POINT 
+                    COULD BE FOUND IN THE LINE MINIMIZATION
+ CYCLE:     7 TIME:   0.539 TIME LEFT:  2.00D  GRAD.:     5.090 HEAT: -173.3238
+ CYCLE:     8 TIME:   0.586 TIME LEFT:  2.00D  GRAD.:     4.846 HEAT: -173.3239
+
+                    NO POINT LOWER IN ENERGY THAN THE STARTING POINT 
+                    COULD BE FOUND IN THE LINE MINIMIZATION
+ CYCLE:     9 TIME:   0.539 TIME LEFT:  2.00D  GRAD.:     2.115 HEAT: -173.3239
+ CYCLE:    10 TIME:   0.617 TIME LEFT:  2.00D  GRAD.:     4.831 HEAT: -173.3239
+
+                    NO POINT LOWER IN ENERGY THAN THE STARTING POINT 
+                    COULD BE FOUND IN THE LINE MINIMIZATION
+ CYCLE:    11 TIME:   0.500 TIME LEFT:  2.00D  GRAD.:     2.161 HEAT: -173.3239
+ CYCLE:    12 TIME:   0.617 TIME LEFT:  2.00D  GRAD.:     4.817 HEAT: -173.3240
+
+                    NO POINT LOWER IN ENERGY THAN THE STARTING POINT 
+                    COULD BE FOUND IN THE LINE MINIMIZATION
+ CYCLE:    13 TIME:   0.500 TIME LEFT:  2.00D  GRAD.:     2.146 HEAT: -173.3240
+ CYCLE:    14 TIME:   0.586 TIME LEFT:  2.00D  GRAD.:     4.804 HEAT: -173.3240
+
+                    NO POINT LOWER IN ENERGY THAN THE STARTING POINT 
+                    COULD BE FOUND IN THE LINE MINIMIZATION
+ CYCLE:    15 TIME:   0.570 TIME LEFT:  2.00D  GRAD.:     2.134 HEAT: -173.3240
+ CYCLE:    16 TIME:   0.586 TIME LEFT:  2.00D  GRAD.:     4.792 HEAT: -173.3241
+
+                    NO POINT LOWER IN ENERGY THAN THE STARTING POINT 
+                    COULD BE FOUND IN THE LINE MINIMIZATION
+ CYCLE:    17 TIME:   0.484 TIME LEFT:  2.00D  GRAD.:     2.122 HEAT: -173.3241
+
+                    NO POINT LOWER IN ENERGY THAN THE STARTING POINT 
+                    COULD BE FOUND IN THE LINE MINIMIZATION
+ 
+
+                    SINCE COS WAS JUST RESET,THE SEARCH IS BEING ENDED
+
+ -------------------------------------------------------------------------------
+ PM6 EPS=78.4 PRECISE GNORM=0.1 OUTPUT(Q) BFGS
+ Experiment03 ARC restart BFGS: celecoxib
+ Coordinates copied from prior ARC: 01_celecoxib.arc; flags all free
+
+
+     THE LINE MINIMIZATION FAILED TWICE IN A ROW.   TAKE CARE!
+     SCF FIELD WAS ACHIEVED                                   
+
+
+                              PM6 CALCULATION
+                                                       MOPAC v23.2.6 Windows
+                                                       Mon Dec 14 20:12:33 2026
+
+
+
+
+          FINAL HEAT OF FORMATION =       -173.32407 KCAL/MOL =    -725.18791 KJ/MOL
+          VAN DER WAALS AREA      =        361.12 SQUARE ANGSTROMS
+
+
+
+          DIELECTRIC ENERGY       =         -1.32528 EV
+          COSMO AREA              =        361.12 SQUARE ANGSTROMS
+          COSMO VOLUME            =        405.46 CUBIC ANGSTROMS
+
+          GRADIENT NORM           =          4.79240          =       0.75774 PER ATOM
+          IONIZATION POTENTIAL    =          9.478334 EV
+          HOMO LUMO ENERGIES (EV) =         -9.478 -1.319
+          NO. OF FILLED LEVELS    =         68
+          MOLECULAR WEIGHT        =        381.3717         POINT GROUP:  C1  
+
+          MOLECULAR DIMENSIONS (Angstroms)
+
+            Atom       Atom       Distance
+            H    35    H    29    11.83715
+            O    21    F    11     9.83401
+            O    22    H    31     4.38160
+
+
+          SCF CALCULATIONS        =        143
+ 
+          WALL-CLOCK TIME         =      9.625 SECONDS
+          COMPUTATION TIME        =     10.516 SECONDS
+
+           Empirical Formula: C17 H14 N3 O2 F3 S  =    40 atoms
+
+
+
+      MOLECULAR POINT GROUP   :   C1  
+
+
+                  EIGENVALUES  
+ -42.88035 -42.64070 -42.58949 -35.68444 -32.83284 -31.03770 -30.29634 -29.76007
+ -29.32357 -28.43283 -28.34212 -26.95614 -26.85091 -26.61625 -26.27450 -25.25262
+ -24.25334 -22.85242 -22.64252 -21.82113 -21.44455 -21.15147 -20.57604 -20.31876
+ -19.55937 -19.37840 -18.78901 -18.44349 -17.48790 -17.21885 -17.21746 -16.98638
+ -16.90041 -16.80561 -16.65970 -16.43022 -16.06767 -15.91758 -15.87870 -15.82674
+ -15.69072 -15.44974 -15.28170 -15.08348 -14.88425 -14.77113 -14.62085 -14.54094
+ -14.13410 -14.05651 -13.85153 -13.35327 -13.06843 -12.98179 -12.86604 -12.57073
+ -12.36981 -12.24765 -12.20899 -12.09665 -12.03921 -11.50402 -10.91236 -10.72100
+ -10.49545 -10.19928 -10.08824  -9.47833  -1.31914  -0.41753  -0.37641  -0.19834
+   0.01499   0.16554   0.34416   0.52637   1.23932   1.52350   1.70161   2.21331
+   2.26625   2.47912   2.64492   2.75446   2.97559   3.13957   3.19804   3.52037
+   3.56056   3.60767   3.86809   3.89288   3.93303   4.08346   4.23899   4.31720
+   4.36568   4.57519   4.65959   4.69029   4.73789   4.89857   4.92935   5.20903
+   5.38136   5.45599   5.47284   5.60043   5.63176   5.64833   5.66198   5.69517
+   5.70188   5.85748   6.11277   6.15197   6.34652   6.66368   8.40137   8.52099
+   8.57061   8.86279   9.34887
+
+
+              NET ATOMIC CHARGES AND DIPOLE CONTRIBUTIONS
+
+  ATOM NO.   TYPE          CHARGE      No. of ELECS.   s-Pop       p-Pop       d-Pop       
+    1          C          -0.534444        4.5344     1.08553     3.44892
+    2          C           0.170881        3.8291     1.08977     2.73934
+    3          C          -0.259469        4.2595     1.11276     3.14670
+    4          C          -0.075433        4.0754     1.10997     2.96546
+    5          C          -0.106168        4.1062     1.07500     3.03117
+    6          C           0.074090        3.9259     1.09754     2.82837
+    7          C          -0.238654        4.2387     1.11400     3.12465
+    8          C          -0.115770        4.1158     1.09375     3.02202
+    9          C           0.546781        3.4532     1.14277     2.31045
+   10          F          -0.186894        7.1869     1.97112     5.21577
+   11          F          -0.187898        7.1879     1.97120     5.21669
+   12          F          -0.181584        7.1816     1.97087     5.21071
+   13          N          -0.221322        5.2213     1.75512     3.46621
+   14          N          -0.004123        5.0041     1.44449     3.55963
+   15          C           0.245876        3.7541     1.08318     2.67095
+   16          C          -0.274856        4.2749     1.11589     3.15897
+   17          C           0.086625        3.9134     1.10739     2.80599
+   18          C          -0.634693        4.6347     1.15099     3.48370
+   19          S           2.584223        3.4158     1.17555     1.88919     0.35103
+   20          N          -0.920367        5.9204     1.62394     4.29642
+   21          O          -1.026843        7.0268     1.88334     5.14351
+   22          O          -1.026797        7.0268     1.88368     5.14311
+   23          C           0.090675        3.9093     1.10722     2.80211
+   24          C          -0.285820        4.2858     1.11606     3.16976
+   25          C          -0.080919        4.0809     1.10956     2.97136
+   26          C          -0.255980        4.2560     1.11289     3.14309
+   27          H           0.181277        0.8187     0.81872
+   28          H           0.181235        0.8188     0.81877
+   29          H           0.187171        0.8128     0.81283
+   30          H           0.175417        0.8246     0.82458
+   31          H           0.165231        0.8348     0.83477
+   32          H           0.211032        0.7890     0.78897
+   33          H           0.207478        0.7925     0.79252
+   34          H           0.176303        0.8237     0.82370
+   35          H           0.304209        0.6958     0.69579
+   36          H           0.306837        0.6932     0.69316
+   37          H           0.176801        0.8232     0.82320
+   38          H           0.205938        0.7941     0.79406
+   39          H           0.163350        0.8367     0.83665
+   40          H           0.176602        0.8234     0.82340
+ DIPOLE           X         Y         Z       TOTAL
+ POINT-CHG.    -1.629    -2.448    -1.907     3.505
+ HYBRID        -0.308     0.263    -0.463     0.616
+ SUM           -1.937    -2.185    -2.370     3.761
+
+ **********************
+ *                    *
+ * JOB ENDED NORMALLY *
+ *                    *
+ **********************
+
+
+
+ TOTAL JOB TIME:             9.65 SECONDS
+
+ == MOPAC DONE ==

@@ -44,3 +44,15 @@
 ### Updated next steps
 
 - At school, check the course yield checkpoint and existing EPI Suite/Discovery Studio access. Do not rerun ASKCOS or Parrot: local target inference already exists. Review the MOPAC results with the unmet gradient criterion clearly stated; if the course requires tighter optimization, use a new school run with separately documented settings.
+
+## Experiment03 보완 (2026-12-14)
+
+- MOPAC `mopac.exe`, `mopac.dll`, `libiomp5md.dll`, `mopac-param.exe`, `mopac-makpol.exe`의 실행 직전 SHA-256을 이전 공식 릴리스 검증 해시와 다시 대조했다. BZ 파일은 해시/실행하지 않았다.
+- 여섯 분자를 검증된 직전 ARC 최종 좌표로 재시작해 `BFGS`를 각 1회 실행했고, 이전 신뢰반경 종료를 보인 비-HCl 5개는 `EF LET DDMIN=0`을 각 2차이자 마지막 추가 시도로 실행했다. HCl은 MOPAC 이원자 최적화의 GNORM 예외를 고려해 두 번째 시도는 하지 않았다. 두 배치의 추가 계산 시간은 약 44초이며 60분 상한 이내다.
+- 여섯 분자 모두 SCF 수렴 및 정상 종료를 보였지만 가장 낮은 GNORM도 기준 0.1보다 높다. Celecoxib 0.59832, 4-methylacetophenone 0.24989, ethyl trifluoroacetate 0.41486, β-diketone 0.50798, sulfamidophenylhydrazine 1.34845 kcal mol⁻¹ Å⁻¹; HCl 원 실행 출력은 1.80826이며 재시도하지 않았다. 어느 좌표도 완전 GNORM 수렴으로 표기하지 않는다.
+- best ARC 좌표, 조건부 descriptor, 원자 전하, 비교표, 부분 상태 SDF 및 추가 figure는 `runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment03/`에 있다. 생성된 2D 구조/반응 경로, 조건 비교표, AI 수율 상태표, GNORM 및 3D 미리보기는 RDKit/Matplotlib 결과이며 Discovery Studio 결과가 아니다.
+- `AIz-R01-LITEXP`의 반응기작 설명은 일반 유기화학 해석과 문헌 반응 분류를 구별했다. 위치이성질체 선택성 및 단계별 100%/90%는 Scholtz & Riley RSC 2021 문헌 출처이며 AI의 기작/수율 출력이 아니다.
+- Yield-BERT/DRFP 추가 다운로드나 모델 추론은 하지 않았다. AI 수율은 계속 null이며, 학교에서 확인할 checkpoint·scaler·반응 범위 요구를 `school_handoff/YIELD_CHECKPOINT_CHECKLIST.md`에 상세화했다.
+- 학교 남은 작업은 교수님 체크포인트 검증, 기존 EPI Suite/Discovery Studio 사용, 필요한 경우의 MOPAC 추가 확인, OpenCode/pi/Feynman 하네스 설치/모델 확인이다. 완료된 AiZynthFinder/Parrot/ASKCOS를 반복하지 않는다. 통합 프롬프트는 `school_handoff/SCHOOL_START_PROMPT_KO.txt`.
+- 보고서 준비는 기존 run을 재사용한다. `ready_for_report=true`는 기록 충족 여부일 뿐 화학적 검증/보고서 완성을 의미하지 않는다. Solar Pro 4 API를 호출하지 않았고 최종 보고서 본문도 작성하지 않았다.
+- `scripts/project.py bundle --run-dir runs/celecoxib-20261214-experiment01-askcos-local`와 Solar 요청 파일 준비를 검증했다. Windows PowerShell shim을 거쳐 OpenCode `v2.5.1`을 확인하도록 `opencode_handoff.py version`을 보완했고 실제로 검증했다. 정확한 Solar Pro 4 provider/model ID는 `/models`에서 확인하지 않았다. 검증되지 않은 ID를 가장하지 않도록 immutable report handoff 생성은 보류했고, `runs/.../opencode/solar_pro4_request.md`에 요청을 준비했다.

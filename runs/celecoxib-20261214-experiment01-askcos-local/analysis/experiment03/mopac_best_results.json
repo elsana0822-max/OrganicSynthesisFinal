@@ -1,0 +1,2092 @@
+{
+  "format": "experiment03-mopac-comparison-v1",
+  "conditions": "PM6 EPS=78.4 PRECISE GNORM=0.1 OUTPUT(Q); retries preserve target GNORM; all non-HCl atoms/Cartesian coordinates optimized",
+  "maximum_additional_attempts_per_molecule": 2,
+  "total_additional_cpu_wall_seconds": 43.748,
+  "total_budget_seconds": 3600,
+  "structures": [
+    {
+      "structure_id": "celecoxib",
+      "formula": "C17H14F3N3O2S",
+      "attempts": [
+        {
+          "heat_of_formation_kcal_mol": -173.32407,
+          "homo_eV": -9.478,
+          "lumo_eV": -1.319,
+          "homo_lumo_gap_eV": 8.159,
+          "gradient_norm_kcal_mol_A": 4.7924,
+          "gradient_norm_per_atom_kcal_mol_A": 0.75774,
+          "max_geometry_cycle": 17,
+          "scf_converged": true,
+          "job_ended_normally": true,
+          "charges": [
+            {
+              "atom_index_1based": 1,
+              "element": "C",
+              "net_charge_e": -0.534444
+            },
+            {
+              "atom_index_1based": 2,
+              "element": "C",
+              "net_charge_e": 0.170881
+            },
+            {
+              "atom_index_1based": 3,
+              "element": "C",
+              "net_charge_e": -0.259469
+            },
+            {
+              "atom_index_1based": 4,
+              "element": "C",
+              "net_charge_e": -0.075433
+            },
+            {
+              "atom_index_1based": 5,
+              "element": "C",
+              "net_charge_e": -0.106168
+            },
+            {
+              "atom_index_1based": 6,
+              "element": "C",
+              "net_charge_e": 0.07409
+            },
+            {
+              "atom_index_1based": 7,
+              "element": "C",
+              "net_charge_e": -0.238654
+            },
+            {
+              "atom_index_1based": 8,
+              "element": "C",
+              "net_charge_e": -0.11577
+            },
+            {
+              "atom_index_1based": 9,
+              "element": "C",
+              "net_charge_e": 0.546781
+            },
+            {
+              "atom_index_1based": 10,
+              "element": "F",
+              "net_charge_e": -0.186894
+            },
+            {
+              "atom_index_1based": 11,
+              "element": "F",
+              "net_charge_e": -0.187898
+            },
+            {
+              "atom_index_1based": 12,
+              "element": "F",
+              "net_charge_e": -0.181584
+            },
+            {
+              "atom_index_1based": 13,
+              "element": "N",
+              "net_charge_e": -0.221322
+            },
+            {
+              "atom_index_1based": 14,
+              "element": "N",
+              "net_charge_e": -0.004123
+            },
+            {
+              "atom_index_1based": 15,
+              "element": "C",
+              "net_charge_e": 0.245876
+            },
+            {
+              "atom_index_1based": 16,
+              "element": "C",
+              "net_charge_e": -0.274856
+            },
+            {
+              "atom_index_1based": 17,
+              "element": "C",
+              "net_charge_e": 0.086625
+            },
+            {
+              "atom_index_1based": 18,
+              "element": "C",
+              "net_charge_e": -0.634693
+            },
+            {
+              "atom_index_1based": 19,
+              "element": "S",
+              "net_charge_e": 2.584223
+            },
+            {
+              "atom_index_1based": 20,
+              "element": "N",
+              "net_charge_e": -0.920367
+            },
+            {
+              "atom_index_1based": 21,
+              "element": "O",
+              "net_charge_e": -1.026843
+            },
+            {
+              "atom_index_1based": 22,
+              "element": "O",
+              "net_charge_e": -1.026797
+            },
+            {
+              "atom_index_1based": 23,
+              "element": "C",
+              "net_charge_e": 0.090675
+            },
+            {
+              "atom_index_1based": 24,
+              "element": "C",
+              "net_charge_e": -0.28582
+            },
+            {
+              "atom_index_1based": 25,
+              "element": "C",
+              "net_charge_e": -0.080919
+            },
+            {
+              "atom_index_1based": 26,
+              "element": "C",
+              "net_charge_e": -0.25598
+            },
+            {
+              "atom_index_1based": 27,
+              "element": "H",
+              "net_charge_e": 0.181277
+            },
+            {
+              "atom_index_1based": 28,
+              "element": "H",
+              "net_charge_e": 0.181235
+            },
+            {
+              "atom_index_1based": 29,
+              "element": "H",
+              "net_charge_e": 0.187171
+            },
+            {
+              "atom_index_1based": 30,
+              "element": "H",
+              "net_charge_e": 0.175417
+            },
+            {
+              "atom_index_1based": 31,
+              "element": "H",
+              "net_charge_e": 0.165231
+            },
+            {
+              "atom_index_1based": 32,
+              "element": "H",
+              "net_charge_e": 0.211032
+            },
+            {
+              "atom_index_1based": 33,
+              "element": "H",
+              "net_charge_e": 0.207478
+            },
+            {
+              "atom_index_1based": 34,
+              "element": "H",
+              "net_charge_e": 0.176303
+            },
+            {
+              "atom_index_1based": 35,
+              "element": "H",
+              "net_charge_e": 0.304209
+            },
+            {
+              "atom_index_1based": 36,
+              "element": "H",
+              "net_charge_e": 0.306837
+            },
+            {
+              "atom_index_1based": 37,
+              "element": "H",
+              "net_charge_e": 0.176801
+            },
+            {
+              "atom_index_1based": 38,
+              "element": "H",
+              "net_charge_e": 0.205938
+            },
+            {
+              "atom_index_1based": 39,
+              "element": "H",
+              "net_charge_e": 0.16335
+            },
+            {
+              "atom_index_1based": 40,
+              "element": "H",
+              "net_charge_e": 0.176602
+            }
+          ],
+          "output_sha256": "bf187a33d402024304c45724836a518234ee50eaec016d5514981356e3f4e61e",
+          "attempt_label": "ARC BFGS retry 1",
+          "structure_id": "celecoxib",
+          "elapsed_seconds": 10.078,
+          "arc_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment03/mopac/retries_from_arc_bfgs/01_01_celecoxib_retry_output_q/01_arc_bfgs.arc",
+          "arc_sha256": "73e6eea05cd6d0a687b445cce270f113be73af99e9d37aa1ecbb5b9cc5a8190c",
+          "gnorm_target": 0.1,
+          "gnorm_target_met": false
+        },
+        {
+          "heat_of_formation_kcal_mol": -173.2166,
+          "homo_eV": -9.488,
+          "lumo_eV": -1.318,
+          "homo_lumo_gap_eV": 8.17,
+          "gradient_norm_kcal_mol_A": 0.59832,
+          "gradient_norm_per_atom_kcal_mol_A": 0.0946,
+          "max_geometry_cycle": 55,
+          "scf_converged": true,
+          "job_ended_normally": true,
+          "charges": [
+            {
+              "atom_index_1based": 1,
+              "element": "C",
+              "net_charge_e": -0.534524
+            },
+            {
+              "atom_index_1based": 2,
+              "element": "C",
+              "net_charge_e": 0.170852
+            },
+            {
+              "atom_index_1based": 3,
+              "element": "C",
+              "net_charge_e": -0.25934
+            },
+            {
+              "atom_index_1based": 4,
+              "element": "C",
+              "net_charge_e": -0.075778
+            },
+            {
+              "atom_index_1based": 5,
+              "element": "C",
+              "net_charge_e": -0.105353
+            },
+            {
+              "atom_index_1based": 6,
+              "element": "C",
+              "net_charge_e": 0.07502
+            },
+            {
+              "atom_index_1based": 7,
+              "element": "C",
+              "net_charge_e": -0.23913
+            },
+            {
+              "atom_index_1based": 8,
+              "element": "C",
+              "net_charge_e": -0.1157
+            },
+            {
+              "atom_index_1based": 9,
+              "element": "C",
+              "net_charge_e": 0.546782
+            },
+            {
+              "atom_index_1based": 10,
+              "element": "F",
+              "net_charge_e": -0.186834
+            },
+            {
+              "atom_index_1based": 11,
+              "element": "F",
+              "net_charge_e": -0.187812
+            },
+            {
+              "atom_index_1based": 12,
+              "element": "F",
+              "net_charge_e": -0.181777
+            },
+            {
+              "atom_index_1based": 13,
+              "element": "N",
+              "net_charge_e": -0.221444
+            },
+            {
+              "atom_index_1based": 14,
+              "element": "N",
+              "net_charge_e": -0.005197
+            },
+            {
+              "atom_index_1based": 15,
+              "element": "C",
+              "net_charge_e": 0.247246
+            },
+            {
+              "atom_index_1based": 16,
+              "element": "C",
+              "net_charge_e": -0.275914
+            },
+            {
+              "atom_index_1based": 17,
+              "element": "C",
+              "net_charge_e": 0.088543
+            },
+            {
+              "atom_index_1based": 18,
+              "element": "C",
+              "net_charge_e": -0.63695
+            },
+            {
+              "atom_index_1based": 19,
+              "element": "S",
+              "net_charge_e": 2.583575
+            },
+            {
+              "atom_index_1based": 20,
+              "element": "N",
+              "net_charge_e": -0.919761
+            },
+            {
+              "atom_index_1based": 21,
+              "element": "O",
+              "net_charge_e": -1.02737
+            },
+            {
+              "atom_index_1based": 22,
+              "element": "O",
+              "net_charge_e": -1.025259
+            },
+            {
+              "atom_index_1based": 23,
+              "element": "C",
+              "net_charge_e": 0.091914
+            },
+            {
+              "atom_index_1based": 24,
+              "element": "C",
+              "net_charge_e": -0.286521
+            },
+            {
+              "atom_index_1based": 25,
+              "element": "C",
+              "net_charge_e": -0.081204
+            },
+            {
+              "atom_index_1based": 26,
+              "element": "C",
+              "net_charge_e": -0.255836
+            },
+            {
+              "atom_index_1based": 27,
+              "element": "H",
+              "net_charge_e": 0.181301
+            },
+            {
+              "atom_index_1based": 28,
+              "element": "H",
+              "net_charge_e": 0.181136
+            },
+            {
+              "atom_index_1based": 29,
+              "element": "H",
+              "net_charge_e": 0.187027
+            },
+            {
+              "atom_index_1based": 30,
+              "element": "H",
+              "net_charge_e": 0.175456
+            },
+            {
+              "atom_index_1based": 31,
+              "element": "H",
+              "net_charge_e": 0.16528
+            },
+            {
+              "atom_index_1based": 32,
+              "element": "H",
+              "net_charge_e": 0.210958
+            },
+            {
+              "atom_index_1based": 33,
+              "element": "H",
+              "net_charge_e": 0.207554
+            },
+            {
+              "atom_index_1based": 34,
+              "element": "H",
+              "net_charge_e": 0.176641
+            },
+            {
+              "atom_index_1based": 35,
+              "element": "H",
+              "net_charge_e": 0.303257
+            },
+            {
+              "atom_index_1based": 36,
+              "element": "H",
+              "net_charge_e": 0.306161
+            },
+            {
+              "atom_index_1based": 37,
+              "element": "H",
+              "net_charge_e": 0.177057
+            },
+            {
+              "atom_index_1based": 38,
+              "element": "H",
+              "net_charge_e": 0.206061
+            },
+            {
+              "atom_index_1based": 39,
+              "element": "H",
+              "net_charge_e": 0.163411
+            },
+            {
+              "atom_index_1based": 40,
+              "element": "H",
+              "net_charge_e": 0.176471
+            }
+          ],
+          "output_sha256": "8e4beaacf1c5ba65a8846d34a0d049bc548b56c84f196ffad5731d8bc39c6d71",
+          "attempt_label": "ARC EF retry 2 (LET DDMIN=0)",
+          "structure_id": "celecoxib",
+          "elapsed_seconds": 7.672,
+          "arc_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment03/mopac/retries2_from_arc_ef_let/01_celecoxib/01_retry2.arc",
+          "arc_sha256": "7a9ee3ccf2e99a2d79db060925b10f455848e1bdc1e1017b467ef815ced0e547",
+          "gnorm_target": 0.1,
+          "gnorm_target_met": false
+        }
+      ],
+      "best_attempt": "ARC EF retry 2 (LET DDMIN=0)",
+      "best_gradient_norm_kcal_mol_A": 0.59832,
+      "best_output_max_geometry_cycle": 55,
+      "gnorm_target": 0.1,
+      "gnorm_target_met": false,
+      "normal_termination": true,
+      "scf_converged": true,
+      "best_heat_of_formation_kcal_mol": -173.2166,
+      "best_homo_eV": -9.488,
+      "best_lumo_eV": -1.318,
+      "best_gap_eV": 8.17,
+      "best_output_sha256": "8e4beaacf1c5ba65a8846d34a0d049bc548b56c84f196ffad5731d8bc39c6d71",
+      "best_arc": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment03/mopac/retries2_from_arc_ef_let/01_celecoxib/01_retry2.arc",
+      "best_arc_sha256": "7a9ee3ccf2e99a2d79db060925b10f455848e1bdc1e1017b467ef815ced0e547",
+      "best_charge_count": 40
+    },
+    {
+      "structure_id": "4-methylacetophenone",
+      "formula": "C9H10O",
+      "attempts": [
+        {
+          "heat_of_formation_kcal_mol": -37.40077,
+          "homo_eV": -9.81,
+          "lumo_eV": -0.72,
+          "homo_lumo_gap_eV": 9.09,
+          "gradient_norm_kcal_mol_A": 0.30596,
+          "gradient_norm_per_atom_kcal_mol_A": 0.06841,
+          "max_geometry_cycle": 68,
+          "scf_converged": true,
+          "job_ended_normally": true,
+          "charges": [
+            {
+              "atom_index_1based": 1,
+              "element": "C",
+              "net_charge_e": -0.659719
+            },
+            {
+              "atom_index_1based": 2,
+              "element": "C",
+              "net_charge_e": 0.659558
+            },
+            {
+              "atom_index_1based": 3,
+              "element": "O",
+              "net_charge_e": -0.639649
+            },
+            {
+              "atom_index_1based": 4,
+              "element": "C",
+              "net_charge_e": -0.318029
+            },
+            {
+              "atom_index_1based": 5,
+              "element": "C",
+              "net_charge_e": 0.012736
+            },
+            {
+              "atom_index_1based": 6,
+              "element": "C",
+              "net_charge_e": -0.316297
+            },
+            {
+              "atom_index_1based": 7,
+              "element": "C",
+              "net_charge_e": 0.23298
+            },
+            {
+              "atom_index_1based": 8,
+              "element": "C",
+              "net_charge_e": -0.548215
+            },
+            {
+              "atom_index_1based": 9,
+              "element": "C",
+              "net_charge_e": -0.314872
+            },
+            {
+              "atom_index_1based": 10,
+              "element": "C",
+              "net_charge_e": 0.008854
+            },
+            {
+              "atom_index_1based": 11,
+              "element": "H",
+              "net_charge_e": 0.216354
+            },
+            {
+              "atom_index_1based": 12,
+              "element": "H",
+              "net_charge_e": 0.217127
+            },
+            {
+              "atom_index_1based": 13,
+              "element": "H",
+              "net_charge_e": 0.206584
+            },
+            {
+              "atom_index_1based": 14,
+              "element": "H",
+              "net_charge_e": 0.159859
+            },
+            {
+              "atom_index_1based": 15,
+              "element": "H",
+              "net_charge_e": 0.180648
+            },
+            {
+              "atom_index_1based": 16,
+              "element": "H",
+              "net_charge_e": 0.185759
+            },
+            {
+              "atom_index_1based": 17,
+              "element": "H",
+              "net_charge_e": 0.184701
+            },
+            {
+              "atom_index_1based": 18,
+              "element": "H",
+              "net_charge_e": 0.192423
+            },
+            {
+              "atom_index_1based": 19,
+              "element": "H",
+              "net_charge_e": 0.180514
+            },
+            {
+              "atom_index_1based": 20,
+              "element": "H",
+              "net_charge_e": 0.158683
+            }
+          ],
+          "output_sha256": "82f7c93de7514982c3ca6c49ecb10d543c3c2651cfe487a1d4d1f2e2d0fb4a87",
+          "attempt_label": "Experiment02",
+          "structure_id": "4-methylacetophenone",
+          "elapsed_seconds": 0,
+          "arc_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment02/mopac/calculations/02_4_methylacetophenone/02_4_methylacetophenone.arc",
+          "arc_sha256": "c1faa97179e0d7eef51afcfde54f134b59987f3048aa9562e4352d49717093ac",
+          "gnorm_target": 0.1,
+          "gnorm_target_met": false
+        },
+        {
+          "heat_of_formation_kcal_mol": -37.407,
+          "homo_eV": -9.81,
+          "lumo_eV": -0.72,
+          "homo_lumo_gap_eV": 9.09,
+          "gradient_norm_kcal_mol_A": 0.57893,
+          "gradient_norm_per_atom_kcal_mol_A": 0.12945,
+          "max_geometry_cycle": 45,
+          "scf_converged": true,
+          "job_ended_normally": true,
+          "charges": [
+            {
+              "atom_index_1based": 1,
+              "element": "C",
+              "net_charge_e": -0.659824
+            },
+            {
+              "atom_index_1based": 2,
+              "element": "C",
+              "net_charge_e": 0.659639
+            },
+            {
+              "atom_index_1based": 3,
+              "element": "O",
+              "net_charge_e": -0.639639
+            },
+            {
+              "atom_index_1based": 4,
+              "element": "C",
+              "net_charge_e": -0.318003
+            },
+            {
+              "atom_index_1based": 5,
+              "element": "C",
+              "net_charge_e": 0.012688
+            },
+            {
+              "atom_index_1based": 6,
+              "element": "C",
+              "net_charge_e": -0.316231
+            },
+            {
+              "atom_index_1based": 7,
+              "element": "C",
+              "net_charge_e": 0.233
+            },
+            {
+              "atom_index_1based": 8,
+              "element": "C",
+              "net_charge_e": -0.548175
+            },
+            {
+              "atom_index_1based": 9,
+              "element": "C",
+              "net_charge_e": -0.314957
+            },
+            {
+              "atom_index_1based": 10,
+              "element": "C",
+              "net_charge_e": 0.008766
+            },
+            {
+              "atom_index_1based": 11,
+              "element": "H",
+              "net_charge_e": 0.216246
+            },
+            {
+              "atom_index_1based": 12,
+              "element": "H",
+              "net_charge_e": 0.217298
+            },
+            {
+              "atom_index_1based": 13,
+              "element": "H",
+              "net_charge_e": 0.206646
+            },
+            {
+              "atom_index_1based": 14,
+              "element": "H",
+              "net_charge_e": 0.159797
+            },
+            {
+              "atom_index_1based": 15,
+              "element": "H",
+              "net_charge_e": 0.180629
+            },
+            {
+              "atom_index_1based": 16,
+              "element": "H",
+              "net_charge_e": 0.185797
+            },
+            {
+              "atom_index_1based": 17,
+              "element": "H",
+              "net_charge_e": 0.184703
+            },
+            {
+              "atom_index_1based": 18,
+              "element": "H",
+              "net_charge_e": 0.192419
+            },
+            {
+              "atom_index_1based": 19,
+              "element": "H",
+              "net_charge_e": 0.180525
+            },
+            {
+              "atom_index_1based": 20,
+              "element": "H",
+              "net_charge_e": 0.158676
+            }
+          ],
+          "output_sha256": "88727ea57e1f653a5838cd71d8e7bab24c243ef397f4c5ffb9be2f0887ae9166",
+          "attempt_label": "ARC BFGS retry 1",
+          "structure_id": "4-methylacetophenone",
+          "elapsed_seconds": 3.375,
+          "arc_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment03/mopac/retries_from_arc_bfgs/02_02_4_methylacetophenone/02_arc_bfgs.arc",
+          "arc_sha256": "ce781e1aa9374e10f66db0bb6adea96f8c90efb69716ee3eee399396b4904ab6",
+          "gnorm_target": 0.1,
+          "gnorm_target_met": false
+        },
+        {
+          "heat_of_formation_kcal_mol": -37.32308,
+          "homo_eV": -9.808,
+          "lumo_eV": -0.717,
+          "homo_lumo_gap_eV": 9.091,
+          "gradient_norm_kcal_mol_A": 0.24989,
+          "gradient_norm_per_atom_kcal_mol_A": 0.05588,
+          "max_geometry_cycle": 24,
+          "scf_converged": true,
+          "job_ended_normally": true,
+          "charges": [
+            {
+              "atom_index_1based": 1,
+              "element": "C",
+              "net_charge_e": -0.659809
+            },
+            {
+              "atom_index_1based": 2,
+              "element": "C",
+              "net_charge_e": 0.658777
+            },
+            {
+              "atom_index_1based": 3,
+              "element": "O",
+              "net_charge_e": -0.638059
+            },
+            {
+              "atom_index_1based": 4,
+              "element": "C",
+              "net_charge_e": -0.317729
+            },
+            {
+              "atom_index_1based": 5,
+              "element": "C",
+              "net_charge_e": 0.012431
+            },
+            {
+              "atom_index_1based": 6,
+              "element": "C",
+              "net_charge_e": -0.316256
+            },
+            {
+              "atom_index_1based": 7,
+              "element": "C",
+              "net_charge_e": 0.232706
+            },
+            {
+              "atom_index_1based": 8,
+              "element": "C",
+              "net_charge_e": -0.548083
+            },
+            {
+              "atom_index_1based": 9,
+              "element": "C",
+              "net_charge_e": -0.31472
+            },
+            {
+              "atom_index_1based": 10,
+              "element": "C",
+              "net_charge_e": 0.00851
+            },
+            {
+              "atom_index_1based": 11,
+              "element": "H",
+              "net_charge_e": 0.216105
+            },
+            {
+              "atom_index_1based": 12,
+              "element": "H",
+              "net_charge_e": 0.217182
+            },
+            {
+              "atom_index_1based": 13,
+              "element": "H",
+              "net_charge_e": 0.206486
+            },
+            {
+              "atom_index_1based": 14,
+              "element": "H",
+              "net_charge_e": 0.160119
+            },
+            {
+              "atom_index_1based": 15,
+              "element": "H",
+              "net_charge_e": 0.180584
+            },
+            {
+              "atom_index_1based": 16,
+              "element": "H",
+              "net_charge_e": 0.185721
+            },
+            {
+              "atom_index_1based": 17,
+              "element": "H",
+              "net_charge_e": 0.184627
+            },
+            {
+              "atom_index_1based": 18,
+              "element": "H",
+              "net_charge_e": 0.192315
+            },
+            {
+              "atom_index_1based": 19,
+              "element": "H",
+              "net_charge_e": 0.180453
+            },
+            {
+              "atom_index_1based": 20,
+              "element": "H",
+              "net_charge_e": 0.158638
+            }
+          ],
+          "output_sha256": "a9668f0999530fd14d09ec80218b9a2fb70879dd7ef9421ac70914edc7bbb5f2",
+          "attempt_label": "ARC EF retry 2 (LET DDMIN=0)",
+          "structure_id": "4-methylacetophenone",
+          "elapsed_seconds": 1.188,
+          "arc_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment03/mopac/retries2_from_arc_ef_let/02_4-methylacetophenone/02_retry2.arc",
+          "arc_sha256": "2f35a9666099e348a82b3928f7d07c2a8dfe15c97a5279ffae2c88f795c27791",
+          "gnorm_target": 0.1,
+          "gnorm_target_met": false
+        }
+      ],
+      "best_attempt": "ARC EF retry 2 (LET DDMIN=0)",
+      "best_gradient_norm_kcal_mol_A": 0.24989,
+      "best_output_max_geometry_cycle": 24,
+      "gnorm_target": 0.1,
+      "gnorm_target_met": false,
+      "normal_termination": true,
+      "scf_converged": true,
+      "best_heat_of_formation_kcal_mol": -37.32308,
+      "best_homo_eV": -9.808,
+      "best_lumo_eV": -0.717,
+      "best_gap_eV": 9.091,
+      "best_output_sha256": "a9668f0999530fd14d09ec80218b9a2fb70879dd7ef9421ac70914edc7bbb5f2",
+      "best_arc": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment03/mopac/retries2_from_arc_ef_let/02_4-methylacetophenone/02_retry2.arc",
+      "best_arc_sha256": "2f35a9666099e348a82b3928f7d07c2a8dfe15c97a5279ffae2c88f795c27791",
+      "best_charge_count": 20
+    },
+    {
+      "structure_id": "ethyl trifluoroacetate",
+      "formula": "C4H5F3O2",
+      "attempts": [
+        {
+          "heat_of_formation_kcal_mol": -250.89123,
+          "homo_eV": -11.948,
+          "lumo_eV": -0.61,
+          "homo_lumo_gap_eV": 11.338,
+          "gradient_norm_kcal_mol_A": 0.88204,
+          "gradient_norm_per_atom_kcal_mol_A": 0.23574,
+          "max_geometry_cycle": 47,
+          "scf_converged": true,
+          "job_ended_normally": true,
+          "charges": [
+            {
+              "atom_index_1based": 1,
+              "element": "C",
+              "net_charge_e": -0.542517
+            },
+            {
+              "atom_index_1based": 2,
+              "element": "C",
+              "net_charge_e": 0.060015
+            },
+            {
+              "atom_index_1based": 3,
+              "element": "O",
+              "net_charge_e": -0.417329
+            },
+            {
+              "atom_index_1based": 4,
+              "element": "C",
+              "net_charge_e": 0.587135
+            },
+            {
+              "atom_index_1based": 5,
+              "element": "O",
+              "net_charge_e": -0.491103
+            },
+            {
+              "atom_index_1based": 6,
+              "element": "C",
+              "net_charge_e": 0.372349
+            },
+            {
+              "atom_index_1based": 7,
+              "element": "F",
+              "net_charge_e": -0.147563
+            },
+            {
+              "atom_index_1based": 8,
+              "element": "F",
+              "net_charge_e": -0.146089
+            },
+            {
+              "atom_index_1based": 9,
+              "element": "F",
+              "net_charge_e": -0.14859
+            },
+            {
+              "atom_index_1based": 10,
+              "element": "H",
+              "net_charge_e": 0.183969
+            },
+            {
+              "atom_index_1based": 11,
+              "element": "H",
+              "net_charge_e": 0.191211
+            },
+            {
+              "atom_index_1based": 12,
+              "element": "H",
+              "net_charge_e": 0.181675
+            },
+            {
+              "atom_index_1based": 13,
+              "element": "H",
+              "net_charge_e": 0.166136
+            },
+            {
+              "atom_index_1based": 14,
+              "element": "H",
+              "net_charge_e": 0.1507
+            }
+          ],
+          "output_sha256": "56dbb806e1a2c84d38e6ea83d7b4618d6dba257e5501d19fb194ab260967cc9a",
+          "attempt_label": "Experiment02",
+          "structure_id": "ethyl trifluoroacetate",
+          "elapsed_seconds": 0,
+          "arc_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment02/mopac/calculations/03_ethyl_trifluoroacetate/03_ethyl_trifluoroacetate.arc",
+          "arc_sha256": "a404d7e4acac2e3f21f706db8d6bdb5045f34648cf0eaa2ec4c072282ff56a65",
+          "gnorm_target": 0.1,
+          "gnorm_target_met": false
+        },
+        {
+          "heat_of_formation_kcal_mol": -250.89355,
+          "homo_eV": -11.947,
+          "lumo_eV": -0.61,
+          "homo_lumo_gap_eV": 11.337,
+          "gradient_norm_kcal_mol_A": 0.41486,
+          "gradient_norm_per_atom_kcal_mol_A": 0.11088,
+          "max_geometry_cycle": 13,
+          "scf_converged": true,
+          "job_ended_normally": true,
+          "charges": [
+            {
+              "atom_index_1based": 1,
+              "element": "C",
+              "net_charge_e": -0.542701
+            },
+            {
+              "atom_index_1based": 2,
+              "element": "C",
+              "net_charge_e": 0.060111
+            },
+            {
+              "atom_index_1based": 3,
+              "element": "O",
+              "net_charge_e": -0.41741
+            },
+            {
+              "atom_index_1based": 4,
+              "element": "C",
+              "net_charge_e": 0.587136
+            },
+            {
+              "atom_index_1based": 5,
+              "element": "O",
+              "net_charge_e": -0.491116
+            },
+            {
+              "atom_index_1based": 6,
+              "element": "C",
+              "net_charge_e": 0.372409
+            },
+            {
+              "atom_index_1based": 7,
+              "element": "F",
+              "net_charge_e": -0.147416
+            },
+            {
+              "atom_index_1based": 8,
+              "element": "F",
+              "net_charge_e": -0.14618
+            },
+            {
+              "atom_index_1based": 9,
+              "element": "F",
+              "net_charge_e": -0.148629
+            },
+            {
+              "atom_index_1based": 10,
+              "element": "H",
+              "net_charge_e": 0.183974
+            },
+            {
+              "atom_index_1based": 11,
+              "element": "H",
+              "net_charge_e": 0.191307
+            },
+            {
+              "atom_index_1based": 12,
+              "element": "H",
+              "net_charge_e": 0.181661
+            },
+            {
+              "atom_index_1based": 13,
+              "element": "H",
+              "net_charge_e": 0.166154
+            },
+            {
+              "atom_index_1based": 14,
+              "element": "H",
+              "net_charge_e": 0.150702
+            }
+          ],
+          "output_sha256": "16ca903a169c553c38748b5acda27596278eec152e63c6aa8bb4482864cd4338",
+          "attempt_label": "ARC BFGS retry 1",
+          "structure_id": "ethyl trifluoroacetate",
+          "elapsed_seconds": 1.437,
+          "arc_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment03/mopac/retries_from_arc_bfgs/03_03_ethyl_trifluoroacetate/03_arc_bfgs.arc",
+          "arc_sha256": "fd04856620886f04afbdcb8b20ec79d88eac7fd45982e5a1478464e4f1f26cf8",
+          "gnorm_target": 0.1,
+          "gnorm_target_met": false
+        },
+        {
+          "heat_of_formation_kcal_mol": -250.87145,
+          "homo_eV": -11.939,
+          "lumo_eV": -0.608,
+          "homo_lumo_gap_eV": 11.331,
+          "gradient_norm_kcal_mol_A": 1.14022,
+          "gradient_norm_per_atom_kcal_mol_A": 0.30474,
+          "max_geometry_cycle": 23,
+          "scf_converged": true,
+          "job_ended_normally": true,
+          "charges": [
+            {
+              "atom_index_1based": 1,
+              "element": "C",
+              "net_charge_e": -0.543172
+            },
+            {
+              "atom_index_1based": 2,
+              "element": "C",
+              "net_charge_e": 0.060169
+            },
+            {
+              "atom_index_1based": 3,
+              "element": "O",
+              "net_charge_e": -0.415781
+            },
+            {
+              "atom_index_1based": 4,
+              "element": "C",
+              "net_charge_e": 0.587124
+            },
+            {
+              "atom_index_1based": 5,
+              "element": "O",
+              "net_charge_e": -0.492553
+            },
+            {
+              "atom_index_1based": 6,
+              "element": "C",
+              "net_charge_e": 0.372359
+            },
+            {
+              "atom_index_1based": 7,
+              "element": "F",
+              "net_charge_e": -0.147188
+            },
+            {
+              "atom_index_1based": 8,
+              "element": "F",
+              "net_charge_e": -0.146317
+            },
+            {
+              "atom_index_1based": 9,
+              "element": "F",
+              "net_charge_e": -0.149014
+            },
+            {
+              "atom_index_1based": 10,
+              "element": "H",
+              "net_charge_e": 0.183949
+            },
+            {
+              "atom_index_1based": 11,
+              "element": "H",
+              "net_charge_e": 0.191468
+            },
+            {
+              "atom_index_1based": 12,
+              "element": "H",
+              "net_charge_e": 0.181861
+            },
+            {
+              "atom_index_1based": 13,
+              "element": "H",
+              "net_charge_e": 0.16624
+            },
+            {
+              "atom_index_1based": 14,
+              "element": "H",
+              "net_charge_e": 0.150854
+            }
+          ],
+          "output_sha256": "af75b04708ff19273cd193594e07cd342eccb14c95d6de54245085456e9d71e5",
+          "attempt_label": "ARC EF retry 2 (LET DDMIN=0)",
+          "structure_id": "ethyl trifluoroacetate",
+          "elapsed_seconds": 1.0,
+          "arc_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment03/mopac/retries2_from_arc_ef_let/03_ethyl_trifluoroacetate/03_retry2.arc",
+          "arc_sha256": "4e67b841b6552fb3f6522cd4f8c4f714cf31fa3499347a2a75d84b8eca893dbd",
+          "gnorm_target": 0.1,
+          "gnorm_target_met": false
+        }
+      ],
+      "best_attempt": "ARC BFGS retry 1",
+      "best_gradient_norm_kcal_mol_A": 0.41486,
+      "best_output_max_geometry_cycle": 13,
+      "gnorm_target": 0.1,
+      "gnorm_target_met": false,
+      "normal_termination": true,
+      "scf_converged": true,
+      "best_heat_of_formation_kcal_mol": -250.89355,
+      "best_homo_eV": -11.947,
+      "best_lumo_eV": -0.61,
+      "best_gap_eV": 11.337,
+      "best_output_sha256": "16ca903a169c553c38748b5acda27596278eec152e63c6aa8bb4482864cd4338",
+      "best_arc": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment03/mopac/retries_from_arc_bfgs/03_03_ethyl_trifluoroacetate/03_arc_bfgs.arc",
+      "best_arc_sha256": "fd04856620886f04afbdcb8b20ec79d88eac7fd45982e5a1478464e4f1f26cf8",
+      "best_charge_count": 14
+    },
+    {
+      "structure_id": "4,4,4-trifluoro-1-(4-methylphenyl)butane-1,3-dione",
+      "formula": "C11H9F3O2",
+      "attempts": [
+        {
+          "heat_of_formation_kcal_mol": -220.72638,
+          "homo_eV": -9.945,
+          "lumo_eV": -1.157,
+          "homo_lumo_gap_eV": 8.788,
+          "gradient_norm_kcal_mol_A": 1.26959,
+          "gradient_norm_per_atom_kcal_mol_A": 0.25392,
+          "max_geometry_cycle": 46,
+          "scf_converged": true,
+          "job_ended_normally": true,
+          "charges": [
+            {
+              "atom_index_1based": 1,
+              "element": "C",
+              "net_charge_e": -0.551747
+            },
+            {
+              "atom_index_1based": 2,
+              "element": "C",
+              "net_charge_e": 0.24962
+            },
+            {
+              "atom_index_1based": 3,
+              "element": "C",
+              "net_charge_e": -0.318766
+            },
+            {
+              "atom_index_1based": 4,
+              "element": "C",
+              "net_charge_e": 0.030495
+            },
+            {
+              "atom_index_1based": 5,
+              "element": "C",
+              "net_charge_e": -0.328118
+            },
+            {
+              "atom_index_1based": 6,
+              "element": "C",
+              "net_charge_e": 0.646661
+            },
+            {
+              "atom_index_1based": 7,
+              "element": "O",
+              "net_charge_e": -0.562001
+            },
+            {
+              "atom_index_1based": 8,
+              "element": "C",
+              "net_charge_e": -0.633472
+            },
+            {
+              "atom_index_1based": 9,
+              "element": "C",
+              "net_charge_e": 0.557753
+            },
+            {
+              "atom_index_1based": 10,
+              "element": "O",
+              "net_charge_e": -0.414868
+            },
+            {
+              "atom_index_1based": 11,
+              "element": "C",
+              "net_charge_e": 0.332331
+            },
+            {
+              "atom_index_1based": 12,
+              "element": "F",
+              "net_charge_e": -0.16773
+            },
+            {
+              "atom_index_1based": 13,
+              "element": "F",
+              "net_charge_e": -0.159625
+            },
+            {
+              "atom_index_1based": 14,
+              "element": "F",
+              "net_charge_e": -0.164274
+            },
+            {
+              "atom_index_1based": 15,
+              "element": "C",
+              "net_charge_e": 0.015521
+            },
+            {
+              "atom_index_1based": 16,
+              "element": "C",
+              "net_charge_e": -0.312472
+            },
+            {
+              "atom_index_1based": 17,
+              "element": "H",
+              "net_charge_e": 0.187694
+            },
+            {
+              "atom_index_1based": 18,
+              "element": "H",
+              "net_charge_e": 0.187564
+            },
+            {
+              "atom_index_1based": 19,
+              "element": "H",
+              "net_charge_e": 0.195845
+            },
+            {
+              "atom_index_1based": 20,
+              "element": "H",
+              "net_charge_e": 0.184933
+            },
+            {
+              "atom_index_1based": 21,
+              "element": "H",
+              "net_charge_e": 0.163434
+            },
+            {
+              "atom_index_1based": 22,
+              "element": "H",
+              "net_charge_e": 0.256758
+            },
+            {
+              "atom_index_1based": 23,
+              "element": "H",
+              "net_charge_e": 0.263138
+            },
+            {
+              "atom_index_1based": 24,
+              "element": "H",
+              "net_charge_e": 0.155991
+            },
+            {
+              "atom_index_1based": 25,
+              "element": "H",
+              "net_charge_e": 0.185337
+            }
+          ],
+          "output_sha256": "d9064a896bd2efe586aa3e1de676577ed584d77eb025d9d8ba7c7f862123516a",
+          "attempt_label": "Experiment02",
+          "structure_id": "4,4,4-trifluoro-1-(4-methylphenyl)butane-1,3-dione",
+          "elapsed_seconds": 0,
+          "arc_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment02/mopac/calculations/04_diketone/04_diketone.arc",
+          "arc_sha256": "d930dc49dbab7f036c04b705157aded2fa5b801eb4f039da34bdf18a0ae0b19b",
+          "gnorm_target": 0.1,
+          "gnorm_target_met": false
+        },
+        {
+          "heat_of_formation_kcal_mol": -220.73339,
+          "homo_eV": -9.947,
+          "lumo_eV": -1.156,
+          "homo_lumo_gap_eV": 8.791,
+          "gradient_norm_kcal_mol_A": 1.95051,
+          "gradient_norm_per_atom_kcal_mol_A": 0.3901,
+          "max_geometry_cycle": 4,
+          "scf_converged": true,
+          "job_ended_normally": true,
+          "charges": [
+            {
+              "atom_index_1based": 1,
+              "element": "C",
+              "net_charge_e": -0.551928
+            },
+            {
+              "atom_index_1based": 2,
+              "element": "C",
+              "net_charge_e": 0.250035
+            },
+            {
+              "atom_index_1based": 3,
+              "element": "C",
+              "net_charge_e": -0.318804
+            },
+            {
+              "atom_index_1based": 4,
+              "element": "C",
+              "net_charge_e": 0.030621
+            },
+            {
+              "atom_index_1based": 5,
+              "element": "C",
+              "net_charge_e": -0.328506
+            },
+            {
+              "atom_index_1based": 6,
+              "element": "C",
+              "net_charge_e": 0.646763
+            },
+            {
+              "atom_index_1based": 7,
+              "element": "O",
+              "net_charge_e": -0.562318
+            },
+            {
+              "atom_index_1based": 8,
+              "element": "C",
+              "net_charge_e": -0.633727
+            },
+            {
+              "atom_index_1based": 9,
+              "element": "C",
+              "net_charge_e": 0.557963
+            },
+            {
+              "atom_index_1based": 10,
+              "element": "O",
+              "net_charge_e": -0.414767
+            },
+            {
+              "atom_index_1based": 11,
+              "element": "C",
+              "net_charge_e": 0.332309
+            },
+            {
+              "atom_index_1based": 12,
+              "element": "F",
+              "net_charge_e": -0.167802
+            },
+            {
+              "atom_index_1based": 13,
+              "element": "F",
+              "net_charge_e": -0.159629
+            },
+            {
+              "atom_index_1based": 14,
+              "element": "F",
+              "net_charge_e": -0.164314
+            },
+            {
+              "atom_index_1based": 15,
+              "element": "C",
+              "net_charge_e": 0.015955
+            },
+            {
+              "atom_index_1based": 16,
+              "element": "C",
+              "net_charge_e": -0.313111
+            },
+            {
+              "atom_index_1based": 17,
+              "element": "H",
+              "net_charge_e": 0.187714
+            },
+            {
+              "atom_index_1based": 18,
+              "element": "H",
+              "net_charge_e": 0.187621
+            },
+            {
+              "atom_index_1based": 19,
+              "element": "H",
+              "net_charge_e": 0.195919
+            },
+            {
+              "atom_index_1based": 20,
+              "element": "H",
+              "net_charge_e": 0.184937
+            },
+            {
+              "atom_index_1based": 21,
+              "element": "H",
+              "net_charge_e": 0.163557
+            },
+            {
+              "atom_index_1based": 22,
+              "element": "H",
+              "net_charge_e": 0.256814
+            },
+            {
+              "atom_index_1based": 23,
+              "element": "H",
+              "net_charge_e": 0.262983
+            },
+            {
+              "atom_index_1based": 24,
+              "element": "H",
+              "net_charge_e": 0.156078
+            },
+            {
+              "atom_index_1based": 25,
+              "element": "H",
+              "net_charge_e": 0.185637
+            }
+          ],
+          "output_sha256": "f63daefefff82b7d4ebf4ace24bc4c0c3a095d6ef228568c3dcdc817aad8af54",
+          "attempt_label": "ARC BFGS retry 1",
+          "structure_id": "4,4,4-trifluoro-1-(4-methylphenyl)butane-1,3-dione",
+          "elapsed_seconds": 1.156,
+          "arc_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment03/mopac/retries_from_arc_bfgs/04_04_diketone/04_arc_bfgs.arc",
+          "arc_sha256": "df8109af2bf50047bbe6935b16544a27ff7c5b2e0ea7013582a7127c4c5aa6a8",
+          "gnorm_target": 0.1,
+          "gnorm_target_met": false
+        },
+        {
+          "heat_of_formation_kcal_mol": -221.68246,
+          "homo_eV": -9.953,
+          "lumo_eV": -1.133,
+          "homo_lumo_gap_eV": 8.82,
+          "gradient_norm_kcal_mol_A": 0.50798,
+          "gradient_norm_per_atom_kcal_mol_A": 0.1016,
+          "max_geometry_cycle": 132,
+          "scf_converged": true,
+          "job_ended_normally": true,
+          "charges": [
+            {
+              "atom_index_1based": 1,
+              "element": "C",
+              "net_charge_e": -0.550707
+            },
+            {
+              "atom_index_1based": 2,
+              "element": "C",
+              "net_charge_e": 0.241651
+            },
+            {
+              "atom_index_1based": 3,
+              "element": "C",
+              "net_charge_e": -0.311255
+            },
+            {
+              "atom_index_1based": 4,
+              "element": "C",
+              "net_charge_e": 0.023005
+            },
+            {
+              "atom_index_1based": 5,
+              "element": "C",
+              "net_charge_e": -0.332568
+            },
+            {
+              "atom_index_1based": 6,
+              "element": "C",
+              "net_charge_e": 0.652541
+            },
+            {
+              "atom_index_1based": 7,
+              "element": "O",
+              "net_charge_e": -0.559425
+            },
+            {
+              "atom_index_1based": 8,
+              "element": "C",
+              "net_charge_e": -0.638172
+            },
+            {
+              "atom_index_1based": 9,
+              "element": "C",
+              "net_charge_e": 0.560169
+            },
+            {
+              "atom_index_1based": 10,
+              "element": "O",
+              "net_charge_e": -0.412216
+            },
+            {
+              "atom_index_1based": 11,
+              "element": "C",
+              "net_charge_e": 0.325812
+            },
+            {
+              "atom_index_1based": 12,
+              "element": "F",
+              "net_charge_e": -0.164878
+            },
+            {
+              "atom_index_1based": 13,
+              "element": "F",
+              "net_charge_e": -0.158334
+            },
+            {
+              "atom_index_1based": 14,
+              "element": "F",
+              "net_charge_e": -0.166635
+            },
+            {
+              "atom_index_1based": 15,
+              "element": "C",
+              "net_charge_e": 0.003064
+            },
+            {
+              "atom_index_1based": 16,
+              "element": "C",
+              "net_charge_e": -0.303388
+            },
+            {
+              "atom_index_1based": 17,
+              "element": "H",
+              "net_charge_e": 0.193019
+            },
+            {
+              "atom_index_1based": 18,
+              "element": "H",
+              "net_charge_e": 0.184281
+            },
+            {
+              "atom_index_1based": 19,
+              "element": "H",
+              "net_charge_e": 0.192687
+            },
+            {
+              "atom_index_1based": 20,
+              "element": "H",
+              "net_charge_e": 0.185292
+            },
+            {
+              "atom_index_1based": 21,
+              "element": "H",
+              "net_charge_e": 0.163255
+            },
+            {
+              "atom_index_1based": 22,
+              "element": "H",
+              "net_charge_e": 0.26879
+            },
+            {
+              "atom_index_1based": 23,
+              "element": "H",
+              "net_charge_e": 0.260593
+            },
+            {
+              "atom_index_1based": 24,
+              "element": "H",
+              "net_charge_e": 0.159381
+            },
+            {
+              "atom_index_1based": 25,
+              "element": "H",
+              "net_charge_e": 0.184039
+            }
+          ],
+          "output_sha256": "62b7ae0c0f3a44bd74c1a35e7da08f1b9c06a5f87d1da8cbeea47d1ab2337809",
+          "attempt_label": "ARC EF retry 2 (LET DDMIN=0)",
+          "structure_id": "4,4,4-trifluoro-1-(4-methylphenyl)butane-1,3-dione",
+          "elapsed_seconds": 6.609,
+          "arc_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment03/mopac/retries2_from_arc_ef_let/04_444-trifluoro-1-(4-methylphenyl)-13-dione/04_retry2.arc",
+          "arc_sha256": "5affbc9e95e15b93c7d6b4cc86c9d20935c95ca58ed8342da09658db12b3a80c",
+          "gnorm_target": 0.1,
+          "gnorm_target_met": false
+        }
+      ],
+      "best_attempt": "ARC EF retry 2 (LET DDMIN=0)",
+      "best_gradient_norm_kcal_mol_A": 0.50798,
+      "best_output_max_geometry_cycle": 132,
+      "gnorm_target": 0.1,
+      "gnorm_target_met": false,
+      "normal_termination": true,
+      "scf_converged": true,
+      "best_heat_of_formation_kcal_mol": -221.68246,
+      "best_homo_eV": -9.953,
+      "best_lumo_eV": -1.133,
+      "best_gap_eV": 8.82,
+      "best_output_sha256": "62b7ae0c0f3a44bd74c1a35e7da08f1b9c06a5f87d1da8cbeea47d1ab2337809",
+      "best_arc": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment03/mopac/retries2_from_arc_ef_let/04_444-trifluoro-1-(4-methylphenyl)-13-dione/04_retry2.arc",
+      "best_arc_sha256": "5affbc9e95e15b93c7d6b4cc86c9d20935c95ca58ed8342da09658db12b3a80c",
+      "best_charge_count": 25
+    },
+    {
+      "structure_id": "4-sulfamidophenylhydrazine",
+      "formula": "C6H9N3O2S",
+      "attempts": [
+        {
+          "heat_of_formation_kcal_mol": -60.33245,
+          "homo_eV": -8.858,
+          "lumo_eV": -0.546,
+          "homo_lumo_gap_eV": 8.312,
+          "gradient_norm_kcal_mol_A": 9.28653,
+          "gradient_norm_per_atom_kcal_mol_A": 2.02649,
+          "max_geometry_cycle": 10,
+          "scf_converged": true,
+          "job_ended_normally": true,
+          "charges": [
+            {
+              "atom_index_1based": 1,
+              "element": "N",
+              "net_charge_e": -0.432766
+            },
+            {
+              "atom_index_1based": 2,
+              "element": "N",
+              "net_charge_e": -0.328477
+            },
+            {
+              "atom_index_1based": 3,
+              "element": "C",
+              "net_charge_e": 0.336071
+            },
+            {
+              "atom_index_1based": 4,
+              "element": "C",
+              "net_charge_e": -0.408169
+            },
+            {
+              "atom_index_1based": 5,
+              "element": "C",
+              "net_charge_e": 0.150047
+            },
+            {
+              "atom_index_1based": 6,
+              "element": "C",
+              "net_charge_e": -0.746826
+            },
+            {
+              "atom_index_1based": 7,
+              "element": "S",
+              "net_charge_e": 2.593988
+            },
+            {
+              "atom_index_1based": 8,
+              "element": "N",
+              "net_charge_e": -0.923634
+            },
+            {
+              "atom_index_1based": 9,
+              "element": "O",
+              "net_charge_e": -1.045475
+            },
+            {
+              "atom_index_1based": 10,
+              "element": "O",
+              "net_charge_e": -1.040549
+            },
+            {
+              "atom_index_1based": 11,
+              "element": "C",
+              "net_charge_e": 0.153748
+            },
+            {
+              "atom_index_1based": 12,
+              "element": "C",
+              "net_charge_e": -0.401631
+            },
+            {
+              "atom_index_1based": 13,
+              "element": "H",
+              "net_charge_e": 0.250772
+            },
+            {
+              "atom_index_1based": 14,
+              "element": "H",
+              "net_charge_e": 0.245723
+            },
+            {
+              "atom_index_1based": 15,
+              "element": "H",
+              "net_charge_e": 0.295862
+            },
+            {
+              "atom_index_1based": 16,
+              "element": "H",
+              "net_charge_e": 0.195487
+            },
+            {
+              "atom_index_1based": 17,
+              "element": "H",
+              "net_charge_e": 0.15789
+            },
+            {
+              "atom_index_1based": 18,
+              "element": "H",
+              "net_charge_e": 0.297505
+            },
+            {
+              "atom_index_1based": 19,
+              "element": "H",
+              "net_charge_e": 0.29698
+            },
+            {
+              "atom_index_1based": 20,
+              "element": "H",
+              "net_charge_e": 0.156996
+            },
+            {
+              "atom_index_1based": 21,
+              "element": "H",
+              "net_charge_e": 0.196458
+            }
+          ],
+          "output_sha256": "3e8e79e74e81b193d69a2adc18c695ec698d952d1a5eef65ec01e0661b2d895e",
+          "attempt_label": "Experiment02",
+          "structure_id": "4-sulfamidophenylhydrazine",
+          "elapsed_seconds": 0,
+          "arc_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment02/mopac/calculations/05_hydrazine/05_hydrazine.arc",
+          "arc_sha256": "b9a64969eed29ada5f30ca800aaabd750d49202f476e5e54ed35530087459f2e",
+          "gnorm_target": 0.1,
+          "gnorm_target_met": false
+        },
+        {
+          "heat_of_formation_kcal_mol": -60.44086,
+          "homo_eV": -8.847,
+          "lumo_eV": -0.542,
+          "homo_lumo_gap_eV": 8.305,
+          "gradient_norm_kcal_mol_A": 6.83051,
+          "gradient_norm_per_atom_kcal_mol_A": 1.49054,
+          "max_geometry_cycle": 14,
+          "scf_converged": true,
+          "job_ended_normally": true,
+          "charges": [
+            {
+              "atom_index_1based": 1,
+              "element": "N",
+              "net_charge_e": -0.432346
+            },
+            {
+              "atom_index_1based": 2,
+              "element": "N",
+              "net_charge_e": -0.329146
+            },
+            {
+              "atom_index_1based": 3,
+              "element": "C",
+              "net_charge_e": 0.337851
+            },
+            {
+              "atom_index_1based": 4,
+              "element": "C",
+              "net_charge_e": -0.409717
+            },
+            {
+              "atom_index_1based": 5,
+              "element": "C",
+              "net_charge_e": 0.151521
+            },
+            {
+              "atom_index_1based": 6,
+              "element": "C",
+              "net_charge_e": -0.749393
+            },
+            {
+              "atom_index_1based": 7,
+              "element": "S",
+              "net_charge_e": 2.594676
+            },
+            {
+              "atom_index_1based": 8,
+              "element": "N",
+              "net_charge_e": -0.922758
+            },
+            {
+              "atom_index_1based": 9,
+              "element": "O",
+              "net_charge_e": -1.046859
+            },
+            {
+              "atom_index_1based": 10,
+              "element": "O",
+              "net_charge_e": -1.041089
+            },
+            {
+              "atom_index_1based": 11,
+              "element": "C",
+              "net_charge_e": 0.155197
+            },
+            {
+              "atom_index_1based": 12,
+              "element": "C",
+              "net_charge_e": -0.403762
+            },
+            {
+              "atom_index_1based": 13,
+              "element": "H",
+              "net_charge_e": 0.250946
+            },
+            {
+              "atom_index_1based": 14,
+              "element": "H",
+              "net_charge_e": 0.245885
+            },
+            {
+              "atom_index_1based": 15,
+              "element": "H",
+              "net_charge_e": 0.297858
+            },
+            {
+              "atom_index_1based": 16,
+              "element": "H",
+              "net_charge_e": 0.195332
+            },
+            {
+              "atom_index_1based": 17,
+              "element": "H",
+              "net_charge_e": 0.157526
+            },
+            {
+              "atom_index_1based": 18,
+              "element": "H",
+              "net_charge_e": 0.298318
+            },
+            {
+              "atom_index_1based": 19,
+              "element": "H",
+              "net_charge_e": 0.296817
+            },
+            {
+              "atom_index_1based": 20,
+              "element": "H",
+              "net_charge_e": 0.15672
+            },
+            {
+              "atom_index_1based": 21,
+              "element": "H",
+              "net_charge_e": 0.196423
+            }
+          ],
+          "output_sha256": "6beb0de28b24498cd098af166a22856e6381f49c3a8f87fcd19bbf2c299d2e34",
+          "attempt_label": "ARC BFGS retry 1",
+          "structure_id": "4-sulfamidophenylhydrazine",
+          "elapsed_seconds": 2.421,
+          "arc_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment03/mopac/retries_from_arc_bfgs/05_05_hydrazine/05_arc_bfgs.arc",
+          "arc_sha256": "6276db5d984339476a573e9d2838e3a45813f02521586c1f484896d0a6b93bed",
+          "gnorm_target": 0.1,
+          "gnorm_target_met": false
+        },
+        {
+          "heat_of_formation_kcal_mol": -60.622,
+          "homo_eV": -8.839,
+          "lumo_eV": -0.583,
+          "homo_lumo_gap_eV": 8.256,
+          "gradient_norm_kcal_mol_A": 1.34845,
+          "gradient_norm_per_atom_kcal_mol_A": 0.29426,
+          "max_geometry_cycle": 73,
+          "scf_converged": true,
+          "job_ended_normally": true,
+          "charges": [
+            {
+              "atom_index_1based": 1,
+              "element": "N",
+              "net_charge_e": -0.430976
+            },
+            {
+              "atom_index_1based": 2,
+              "element": "N",
+              "net_charge_e": -0.324624
+            },
+            {
+              "atom_index_1based": 3,
+              "element": "C",
+              "net_charge_e": 0.33162
+            },
+            {
+              "atom_index_1based": 4,
+              "element": "C",
+              "net_charge_e": -0.41253
+            },
+            {
+              "atom_index_1based": 5,
+              "element": "C",
+              "net_charge_e": 0.156627
+            },
+            {
+              "atom_index_1based": 6,
+              "element": "C",
+              "net_charge_e": -0.749675
+            },
+            {
+              "atom_index_1based": 7,
+              "element": "S",
+              "net_charge_e": 2.595096
+            },
+            {
+              "atom_index_1based": 8,
+              "element": "N",
+              "net_charge_e": -0.921259
+            },
+            {
+              "atom_index_1based": 9,
+              "element": "O",
+              "net_charge_e": -1.045252
+            },
+            {
+              "atom_index_1based": 10,
+              "element": "O",
+              "net_charge_e": -1.043998
+            },
+            {
+              "atom_index_1based": 11,
+              "element": "C",
+              "net_charge_e": 0.15757
+            },
+            {
+              "atom_index_1based": 12,
+              "element": "C",
+              "net_charge_e": -0.406956
+            },
+            {
+              "atom_index_1based": 13,
+              "element": "H",
+              "net_charge_e": 0.251446
+            },
+            {
+              "atom_index_1based": 14,
+              "element": "H",
+              "net_charge_e": 0.24578
+            },
+            {
+              "atom_index_1based": 15,
+              "element": "H",
+              "net_charge_e": 0.294486
+            },
+            {
+              "atom_index_1based": 16,
+              "element": "H",
+              "net_charge_e": 0.196816
+            },
+            {
+              "atom_index_1based": 17,
+              "element": "H",
+              "net_charge_e": 0.157738
+            },
+            {
+              "atom_index_1based": 18,
+              "element": "H",
+              "net_charge_e": 0.298847
+            },
+            {
+              "atom_index_1based": 19,
+              "element": "H",
+              "net_charge_e": 0.297644
+            },
+            {
+              "atom_index_1based": 20,
+              "element": "H",
+              "net_charge_e": 0.157493
+            },
+            {
+              "atom_index_1based": 21,
+              "element": "H",
+              "net_charge_e": 0.194106
+            }
+          ],
+          "output_sha256": "3bf6d603779fcf1378b1dd160c40080d574dc2c78b0359c9d9c29e9218266ebd",
+          "attempt_label": "ARC EF retry 2 (LET DDMIN=0)",
+          "structure_id": "4-sulfamidophenylhydrazine",
+          "elapsed_seconds": 3.515,
+          "arc_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment03/mopac/retries2_from_arc_ef_let/05_4-sulfamidophenylhydrazine/05_retry2.arc",
+          "arc_sha256": "354aa2f0c7cb35b5b5e6d1ecdc3522322c48685edf1ee1b42416d274722d0ce4",
+          "gnorm_target": 0.1,
+          "gnorm_target_met": false
+        }
+      ],
+      "best_attempt": "ARC EF retry 2 (LET DDMIN=0)",
+      "best_gradient_norm_kcal_mol_A": 1.34845,
+      "best_output_max_geometry_cycle": 73,
+      "gnorm_target": 0.1,
+      "gnorm_target_met": false,
+      "normal_termination": true,
+      "scf_converged": true,
+      "best_heat_of_formation_kcal_mol": -60.622,
+      "best_homo_eV": -8.839,
+      "best_lumo_eV": -0.583,
+      "best_gap_eV": 8.256,
+      "best_output_sha256": "3bf6d603779fcf1378b1dd160c40080d574dc2c78b0359c9d9c29e9218266ebd",
+      "best_arc": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment03/mopac/retries2_from_arc_ef_let/05_4-sulfamidophenylhydrazine/05_retry2.arc",
+      "best_arc_sha256": "354aa2f0c7cb35b5b5e6d1ecdc3522322c48685edf1ee1b42416d274722d0ce4",
+      "best_charge_count": 21
+    },
+    {
+      "structure_id": "hydrogen chloride",
+      "formula": "HCl",
+      "attempts": [
+        {
+          "heat_of_formation_kcal_mol": -36.23526,
+          "homo_eV": -11.744,
+          "lumo_eV": 2.561,
+          "homo_lumo_gap_eV": 14.305,
+          "gradient_norm_kcal_mol_A": 1.80826,
+          "gradient_norm_per_atom_kcal_mol_A": 1.27863,
+          "max_geometry_cycle": 27,
+          "scf_converged": true,
+          "job_ended_normally": true,
+          "charges": [
+            {
+              "atom_index_1based": 1,
+              "element": "Cl",
+              "net_charge_e": -0.307685
+            },
+            {
+              "atom_index_1based": 2,
+              "element": "H",
+              "net_charge_e": 0.307685
+            }
+          ],
+          "output_sha256": "2a55c5668e4626410cf5ed96e65c1e1411cc5232854e4a7262b9b426a6953965",
+          "attempt_label": "Experiment02",
+          "structure_id": "hydrogen chloride",
+          "elapsed_seconds": 0,
+          "arc_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment02/mopac/calculations/06_hcl/06_hcl.arc",
+          "arc_sha256": "cc87db7ae809244b47c5978c9d932cb5b511d6d581c24570d154c2d02680df43",
+          "gnorm_target": 0.1,
+          "gnorm_target_met": false
+        },
+        {
+          "heat_of_formation_kcal_mol": -36.24879,
+          "homo_eV": -11.744,
+          "lumo_eV": 2.562,
+          "homo_lumo_gap_eV": 14.306,
+          "gradient_norm_kcal_mol_A": 2.15326,
+          "gradient_norm_per_atom_kcal_mol_A": 1.52258,
+          "max_geometry_cycle": 131,
+          "scf_converged": true,
+          "job_ended_normally": true,
+          "charges": [
+            {
+              "atom_index_1based": 1,
+              "element": "Cl",
+              "net_charge_e": -0.308226
+            },
+            {
+              "atom_index_1based": 2,
+              "element": "H",
+              "net_charge_e": 0.308226
+            }
+          ],
+          "output_sha256": "0a2cc229277be0d560046542ee75af990ed18b8a766c657ff719e11be4d2cf78",
+          "attempt_label": "ARC BFGS retry 1",
+          "structure_id": "hydrogen chloride",
+          "elapsed_seconds": 5.297,
+          "arc_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment03/mopac/retries_from_arc_bfgs/06_06_hcl/06_arc_bfgs.arc",
+          "arc_sha256": "080faab9b658882f11038a65f0b4f829b0ea1a3b4f55797abc2a010b5c6efd52",
+          "gnorm_target": 0.1,
+          "gnorm_target_met": false
+        }
+      ],
+      "best_attempt": "Experiment02",
+      "best_gradient_norm_kcal_mol_A": 1.80826,
+      "best_output_max_geometry_cycle": 27,
+      "gnorm_target": 0.1,
+      "gnorm_target_met": false,
+      "normal_termination": true,
+      "scf_converged": true,
+      "best_heat_of_formation_kcal_mol": -36.23526,
+      "best_homo_eV": -11.744,
+      "best_lumo_eV": 2.561,
+      "best_gap_eV": 14.305,
+      "best_output_sha256": "2a55c5668e4626410cf5ed96e65c1e1411cc5232854e4a7262b9b426a6953965",
+      "best_arc": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment02/mopac/calculations/06_hcl/06_hcl.arc",
+      "best_arc_sha256": "cc87db7ae809244b47c5978c9d932cb5b511d6d581c24570d154c2d02680df43",
+      "best_charge_count": 2
+    }
+  ],
+  "interpretation": "Normal job termination and SCF convergence are separately recorded from meeting GNORM. No best structure meets GNORM 0.1. Electronic quantities are configuration/geometry-dependent and are not reaction yields or barriers. HCl was not retried: diatomic GNORM handling is exceptional in MOPAC."
+}

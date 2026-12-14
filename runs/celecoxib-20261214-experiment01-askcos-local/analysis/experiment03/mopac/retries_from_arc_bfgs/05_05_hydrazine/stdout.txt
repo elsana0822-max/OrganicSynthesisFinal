@@ -1,0 +1,4 @@
+
+
+          MOPAC Job: "05_arc_bfgs.mop" ended normally on Dec 14, 2026, at 20:12.
+

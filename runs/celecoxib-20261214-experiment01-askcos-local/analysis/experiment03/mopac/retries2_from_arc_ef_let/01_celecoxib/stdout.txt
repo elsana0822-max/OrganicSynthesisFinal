@@ -1,0 +1,4 @@
+
+
+          MOPAC Job: "01_retry2.mop" ended normally on Dec 14, 2026, at 20:16.
+

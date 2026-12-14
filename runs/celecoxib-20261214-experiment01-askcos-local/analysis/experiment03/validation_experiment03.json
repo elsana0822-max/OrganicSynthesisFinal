@@ -1,0 +1,26 @@
+{
+  "format": "experiment03-validation-v1",
+  "checks": {
+    "followon_run_and_parent_origin": true,
+    "target_structure_rdkit_parses": true,
+    "target_inchikey_matches": true,
+    "representative_route_has_two_valid_forward_reactions": true,
+    "representative_source_types_distinguish_literature_and_ai": true,
+    "accepted_ai_yields_remain_null": true,
+    "retry_count_within_limit": true,
+    "retry_runtime_within_60_minutes": true,
+    "verified_executable_hash_and_no_bz_execution": true,
+    "all_launched_retries_scft_and_normal_exit": true,
+    "no_retry_claims_gnorm_target_met": true,
+    "best_result_records_cover_six_structures": true,
+    "hcl_not_retried_in_second_pass": true,
+    "best_partial_sdf_has_six_structures_and_explicit_gnorm_status": true,
+    "best_output_atomic_charges_present": true,
+    "all_referenced_figures_present_and_hash_correct": true,
+    "original_aizynth_route_figure_present": true,
+    "askcos_kelvin_to_celsius_conversion": true,
+    "report_bundle_is_coverage_not_chemistry_claim": true,
+    "solar_api_not_called_and_final_report_not_written": true
+  },
+  "all_checks_pass": true
+}

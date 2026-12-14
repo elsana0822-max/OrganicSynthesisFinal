@@ -12,7 +12,7 @@
 2. **학교 컴퓨터:** [SCHOOL_START.md](SCHOOL_START.md)의 시작 프롬프트를 사용합니다. 기존 설치와 모델 파일부터 확인합니다.
 3. **재현용 Skill:** [skill/synthesis-report/SKILL.md](skill/synthesis-report/SKILL.md)를 에이전트가 읽게 합니다.
 
-로컬 모델 설치 검증과 별도로 Celecoxib 본실험을 수행했습니다. AiZynthFinder 경로 검토, Parrot 및 ASKCOS 조건 추론, Yield-BERT·DRFP 수율 적용 범위는 후속 run에 보존되어 있습니다. Yield-BERT 출력 척도를 복원할 데이터가 확보되지 않았고, DRFP의 보유 Buchwald–Hartwig 회귀 모델은 대상 반응과 범위가 달라 AI 수율은 채택하지 않았습니다. SynthEx는 제한된 Gemini 자동 실행에서 완전하고 화학적으로 타당한 경로를 만들지 못해 교수님 안내에 따라 추가 호출하지 않습니다. MOPAC은 기존 바이너리의 SHA-256을 확인한 뒤 BZ 프로그램을 제외하고 6개 구조에 PM6/COSMO 계산을 수행했습니다. 전자구조 출력은 확보했으나 요청한 GNORM 기준을 충족하지 않아 부분 결과로 표시합니다. EPI Suite와 Discovery Studio는 학교에서 확인합니다. 최종 Solar Pro 4 보고서는 아직 작성하지 않았습니다. 현재 상태는 [docs/STATUS.md](docs/STATUS.md), Experiment02 분석은 [`runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment02/EXPERIMENT02_REPORT.md`](runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment02/EXPERIMENT02_REPORT.md)를 확인합니다.
+로컬 모델 설치 검증과 별도로 Celecoxib 본실험을 수행했습니다. AiZynthFinder 경로 검토, Parrot 및 ASKCOS 조건 추론, Yield-BERT·DRFP 수율 적용 범위는 후속 run에 보존되어 있습니다. Yield-BERT 출력 척도를 복원할 데이터가 확보되지 않았고, DRFP의 보유 Buchwald–Hartwig 회귀 모델은 대상 반응과 범위가 달라 AI 수율은 채택하지 않았습니다. SynthEx는 제한된 Gemini 자동 실행에서 완전하고 화학적으로 타당한 경로를 만들지 못해 교수님 안내에 따라 추가 호출하지 않습니다. MOPAC 후속 재시도에서도 여섯 구조의 SCF/정상 종료는 성공했으나 GNORM 0.1 기준은 모두 미달해 최적화 결과는 부분 상태입니다. 보안 탐지 대상 BZ 프로그램은 계속 제외했습니다. EPI Suite와 Discovery Studio는 학교에 이미 설치된 경우에만 사용합니다. 최종 Solar Pro 4 보고서는 아직 작성하지 않았습니다. 현재 상태는 [docs/STATUS.md](docs/STATUS.md), Experiment02는 [`runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment02/EXPERIMENT02_REPORT.md`](runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment02/EXPERIMENT02_REPORT.md), Experiment03은 [`runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment03/EXPERIMENT03_REPORT.md`](runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment03/EXPERIMENT03_REPORT.md)를 확인합니다.
 
 ## 파일 안내
 
@@ -20,7 +20,7 @@
 |---|---|
 | `START_HERE.md` | 지금 노트북에서 할 일 |
 | `OPEN_CODE_START.md`, `prompts/` | 기존 OpenCode 모델 선택, Skill 읽기, 준비/보고서 요청, 작성 기록 |
-| `SCHOOL_START.md` | 학교에서 환경 확인 → 실제 예측 → 결과 보관 순서 |
+| `SCHOOL_START.md` | 이미 완료한 추론을 반복하지 않고 학교 잔여 작업을 확인하는 순서 |
 | `literature/`, `docs/LITERATURE_BASELINE.md` | 출처를 확인한 문헌의 단계별 조건·수율; 모델 결과와 분리 |
 | `docs/COURSE_ALIGNMENT.md` | 강의 페이지와 과제 요구사항을 반영한 위치 |
 | `inputs/celecoxib.json` | 확인할 분자 구조, 식별자, 선정 이유와 출처 |
