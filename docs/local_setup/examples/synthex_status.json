@@ -4,10 +4,65 @@
   "commit": "e4ff392ef0e9bdd58799922444901d6e76e5e6fd",
   "python": "3.11.18",
   "offline_demo": "PASS",
-  "demo_mode": "5 simulated LLM responses replayed",
-  "live_inference": "BLOCKED",
-  "blocking_reason": "GEMINI_API_KEY absent; no credential value was read or recorded",
+  "demo_mode": "5 simulated LLM responses replayed; separate from live Gemini inference",
+  "live_inference": "PARTIAL",
+  "blocking_reason": null,
   "local_patch": "installation/synthex-local-patch.diff",
-  "note": "offline demo verifies orchestration/artifact core only, not Gemini model quality",
-  "offline_demo_exit_code": 0
+  "note": "Live inference verifies API integration and route-stage execution, not a complete validated synthesis or usable experimental conditions.",
+  "offline_demo_exit_code": 0,
+  "gemini_api_authentication": "PASS",
+  "credential_value_logged": false,
+  "gemini_model": "gemini-3.5-flash-lite",
+  "gemini_api_smoke": {
+    "status": "PASS",
+    "response": "API_OK",
+    "calls": 1,
+    "total_tokens": 11,
+    "verification_file": "C:\\OrganicSynthesisWorkspace\\verification\\synthex\\gemini_api_smoke.json"
+  },
+  "live_inference_summary": "Live route stage produced a valid one-step exocyclic disconnection after a constrained user-provided strategy; full route completion and experimental validation not established.",
+  "automatic_strategy_run": {
+    "run_dir": "C:\\OrganicSynthesisWorkspace\\verification\\synthex\\live-celecoxib-20261214-133955",
+    "status": "FAIL",
+    "reason": "Aromatic pyrazole bond cleavage rejected by ReactionJSON.",
+    "usage": {
+      "calls": 6,
+      "input_tokens": 13637,
+      "output_tokens": 1776,
+      "total_tokens": 15413
+    }
+  },
+  "constrained_strategy_run": {
+    "run_dir": "C:\\OrganicSynthesisWorkspace\\verification\\synthex\\live-seeded-celecoxib-20261214-134255",
+    "status": "PARTIAL",
+    "strategy_origin": "Manually provided constraint; not AI-generated.",
+    "completed_stages": [
+      "strategies",
+      "routes",
+      "reviewed_routes"
+    ],
+    "route_summary": "One-step exocyclic pyrazole-p-tolyl C-C disconnection; artifacts render and validate; fragments not in stock.",
+    "completion_enabled": false,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 2465,
+      "output_tokens": 188,
+      "total_tokens": 2653
+    }
+  },
+  "route_retry": {
+    "status": "FAIL",
+    "route_proposal_attempts": 2,
+    "reason": "Retry again proposed aromatic bond cleavage.",
+    "verification_file": "C:\\OrganicSynthesisWorkspace\\verification\\synthex\\live_route_retry.json"
+  },
+  "aggregate_api_usage": {
+    "calls": 8,
+    "total_tokens": 18077
+  },
+  "credential_presence": {
+    "process_scope": true,
+    "windows_user_scope": true,
+    "machine_scope": false
+  }
 }

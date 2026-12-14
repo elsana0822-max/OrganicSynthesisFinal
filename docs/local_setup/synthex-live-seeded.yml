@@ -1,0 +1,37 @@
+format_version: synthex-config-1.0
+profile: manuscript
+llm:
+  provider: gemini
+  model: gemini-3.5-flash-lite
+  use_vertex_ai: false
+  timeout_seconds: 90
+  max_attempts: 1
+  thinking_level: null
+agents:
+  strategy_count: 1
+  route_step_limit: 1
+  route_proposal_attempts: 1
+  edit_iteration_limit: 0
+  editor_turn_limit: 5
+  strategy_temperature: 0.1
+  route_temperature: 0.2
+  critic_temperature: 0.1
+  editor_temperature: 0.2
+  analyst_temperature: 0.2
+  strategy_thinking_level: null
+  route_thinking_level: minimal
+  critic_thinking_level: minimal
+  editor_thinking_level: minimal
+  analyst_thinking_level: null
+completion:
+  enabled: false
+  aizynthfinder_config: null
+  stocks: null
+  expansion_policies: null
+  filter_policies: null
+  budget:
+    max_transforms: 3
+    iteration_limit: 20
+    time_limit: 60
+    return_first: true
+external_asset_manifest: null

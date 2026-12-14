@@ -1,0 +1,29 @@
+[
+  {
+    "route": {
+      "format_version": "routejson-1.0",
+      "metadata": {},
+      "steps": [
+        {
+          "conditions": "Transition-metal catalysis under basic conditions and heating in an inert atmosphere.",
+          "description": "Cross-coupling reaction between the aryl halide/triflate derivative and the p-tolyl boronic acid or equivalent organometallic reagent to form the biaryl linkage.",
+          "id": "S1",
+          "kind": "key",
+          "metadata": {},
+          "operations": [
+            {
+              "map_a": 5,
+              "map_b": 8,
+              "op": "break_bond"
+            }
+          ],
+          "rationale": "Disconnecting the exocyclic single bond between the p-tolyl group and the pyrazole-containing core yields a manageable p-tolyl coupling partner and a complex pyrazole-bearing partner, adhering to the high-level strategy."
+        }
+      ],
+      "target": "[CH3:1][c:2]1[cH:3][cH:4][c:5](-[c:8]2[cH:9][c:10]([C:23]([F:24])([F:25])[F:26])[n:11][n:12]2-[c:13]2[cH:14][cH:15][c:16]([S:19](=[O:20])(=[O:21])[NH2:22])[cH:17][cH:18]2)[cH:6][cH:7]1"
+    },
+    "status": "ok",
+    "strategy": "Retrosynthetic disconnection: preserve the aromatic pyrazole ring as an intact precursor. Disconnect only the exocyclic single bond joining the pyrazole carbon to the p-tolyl group, giving a p-tolyl coupling partner and a pyrazole-bearing partner. Never break a bond within an aromatic ring. Use only chemically valid ReactionJSON operations.",
+    "termination": "step_limit"
+  }
+]

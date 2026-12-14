@@ -1,0 +1,31 @@
+[
+  {
+    "strategy_prompt": "Retrosynthetic disconnection: preserve the aromatic pyrazole ring as an intact precursor. Disconnect only the exocyclic single bond joining the pyrazole carbon to the p-tolyl group, giving a p-tolyl coupling partner and a pyrazole-bearing partner. Never break a bond within an aromatic ring. Use only chemically valid ReactionJSON operations.",
+    "molecule": "Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+    "in_stock": false,
+    "mapped_molecule": "[CH3:1][c:2]1[cH:3][cH:4][c:5](-[c:8]2[cH:9][c:10]([C:23]([F:24])([F:25])[F:26])[n:11][n:12]2-[c:13]2[cH:14][cH:15][c:16]([S:19](=[O:20])(=[O:21])[NH2:22])[cH:17][cH:18]2)[cH:6][cH:7]1",
+    "reaction_smiles": "Cc1ccccc1.NS(=O)(=O)c1ccc(-n2ccc(C(F)(F)F)n2)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+    "mapped_reaction_smiles": "[CH3:1][c:2]1[cH:3][cH:4][cH:5][cH:6][cH:7]1.[cH:8]1[cH:9][c:10]([C:23]([F:24])([F:25])[F:26])[n:11][n:12]1-[c:13]1[cH:14][cH:15][c:16]([S:19](=[O:20])(=[O:21])[NH2:22])[cH:17][cH:18]1>>[CH3:1][c:2]1[cH:3][cH:4][c:5](-[c:8]2[cH:9][c:10]([C:23]([F:24])([F:25])[F:26])[n:11][n:12]2-[c:13]2[cH:14][cH:15][c:16]([S:19](=[O:20])(=[O:21])[NH2:22])[cH:17][cH:18]2)[cH:6][cH:7]1",
+    "strategy": "Cross-coupling reaction between the aryl halide/triflate derivative and the p-tolyl boronic acid or equivalent organometallic reagent to form the biaryl linkage.",
+    "step_rationale": "Disconnecting the exocyclic single bond between the p-tolyl group and the pyrazole-containing core yields a manageable p-tolyl coupling partner and a complex pyrazole-bearing partner, adhering to the high-level strategy.",
+    "reaction_conditions": "Transition-metal catalysis under basic conditions and heating in an inert atmosphere.",
+    "kind": "key",
+    "ops": [
+      {
+        "op": "break_bond",
+        "map_a": 5,
+        "map_b": 8
+      }
+    ],
+    "children": [
+      {
+        "molecule": "Cc1ccccc1",
+        "in_stock": false
+      },
+      {
+        "molecule": "NS(=O)(=O)c1ccc(-n2ccc(C(F)(F)F)n2)cc1",
+        "in_stock": false
+      }
+    ]
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "timestamp_utc": "2026-12-14T04:43:09.738849+00:00",
+  "status": "PASS",
+  "strategy_origin": "user-specified constraint; not AI-generated",
+  "model": "gemini-3.5-flash-lite",
+  "route_step_limit": 1,
+  "route_proposal_attempts": 1,
+  "edit_rounds": 0,
+  "exit_code": 0,
+  "run_dir": "C:\\OrganicSynthesisWorkspace\\verification\\synthex\\live-seeded-celecoxib-20261214-134255",
+  "log": "C:\\OrganicSynthesisWorkspace\\logs\\synthex-live-seeded-20261214-134255.log",
+  "manifest_status": "partial",
+  "completed_stages": [
+    "strategies",
+    "routes",
+    "reviewed_routes"
+  ],
+  "llm_usage": {
+    "calls": 1,
+    "input_tokens": 2465,
+    "cached_input_tokens": 0,
+    "output_tokens": 188,
+    "thought_tokens": 0,
+    "total_tokens": 2653
+  }
+}

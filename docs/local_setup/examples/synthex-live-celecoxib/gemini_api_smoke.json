@@ -1,0 +1,13 @@
+{
+  "timestamp_utc": "2026-12-14T04:39:07.637420+00:00",
+  "provider": "Google Gemini API",
+  "model": "gemini-3.5-flash-lite",
+  "credential_present": true,
+  "status": "PASS",
+  "response_text": "API_OK",
+  "usage": {
+    "prompt_token_count": 8,
+    "candidates_token_count": 3,
+    "total_token_count": 11
+  }
+}

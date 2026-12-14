@@ -10,7 +10,7 @@
   "disk": {
     "drive": "C:",
     "free_before_bytes": 239426105344,
-    "free_after_bytes": 223153242112,
+    "free_after_bytes": 222923206656,
     "workspace_bytes": 15701594214
   },
   "created_managed_paths": [
@@ -231,7 +231,19 @@
     "C:\\OrganicSynthesisWorkspace\\verification\\synthex\\demo-run-windows-patched\\routes.tree.json",
     "C:\\OrganicSynthesisWorkspace\\verification\\synthex\\demo-run-windows-patched\\stitched_routes.json",
     "C:\\OrganicSynthesisWorkspace\\verification\\synthex\\demo-run-windows-patched\\strategies.json",
+    "C:\\OrganicSynthesisWorkspace\\verification\\synthex\\gemini_api_smoke.json",
     "C:\\OrganicSynthesisWorkspace\\verification\\synthex\\import-versions.txt",
+    "C:\\OrganicSynthesisWorkspace\\verification\\synthex\\live-celecoxib-20261214-133955\\manifest.json",
+    "C:\\OrganicSynthesisWorkspace\\verification\\synthex\\live-celecoxib-20261214-133955\\strategies.json",
+    "C:\\OrganicSynthesisWorkspace\\verification\\synthex\\live-seeded-celecoxib-20261214-134255\\manifest.json",
+    "C:\\OrganicSynthesisWorkspace\\verification\\synthex\\live-seeded-celecoxib-20261214-134255\\reviewed_routes.json",
+    "C:\\OrganicSynthesisWorkspace\\verification\\synthex\\live-seeded-celecoxib-20261214-134255\\reviewed_routes.tree.json",
+    "C:\\OrganicSynthesisWorkspace\\verification\\synthex\\live-seeded-celecoxib-20261214-134255\\routes.json",
+    "C:\\OrganicSynthesisWorkspace\\verification\\synthex\\live-seeded-celecoxib-20261214-134255\\routes.tree.json",
+    "C:\\OrganicSynthesisWorkspace\\verification\\synthex\\live-seeded-celecoxib-20261214-134255\\strategies.json",
+    "C:\\OrganicSynthesisWorkspace\\verification\\synthex\\live-verification.md",
+    "C:\\OrganicSynthesisWorkspace\\verification\\synthex\\live_route_retry.json",
+    "C:\\OrganicSynthesisWorkspace\\verification\\synthex\\live_seeded_route.json",
     "C:\\OrganicSynthesisWorkspace\\verification\\synthex\\offline-demo-windows-patched.txt",
     "C:\\OrganicSynthesisWorkspace\\verification\\synthex\\offline-demo.txt",
     "C:\\OrganicSynthesisWorkspace\\verification\\synthex\\status.json"
@@ -252,6 +264,7 @@
     "C:\\OrganicSynthesisWorkspace\\installation\\INSTALL_COMMANDS.md",
     "C:\\OrganicSynthesisWorkspace\\installation\\installation_manifest.json",
     "C:\\OrganicSynthesisWorkspace\\installation\\INSTALLATION_REPORT.md",
+    "C:\\OrganicSynthesisWorkspace\\installation\\manifest_refresh_final.py",
     "C:\\OrganicSynthesisWorkspace\\installation\\model_status.csv",
     "C:\\OrganicSynthesisWorkspace\\installation\\parrot-drive-inspect.py",
     "C:\\OrganicSynthesisWorkspace\\installation\\parrot-drive-metadata.py",
@@ -261,14 +274,21 @@
     "C:\\OrganicSynthesisWorkspace\\installation\\parrot_uspto_cpu.yaml",
     "C:\\OrganicSynthesisWorkspace\\installation\\prepare_parrot_inference.py",
     "C:\\OrganicSynthesisWorkspace\\installation\\README_LOCAL_SETUP.md",
+    "C:\\OrganicSynthesisWorkspace\\installation\\retry_synthex_routes.py",
     "C:\\OrganicSynthesisWorkspace\\installation\\run_synthex_demo.ps1",
+    "C:\\OrganicSynthesisWorkspace\\installation\\run_synthex_live_minimal.ps1",
+    "C:\\OrganicSynthesisWorkspace\\installation\\run_synthex_seeded_route.py",
     "C:\\OrganicSynthesisWorkspace\\installation\\set_project_env.ps1",
+    "C:\\OrganicSynthesisWorkspace\\installation\\synthex-live-minimal.yml",
+    "C:\\OrganicSynthesisWorkspace\\installation\\synthex-live-retry.yml",
+    "C:\\OrganicSynthesisWorkspace\\installation\\synthex-live-seeded.yml",
     "C:\\OrganicSynthesisWorkspace\\installation\\synthex-local-patch.diff",
     "C:\\OrganicSynthesisWorkspace\\installation\\system_after.json",
     "C:\\OrganicSynthesisWorkspace\\installation\\system_before.json",
     "C:\\OrganicSynthesisWorkspace\\installation\\system_summary.json",
     "C:\\OrganicSynthesisWorkspace\\installation\\verify_aizynth_load.py",
     "C:\\OrganicSynthesisWorkspace\\installation\\verify_drfp.py",
+    "C:\\OrganicSynthesisWorkspace\\installation\\verify_synthex_gemini.py",
     "C:\\OrganicSynthesisWorkspace\\installation\\verify_yields.py"
   ],
   "safe_cleanup": {
@@ -304,5 +324,17 @@
     "path": "C:\\OrganicSynthesisWorkspace\\handoff\\OrganicSynthesis_LocalSetup_Handoff.zip",
     "generated_by": "C:\\OrganicSynthesisWorkspace\\installation\\build_handoff.ps1",
     "contains_itself_in_manifest": false
+  },
+  "captured_at": "2026-12-14T13:46:36.762437+09:00",
+  "synthEx_live_gemini": {
+    "status": "PARTIAL",
+    "model": "gemini-3.5-flash-lite",
+    "api_key_value_recorded": false,
+    "smoke": "PASS, 11 tokens",
+    "automatic_route": "FAIL, aromatic bond cleavage rejected",
+    "constrained_route": "PARTIAL, live route stage; output leaf fragments not in stock",
+    "aggregate_calls": 8,
+    "aggregate_tokens": 18077,
+    "report": "C:\\OrganicSynthesisWorkspace\\verification\\synthex\\live-verification.md"
   }
 }

@@ -1,0 +1,6 @@
+{
+  "origin": "provided",
+  "strategies": [
+    "Retrosynthetic disconnection: preserve the aromatic pyrazole ring as an intact precursor. Disconnect only the exocyclic single bond joining the pyrazole carbon to the p-tolyl group, giving a p-tolyl coupling partner and a pyrazole-bearing partner. Never break a bond within an aromatic ring. Use only chemically valid ReactionJSON operations."
+  ]
+}

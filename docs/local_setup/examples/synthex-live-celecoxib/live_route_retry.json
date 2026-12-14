@@ -1,0 +1,12 @@
+{
+  "timestamp_utc": "2026-12-14T04:41:42.810823+00:00",
+  "stage": "routes",
+  "model": "gemini-3.5-flash-lite",
+  "route_proposal_attempts": 2,
+  "route_step_limit": 3,
+  "edit_rounds": 0,
+  "credential_present": true,
+  "exit_code": 2,
+  "status": "FAIL",
+  "log": "C:\\OrganicSynthesisWorkspace\\logs\\synthex-live-route-retry.log"
+}

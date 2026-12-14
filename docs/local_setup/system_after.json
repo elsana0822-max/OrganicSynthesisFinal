@@ -1,0 +1,55 @@
+{
+  "captured_at": "2026-12-14T13:47:18.894057+09:00",
+  "os": {
+    "Caption": "Microsoft Windows 11 Home",
+    "BuildNumber": "26300",
+    "Version": "10.0.26300"
+  },
+  "cpu": {
+    "LogicalProcessors": 8,
+    "Name": "Intel(R) Core(TM) Ultra 5 226V",
+    "Cores": 8
+  },
+  "memory_bytes": 16687759360,
+  "memory_free_bytes": 4894547968,
+  "gpu": {
+    "DriverVersion": "32.0.101.8626",
+    "Name": "Intel(R) Arc(TM) 130V GPU (8GB)"
+  },
+  "disk_c": {
+    "FreeSpace": 222927691776,
+    "Size": 488013557760,
+    "DeviceID": "C:"
+  },
+  "python": {
+    "version": "3.12.10",
+    "path": "C:\\Users\\elsan\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
+  },
+  "project_python": {
+    "parrot": {
+      "version": "3.9.25",
+      "path": "C:\\OrganicSynthesisWorkspace\\environments\\parrot-py39-cpu\\python.exe"
+    },
+    "aizynth": {
+      "version": "3.11.18",
+      "path": "C:\\OrganicSynthesisWorkspace\\environments\\aizynth-py311\\python.exe"
+    },
+    "yield_bert": {
+      "version": "3.8.20",
+      "path": "C:\\OrganicSynthesisWorkspace\\environments\\yields-py38-cpu\\python.exe"
+    },
+    "synthex": {
+      "version": "3.11.18",
+      "path": "C:\\OrganicSynthesisWorkspace\\environments\\synthex-py311\\python.exe"
+    },
+    "drfp": {
+      "version": "3.11.18",
+      "path": "C:\\OrganicSynthesisWorkspace\\environments\\drfp-py311-cpu\\python.exe"
+    }
+  },
+  "git": "git version 2.54.0.windows.1",
+  "git_path": "C:\\Program Files\\Git\\cmd\\git.exe",
+  "conda": "conda 25.11.1",
+  "conda_path": "C:\\Users\\elsan\\anaconda3\\Scripts\\conda.exe",
+  "workspace": "C:\\OrganicSynthesisWorkspace"
+}
