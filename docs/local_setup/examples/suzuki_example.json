@@ -1,0 +1,15 @@
+{
+  "status": "INFERENCE_VERIFIED",
+  "scope": "official Suzuki-Miyaura HTE held-out sample; not Celecoxib",
+  "model": "rxn_yields trained_models/suzuki_miyaura/random_split_0_split_4032/checkpoint-3780-epoch-15",
+  "python": "3.8.20",
+  "torch": "1.5.1+cpu",
+  "cuda_available": false,
+  "input_rxn_smiles": "CC#N.CC(=O)O~CC(=O)O~[Pd].CCCCP(C12CC3CC(CC(C3)C1)C2)C12CC3CC(CC(C3)C1)C2.CCc1cccc(CC)c1.Cc1ccc2c(cnn2C2CCCCO2)c1B1OC(C)(C)C(C)(C)O1.Clc1ccc2ncccc2c1.O.O=C([O-])O.[Na+]>>Cc1ccc2c(cnn2C2CCCCO2)c1-c1ccc2ncccc2c1",
+  "dataset_yield_fraction": 0.129334697609275,
+  "normalized_model_output": -0.942730188369751,
+  "train_yield_mean_fraction": 0.4032783619627893,
+  "train_yield_std_fraction": 0.2819179835211734,
+  "prediction_yield_percent": 13.750576825305316,
+  "interpretation": "benchmark smoke test only; out-of-domain Celecoxib prediction not evaluated"
+}

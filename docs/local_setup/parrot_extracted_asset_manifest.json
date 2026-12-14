@@ -1,0 +1,59 @@
+{
+  "files": [
+    {
+      "path": "C:\\OrganicSynthesisWorkspace\\datasets\\parrot\\USPTO_condition_final\\USPTO_condition_alldata_idx.pkl",
+      "bytes": 9660,
+      "sha256": "aa8c4327b7a3729039cdba40e58ed51243a430f9f10aea67a2be552c0ce899f4"
+    },
+    {
+      "path": "C:\\OrganicSynthesisWorkspace\\models\\parrot\\Parrot_train_in_USPTO_Condition_enhance\\config.json",
+      "bytes": 20881,
+      "sha256": "8c5bf2b88086ae435cfb6fe276eaf1802bdd46fe97da18310abcd85f94101091"
+    },
+    {
+      "path": "C:\\OrganicSynthesisWorkspace\\models\\parrot\\Parrot_train_in_USPTO_Condition_enhance\\eval_results.txt",
+      "bytes": 61,
+      "sha256": "1f1c8baa075c53cf305b60b5a29f67d4ce77f4e12da8a867c506ce9efca287fa"
+    },
+    {
+      "path": "C:\\OrganicSynthesisWorkspace\\models\\parrot\\Parrot_train_in_USPTO_Condition_enhance\\model_args.json",
+      "bytes": 3206,
+      "sha256": "274677187cb6646af7ab980d68c09312525d1162b06d4bd5ac52e8818a7a7ef0"
+    },
+    {
+      "path": "C:\\OrganicSynthesisWorkspace\\models\\parrot\\Parrot_train_in_USPTO_Condition_enhance\\optimizer.pt",
+      "bytes": 69692929,
+      "sha256": "e259d29135890c5869ea2f2b655c061f66e539e0ca66bf25694fb17a2e40587e"
+    },
+    {
+      "path": "C:\\OrganicSynthesisWorkspace\\models\\parrot\\Parrot_train_in_USPTO_Condition_enhance\\pytorch_model.bin",
+      "bytes": 40247861,
+      "sha256": "f226fcea2f9bbb510e9a2053991f50374fd3a2427391bdc0b4c7e0b59974f816"
+    },
+    {
+      "path": "C:\\OrganicSynthesisWorkspace\\models\\parrot\\Parrot_train_in_USPTO_Condition_enhance\\scheduler.pt",
+      "bytes": 623,
+      "sha256": "0df15d3207daf024d61bef8856535b611d33344ee3e41ecf0a35db87d96d9d57"
+    },
+    {
+      "path": "C:\\OrganicSynthesisWorkspace\\models\\parrot\\Parrot_train_in_USPTO_Condition_enhance\\special_tokens_map.json",
+      "bytes": 112,
+      "sha256": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3"
+    },
+    {
+      "path": "C:\\OrganicSynthesisWorkspace\\models\\parrot\\Parrot_train_in_USPTO_Condition_enhance\\tokenizer_config.json",
+      "bytes": 421,
+      "sha256": "bf72b6c92f7c94460222457a6b71d9ac3fff17b12c7675745ba1db1785e369f1"
+    },
+    {
+      "path": "C:\\OrganicSynthesisWorkspace\\models\\parrot\\Parrot_train_in_USPTO_Condition_enhance\\training_args.bin",
+      "bytes": 14639,
+      "sha256": "ddb104b6cd2026e44aafae778376709ad416f40a565d0e11a2061fe40c231f65"
+    },
+    {
+      "path": "C:\\OrganicSynthesisWorkspace\\models\\parrot\\Parrot_train_in_USPTO_Condition_enhance\\vocab.txt",
+      "bytes": 2159,
+      "sha256": "376446c56a4b09c80fd716aacd3e191320e405e3b463863ab7e28af9bf252b45"
+    }
+  ]
+}

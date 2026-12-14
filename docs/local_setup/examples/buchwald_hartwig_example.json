@@ -1,0 +1,13 @@
+{
+  "status": "INFERENCE_VERIFIED",
+  "scope": "official Buchwald-Hartwig HTE held-out sample; not Celecoxib",
+  "model": "rxn_yields trained_models/buchwald_hartwig/FullCV_01_split_2768/checkpoint-1730-epoch-10",
+  "python": "3.8.20",
+  "torch": "1.5.1+cpu",
+  "cuda_available": false,
+  "input_rxn_smiles": "Brc1ccccn1.Cc1ccc(N)cc1.O=S(=O)(O[Pd]1c2ccccc2-c2ccccc2N~1)C(F)(F)F.COc1ccc(OC)c(P(C(C)(C)C)C(C)(C)C)c1-c1c(C(C)C)cc(C(C)C)cc1C(C)C.CN(C)C(=NC(C)(C)C)N(C)C.c1ccc(CN(Cc2ccccc2)c2ccno2)cc1>>Cc1ccc(Nc2ccccn2)cc1",
+  "dataset_yield_percent": 38.06656269,
+  "normalized_model_output": 0.5017357468605042,
+  "prediction_yield_percent": 46.338009970539886,
+  "interpretation": "benchmark smoke test for the published Buchwald-Hartwig C-N coupling domain; not Celecoxib"
+}

@@ -1,0 +1,9 @@
+﻿{
+    "repositories\\drfp\\models\\buchwald-hartwig-xgb-model.json":  "fb3180492262c0c331b59c64f605b9a2aefb7a219dbede18cc94fc7b942464b5",
+    "models\\parrot\\Parrot_train_in_USPTO_Condition_enhance\\pytorch_model.bin":  "f226fcea2f9bbb510e9a2053991f50374fd3a2427391bdc0b4c7e0b59974f816",
+    "models\\aizynth-data\\zinc_stock.hdf5":  "99d39a6f807c3e815487500bafc2b4a9dc66a31af189e3b1776874fb0d4a188d",
+    "models\\aizynth-data\\uspto_model.onnx":  "bd0a3cb74cd7068de474c8fb789a00a66bc42c75636d66510ccac585ebe928f8",
+    "models\\aizynth-data\\uspto_ringbreaker_model.onnx":  "1bf0690352d9e9212d7dbe8b35649caf74f73ef0b30edefdfdac37fce38085be",
+    "repositories\\rxn_yields\\trained_models\\buchwald_hartwig\\FullCV_01_split_2768\\checkpoint-1730-epoch-10\\pytorch_model.bin":  "3e03bdaaff4b50c38bcdba966447562ebc6db71e747391afaeaa1f58320b4210",
+    "repositories\\rxn_yields\\trained_models\\suzuki_miyaura\\random_split_0_split_4032\\checkpoint-3780-epoch-15\\pytorch_model.bin":  "cb07ee751527301fcf9e1d15bf45b17301443875c3e384501cfb0471a24d2e0c"
+}

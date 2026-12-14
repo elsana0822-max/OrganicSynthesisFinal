@@ -1,0 +1,46 @@
+﻿{
+    "files":  [
+                  {
+                      "filename":  "uspto_model.onnx",
+                      "url":  "https://zenodo.org/record/7797465/files/uspto_model.onnx",
+                      "final_url":  "https://zenodo.org/records/7797465/files/uspto_model.onnx",
+                      "bytes":  91518243,
+                      "sha256":  "bd0a3cb74cd7068de474c8fb789a00a66bc42c75636d66510ccac585ebe928f8"
+                  },
+                  {
+                      "filename":  "uspto_templates.csv.gz",
+                      "url":  "https://zenodo.org/record/7341155/files/uspto_unique_templates.csv.gz",
+                      "final_url":  "https://zenodo.org/records/7341155/files/uspto_unique_templates.csv.gz",
+                      "bytes":  3313598,
+                      "sha256":  "a4f1945e90cfa195538320833d68aed38f14e2fcc2f8afb5d958bc920edcafbe"
+                  },
+                  {
+                      "filename":  "uspto_ringbreaker_model.onnx",
+                      "url":  "https://zenodo.org/record/7797465/files/uspto_ringbreaker_model.onnx",
+                      "final_url":  "https://zenodo.org/records/7797465/files/uspto_ringbreaker_model.onnx",
+                      "bytes":  15036094,
+                      "sha256":  "1bf0690352d9e9212d7dbe8b35649caf74f73ef0b30edefdfdac37fce38085be"
+                  },
+                  {
+                      "filename":  "uspto_ringbreaker_templates.csv.gz",
+                      "url":  "https://zenodo.org/record/7341155/files/uspto_ringbreaker_unique_templates.csv.gz",
+                      "final_url":  "https://zenodo.org/records/7341155/files/uspto_ringbreaker_unique_templates.csv.gz",
+                      "bytes":  373753,
+                      "sha256":  "5616a056454b10a2f044e69e027422128986856ebd958541a3bf9f837e3a0d14"
+                  },
+                  {
+                      "filename":  "zinc_stock.hdf5",
+                      "url":  "https://ndownloader.figshare.com/files/23086469",
+                      "final_url":  "https://ndownloader.figshare.com/files/23086469",
+                      "bytes":  663232280,
+                      "sha256":  "99d39a6f807c3e815487500bafc2b4a9dc66a31af189e3b1776874fb0d4a188d"
+                  },
+                  {
+                      "filename":  "uspto_filter_model.onnx",
+                      "url":  "https://zenodo.org/record/7797465/files/uspto_filter_model.onnx",
+                      "final_url":  "https://zenodo.org/records/7797465/files/uspto_filter_model.onnx",
+                      "bytes":  16788859,
+                      "sha256":  "ad29aa32bdfcbe37065045546493806cf04899c55386c438905d83fb14bb6320"
+                  }
+              ]
+}

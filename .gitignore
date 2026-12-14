@@ -11,6 +11,11 @@
 .venv/
 venv/
 envs/
+environments/
+cache/
+logs/
+verification/
+handoff/
 __pycache__/
 *.py[cod]
 .pytest_cache/

@@ -1,0 +1,300 @@
+{
+  "generated_at": "2026-12-14T12:58:37.293429+09:00",
+  "workspace": "C:\\OrganicSynthesisWorkspace",
+  "project": {
+    "name": "OrganicSynthesisFinal local setup",
+    "target": "Celecoxib",
+    "cid": 2662,
+    "inchikey": "RZEKVGVHFLEQIL-UHFFFAOYSA-N"
+  },
+  "disk": {
+    "drive": "C:",
+    "free_before_bytes": 239426105344,
+    "free_after_bytes": 223156387840,
+    "workspace_bytes": 15701536177
+  },
+  "created_managed_paths": [
+    {
+      "path": "C:\\OrganicSynthesisWorkspace\\environments",
+      "exists": true,
+      "file_count": 228225,
+      "bytes": 9219431964
+    },
+    {
+      "path": "C:\\OrganicSynthesisWorkspace\\models",
+      "exists": true,
+      "file_count": 21,
+      "bytes": 1001231867
+    },
+    {
+      "path": "C:\\OrganicSynthesisWorkspace\\datasets",
+      "exists": true,
+      "file_count": 2,
+      "bytes": 535735127
+    },
+    {
+      "path": "C:\\OrganicSynthesisWorkspace\\cache",
+      "exists": true,
+      "file_count": 15791,
+      "bytes": 2067635474
+    },
+    {
+      "path": "C:\\OrganicSynthesisWorkspace\\logs",
+      "exists": true,
+      "file_count": 30,
+      "bytes": 374546
+    },
+    {
+      "path": "C:\\OrganicSynthesisWorkspace\\verification",
+      "exists": true,
+      "file_count": 29,
+      "bytes": 54299
+    },
+    {
+      "path": "C:\\OrganicSynthesisWorkspace\\installation",
+      "exists": true,
+      "file_count": 32,
+      "bytes": 81864
+    },
+    {
+      "path": "C:\\OrganicSynthesisWorkspace\\handoff",
+      "exists": true,
+      "file_count": 0,
+      "bytes": 0
+    }
+  ],
+  "external_shared_caches": [
+    {
+      "path": "%LOCALAPPDATA%\\pip\\Cache",
+      "status": "reused shared cache; before/after ownership cannot be separated; never cleanup from this task"
+    },
+    {
+      "path": "%CONDA_ROOT%\\pkgs",
+      "status": "existing Conda package cache; potentially shared; never cleanup from this task"
+    },
+    {
+      "path": "%USERPROFILE%\\.conda\\pkgs",
+      "status": "existing Conda package cache; potentially shared; never cleanup from this task"
+    },
+    {
+      "path": "%LOCALAPPDATA%\\conda\\conda\\pkgs",
+      "status": "existing Conda package cache; potentially shared; never cleanup from this task"
+    }
+  ],
+  "source_repositories": {
+    "OrganicSynthesisFinal": {
+      "path": "C:\\OrganicSynthesisWorkspace\\repositories\\OrganicSynthesisFinal",
+      "commit": "d1ca05175146ea5fbc87860aa0550d8dbafd3b00",
+      "preserve": true
+    },
+    "synthex": {
+      "url": "https://github.com/schwallergroup/synthex/tree/submission",
+      "commit": "e4ff392ef0e9bdd58799922444901d6e76e5e6fd",
+      "local_patch": "installation/synthex-local-patch.diff"
+    },
+    "Parrot": {
+      "url": "https://github.com/wangxr0526/Parrot",
+      "commit": "0fb2325567e21011589641544e32427c8244e2a9",
+      "local_patch": "installation/parrot-local-patch.diff"
+    },
+    "rxn_yields": {
+      "url": "https://github.com/rxn4chemistry/rxn_yields",
+      "commit": "d9e6b87ce1b881978490d68bfc00021e3b48127a"
+    },
+    "drfp": {
+      "url": "https://github.com/reymond-group/drfp",
+      "commit": "f3b713446a3c869d56d1f40ae4884e5ade796c83"
+    }
+  },
+  "environments": [
+    {
+      "path": "C:\\OrganicSynthesisWorkspace\\environments\\aizynth-py311",
+      "exists": true,
+      "file_count": 66132,
+      "bytes": 2678787485
+    },
+    {
+      "path": "C:\\OrganicSynthesisWorkspace\\environments\\synthex-py311",
+      "exists": true,
+      "file_count": 47295,
+      "bytes": 1331584419
+    },
+    {
+      "path": "C:\\OrganicSynthesisWorkspace\\environments\\parrot-py310-cpu",
+      "exists": true,
+      "file_count": 39074,
+      "bytes": 1798339371
+    },
+    {
+      "path": "C:\\OrganicSynthesisWorkspace\\environments\\parrot-py39-cpu",
+      "exists": true,
+      "file_count": 40447,
+      "bytes": 1680861782
+    },
+    {
+      "path": "C:\\OrganicSynthesisWorkspace\\environments\\yields-py38-cpu",
+      "exists": true,
+      "file_count": 22318,
+      "bytes": 1125111078
+    },
+    {
+      "path": "C:\\OrganicSynthesisWorkspace\\environments\\drfp-py311-cpu",
+      "exists": true,
+      "file_count": 12959,
+      "bytes": 604747829
+    }
+  ],
+  "model_assets": [
+    {
+      "path": "C:\\OrganicSynthesisWorkspace\\models\\aizynth-data\\uspto_model.onnx",
+      "bytes": 91518243,
+      "sha256": "bd0a3cb74cd7068de474c8fb789a00a66bc42c75636d66510ccac585ebe928f8",
+      "included_in_handoff_zip": false
+    },
+    {
+      "path": "C:\\OrganicSynthesisWorkspace\\models\\aizynth-data\\uspto_templates.csv.gz",
+      "bytes": 3313598,
+      "sha256": "a4f1945e90cfa195538320833d68aed38f14e2fcc2f8afb5d958bc920edcafbe",
+      "included_in_handoff_zip": false
+    },
+    {
+      "path": "C:\\OrganicSynthesisWorkspace\\models\\aizynth-data\\uspto_ringbreaker_model.onnx",
+      "bytes": 15036094,
+      "sha256": "1bf0690352d9e9212d7dbe8b35649caf74f73ef0b30edefdfdac37fce38085be",
+      "included_in_handoff_zip": false
+    },
+    {
+      "path": "C:\\OrganicSynthesisWorkspace\\models\\aizynth-data\\uspto_ringbreaker_templates.csv.gz",
+      "bytes": 373753,
+      "sha256": "5616a056454b10a2f044e69e027422128986856ebd958541a3bf9f837e3a0d14",
+      "included_in_handoff_zip": false
+    },
+    {
+      "path": "C:\\OrganicSynthesisWorkspace\\models\\aizynth-data\\zinc_stock.hdf5",
+      "bytes": 663232280,
+      "sha256": "99d39a6f807c3e815487500bafc2b4a9dc66a31af189e3b1776874fb0d4a188d",
+      "included_in_handoff_zip": false
+    },
+    {
+      "path": "C:\\OrganicSynthesisWorkspace\\models\\aizynth-data\\uspto_filter_model.onnx",
+      "bytes": 16788859,
+      "sha256": "ad29aa32bdfcbe37065045546493806cf04899c55386c438905d83fb14bb6320",
+      "included_in_handoff_zip": false
+    },
+    {
+      "path": "C:\\OrganicSynthesisWorkspace\\models\\parrot\\Parrot_train_in_USPTO_Condition_enhance\\pytorch_model.bin",
+      "bytes": 40247861,
+      "sha256": "f226fcea2f9bbb510e9a2053991f50374fd3a2427391bdc0b4c7e0b59974f816",
+      "included_in_handoff_zip": false
+    },
+    {
+      "path": "C:\\OrganicSynthesisWorkspace\\repositories\\rxn_yields\\trained_models\\buchwald_hartwig\\FullCV_01_split_2768\\checkpoint-1730-epoch-10\\pytorch_model.bin",
+      "bytes": 26748635,
+      "sha256": "3e03bdaaff4b50c38bcdba966447562ebc6db71e747391afaeaa1f58320b4210",
+      "included_in_handoff_zip": false
+    },
+    {
+      "path": "C:\\OrganicSynthesisWorkspace\\repositories\\rxn_yields\\trained_models\\suzuki_miyaura\\random_split_0_split_4032\\checkpoint-3780-epoch-15\\pytorch_model.bin",
+      "bytes": 26749031,
+      "sha256": "cb07ee751527301fcf9e1d15bf45b17301443875c3e384501cfb0471a24d2e0c",
+      "included_in_handoff_zip": false
+    },
+    {
+      "path": "C:\\OrganicSynthesisWorkspace\\repositories\\drfp\\models\\buchwald-hartwig-xgb-model.json",
+      "bytes": 43895861,
+      "sha256": "fb3180492262c0c331b59c64f605b9a2aefb7a219dbede18cc94fc7b942464b5",
+      "included_in_handoff_zip": false
+    }
+  ],
+  "verification_outputs": [
+    "C:\\OrganicSynthesisWorkspace\\verification\\aizynth\\celecoxib_local_search.json",
+    "C:\\OrganicSynthesisWorkspace\\verification\\aizynth\\cli-help.txt",
+    "C:\\OrganicSynthesisWorkspace\\verification\\aizynth\\download-help.txt",
+    "C:\\OrganicSynthesisWorkspace\\verification\\aizynth\\import.txt",
+    "C:\\OrganicSynthesisWorkspace\\verification\\aizynth\\model-load.txt",
+    "C:\\OrganicSynthesisWorkspace\\verification\\aizynth\\status.json",
+    "C:\\OrganicSynthesisWorkspace\\verification\\drfp\\bh_example.json",
+    "C:\\OrganicSynthesisWorkspace\\verification\\drfp\\bh_input.json",
+    "C:\\OrganicSynthesisWorkspace\\verification\\parrot\\input_demo.txt",
+    "C:\\OrganicSynthesisWorkspace\\verification\\parrot\\predicted_conditions.csv",
+    "C:\\OrganicSynthesisWorkspace\\verification\\parrot\\status.json",
+    "C:\\OrganicSynthesisWorkspace\\verification\\rxn_yields\\buchwald_hartwig_example.json",
+    "C:\\OrganicSynthesisWorkspace\\verification\\rxn_yields\\suzuki_example.json",
+    "C:\\OrganicSynthesisWorkspace\\verification\\synthex\\cli-help.txt",
+    "C:\\OrganicSynthesisWorkspace\\verification\\synthex\\demo-run\\manifest.json",
+    "C:\\OrganicSynthesisWorkspace\\verification\\synthex\\demo-run\\strategies.json",
+    "C:\\OrganicSynthesisWorkspace\\verification\\synthex\\demo-run-windows-patched\\analyses.json",
+    "C:\\OrganicSynthesisWorkspace\\verification\\synthex\\demo-run-windows-patched\\demo-summary.json",
+    "C:\\OrganicSynthesisWorkspace\\verification\\synthex\\demo-run-windows-patched\\manifest.json",
+    "C:\\OrganicSynthesisWorkspace\\verification\\synthex\\demo-run-windows-patched\\reviewed_routes.json",
+    "C:\\OrganicSynthesisWorkspace\\verification\\synthex\\demo-run-windows-patched\\reviewed_routes.tree.json",
+    "C:\\OrganicSynthesisWorkspace\\verification\\synthex\\demo-run-windows-patched\\routes.json",
+    "C:\\OrganicSynthesisWorkspace\\verification\\synthex\\demo-run-windows-patched\\routes.tree.json",
+    "C:\\OrganicSynthesisWorkspace\\verification\\synthex\\demo-run-windows-patched\\stitched_routes.json",
+    "C:\\OrganicSynthesisWorkspace\\verification\\synthex\\demo-run-windows-patched\\strategies.json",
+    "C:\\OrganicSynthesisWorkspace\\verification\\synthex\\import-versions.txt",
+    "C:\\OrganicSynthesisWorkspace\\verification\\synthex\\offline-demo-windows-patched.txt",
+    "C:\\OrganicSynthesisWorkspace\\verification\\synthex\\offline-demo.txt",
+    "C:\\OrganicSynthesisWorkspace\\verification\\synthex\\status.json"
+  ],
+  "scripts_and_configs": [
+    "C:\\OrganicSynthesisWorkspace\\installation\\aizynth-size-preflight.py",
+    "C:\\OrganicSynthesisWorkspace\\installation\\build_manifest.py",
+    "C:\\OrganicSynthesisWorkspace\\installation\\checkpoint_sha256.json",
+    "C:\\OrganicSynthesisWorkspace\\installation\\cleanup.ps1",
+    "C:\\OrganicSynthesisWorkspace\\installation\\CLEANUP_GUIDE.md",
+    "C:\\OrganicSynthesisWorkspace\\installation\\download_aizynth_public_data.py",
+    "C:\\OrganicSynthesisWorkspace\\installation\\download_parrot_inference_assets.py",
+    "C:\\OrganicSynthesisWorkspace\\installation\\environment_versions.txt",
+    "C:\\OrganicSynthesisWorkspace\\installation\\figshare-metadata.py",
+    "C:\\OrganicSynthesisWorkspace\\installation\\inspect_matplotlib_wheels.py",
+    "C:\\OrganicSynthesisWorkspace\\installation\\inspect_parrot_zip.py",
+    "C:\\OrganicSynthesisWorkspace\\installation\\INSTALL_COMMANDS.md",
+    "C:\\OrganicSynthesisWorkspace\\installation\\installation_manifest.json",
+    "C:\\OrganicSynthesisWorkspace\\installation\\INSTALLATION_REPORT.md",
+    "C:\\OrganicSynthesisWorkspace\\installation\\model_status.csv",
+    "C:\\OrganicSynthesisWorkspace\\installation\\parrot-drive-inspect.py",
+    "C:\\OrganicSynthesisWorkspace\\installation\\parrot-drive-metadata.py",
+    "C:\\OrganicSynthesisWorkspace\\installation\\parrot-drive-sizes.py",
+    "C:\\OrganicSynthesisWorkspace\\installation\\parrot-local-patch.diff",
+    "C:\\OrganicSynthesisWorkspace\\installation\\parrot-size-preflight.py",
+    "C:\\OrganicSynthesisWorkspace\\installation\\parrot_uspto_cpu.yaml",
+    "C:\\OrganicSynthesisWorkspace\\installation\\prepare_parrot_inference.py",
+    "C:\\OrganicSynthesisWorkspace\\installation\\README_LOCAL_SETUP.md",
+    "C:\\OrganicSynthesisWorkspace\\installation\\run_synthex_demo.ps1",
+    "C:\\OrganicSynthesisWorkspace\\installation\\set_project_env.ps1",
+    "C:\\OrganicSynthesisWorkspace\\installation\\synthex-local-patch.diff",
+    "C:\\OrganicSynthesisWorkspace\\installation\\system_after.json",
+    "C:\\OrganicSynthesisWorkspace\\installation\\system_before.json",
+    "C:\\OrganicSynthesisWorkspace\\installation\\system_summary.json",
+    "C:\\OrganicSynthesisWorkspace\\installation\\verify_aizynth_load.py",
+    "C:\\OrganicSynthesisWorkspace\\installation\\verify_drfp.py",
+    "C:\\OrganicSynthesisWorkspace\\installation\\verify_yields.py"
+  ],
+  "safe_cleanup": {
+    "dry_run_by_default": true,
+    "script": "C:\\OrganicSynthesisWorkspace\\installation\\cleanup.ps1",
+    "never_delete": [
+      "C:\\OrganicSynthesisWorkspace\\repositories\\OrganicSynthesisFinal",
+      "C:\\OrganicSynthesisWorkspace\\installation",
+      "C:\\OrganicSynthesisWorkspace\\handoff"
+    ],
+    "repositories_require_explicit_switch": "-IncludeRepositories",
+    "script_executed": false
+  },
+  "excluded_from_handoff_zip": [
+    "model weights",
+    "virtual environments",
+    "ZINC stock HDF5",
+    "Parrot dataset archives",
+    "large training datasets",
+    "API keys/tokens",
+    "temporary signed download URLs"
+  ],
+  "github": {
+    "repository": "https://github.com/elsana0822-max/OrganicSynthesisFinal",
+    "initial_commit": "d1ca05175146ea5fbc87860aa0550d8dbafd3b00",
+    "commit": null,
+    "pushed": false
+  }
+}

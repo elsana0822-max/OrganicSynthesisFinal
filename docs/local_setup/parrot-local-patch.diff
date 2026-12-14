@@ -1,0 +1,17 @@
+﻿diff --git a/inference.py b/inference.py
+index 162261d..efa18d3 100644
+--- a/inference.py
++++ b/inference.py
+@@ -58,8 +58,10 @@ def main(parser_args, debug=False):
+         'labels': [[0] * 7] * len(input_rxn_smiles) if not model_args['use_temperature'] else [[0] * 8] * len(input_rxn_smiles) 
+     })
+     print('Caonicalize reaction smiles and remove invalid reaction...')
+-    test_df['text'] = test_df.text.parallel_apply(
+-        lambda x: caonicalize_rxn_smiles(x))
++    # Pass the imported top-level function directly. This is picklable by
++    # pandarallel's spawned worker processes on Windows; the lambda's global
++    # lookup failed after spawn on Windows.
++    test_df['text'] = test_df.text.parallel_apply(caonicalize_rxn_smiles)
+     test_df = test_df.loc[test_df['text'] != ''].reset_index(drop=True)
+ 
+     inference_args = config['inference_args']

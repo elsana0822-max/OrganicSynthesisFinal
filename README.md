@@ -12,7 +12,7 @@
 2. **학교 컴퓨터:** [SCHOOL_START.md](SCHOOL_START.md)의 시작 프롬프트를 사용합니다. 기존 설치와 모델 파일부터 확인합니다.
 3. **재현용 Skill:** [skill/synthesis-report/SKILL.md](skill/synthesis-report/SKILL.md)를 에이전트가 읽게 합니다.
 
-현재는 **실행 전 준비 단계**입니다. 예측 결과·실험 수율·Solar 작성 보고서는 아직 없습니다. 실제 진행 상태는 [docs/STATUS.md](docs/STATUS.md)에 기록합니다. 코드의 가벼운 검증 통과는 합성 모델 실행 성공을 의미하지 않습니다.
+현재 **로컬 모델 환경 설치와 예제 추론 검증**을 마쳤습니다. 이 검증은 Celecoxib 제출용 분석 및 Solar Pro 4 보고서와 구분합니다. Celecoxib 실제 경로·조건·수율 분석과 최종 보고서는 아직 후속 작업입니다. 모델별 설치 상태는 [docs/STATUS.md](docs/STATUS.md), 로컬 실행 기록은 [docs/local_setup/](docs/local_setup/)에서 확인합니다.
 
 ## 파일 안내
 
@@ -31,6 +31,7 @@
 | `templates/` | 단계별 조건·수율, 실패, 학교 환경 기록용 빈 표 |
 | `runs/` | 학교에서 생성할 실행별 입력·설정·원본·결과·그림·Solar 작성 기록 |
 | `report/` | 검토를 마친 제출용 DOCX/PDF를 둘 위치 |
+| `docs/local_setup/` | 이번 Windows CPU 환경의 설치·예제 추론 기록과 재현 자료 |
 
 ## 모델 구성
 

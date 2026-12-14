@@ -1,0 +1,13 @@
+{
+  "status": "PARTIAL",
+  "source": "https://github.com/schwallergroup/synthex/tree/submission",
+  "commit": "e4ff392ef0e9bdd58799922444901d6e76e5e6fd",
+  "python": "3.11.18",
+  "offline_demo": "PASS",
+  "demo_mode": "5 simulated LLM responses replayed",
+  "live_inference": "BLOCKED",
+  "blocking_reason": "GEMINI_API_KEY absent; no credential value was read or recorded",
+  "local_patch": "installation/synthex-local-patch.diff",
+  "note": "offline demo verifies orchestration/artifact core only, not Gemini model quality",
+  "offline_demo_exit_code": 0
+}

@@ -1,0 +1,22 @@
+{
+  "status": "INFERENCE_VERIFIED",
+  "drfp_version": "0.3.7",
+  "python": "3.11.18",
+  "numpy": "2.4.6",
+  "rdkit": "2026.09.3",
+  "xgboost": "3.2.0",
+  "fingerprint_shape": [
+    2048
+  ],
+  "fingerprint_nonzero": 180,
+  "fingerprint_parameters": {
+    "length": 2048,
+    "radius": 3,
+    "rings": true
+  },
+  "regressor": "official DRFP repository models/buchwald-hartwig-xgb-model.json",
+  "input_rxn_smiles": "Clc1ccccn1.Cc1ccc(N)cc1.O=S(=O)(O[Pd]1c2ccccc2-c2ccccc2N~1)C(F)(F)F.COc1ccc(OC)c(P([C@]23C[C@H]4C[C@H](C[C@H](C4)C2)C3)[C@]23C[C@H]4C[C@H](C[C@H](C4)C2)C3)c1-c1c(C(C)C)cc(C(C)C)cc1C(C)C.CCN=P(N=P(N(C)C)(N(C)C)N(C)C)(N(C)C)N(C)C.Cc1cc(C)on1>>Cc1ccc(Nc2ccccn2)cc1",
+  "dataset_yield_percent": 70.41045785,
+  "predicted_yield_percent": 69.87152862548828,
+  "scope": "Buchwald-Hartwig HTE example only; not Celecoxib"
+}

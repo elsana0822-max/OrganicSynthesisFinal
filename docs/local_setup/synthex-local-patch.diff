@@ -1,0 +1,16 @@
+﻿diff --git a/src/synthex/artifacts.py b/src/synthex/artifacts.py
+index d077c9e..c102f79 100644
+--- a/src/synthex/artifacts.py
++++ b/src/synthex/artifacts.py
+@@ -193,7 +193,10 @@ class ArtifactStore:
+                     f"immutable checkpoint {filename} already exists with different content"
+                 )
+         else:
+-            path.write_text(text)
++            # Hashes are computed from UTF-8 with LF newlines above. Write those
++            # exact bytes so Windows newline translation cannot invalidate the
++            # checkpoint digest on the subsequent read.
++            path.write_bytes(text.encode("utf-8"))
+         return ArtifactReference(path=filename, sha256=digest, parent_sha256=parent_sha256)
+ 
+     def read_checkpoint(self, reference: ArtifactReference) -> Any:

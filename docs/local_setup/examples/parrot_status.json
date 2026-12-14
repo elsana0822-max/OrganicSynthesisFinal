@@ -1,0 +1,13 @@
+{
+  "status": "INFERENCE_VERIFIED",
+  "model": "Parrot official USPTO checkpoint",
+  "python": "3.9.25",
+  "device": "CPU",
+  "command_exit_code": 0,
+  "input_examples": 3,
+  "output_candidate_rows": 45,
+  "candidates_per_example": 15,
+  "checkpoint_path": "C:\\OrganicSynthesisWorkspace\\models\\parrot\\Parrot_train_in_USPTO_Condition_enhance",
+  "checkpoint_sha256": "f226fcea2f9bbb510e9a2053991f50374fd3a2427391bdc0b4c7e0b59974f816",
+  "note": "official demo inputs; conditions are model-ranked candidates, not validated lab conditions; temperature disabled in USPTO setup"
+}
