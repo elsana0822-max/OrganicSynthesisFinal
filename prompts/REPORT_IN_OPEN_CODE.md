@@ -18,3 +18,6 @@ requested_model과 현재 선택 모델을 대조할 수 없는 경우, 모델 �
 모델의 답변만으로 작성 모델을 입증하지 않는다. 작성 후 OpenCode의 실제 세션
 JSON을 보관하고 `opencode_handoff.py record`로 보고서·입력·세션 해시를 연결한다.
 세션 모델 식별과 본문 작성 기록 검토는 별도로 필요하다.
+
+
+최신 Experiment06 후속 증거를 우선한다. 초기 잘린 DS 캡처는 제외하고 전체 구조 그림 3개를 사용한다. 4-sulfamidophenylhydrazine은 유리 염기 시각화이며 실제 문헌 투입 hydrochloride와 구분한다. WSKOW v1.42 물 용해도 4.341 mg/L (25 °C)는 log Kow 3.47 입력, 녹는점 미입력 추정값이다.
