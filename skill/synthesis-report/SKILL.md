@@ -107,6 +107,9 @@ Read `analysis/experiment08/EXPERIMENT08_REPORT.md`, `experiment08_results.json`
 
 Use `epi_temperature_comparison.csv` and its figure to compare ASKCOS candidate temperatures and the separate SR2021 literature temperatures against MPBPWIN pure-component estimates. Parrot temperature remains missing. EPI internal database matches are not independent measurements. Phase comparison does not establish dissolution, reaction feasibility, yield, or success.
 
-The new `reaction_center_atom_mapping.png` is RDKit 2D annotation. Experiment07 accessibility values and Experiment06 Discovery Studio CPK captures are linked as prior work. Experiment08 did not create new Discovery Studio reaction-center views because the launch opened `Set Up Discovery Studio`; do not attribute RDKit analysis to Discovery Studio.
+The new `reaction_center_atom_mapping.png` is RDKit 2D annotation. Experiment07 accessibility values and Experiment06 Discovery Studio CPK captures are linked as prior work. Experiment08 did not create new Discovery Studio reaction-center views because the initial launch opened `Set Up Discovery Studio` and the subsequent retry loaded the SDF but left the graphics viewport black (`FAILED_RENDER_BLACK_GRAPHICS_VIEW`); do not attribute RDKit analysis to Discovery Studio.
 
 OpenCode/Pi/Feynman CLI versions were available, but no identical model/provider with verified zero-cost entitlement and quota was established. No harness model call was made. Keep that comparison marked not run. Existing AI yield values remain null, MOPAC GNORM remains unmet, and Solar Pro 4 was not called.
+
+## 13. 최종 작성 우선순위
+기본 배점 80점(정보 다양성 30, 구조 이미지 중심 가독성 30, Solar Pro 4 재현성 20)을 우선한다. Experiment08로 추가 실험을 종료하며 가산점 미수행 항목 때문에 보고서 작성을 지연하지 않는다. 최신 결과가 과거 기록보다 우선한다. DS 재시도 근거는 analysis/experiment08/raw/discovery_studio/discovery_studio_retry.json을 확인하되 실제 경로는 manifest를 따른다.
