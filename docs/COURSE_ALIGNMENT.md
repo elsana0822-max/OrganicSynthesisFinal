@@ -44,4 +44,6 @@ Three more EPI MPBPWIN estimates were obtained for ethyl trifluoroacetate, the b
 
 ## Experiment07 status against the rubric
 
-The experiment adds partial EPI physical-property context, MOPAC acid/base applicability review, and RDKit reaction-center accessibility descriptors. It does not add new accepted AI yield estimates or same-model harness comparison. One new MPBPWIN analyte is verified; three are not. Figures and evidence are tied to input structures/step IDs and recorded in a hash manifest. Final reporting must retain these limits and keep the DOCX body at 11 pt and within 20 pages (about 15 pages is the target).
+The experiment adds partial EPI physical-property context, MOPAC acid/base applicability review, and RDKit reaction-center accessibility descriptors. It does not add new accepted AI yield estimates or same-model harness comparison. At Experiment07 one new MPBPWIN analyte was verified; the remaining three were subsequently calculated in Experiment08. Figures and evidence are tied to input structures/step IDs and recorded in a hash manifest. Final reporting must retain these limits and keep the DOCX body at 11 pt and within 20 pages (about 15 pages is the target).
+
+최종 우선순위: 기본 배점 80점 우선, Experiment08 이후 가산점 실험 종료. DS 후속 재시도는 SDF 로딩 후 검은 graphics viewport로 실패했으며 신규 DS 분석은 없다.
