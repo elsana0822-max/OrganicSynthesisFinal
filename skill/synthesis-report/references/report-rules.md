@@ -80,3 +80,6 @@ EPI 출력의 `MP (exp database)` 항목은 모델 예측값과 구분되는 프
 
 ## 강의 기준 조건 검토 및 가산점
 각 단계 ASKCOS/Parrot top 3를 각각 표에 넣고 성분 간 반응, 구조 변화, 온도, 채택/보류 이유를 기록한다. EPI는 물질별 녹는점·끓는점과 해당 단계 온도를 비교하며 순물질 상태와 용액 상태를 구분한다. MOPAC O–H pKa 예시를 C–H에 적용하지 않는다. CPK 화면과 접근 방향·거리 분석을 구분하고 동일 모델 하네스 비교가 없으면 미수행으로 쓴다. 본문 11pt를 실제 DOCX에서 확인한다.
+
+## Celecoxib 조건 후보별 추가 화학 검토 (기존 CSV 기반, 신규 추론 아님)
+근거: analysis/experiment02/condition_candidates_comparison.csv. S01 Claisen: Parrot 1/2는 ether/MTBE + Cl + sodium methoxide, HCl로 해석될 경우 산-염기 중화 위험으로 보류; 3 THF/NaH는 enolate 형성에 부합하나 수분 배제 및 실제 조건 확인 필요. ASKCOS 1/2는 MTBE/methoxide/Cl (2는 methanol 추가), 각각 −2.42/−3.18 °C, 산-염기 중화 및 저온 반응성 검토 필요; 3 MTBE/methoxide −5.03 °C는 산 동시 추천이 없어 상대적으로 검토 우선이나 전환율 미검증. S02 pyrazole: Parrot 1 ethanol, 2 ethanol/Cl, 3 methanol은 축합 용매 후보; 산은 활성화와 hydrazine protonation 양쪽 가능, 산량/염 형태 확인 필요. ASKCOS 1 ethanol/HCl 28.66 °C, 2 ethanol/HCl/ethyl acetate 25.96 °C, 3 ethanol/HCl/water 25.49 °C; 1은 단순 후보, 2는 혼합용매 용해도 확인, 3은 물이 탈수 축합 평형에 불리할 가능성. 모두 실험 검증된 채택 조건 아님. Celecoxib EPI 예측 MP 212.62 °C, BP 500.04 °C는 S02 후보 온도보다 높아 순물질 고체 예상; 용액 내 용해도/석출 여부는 이 비교만으로 판단 불가. 다른 물질의 EPI 결과는 미확보.
