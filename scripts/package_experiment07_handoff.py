@@ -36,6 +36,15 @@ def git_head() -> str:
     return proc.stdout.strip()
 
 
+def remote_main() -> str:
+    proc = subprocess.run(["git", "ls-remote", "origin", "refs/heads/main"], cwd=REPO,
+                          capture_output=True, text=True, check=True, timeout=30)
+    line = proc.stdout.strip().splitlines()
+    if not line:
+        raise RuntimeError("Could not verify remote origin/main")
+    return line[0].split()[0]
+
+
 def safe_file(path: Path) -> bool:
     rel = path.relative_to(REPO)
     if any(part.lower() in SKIP_DIRS for part in rel.parts):
@@ -94,11 +103,17 @@ for path in sorted(paths, key=lambda p: p.relative_to(REPO).as_posix().lower()):
         raise RuntimeError(f"Possible secret found; excluded archive creation: {path.relative_to(REPO)}")
     entries.append({"path": path.relative_to(REPO).as_posix(), "bytes": len(data), "sha256": sha(data)})
 
+source_commit = git_head()
+remote_commit = remote_main()
+if remote_commit != source_commit:
+    raise RuntimeError(f"origin/main ({remote_commit}) does not match local HEAD ({source_commit})")
 internal = {
     "format": "organic-synthesis-handoff-v1",
     "project": "OrganicSynthesisFinal",
     "experiments": "Experiment01-Experiment07",
-    "source_git_commit": git_head(),
+    "source_git_commit": source_commit,
+    "remote_main_commit": remote_commit,
+    "remote_main_matches_source_commit": remote_commit == source_commit,
     "files": entries,
     "excluded": ["model weights", "virtual environments", "installation executables", "cache folders", "credentials"],
 }
@@ -125,7 +140,9 @@ external = {
     "archive_bytes": ARCHIVE.stat().st_size,
     "archive_sha256": sha(ARCHIVE.read_bytes()),
     "internal_manifest_sha256": sha(internal_bytes),
-    "source_git_commit": git_head(),
+    "source_git_commit": source_commit,
+    "remote_main_commit": remote_commit,
+    "remote_main_matches_source_commit": remote_commit == source_commit,
     "file_count": len(entries),
     "verified_zip_crc": True,
     "verified_entry_hashes": True,
