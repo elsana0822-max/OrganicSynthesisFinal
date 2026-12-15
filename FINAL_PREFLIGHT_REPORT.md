@@ -7,7 +7,7 @@
 
 ## GitHub 동기화
 
-원격 `main`에서 `cf6b827edc69c9fd635b3dd88633cbb1aeb68d0f`를 fetch하고, 로컬 `e41b914` 위에 fast-forward로 반영했다. 이전 로컬 작업과 미추적 파일은 삭제하지 않았다. 이번 패키징 수정 및 검증 자료는 이 기준 커밋 위에 별도 커밋으로 반영한다.
+원격 `main`에서 `cf6b827edc69c9fd635b3dd88633cbb1aeb68d0f` 이후 변경사항을 확인하고 로컬 `main`을 fast-forward했다. 이전 로컬 작업과 미추적 파일은 삭제하지 않았다. 최종 검증 수정은 GitHub `main`에 반영했으며, 정확한 소스 커밋은 ZIP 외부 및 내부 manifest에 기록되어 있다.
 
 ## 패키징 import 오류 수정
 
