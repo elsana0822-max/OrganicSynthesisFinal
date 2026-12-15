@@ -7,7 +7,7 @@ description: 대상 물질의 합성 경로, 단계별 반응 조건, 수율 적
 
 ## 1. 목표와 우선순위
 
-입력 분자의 구조를 확인하고, 실제 실행된 역합성·반응 조건·수율 모델 원본과 문헌을 비교하여 합성 가능성을 검토한다. 출력은 재현 가능한 결과 bundle과 Solar Pro 4가 작성할 수 있는 한국어 학술 보고서이다. 제출 DOCX는 20쪽 이하이다.
+입력 분자의 구조를 확인하고, 실제 실행된 역합성·반응 조건·수율 모델 원본과 문헌을 비교하여 합성 가능성을 검토한다. 출력은 재현 가능한 결과 bundle과 Solar Pro 4가 작성할 수 있는 한국어 학술 보고서이다. 제출 DOCX는 본문 11pt, 전체 20쪽 이하이다.
 
 현재 사용자 확정 대상은 Celecoxib이다. 이 저장소의 Experiment01–06 자료가 이미 있으므로 기존 결과를 재사용하고 완료한 모델 추론을 반복하지 않는다. 범용 입력에 적용할 때만 새 실행을 만든다.
 
@@ -53,9 +53,9 @@ description: 대상 물질의 합성 경로, 단계별 반응 조건, 수율 적
 
 `analysis/experiment02`–최신 Experiment 자료를 재사용한다. MOPAC은 생성열·HOMO/LUMO·gap·전하·좌표·GNORM을 원본 출력과 검산하되 반응 장벽/수율의 증거라고 쓰지 않는다. O–H가 없는 Celecoxib에 수업의 O–H pKa 절차를 그대로 적용하지 않는다.
 
-EPI Suite의 Experiment06 실제 출력을 `analysis/experiment06/epi_suite/`에서 확인한다. 관찰된 GUI는 EPI v4.10이며 KOWWIN v1.68, MPBPWIN v1.43, 후속 WSKOW v1.42 결과를 기록했다. log Kow, 끓는점, 녹는점, 증기압 및 과냉각 액체 증기압은 기존 저장 결과만 인용하고 다시 실행하지 않는다. WSKOWWIN의 물 용해도 4.341 mg/L (25 °C), log S −4.944 mol/L는 기존 log Kow 3.47을 사용자 입력하고 녹는점 입력 없이 계산한 추정값이다. 원본 `.dat`와 화면 캡처에 연결한다. 출력의 `MP (exp database)`는 별도 데이터베이스 참고값이며 예측값이 아니다.
+EPI Suite의 Experiment06 실제 출력을 `analysis/experiment06/epi_suite/`에서 확인한다. 관찰된 GUI는 EPI v4.10이며 KOWWIN v1.68, MPBPWIN v1.43, 후속 WSKOW v1.42 결과를 기록했다. log Kow, 끓는점, 녹는점, 증기압 및 과냉각 액체 증기압은 기존 저장 결과만 인용하고 다시 실행하지 않는다. WSKOWWIN의 물 용해도 4.341 mg/L (25 °C), log S = −4.944 (log10[S/(mol/L)])는 기존 log Kow 3.47을 사용자 입력하고 녹는점 입력 없이 계산한 추정값이다. 원본 `.dat`와 화면 캡처에 연결한다. 출력의 `MP (exp database)`는 별도 데이터베이스 참고값이며 예측값이 아니다.
 
-Discovery Studio는 실제 화면에서 사용한 기능, 입력 구조, 버전, 화면·출력 파일을 확인한다. Experiment06 후속에서 저장한 Celecoxib 및 두 주요 중간체의 전체 CPK 화면 이미지는 `discovery_studio_followup.images`에 기록되어 있다. 좌표는 기존 RDKit ETKDGv3/MMFF 시각화 conformer로, MOPAC 최적화 구조가 아니다. Fit To Screen은 화면 맞춤만 뜻하며 계산이나 반응 접근성 분석을 수행한 것은 아니다. RDKit/Matplotlib 그림은 DS 결과라고 표시하지 않는다.
+Discovery Studio는 실제 화면에서 사용한 기능, 입력 구조, 버전, 화면·출력 파일을 확인한다. Experiment06 후속에서 저장한 Celecoxib, diketone 중간체 및 4-sulfamidophenylhydrazine 반응물의 전체 CPK 화면 이미지는 `discovery_studio_followup.images`에 기록되어 있다. 좌표는 기존 RDKit ETKDGv3/MMFF 시각화 conformer로, MOPAC 최적화 구조가 아니다. Fit To Screen은 화면 맞춤만 뜻하며 계산이나 반응 접근성 분석을 수행한 것은 아니다. RDKit/Matplotlib 그림은 DS 결과라고 표시하지 않는다.
 
 기존 그림이 충분하면 재생성하지 않는다. 모든 figure는 단계 ID·출처·구조 경로와 연결하고 누락 경로는 검증한다. 서로 다른 점수척도는 같은 축에 비교하지 않으며 미산출 수율을 0으로 그리지 않는다.
 
@@ -81,3 +81,6 @@ Solar Pro 4 호출 전 오프라인으로 report bundle과 요청 프롬프트�
 ## 9. 결과 기록 위치
 
 Celecoxib 최신 통합 결과는 `runs/celecoxib-20261214-experiment01-askcos-local/`이다. Experiment01–05는 과거 원본으로 유지하고 후속 결과는 `analysis/experiment06/` 또는 새 Experiment 기록에 연결한다. 다른 환경에서 얻은 후속 결과는 그 환경의 원본·버전·날짜·입력·명령·종료 코드와 함께 해당 환경에 적절한 상대 경로로 추가한다. `school_handoff/`는 선택적 대체 자료이며 기본 실행 전제가 아니다.
+
+## 10. 강의 기준 최종 보완
+기존 run 보고서 재현과 새 물질 예측을 구분한다. 새 물질은 docs/MODEL_CONNECTIONS.md의 init → 실제 역합성 → 경로 선택 → 단계별 조건 요청 → 원본 import → 수율 적용 범위 검토 → bundle 순서로 진행한다. 각 모델의 입력·실행·출력·주의·upstream은 references/models.md를 따른다. 각 단계 두 조건 모델의 top 3 후보를 개별 검토하고 채택/보류 이유를 기록한다. 추가 분석은 반응 단계와 연결하되 미수행 분석을 성공으로 쓰지 않는다. 본문 11pt를 렌더링 후 확인한다.
