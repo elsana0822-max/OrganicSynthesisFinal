@@ -4,7 +4,7 @@
 
 통합 run: `runs/celecoxib-20261214-experiment01-askcos-local/`
 
-최신 분석: `runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment07/`
+최신 분석: `runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment08/`
 
 최종 Solar Pro 4 보고서: 아직 작성하지 않음.
 
@@ -24,7 +24,7 @@
 ## 선택 분석 및 실행 환경
 
 - **Discovery Studio:** `C:\Program Files\BIOVIA\Discovery Studio 2025\bin\DiscoveryStudio2025.exe`, Client 25.1.0 (build 24284)에서 기존 6-구조 SDF를 열고 3D/CPK 표시를 확인했다. 후속 작업에서 Celecoxib, diketone, 4-sulfamidophenylhydrazine 구조의 전체 화면 그림을 저장했다. Fit To Screen은 중간체 one-entry view에 사용했다. 좌표는 RDKit 시각화 conformer이며 분자 계산·반응 접근성 분석은 수행하지 않았다. 이미지와 해시는 `analysis/experiment06/experiment06_results.json`에 있다.
-- **EPI Suite:** 기존 설치본 `C:\EPISUITE41\EPIWINNT.exe`를 재사용했다. 기존 KOWWIN v1.68, MPBPWIN v1.43 결과는 유지한다. 후속 WSKOW v1.42에서 기존 log Kow 3.47을 사용자 입력으로 전달하고 녹는점은 비운 채 Celecoxib 물 용해도를 4.341 mg/L (25 °C), log S −4.944 mol/L로 추정했다. 원본 `.dat`와 GUI 캡처: `analysis/experiment06/epi_suite/`. 값은 예측치이지 실험 측정값이 아니다.
+- **EPI Suite:** 기존 설치본 `C:\EPISUITE41\EPIWINNT.exe`를 재사용했다. Experiment06 Celecoxib 물 용해도와 기존 물성을 유지하고, Experiment07 4-methylacetophenone 및 Experiment08 ethyl trifluoroacetate, beta-diketone, neutral hydrazine free base의 MPBPWIN v1.43 출력을 추가했다. Experiment08의 입력·결과·화면 캡처 누락 사항은 해당 manifest에 기록한다. 값은 모델 예측치이며 실험 측정값이 아니다. hydrazine free base와 문헌 HCl 염을 혼동하지 않는다.
 - **Pi:** 프로젝트 전용 npm prefix에 `@earendil-works/pi-coding-agent@1.10.0` 설치; npm lifecycle scripts 비활성 상태. `--version`/`--help` 성공. 모델 호출 없음.
 - **Feynman:** 동일 prefix에 `@companion-ai/feynman@0.5.83` 설치; lifecycle scripts 비활성 상태. 버전 출력 0.5.83. `--help`는 종료되지 않아 제한 시간 후 중단했고 재시도하지 않았다. 모델 호출 없음.
 - **공통 환경:** Experiment06 시작 시점 C: 여유 약 194 GiB, RAM 약 15.5 GiB 총량. CPU 우선, 신규 데이터·가중치 다운로드나 기존 추론 재실행 없음.
@@ -39,14 +39,26 @@
 | Experiment04 | 소스·환경 조사와 승인 대기 목록 |
 | Experiment05 | 고정 USPTO data audit, 누출 점검, DRFP RF 탐색 평가. 수율 채택 없음 |
 | Experiment06 | Discovery Studio Client 3D/CPK 전체 구조 시각화, EPI KOWWIN/MPBPWIN 기존 결과와 WSKOW 물 용해도 실제 GUI 추론, Pi/Feynman 격리 설치·CLI 점검, Skill 및 보고서 준비 갱신 |
+| Experiment07 | EPI methylacetophenone MPBP, RDKit conformer 접근성 기술자, 기존 MOPAC 검토 |
+| Experiment08 | EPI 세 추가 중성 물질 MPBP, 온도/순물질 상 범위 표·그림, RDKit 반응 중심 강조. DS 새 반응 중심 작업과 모델 하네스 비교는 미완료 |
 
-Experiment01–06 원본과 보고서는 보존한다. Experiment06 및 Experiment07의 세부사항과 해시는 각각 해당 분석 폴더의 보고서와 결과 JSON/manifest에 연결한다.
+Experiment01–07 원본과 보고서는 보존한다. Experiment06–08의 세부사항과 해시는 각각 해당 분석 폴더의 보고서와 결과 JSON/manifest에 연결한다.
 
 ## 보고서 준비 상태
 
-경로·조건·수율(미산출 사유 포함)과 주요 분석 증거가 bundle에 연결되면 파일 준비 검사는 통과할 수 있다. `ready_for_report`는 기록/참조 충족 상태이며, 화학적 타당성이나 실험 검증을 뜻하지 않는다. Solar Pro 4 작성 전 문헌 인용, 그림 렌더링, DOCX 페이지 수와 출력을 다시 확인한다. EPI 값은 실제 추정 출력만 사용하고 추가 미실행 물성은 산출하지 않는다.
+경로·조건·수율(미산출 사유 포함)과 주요 분석 증거가 bundle에 연결되면 파일 준비 검사는 통과할 수 있다. `ready_for_report`는 기록/참조 충족 상태이며, 화학적 타당성이나 실험 검증을 뜻하지 않는다. Solar Pro 4 작성 전 문헌 인용, 그림 렌더링, DOCX 페이지 수와 출력을 다시 확인한다. EPI 값은 실제 추정 원본만 사용하고, 미실행 물성을 채워 넣지 않는다.
 
 
-## Experiment07 (latest follow-up)
+## Experiment07 (historical follow-up)
 
-Latest follow-up: runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment07/. EPI MPBPWIN v1.43 was verified for 4-methylacetophenone only: estimated MP 7.85 °C and BP 209.72 °C; its EPI database reference fields are separate. The other three requested reactants were not obtained due to the GUI modal. Existing Celecoxib EPI results were reused. RDKit conformer approach descriptors, indexed structures and CSV/figures were generated. MOPAC acid/base review reuses prior SCF/normal termination records while GNORM remains unmet. Harness comparison was prepared but not called; cost/model identity remain unverified. Accepted AI yields remain null. See Experiment07 report/status/manifest.
+Historical Experiment07 snapshot: runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment07/. EPI MPBPWIN v1.43 was verified for 4-methylacetophenone only: estimated MP 7.85 °C and BP 209.72 °C; its EPI database reference fields are separate. The other three requested reactants were not obtained in that experiment due to the GUI modal; Experiment08 later calculated them. Existing Celecoxib EPI results were reused. RDKit conformer approach descriptors, indexed structures and CSV/figures were generated. MOPAC acid/base review reuses prior SCF/normal termination records while GNORM remains unmet. Harness comparison was prepared but not called; cost/model identity remain unverified. Accepted AI yields remain null. See Experiment07 report/status/manifest.
+
+
+## Experiment08 — current latest follow-up (2026-12-15T17:13:47+00:00)
+
+- Three additional EPI Suite EPI v4.10 / MPBPWIN v1.43 analyses returned exact-input matched outputs: ethyl trifluoroacetate MP -85.17 °C / BP 60.16 °C; beta-diketone 56.47 / 268.17 °C; neutral hydrazine free base 131.93 / 351.92 °C. Values are estimates. Existing Celecoxib and 4-methylacetophenone values are reused. The hydrazine hydrochloride literature salt was not calculated.
+- ASKCOS S01 temperatures are -2.418, -3.176, -5.033 °C; S02 temperatures are 28.660, 25.955, 25.489 °C. Literature batch conditions remain 25 °C and 80 °C respectively. Parrot temperature is unavailable. The comparison is pure-component only and is not a reaction outcome prediction.
+- New RDKit highlighted atom map and temperature/phase graphic are in `analysis/experiment08/figures/`. Experiment07 accessibility calculation and Experiment06 DS CPK images are reused. New DS reaction-center operations were not completed; the attempted launch opened `Set Up Discovery Studio`.
+- OpenCode/Pi/Feynman versions are recorded, but same-provider cost/quota could not be established; no harness model calls were made. No Solar Pro 4 call.
+- AI yield remains null; no MOPAC execution; existing GNORM limitation is unchanged. Report and manifest preserve a missing per-molecule EPI result screenshot for the diketone even though its text summary is complete.
+- See `analysis/experiment08/EXPERIMENT08_REPORT.md`, results, model status, and SHA-256 manifest. `ready_for_report` continues to mean linked evidence coverage only.

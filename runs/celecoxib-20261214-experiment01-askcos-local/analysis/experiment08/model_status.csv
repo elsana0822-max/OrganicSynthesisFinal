@@ -1,0 +1,11 @@
+﻿analysis,status,result_or_limitation,evidence_paths
+EPI Suite / MPBPWIN v1.43,INFERENCE_VERIFIED_PARTIAL_SCREEN_CAPTURE,Three additional inputs returned exact-SMILES-matched full summaries; two result-pane screenshots retained; one screenshot missing,raw/episuite/*.txt; epi_properties.csv
+Discovery Studio 2025 Client,PARTIAL_REUSED_VISUALS,Three prior full-molecule CPK figures reused; Experiment08 launch stopped at Set Up Discovery Studio; no new DS reaction-center annotations,../experiment06/figures/*.png
+RDKit reaction-center depictions,VISUALIZATION_GENERATED,Highlighted existing indexed atoms; no conformers/accessibility descriptors recalculated,figures/reaction_center_atom_mapping.png
+RDKit accessibility quantitative analysis,REUSED_EXPERIMENT07,Existing conformer summary linked; no rerun,../experiment07/accessibility/approach_accessibility_summary.csv
+OpenCode,INSTALLED_NO_MODEL_CALL,v2.5.1; provider/cost/quota not confirmed,harnesses/environment_status.json
+Pi,INSTALLED_NO_MODEL_CALL,v1.10.0; shared provider/cost/quota not confirmed,harnesses/environment_status.json
+Feynman,INSTALLED_NO_MODEL_CALL,v0.5.83; shared provider/cost/quota not confirmed,harnesses/environment_status.json
+Same-model harness comparison,BLOCKED_NOT_RUN,No shared provider entitlement or zero-cost/quota status confirmed,harnesses/run_plan.json
+AI yield,NOT_AVAILABLE_NULL_RETAINED,Existing Yield-BERT scale/domain issue and DRFP training coverage limitations remain,../../experiment02/yield_model_assessment.json; ../experiment05/drfp_domain_summary.json
+MOPAC,NOT_REPEATED,Existing PM6/COSMO outputs reused; GNORM criterion not met,../experiment02/mopac/parsed/mopac_results.json

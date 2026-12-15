@@ -1,6 +1,6 @@
 # 최신 Celecoxib 결과를 Solar Pro 4 보고서 직전까지 검증
 
-이 문서는 기존 추론을 반복하지 않는 오프라인 준비 프롬프트다. 먼저 저장소의 `skill/synthesis-report/SKILL.md`와 그 references 전부, `docs/STATUS.md`, 통합 run의 manifest/results/report_bundle, Experiment02–06 보고서·원본을 읽어라.
+이 문서는 기존 추론을 반복하지 않는 오프라인 준비 프롬프트다. 먼저 저장소의 `skill/synthesis-report/SKILL.md`와 그 references 전부, `docs/STATUS.md`, 통합 run의 manifest/results/report_bundle, Experiment02–08 보고서·원본을 읽어라.
 
 - 대상은 Celecoxib, route는 `AIz-R01-LITEXP`, 두 단계 ID는 기존 원본과 동일하게 유지한다.
 - AiZynthFinder, SynthEx, ASKCOS, Parrot를 재실행하지 않는다. SynthEx는 추가 호출을 하지 않는다.

@@ -1,0 +1,15 @@
+{
+  "status": "NOT_RUN_COST_PROVIDER_AND_QUOTA_UNVERIFIED",
+  "shared_model_provider": null,
+  "solar_pro4_call": false,
+  "task_path": "analysis/experiment08/harnesses/common_task.md (copied from Experiment07 template; no execution)",
+  "task_sha256": "7e23803d989e918186628f86e8e55fbdafdf2a9fc4b64649dbf27b212727024d",
+  "rubric_path": "analysis/experiment08/harnesses/evaluation_rubric.csv",
+  "rubric_sha256": "2a65b5e42be88059185805905a6e584f9929f71fe4aa58c432b2c2d4e63edf8d",
+  "blocking_reason": "No account billing/quota or shared provider mapping was confirmed. No model call was made, including Solar Pro 4; final-report budget preserved.",
+  "required_before_run": [
+    "confirm same provider/model in all three harnesses",
+    "confirm no charge and sufficient remaining quota",
+    "record identical settings and evidence snapshot"
+  ]
+}

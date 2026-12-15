@@ -1,0 +1,14 @@
+{
+  "status": "NOT_RUN_COST_PROVIDER_AND_QUOTA_UNVERIFIED",
+  "versions": {
+    "OpenCode": "2.5.1",
+    "Pi": "1.10.0",
+    "Feynman": "0.5.83"
+  },
+  "shared_model_and_provider": null,
+  "auth_state_observation": "OpenCode auth list reported stored AIMy/OpenCode/Upstage entries and GEMINI_API_KEY as an environment source; no secret value was read or saved. This does not establish which provider each harness can use or whether a call is free.",
+  "model_calls": 0,
+  "reason": "No account billing/quota or shared provider mapping was confirmed. No model call was made, including Solar Pro 4; final-report budget preserved.",
+  "common_task": "analysis/experiment08/harnesses/common_task.md (copied from Experiment07 template; no execution)",
+  "rubric": "analysis/experiment08/harnesses/evaluation_rubric.csv"
+}

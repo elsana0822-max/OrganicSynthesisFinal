@@ -32,7 +32,7 @@
     "writer_model": "solar-pro-4",
     "preferred_harness": "opencode",
     "remote_writing_allowed_on_laptop": true,
-    "language": "ko",
+    "language": "Korean",
     "limit_pages": 20,
     "suggested_pages": "about 15 pages; maximum 20",
     "formats": [
@@ -47,13 +47,15 @@
     "accept_documented_failures": true,
     "require_structure_images": true,
     "manual_prose_editing": false,
-    "body_font_size_pt": 11
+    "body_font_size_pt": 11,
+    "format": "DOCX",
+    "authoring_model": "Solar Pro 4"
   },
   "optional_analyses": {
-    "harness_comparison": "Common task prepared; no model calls because shared provider, cost, and quota were unverified.",
-    "mopac": "Experiment02/03 outputs reviewed; no new calculation; O-H-only pKa scope observed.",
-    "episuite": "Experiment07: new MPBPWIN output for 4-methylacetophenone only; other requested reactants unavailable; Experiment06 Celecoxib outputs reused.",
-    "discovery_studio": "Experiment06 visualizations reused; no new Discovery Studio calculation in Experiment07.",
-    "rdkit_accessibility": "Experiment07 isolated-molecule geometry descriptors; no rate or selectivity claim."
+    "harness_comparison": "Experiment08 not run: provider mapping and no-charge/remaining quota not established. Solar Pro 4 was not called.",
+    "mopac": "Experiment02/03 outputs only; GNORM target unmet; no Experiment08 execution.",
+    "episuite": "Experiment08: MPBPWIN v1.43 estimates for ethyl trifluoroacetate, beta-diketone, and neutral hydrazine free base; reuse Experiment06/07 for Celecoxib and 4-methylacetophenone. Distinguish EPI internal references and literature data.",
+    "discovery_studio": "Experiment06 complete CPK images reused. Experiment08 new DS reaction-center work not completed; RDKit atom highlight figure is not DS output.",
+    "rdkit_accessibility": "Reuse Experiment07 data; no conformer or quantitative accessibility rerun in Experiment08."
   }
 }

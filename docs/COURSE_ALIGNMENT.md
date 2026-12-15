@@ -37,6 +37,10 @@
 
 2026-12-15 재대조: W13 17–21쪽의 가산점 분석은 물성-반응온도 비교, O–H pKa 기반 염기 검토, 반응 중심 접근 방향/거리 분석, 동일 Skill 하네스 비교이다. 기존 결과는 부분 수행이며 전체 가산점 충족으로 표시하지 않는다.
 
+## Experiment08 update (2026-12-15 UTC)
+
+Three more EPI MPBPWIN estimates were obtained for ethyl trifluoroacetate, the beta-diketone and neutral hydrazine free base, and compared with existing ASKCOS and literature batch temperatures. The comparison is a pure-component estimate, not proof of mixture phase or reaction performance. Discovery Studio CPK figures remain the Experiment06 output; Experiment08 adds an RDKit atom-map illustration but no new DS reaction-center analysis. The same-model OpenCode/Pi/Feynman comparison is still not run because provider, cost and quota were not verified. AI yield remains null. These findings add useful physical-property context but do not complete all optional-analysis criteria.
+
 
 ## Experiment07 status against the rubric
 

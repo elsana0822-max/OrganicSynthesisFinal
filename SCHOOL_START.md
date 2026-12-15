@@ -5,7 +5,7 @@ This is a fallback for using an already available school computer or instructor-
 ## Optional tasks only
 
 1. If the instructor provides a Yield-BERT checkpoint, its matching training split/scaler, or an applicable yield regressor, check its reaction scope and scale before any prediction. Keep current accepted Celecoxib AI yields `null` unless the evidence supports a calibrated percentage.
-2. If a school computer has an appropriate document or chemistry tool already installed, an optional EPI/Discovery Studio follow-up can be recorded as a new immutable experiment. Do not label RDKit drawings as Discovery Studio outputs. Current notebook EPI estimates are in `runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment06/epi_suite/`.
+2. If a school computer has an appropriate chemistry tool already installed, use it only for an explicitly unresolved task. Notebook EPI estimates through Experiment08 are in the integrated run's `analysis/experiment06/`, `analysis/experiment07/`, and `analysis/experiment08/` folders. Do not rerun completed work or label RDKit drawings as Discovery Studio outputs. Experiment08 already added three MPBPWIN estimates; its hydrazine input is free base, not the literature hydrochloride.
 3. Optional same-model harness comparison requires the same model/provider, prompts, evidence, and verified no-cost/available quota. Pi/Feynman CLI checks alone are not a chemistry comparison.
 4. MOPAC results remain Experiment03 partial geometries. Do not run `mopac-bz.exe` or represent GNORM-incomplete structures as fully optimized.
 

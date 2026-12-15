@@ -36,6 +36,9 @@
 GitHub에 모델 가중치, 가상환경, 대용량 데이터, 인증 정보는 포함하지 않는다. 보고서 생성 및 선택적 테스트 명령은 `START_HERE.md`와 `OPEN_CODE_START.md`에서 확인한다.
 
 
-### Latest experiment status: Experiment07
+### Latest experiment status: Experiment08
 
-Experiment07 adds a partial EPI MPBPWIN result (4-methylacetophenone only), RDKit conformer-based approach descriptors, and a literature/manual review of existing MOPAC values. Details, evidence hashes and uncompleted items are in the integrated run's analysis/experiment07/ directory. No new chemistry model calls or final Solar Pro 4 report were made. The same run now includes a RDKit/Python 3D approach-vector illustration and an EPI original result-window capture; harness model comparison remains unrun because same-provider authorization and cost were not confirmed.
+Experiment07 is historical: it added a 4-methylacetophenone EPI estimate, RDKit accessibility descriptors, and a review of existing MOPAC values. Its evidence remains under `analysis/experiment07/`.
+
+
+Experiment08 adds three MPBPWIN property estimates and compares them with ASKCOS and literature temperatures; it also adds RDKit reaction-center annotations. Experiment06 Discovery Studio images and Experiment07 accessibility results are reused. New Discovery Studio reaction-center visualization and same-model harness comparison remain unrun for recorded reasons; no Solar Pro 4 call was made. See the Experiment08 report, results, and manifest under the integrated run.

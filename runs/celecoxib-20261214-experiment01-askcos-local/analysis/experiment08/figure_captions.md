@@ -1,0 +1,5 @@
+# Experiment08 figure captions
+
+- `figures/reaction_center_atom_mapping.png`: RDKit 2D structural depictions highlighting S01 alpha-C of 4-methylacetophenone (atom 0), electrophilic carbonyl C of ethyl trifluoroacetate (atom 3), S02 diketone carbonyl carbons (atoms 5 and 8), and hydrazine nitrogens (atoms 0 and 1). Atom indices match the Experiment07 SDF mapping/analysis. These are structure annotations, not Discovery Studio calculations.
+- `figures/askcos_temperature_epi_mp_comparison.png`: ASKCOS Kelvin output converted to Celsius and literature batch temperature (green diamond) compared with each EPI estimated MP–BP range (gray line). Use the CSV for exact pairings. This plot does not represent reaction feasibility or solubility.
+- Experiment06 `figures/discovery_studio_celecoxib_figure.png`, `...diketone_intermediate_fit.png`, and `...sulfamidophenylhydrazine_figure.png` are reused Discovery Studio 2025 Client CPK screenshots; no new DS calculation or reaction-center annotation was performed in Experiment08.

@@ -1,6 +1,6 @@
 # Course requirements and current evidence
 
-This checklist reflects the provided course brief and the completed Experiment01–06 records. The final Solar Pro 4 report has not been written yet.
+This checklist reflects the provided course brief and Experiment01–08 records. Experiment08 adds three EPI MPBPWIN substrate estimates and a temperature/phase comparison, but the new Discovery Studio reaction-center view and same-model harness comparison remain incomplete. The final Solar Pro 4 report has not been written yet.
 
 | Requirement | Evidence prepared | Remaining report-stage work |
 |---|---|---|

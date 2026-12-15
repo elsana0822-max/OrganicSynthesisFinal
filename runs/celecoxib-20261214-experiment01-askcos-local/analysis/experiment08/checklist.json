@@ -1,0 +1,10 @@
+{
+  "epi_suite_additional_three_compounds": "completed; free-base hydrazine only; raw output exact-SMILES verified",
+  "epi_raw_result_screen_per_compound": "partial; diketone text output retained but its dedicated result-pane screenshot missing",
+  "temperature_phase_comparison": "completed; ASKCOS top-three and literature batch conditions compared; Parrot temperatures remain null",
+  "discovery_studio_new_reaction_center_views": "not_completed; app launch yielded Set Up window; Experiment06 images reused",
+  "rdkit_reaction_center_figure": "completed using existing atom mapping; accessibility calculation not rerun",
+  "same_model_harness_comparison": "not_run; provider, cost and quota unresolved",
+  "mopac": "not_repeated; prior limits preserved",
+  "solar_pro4_report": "not_called; not_written"
+}

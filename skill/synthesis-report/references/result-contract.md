@@ -80,9 +80,14 @@ EPI Suite 물성 추정은 프로그램/모듈 버전, 입력 구조, 출력 방
 
 **화학적 타당성, 원본이 실제 연구 실행인지, 적용 범위 판단의 정확성까지 자동 증명하지 않는다.** 기록 검사를 통과해도 구조·조건·수율 해석과 실제 Solar 작성 기록, 최종 그림·분량 검토는 필요하다.
 
-원본 텍스트는 파일당 2 MiB, 전체 4 MiB까지만 묶는다. 큰 원본은 원래 실행 환경에 보존하고 재현 가능한 추출 코드로 필요한 부분을 별도 저장하며 원본 전체의 해시와 추출 방법을 남긴다. Experiment01–05 기록은 보존하고 후속 실험을 `analysis/experiment06/` 및 `experiment_followups.experiment06`로 연결한다. 분량을 줄이기 위해 불리한 결과나 오류만 제거하지 않는다.
+원본 텍스트는 파일당 2 MiB, 전체 4 MiB까지만 묶는다. 큰 원본은 원래 실행 환경에 보존하고 재현 가능한 추출 코드로 필요한 부분을 별도 저장하며 원본 전체의 해시와 추출 방법을 남긴다. Experiment01–08 기록은 보존하고 후속 결과를 `results.supplementary_analyses` 아래의 개별 Experiment 키로 연결한다. 분량을 줄이기 위해 불리한 결과나 오류만 제거하지 않는다.
 
 
 ## Experiment07 follow-up
 
 Link additional evidence through results.supplementary_analyses.experiment07 using raw_path, report_path, evidence_paths, and figure_paths. Bundle assembly validates all linked text files, stores their SHA-256 and content, and indexes figures with path/hash/size. The experiment manifest also hashes reused upstream sources. Do not convert blocked GUI steps to success; empty/unavailable values remain null or blank. Preserve EPI estimate vs EPI internal database reference vs independent measurement labels. Keep MOPAC convergence flags separate and numeric AI yields null unless an in-domain checkpoint with valid scale is evidenced.
+
+
+## Experiment08 contract
+
+Link `results.supplementary_analyses.experiment08` to its JSON/report, evidence and figure paths. Keep EPI estimates separate from EPI internal references and literature measurements. Validate each EPI raw summary's current SMILES against the intended analyte; represent the hydrazine input as free base and state the literature hydrochloride mismatch. Missing screenshot evidence stays missing. The RDKit reaction-center illustration is not Discovery Studio output. A not-run harness experiment and missing AI yields remain explicit. Preserve Experiment01–08 records.

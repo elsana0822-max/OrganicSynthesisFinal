@@ -939,6 +939,34 @@
         "analysis/experiment07/figures/4-sulfamidophenylhydrazine_atom_indices.png"
       ],
       "notes": "Figures are indexed by path and hash in report_bundle.json. The accessibility figures are RDKit/Python, not Discovery Studio results."
+    },
+    "experiment08": {
+      "status": "partial",
+      "raw_path": "analysis/experiment08/experiment08_results.json",
+      "report_path": "analysis/experiment08/EXPERIMENT08_REPORT.md",
+      "evidence_paths": [
+        "analysis/experiment08/model_status.csv",
+        "analysis/experiment08/experiment08_manifest.json",
+        "analysis/experiment08/epi_properties.csv",
+        "analysis/experiment08/epi_properties.json",
+        "analysis/experiment08/epi_temperature_comparison.csv",
+        "analysis/experiment08/checklist.json",
+        "analysis/experiment08/logs/execution_notes.md",
+        "analysis/experiment08/raw/episuite/experiment08_ethyl_trifluoroacetate_epi_summary.txt",
+        "analysis/experiment08/raw/episuite/experiment08_diketone_epi_summary.txt",
+        "analysis/experiment08/raw/episuite/experiment08_sulfamidophenylhydrazine_freebase_epi_summary.txt",
+        "analysis/experiment08/harnesses/environment_status.json",
+        "analysis/experiment08/harnesses/run_plan.json"
+      ],
+      "figure_paths": [
+        "analysis/experiment08/figures/askcos_temperature_epi_mp_comparison.png",
+        "analysis/experiment08/figures/reaction_center_atom_mapping.png",
+        "analysis/experiment07/figures/reaction_center_approach_vectors_3d.png",
+        "analysis/experiment06/figures/discovery_studio_celecoxib_figure.png",
+        "analysis/experiment06/figures/discovery_studio_diketone_intermediate_fit.png",
+        "analysis/experiment06/figures/discovery_studio_sulfamidophenylhydrazine_figure.png"
+      ],
+      "notes": "New highlighted atom figure is RDKit 2D. Experiment06 images are actual prior Discovery Studio Client figures; Experiment08 did not create new DS reaction-center views. No AI yields accepted."
     }
   }
 }

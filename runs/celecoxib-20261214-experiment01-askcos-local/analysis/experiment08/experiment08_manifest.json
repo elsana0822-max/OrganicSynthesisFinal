@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "experiment": "Experiment08",
+  "created_utc": "2026-12-15T17:13:47+00:00",
+  "source_run": "celecoxib-20261214-experiment01-askcos-local",
+  "source_git_commit": "eca816d0ae61a057fd49dba5cf8f03e21c9ac8c3",
+  "analysis_root": "analysis/experiment08/",
+  "files": [
+    {
+      "path": "analysis/experiment08/checklist.json",
+      "bytes": 821,
+      "sha256": "90c3eaa2a206cd134fce8755030ee74d36ef53faa7410f6fa216f77e2bc3ff89"
+    },
+    {
+      "path": "analysis/experiment08/epi_properties.csv",
+      "bytes": 2768,
+      "sha256": "67cc34b63d8fb97d4a9a7e14dac98163d3c33ba73abb3c549cb7b5b13650c488"
+    },
+    {
+      "path": "analysis/experiment08/epi_properties.json",
+      "bytes": 5380,
+      "sha256": "f31aaaac7696e8b85708885c1b3de115a66ee24141b5de2ea7287b8df91ccbb3"
+    },
+    {
+      "path": "analysis/experiment08/epi_temperature_comparison.csv",
+      "bytes": 4663,
+      "sha256": "ea1bdd60ba3bfdabc5beab1edb896fed2cf24173899824a1456720935ecca5cc"
+    },
+    {
+      "path": "analysis/experiment08/EXPERIMENT08_REPORT.md",
+      "bytes": 7123,
+      "sha256": "7b51398785c49edf3bafcef2a05742d51b66b709f8c71fce4d054cfbab56e828"
+    },
+    {
+      "path": "analysis/experiment08/experiment08_results.json",
+      "bytes": 14101,
+      "sha256": "1405b2f069b99a159e767ec0528b5b0e16da6876c4ad5f9c83720da69e0cc5fd"
+    },
+    {
+      "path": "analysis/experiment08/figure_captions.md",
+      "bytes": 1035,
+      "sha256": "87f040f2979de1f36a810d9721e1ffd5d436002ea52a5f4d2d91c7235ed3f33b"
+    },
+    {
+      "path": "analysis/experiment08/figures/askcos_temperature_epi_mp_comparison.png",
+      "bytes": 108591,
+      "sha256": "2e749a5adc5980746adc67327c4d5df7c5a04d16158ef76b3be107db4587a342"
+    },
+    {
+      "path": "analysis/experiment08/figures/reaction_center_atom_mapping.png",
+      "bytes": 81018,
+      "sha256": "83234215ed3b646ad3014049053529aa584f88723d58efa45354bba9b584ba55"
+    },
+    {
+      "path": "analysis/experiment08/harnesses/common_task.md",
+      "bytes": 634,
+      "sha256": "7e23803d989e918186628f86e8e55fbdafdf2a9fc4b64649dbf27b212727024d"
+    },
+    {
+      "path": "analysis/experiment08/harnesses/environment_status.json",
+      "bytes": 831,
+      "sha256": "960cbf281dc8dd8a6cee2584448d71cfff37c6b80fda650334631e04ae35768b"
+    },
+    {
+      "path": "analysis/experiment08/harnesses/evaluation_rubric.csv",
+      "bytes": 327,
+      "sha256": "2a65b5e42be88059185805905a6e584f9929f71fe4aa58c432b2c2d4e63edf8d"
+    },
+    {
+      "path": "analysis/experiment08/harnesses/run_plan.json",
+      "bytes": 867,
+      "sha256": "ce906013c55674929bf6c57750655e2382983db2d082900ad62221bc860f5656"
+    },
+    {
+      "path": "analysis/experiment08/logs/execution_notes.md",
+      "bytes": 1351,
+      "sha256": "6096f53700bc6626defe15f5e1fa56090a6ea405c0a04ad5d695dc1628efbe93"
+    },
+    {
+      "path": "analysis/experiment08/model_status.csv",
+      "bytes": 1694,
+      "sha256": "c7abee2ee19088c481509895c09ef947e828bda0e854ac01c6c440d741f68c1b"
+    },
+    {
+      "path": "analysis/experiment08/raw/discovery_studio/experiment08_ds_setup_window.png",
+      "bytes": 1811,
+      "sha256": "e954ef42c25896ef80aae5c6bb493b5a6bacf75a7fd65c56a6584b24b8ce8204"
+    },
+    {
+      "path": "analysis/experiment08/raw/episuite/experiment08_diketone_epi_summary.txt",
+      "bytes": 5237,
+      "sha256": "10fe0e103a2a6a92a617e4b5fb65ed1ab43226fee91770529eff0f56f8792349"
+    },
+    {
+      "path": "analysis/experiment08/raw/episuite/experiment08_epi_initial_screen.png",
+      "bytes": 42602,
+      "sha256": "5512bebe1fefa4647c1d858c7d5e55cba984844dedb58944dedd6575006525ea"
+    },
+    {
+      "path": "analysis/experiment08/raw/episuite/experiment08_epi_input_state.png",
+      "bytes": 32769,
+      "sha256": "02a34d26df85689cde500c8e5280a828e954887fb51c4c4b66da196e9a2102ea"
+    },
+    {
+      "path": "analysis/experiment08/raw/episuite/experiment08_epi_results_screen.png",
+      "bytes": 22285,
+      "sha256": "06d6cecb411c3672f78400368b6df4a744140a88b13431b618203c2ffd695939"
+    },
+    {
+      "path": "analysis/experiment08/raw/episuite/experiment08_ethyl_trifluoroacetate_epi_summary.txt",
+      "bytes": 5366,
+      "sha256": "8b1b3eae6e5b4bee7e9ec4c56cd3bd33d546f0380f60215f1c9d1fe2fec4db4e"
+    },
+    {
+      "path": "analysis/experiment08/raw/episuite/experiment08_hydrazine_duplicate_capture.png",
+      "bytes": 22955,
+      "sha256": "3048146121a4efb1b8e942a62dd8f9e04b24b32fcb8b53b29ae7a765d1a156c5"
+    },
+    {
+      "path": "analysis/experiment08/raw/episuite/experiment08_sulfamidophenylhydrazine_freebase_epi_screen.png",
+      "bytes": 22955,
+      "sha256": "3048146121a4efb1b8e942a62dd8f9e04b24b32fcb8b53b29ae7a765d1a156c5"
+    },
+    {
+      "path": "analysis/experiment08/raw/episuite/experiment08_sulfamidophenylhydrazine_freebase_epi_summary.txt",
+      "bytes": 5276,
+      "sha256": "53352abc06f43af79adf35cb0b810d6bec609707f37f30e3986db15d41fb8607"
+    },
+    {
+      "path": "analysis/experiment08/raw/episuite/experiment08_sulfamidophenylhydrazine_freebase_result_check.png",
+      "bytes": 22955,
+      "sha256": "3048146121a4efb1b8e942a62dd8f9e04b24b32fcb8b53b29ae7a765d1a156c5"
+    },
+    {
+      "path": "analysis/experiment08/scripts/build_experiment08.py",
+      "bytes": 14478,
+      "sha256": "6b4fefae350b7e86e563965dd4e874066a4d43b5ceaf012ea58f7aaab7853a42"
+    },
+    {
+      "path": "analysis/experiment08/scripts/refresh_experiment08_manifest.py",
+      "bytes": 1746,
+      "sha256": "4afa22cf388f319601dadf089eda0fdbbb8e454059c40ff328121ff5370a7b64"
+    },
+    {
+      "path": "analysis/experiment08/scripts/run_epi_suite_additional.ps1",
+      "bytes": 4915,
+      "sha256": "8a175b9f8161480f2131ef73671a8d0fd75b9eb069565c8028a583778d7ef66a"
+    }
+  ],
+  "reused_evidence": [
+    {
+      "path": "analysis/experiment06/experiment06_results.json",
+      "sha256": "33bd676e602e89e9d085d040d363e067a076c667c18b36db07cf5871b7064c18"
+    },
+    {
+      "path": "analysis/experiment07/accessibility/atom_mapping_and_method.json",
+      "sha256": "2ea08fea5db14771fcdf5f43250cfb6081b2165b4714ef96c27c82c1859bce81"
+    },
+    {
+      "path": "analysis/experiment02/condition_candidates_comparison.csv",
+      "sha256": "93c5e3136c8d3f7cf18ae299992c2578ab70c003364e1fc6a284b175cf7998c3"
+    },
+    {
+      "path": "raw/literature/a05b8787bf0bb1b744287434083ffb92a5e9345a87fb6237ed528726c8949d20.json",
+      "sha256": "a05b8787bf0bb1b744287434083ffb92a5e9345a87fb6237ed528726c8949d20"
+    }
+  ],
+  "non_evidence_captures": [
+    {
+      "path": "analysis/experiment08/raw/episuite/experiment08_epi_input_state.png",
+      "reason": "Debug capture of a duplicated SMILES entry during UI control testing; not used as a chemical result."
+    },
+    {
+      "path": "analysis/experiment08/raw/episuite/experiment08_hydrazine_duplicate_capture.png",
+      "reason": "Duplicate hydrazine result-pane image; the canonical capture is experiment08_sulfamidophenylhydrazine_freebase_epi_screen.png."
+    },
+    {
+      "path": "analysis/experiment08/raw/discovery_studio/experiment08_ds_setup_window.png",
+      "reason": "Attempted Discovery Studio launch state only; not a molecule visualization or result."
+    }
+  ]
+}

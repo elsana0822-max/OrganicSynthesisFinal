@@ -44,3 +44,11 @@
 EPI v4.10 / MPBPWIN v1.43 was actually run for 4-methylacetophenone only (MP estimate 7.85 °C; BP 209.72 °C). Three other requested route structures were not obtained because the GUI confirmation modal blocked the form. The EPI experimental-database match fields (28 °C MP, 226 °C BP) are not independent literature verification. Experiment06 Celecoxib KOWWIN/MPBPWIN and WSKOW 4.341 mg/L are reused, not rerun.
 
 MOPAC Experiment02/03 values are historical evidence; all six structures missed GNORM 0.1. The official pKa documentation describes O-H hydrogens only, so no C-H/N-H pKa is claimed. RDKit Experiment07 access geometry is a separate descriptor analysis, not Discovery Studio or model inference. Harness model comparison was not run because provider/cost/quota were unverified.
+
+
+## Experiment08 additions
+
+- EPI Suite v4.10 / MPBPWIN v1.43: new actual GUI summary outputs for ethyl trifluoroacetate, the beta-diketone, and neutral hydrazine free base are in the Experiment08 raw folder. EPI estimates are not measurements; internal database matches are separate fields. Hydrazine free base is not the hydrochloride reactant used in the literature.
+- Discovery Studio 2025 Client: only Experiment06 CPK images are direct DS evidence. Experiment08's new highlighted atom image is RDKit 2D; no new DS chemistry/geometry calculation.
+- OpenCode 2.5.1, Pi 1.10.0, Feynman 0.5.83 were locally available. Same-model comparison was not run because shared provider, cost and quota could not be verified.
+- AI yield remains null. Existing MOPAC calculations are not repeated and still miss the recorded GNORM criterion.
