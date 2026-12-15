@@ -1,0 +1,95 @@
+{
+  "format": "experiment07-results-v1",
+  "experiment_id": "experiment07",
+  "target": "Celecoxib",
+  "inchikey": "RZEKVGVHFLEQIL-UHFFFAOYSA-N",
+  "parent_run_id": "celecoxib-20261214-experiment01-askcos-local",
+  "created_utc": "2026-12-15T16:06:42.056292+00:00",
+  "status": "partial_success",
+  "episuite": {
+    "status": "INFERENCE_VERIFIED_ONE_OF_FOUR; other requested compounds blocked by GUI modal",
+    "suite": "EPI v4.10 observed; MPBPWIN v1.43",
+    "tested_compound": {
+      "name": "4-methylacetophenone",
+      "cas": "122-00-9",
+      "input_smiles": "CC(=O)C1=CC=C(C)C=C1",
+      "reported_smiles": "CC(=O)c1ccc(C)cc1",
+      "formula": "C9 H10 O1",
+      "database_reference": {
+        "name": "P-METHYLACETOPHENONE",
+        "cas": "000122-00-9",
+        "mp_c": 28.0,
+        "bp_c": 226.0,
+        "classification": "EPI experimental database structure match, not independently verified as literature measurement"
+      },
+      "predictions": {
+        "bp_c": 209.72,
+        "bp_method": "Adapted Stein and Brown Method",
+        "mp_joback_c": 6.9,
+        "mp_gold_ogle_c": 8.79,
+        "selected_mp_c": 7.85,
+        "selected_mp_method": "mean of Joback and Gold/Ogle estimates"
+      },
+      "raw": "analysis/experiment07/raw/episuite/mpbp_4_methylacetophenone_output.txt",
+      "screenshot": "analysis/experiment07/raw/episuite/mpbp_4_methylacetophenone_result_screen.png"
+    },
+    "not_run": [
+      {
+        "name": "ethyl trifluoroacetate",
+        "cas": "383-63-1",
+        "smiles": "CCOC(=O)C(F)(F)F",
+        "status": "blocked",
+        "reason": "MPBPWIN clipboard confirmation modal disabled main form; output not acquired."
+      },
+      {
+        "name": "4,4,4-trifluoro-1-(4-methylphenyl)butane-1,3-dione",
+        "cas": "720-94-5",
+        "smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1",
+        "status": "not_run",
+        "reason": "Same GUI modal blocked independent calculation."
+      },
+      {
+        "name": "4-sulfamidophenylhydrazine neutral free base",
+        "cas": "4392-54-5",
+        "smiles": "NNc1ccc(S(N)(=O)=O)cc1",
+        "status": "not_run",
+        "reason": "Same GUI modal blocked independent calculation."
+      }
+    ],
+    "celecoxib": "Experiment06 KOWWIN/MPBPWIN and WSKOWWIN 4.341 mg/L at 25 C reused, not rerun.",
+    "source": "https://www.epa.gov/sites/default/files/2015-05/documents/05.pdf",
+    "limits": [
+      "screening estimate, not measurement",
+      "program database match values are not independently verified literature values",
+      "pure-component phase does not prove solubility or reaction outcome"
+    ]
+  },
+  "mopac_review": "Existing PM6/COSMO results reused; no suitable documented C-H/N-H pKa used.",
+  "rdkit_accessibility": {
+    "status": "partial_success",
+    "analysis": "RDKit conformer-ensemble local approach shielding descriptors",
+    "molecules": 4,
+    "detail_rows": 265,
+    "summary_rows": 45,
+    "elapsed_seconds": 3.731,
+    "python_version": "3.12.10",
+    "rdkit_version": "2026.09.3",
+    "files": [
+      "runs\\celecoxib-20261214-experiment01-askcos-local\\analysis\\experiment07\\accessibility\\approach_accessibility_by_conformer.csv",
+      "runs\\celecoxib-20261214-experiment01-askcos-local\\analysis\\experiment07\\accessibility\\approach_accessibility_summary.csv",
+      "runs\\celecoxib-20261214-experiment01-askcos-local\\analysis\\experiment07\\accessibility\\atom_mapping_and_method.json",
+      "runs\\celecoxib-20261214-experiment01-askcos-local\\analysis\\experiment07\\figures\\reaction_center_approach_vectors_3d.png"
+    ]
+  },
+  "harness_comparison": {
+    "status": "not_run",
+    "reason": "same provider/model entitlement, cost and quota unverified"
+  },
+  "accepted_ai_yields": {
+    "S01": null,
+    "S02": null,
+    "reason": "Experiment02/05 checkpoint scaler/split and DRFP scope/evaluation limitations persist; no validated in-domain estimate."
+  },
+  "final_report_written": false,
+  "solar_pro4_called": false
+}

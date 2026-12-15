@@ -1,0 +1,58 @@
+{
+  "status": "INFERENCE_VERIFIED_ONE_OF_FOUR; other requested compounds blocked by GUI modal",
+  "suite": "EPI v4.10 observed; MPBPWIN v1.43",
+  "tested_compound": {
+    "name": "4-methylacetophenone",
+    "cas": "122-00-9",
+    "input_smiles": "CC(=O)C1=CC=C(C)C=C1",
+    "reported_smiles": "CC(=O)c1ccc(C)cc1",
+    "formula": "C9 H10 O1",
+    "database_reference": {
+      "name": "P-METHYLACETOPHENONE",
+      "cas": "000122-00-9",
+      "mp_c": 28.0,
+      "bp_c": 226.0,
+      "classification": "EPI experimental database structure match, not independently verified as literature measurement"
+    },
+    "predictions": {
+      "bp_c": 209.72,
+      "bp_method": "Adapted Stein and Brown Method",
+      "mp_joback_c": 6.9,
+      "mp_gold_ogle_c": 8.79,
+      "selected_mp_c": 7.85,
+      "selected_mp_method": "mean of Joback and Gold/Ogle estimates"
+    },
+    "raw": "analysis/experiment07/raw/episuite/mpbp_4_methylacetophenone_output.txt",
+    "screenshot": "analysis/experiment07/raw/episuite/mpbp_4_methylacetophenone_result_screen.png"
+  },
+  "not_run": [
+    {
+      "name": "ethyl trifluoroacetate",
+      "cas": "383-63-1",
+      "smiles": "CCOC(=O)C(F)(F)F",
+      "status": "blocked",
+      "reason": "MPBPWIN clipboard confirmation modal disabled main form; output not acquired."
+    },
+    {
+      "name": "4,4,4-trifluoro-1-(4-methylphenyl)butane-1,3-dione",
+      "cas": "720-94-5",
+      "smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1",
+      "status": "not_run",
+      "reason": "Same GUI modal blocked independent calculation."
+    },
+    {
+      "name": "4-sulfamidophenylhydrazine neutral free base",
+      "cas": "4392-54-5",
+      "smiles": "NNc1ccc(S(N)(=O)=O)cc1",
+      "status": "not_run",
+      "reason": "Same GUI modal blocked independent calculation."
+    }
+  ],
+  "celecoxib": "Experiment06 KOWWIN/MPBPWIN and WSKOWWIN 4.341 mg/L at 25 C reused, not rerun.",
+  "source": "https://www.epa.gov/sites/default/files/2015-05/documents/05.pdf",
+  "limits": [
+    "screening estimate, not measurement",
+    "program database match values are not independently verified literature values",
+    "pure-component phase does not prove solubility or reaction outcome"
+  ]
+}

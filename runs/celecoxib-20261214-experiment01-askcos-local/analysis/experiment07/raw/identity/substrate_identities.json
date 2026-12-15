@@ -1,0 +1,41 @@
+{
+  "source_sdf": "school_handoff/structures/celecoxib_route_structures_3d.sdf",
+  "source_sdf_sha256": "2ca1432a07ec18660c9328efc5a743b8e20e07beb84ae952a007a4dc0fa2de0d",
+  "records": [
+    {
+      "name": "4-methylacetophenone",
+      "cas": "122-00-9",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8500",
+      "smiles": "CC(=O)c1ccc(C)cc1",
+      "role": "S01 alpha-C enolate precursor"
+    },
+    {
+      "name": "ethyl trifluoroacetate",
+      "cas": "383-63-1",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/9794",
+      "smiles": "CCOC(=O)C(F)(F)F",
+      "role": "S01 ester electrophile; no alpha-H on CF3 carbon"
+    },
+    {
+      "name": "beta-diketone intermediate",
+      "cas": "720-94-5",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/550193",
+      "smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1",
+      "role": "S02 electrophile, two non-equivalent carbonyls"
+    },
+    {
+      "name": "4-sulfamidophenylhydrazine free base",
+      "cas": "4392-54-5",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/78105",
+      "smiles": "NNc1ccc(S(N)(=O)=O)cc1",
+      "role": "S02 nucleophile; neutral form matches SDF"
+    },
+    {
+      "name": "Celecoxib",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/2662",
+      "smiles": "CC1=CC=C(C=C1)C2=CC(=NN2C3=CC=C(C=C3)S(=O)(=O)N)C(F)(F)F",
+      "role": "target"
+    }
+  ],
+  "salt_note": "Hydrazine input is neutral free base, not hydrochloride."
+}

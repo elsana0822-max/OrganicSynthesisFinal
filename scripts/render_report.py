@@ -91,7 +91,7 @@ def render(markdown: Path, output: Path, image_root: Path | None = None) -> dict
         raise ValueError("Output or render record already exists; select a new filename")
     if markdown.stat().st_size > 2 * 1024 * 1024:
         raise ValueError("Report Markdown exceeds 2 MiB")
-    source = markdown.read_text(encoding="utf-8")
+    source = markdown.read_text(encoding="utf-8-sig")
     if "```" in source or re.search(r"</?(?:html|table|script|iframe|div)\b", source, re.I):
         raise ValueError("Unsupported Markdown block; refine the Skill prompt and regenerate without code blocks/HTML")
     try:
@@ -112,7 +112,8 @@ def render(markdown: Path, output: Path, image_root: Path | None = None) -> dict
         style = document.styles[style_name]
         style.font.name = "Malgun Gothic"
         style.element.get_or_add_rPr().get_or_add_rFonts().set(qn("w:eastAsia"), "맑은 고딕")
-    document.styles["Normal"].font.size = Pt(11)  # Layout default, not a course requirement.
+        style.font.size = Pt(11)
+    document.styles["Normal"].font.size = Pt(11)
     document.styles["Normal"].paragraph_format.space_after = Pt(6)
     document.styles["Normal"].paragraph_format.line_spacing = 1.15
     images = []
@@ -183,6 +184,14 @@ def render(markdown: Path, output: Path, image_root: Path | None = None) -> dict
             paragraph_lines.append(following)
             index += 1
         add_inline(document.add_paragraph(), " ".join(paragraph_lines))
+
+    # Set direct run properties as well as styles so Markdown emphasis, links,
+    # table cells, headings, and captions all retain the required 11 pt size.
+    for paragraph in list(document.paragraphs) + [p for table in document.tables for row in table.rows for cell in row.cells for p in cell.paragraphs]:
+        for run in paragraph.runs:
+            run.font.size = Pt(11)
+            run.font.name = "Malgun Gothic"
+            run._element.get_or_add_rPr().get_or_add_rFonts().set(qn("w:eastAsia"), "맑은 고딕")
 
     output.parent.mkdir(parents=True, exist_ok=True)
     temporary = output.with_suffix(".docx.tmp")

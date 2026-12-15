@@ -37,3 +37,10 @@
 - Yield-BERT: 조건 포함 반응 SMILES → 기록된 checkpoint 실행 명령 → raw standardized output → split/scaler 및 반응군 확인 전 % 금지.
 - DRFP: 조건 포함 반응 SMILES → 2048-bit fingerprint 및 별도 회귀기 (Experiment05 scripts) → fingerprint/평가 JSON·CSV → 학습 범위와 검증 성능 확인, 지문 자체는 수율 아님.
 실제 명령과 버전은 docs/MODEL_CONNECTIONS.md 및 run 원본을 사용하고 임의 인자를 만들지 않는다.
+
+
+## Experiment07: EPI Suite and local analyses
+
+EPI v4.10 / MPBPWIN v1.43 was actually run for 4-methylacetophenone only (MP estimate 7.85 °C; BP 209.72 °C). Three other requested route structures were not obtained because the GUI confirmation modal blocked the form. The EPI experimental-database match fields (28 °C MP, 226 °C BP) are not independent literature verification. Experiment06 Celecoxib KOWWIN/MPBPWIN and WSKOW 4.341 mg/L are reused, not rerun.
+
+MOPAC Experiment02/03 values are historical evidence; all six structures missed GNORM 0.1. The official pKa documentation describes O-H hydrogens only, so no C-H/N-H pKa is claimed. RDKit Experiment07 access geometry is a separate descriptor analysis, not Discovery Studio or model inference. Harness model comparison was not run because provider/cost/quota were unverified.

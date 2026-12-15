@@ -34,7 +34,7 @@
     "remote_writing_allowed_on_laptop": true,
     "language": "ko",
     "limit_pages": 20,
-    "suggested_pages": "12-16",
+    "suggested_pages": "about 15 pages; maximum 20",
     "formats": [
       "docx",
       "pdf"
@@ -46,13 +46,15 @@
     ],
     "accept_documented_failures": true,
     "require_structure_images": true,
-    "manual_prose_editing": false
+    "manual_prose_editing": false,
+    "body_font_size_pt": 11
   },
   "optional_analyses": {
-    "harness_comparison": "partial_cli_checks_only; model call pending cost/quota confirmation",
-    "mopac": "existing Experiment03 results only; no Experiment06 recalculation",
-    "episuite": "Experiment06: observed EPI v4.10; existing KOWWIN v1.68/MPBPWIN v1.43 outputs plus WSKOW v1.42 water solubility 4.341 mg/L at 25 C using prior log Kow 3.47 as user input; estimates only",
-    "discovery_studio": "Experiment06: complete Celecoxib and two intermediate CPK viewport figures saved; existing RDKit conformers; no calculation or accessibility analysis"
+    "harness_comparison": "Common task prepared; no model calls because shared provider, cost, and quota were unverified.",
+    "mopac": "Experiment02/03 outputs reviewed; no new calculation; O-H-only pKa scope observed.",
+    "episuite": "Experiment07: new MPBPWIN output for 4-methylacetophenone only; other requested reactants unavailable; Experiment06 Celecoxib outputs reused.",
+    "discovery_studio": "Experiment06 visualizations reused; no new Discovery Studio calculation in Experiment07.",
+    "rdkit_accessibility": "Experiment07 isolated-molecule geometry descriptors; no rate or selectivity claim."
   },
   "execution_policy": {
     "allow_existing_local_cpu_models": [
@@ -133,7 +135,10 @@
     "status": "PARTIAL_FOLLOWUP_WITH_EPISUITE_INFERENCE",
     "report": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment06/EXPERIMENT06_REPORT.md",
     "results": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment06/experiment06_results.json",
-    "accepted_ai_yields_percent": {"AIZ-R01-S01": null, "AIZ-R01-S02": null},
+    "accepted_ai_yields_percent": {
+      "AIZ-R01-S01": null,
+      "AIZ-R01-S02": null
+    },
     "epi_suite_gui_inference": true,
     "discovery_studio_computation": false,
     "solar_pro4_called": false

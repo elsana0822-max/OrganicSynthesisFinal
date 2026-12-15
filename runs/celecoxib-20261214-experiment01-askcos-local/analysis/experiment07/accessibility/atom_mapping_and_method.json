@@ -1,0 +1,193 @@
+{
+  "source_sdf": "school_handoff\\structures\\celecoxib_route_structures_3d.sdf",
+  "source_sdf_sha256": "2ca1432a07ec18660c9328efc5a743b8e20e07beb84ae952a007a4dc0fa2de0d",
+  "rdkit_version": "2026.09.3",
+  "ETKDG": "ETKDGv3",
+  "seed": 20261216,
+  "requested_conformers": 40,
+  "selected_rule": "up to 12 lowest-energy MMFF conformers within 5 kcal/mol of minimum after minimization",
+  "MMFF": "MMFF94s? RDKit MMFF force field default MMFF94",
+  "approach": "carbonyl: two Bürgi–Dunitz-plane vectors at 107 degrees to C=O; alpha-C/hydrazine N: approximate outward direction from bonded-atom vectors",
+  "distance_grid_A": [
+    1.5,
+    2.0,
+    2.5,
+    3.0,
+    4.0
+  ],
+  "heavy_atom_count_radius_A": 2.0,
+  "excluded": "reactive atom and its directly bonded atoms; intramolecular heavy atoms only",
+  "molecule_atom_maps": [
+    {
+      "name": "4-methylacetophenone",
+      "sdf_record": 2,
+      "atom_count_heavy": 10,
+      "canonical_smiles": "CC(=O)c1ccc(C)cc1",
+      "formula": "C9H10O",
+      "target_atoms": [
+        {
+          "index": 0,
+          "element": "C",
+          "neighbors": [
+            {
+              "index": 1,
+              "element": "C",
+              "bond": "SINGLE"
+            }
+          ]
+        }
+      ],
+      "candidate_conformers": 1,
+      "selected_conformers": 1,
+      "relative_energy_window_kcal_mol": 5.0,
+      "selected_energy_range_kcal_mol": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "ethyl_trifluoroacetate",
+      "sdf_record": 3,
+      "atom_count_heavy": 9,
+      "canonical_smiles": "CCOC(=O)C(F)(F)F",
+      "formula": "C4H5F3O2",
+      "target_atoms": [
+        {
+          "index": 3,
+          "element": "C",
+          "neighbors": [
+            {
+              "index": 2,
+              "element": "O",
+              "bond": "SINGLE"
+            },
+            {
+              "index": 4,
+              "element": "O",
+              "bond": "DOUBLE"
+            },
+            {
+              "index": 5,
+              "element": "C",
+              "bond": "SINGLE"
+            }
+          ]
+        }
+      ],
+      "candidate_conformers": 3,
+      "selected_conformers": 3,
+      "relative_energy_window_kcal_mol": 5.0,
+      "selected_energy_range_kcal_mol": [
+        0.0,
+        0.45120118224373584
+      ]
+    },
+    {
+      "name": "diketone",
+      "sdf_record": 4,
+      "atom_count_heavy": 16,
+      "canonical_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1",
+      "formula": "C11H9F3O2",
+      "target_atoms": [
+        {
+          "index": 5,
+          "element": "C",
+          "neighbors": [
+            {
+              "index": 4,
+              "element": "C",
+              "bond": "SINGLE"
+            },
+            {
+              "index": 6,
+              "element": "O",
+              "bond": "DOUBLE"
+            },
+            {
+              "index": 7,
+              "element": "C",
+              "bond": "SINGLE"
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "element": "C",
+          "neighbors": [
+            {
+              "index": 7,
+              "element": "C",
+              "bond": "SINGLE"
+            },
+            {
+              "index": 9,
+              "element": "O",
+              "bond": "DOUBLE"
+            },
+            {
+              "index": 10,
+              "element": "C",
+              "bond": "SINGLE"
+            }
+          ]
+        }
+      ],
+      "candidate_conformers": 10,
+      "selected_conformers": 10,
+      "relative_energy_window_kcal_mol": 5.0,
+      "selected_energy_range_kcal_mol": [
+        0.0,
+        1.6268769292269099
+      ]
+    },
+    {
+      "name": "4-sulfamidophenylhydrazine",
+      "sdf_record": 5,
+      "atom_count_heavy": 12,
+      "canonical_smiles": "NNc1ccc(S(N)(=O)=O)cc1",
+      "formula": "C6H9N3O2S",
+      "target_atoms": [
+        {
+          "index": 0,
+          "element": "N",
+          "neighbors": [
+            {
+              "index": 1,
+              "element": "N",
+              "bond": "SINGLE"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "element": "N",
+          "neighbors": [
+            {
+              "index": 0,
+              "element": "N",
+              "bond": "SINGLE"
+            },
+            {
+              "index": 2,
+              "element": "C",
+              "bond": "SINGLE"
+            }
+          ]
+        }
+      ],
+      "candidate_conformers": 3,
+      "selected_conformers": 3,
+      "relative_energy_window_kcal_mol": 5.0,
+      "selected_energy_range_kcal_mol": [
+        0.0,
+        3.2009452690053415
+      ]
+    }
+  ],
+  "limitations": [
+    "isolated molecules rather than encounter complexes",
+    "not solvent-aware or reaction trajectory analysis",
+    "N lone pair orientation approximated geometrically",
+    "no prediction of kinetics, yield, or regioselectivity"
+  ]
+}

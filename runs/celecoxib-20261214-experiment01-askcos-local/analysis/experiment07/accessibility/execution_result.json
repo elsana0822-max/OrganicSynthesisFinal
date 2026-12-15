@@ -1,0 +1,16 @@
+{
+  "status": "partial_success",
+  "analysis": "RDKit conformer-ensemble local approach shielding descriptors",
+  "molecules": 4,
+  "detail_rows": 265,
+  "summary_rows": 45,
+  "elapsed_seconds": 3.731,
+  "python_version": "3.12.10",
+  "rdkit_version": "2026.09.3",
+  "files": [
+    "runs\\celecoxib-20261214-experiment01-askcos-local\\analysis\\experiment07\\accessibility\\approach_accessibility_by_conformer.csv",
+    "runs\\celecoxib-20261214-experiment01-askcos-local\\analysis\\experiment07\\accessibility\\approach_accessibility_summary.csv",
+    "runs\\celecoxib-20261214-experiment01-askcos-local\\analysis\\experiment07\\accessibility\\atom_mapping_and_method.json",
+    "runs\\celecoxib-20261214-experiment01-askcos-local\\analysis\\experiment07\\figures\\reaction_center_approach_vectors_3d.png"
+  ]
+}

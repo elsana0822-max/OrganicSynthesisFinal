@@ -104,5 +104,14 @@
         "operation": "existing SDF-derived one-entry view; View > Transform > Fit To Screen; figure is a crop of the application screenshot"
       }
     ]
+  },
+  "experiment07_followup": {
+    "status": "partial_success",
+    "report": "analysis/experiment07/EXPERIMENT07_REPORT.md",
+    "results": "analysis/experiment07/experiment07_results.json",
+    "status_table": "analysis/experiment07/model_status.csv",
+    "manifest": "analysis/experiment07/experiment07_manifest.json",
+    "manifest_sha256": "b85063726f4726c60b00e138b4e3f5a1cbbb188d65ef13bbf26126736556d7ba",
+    "summary": "One new MPBPWIN analyte; three unavailable; MOPAC applicability review; RDKit accessibility descriptors; harness comparison not run."
   }
 }

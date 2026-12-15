@@ -395,6 +395,8 @@ def validate_results(results: dict, target: dict, run_dir: Path) -> list[dict]:
             value = record.get(path_key)
             if value:
                 paths.add(nonempty(value, f"supplementary_analyses.{key}.{path_key}"))
+        for value in record.get("evidence_paths", []):
+            paths.add(nonempty(value, f"supplementary_analyses.{key}.evidence_paths"))
         for value in record.get("figure_paths", []):
             figure_paths.add(nonempty(value, f"supplementary_analyses.{key}.figure_paths"))
         image = record.get("image")
@@ -545,7 +547,7 @@ def build_bundle(run_dir: str | Path, repo_root: Path = ROOT) -> dict:
         instructions.append({"path": path, "sha256": sha256_bytes(data),
                              "content": data.decode("utf-8")})
     followup_keys = ("experiment02_summary", "experiment03_followup", "experiment04_followup",
-                     "experiment05_followup", "experiment06_followup")
+                     "experiment05_followup", "experiment06_followup", "experiment07_followup")
     experiment_followups = {key: manifest[key] for key in followup_keys if key in manifest}
     return {
         "schema_version": 1, "run_id": manifest.get("run_id", folder.name),

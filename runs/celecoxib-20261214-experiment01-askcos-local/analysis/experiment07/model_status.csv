@@ -1,0 +1,6 @@
+﻿analysis,status,reason_or_scope
+EPI MPBPWIN,partial,Valid output only for 4-methylacetophenone; 3 other requested structures blocked by modal.
+MOPAC pKa/base review,complete,Existing outputs and official/manual literature used; no new execution.
+RDKit approach accessibility,complete_with_limits,40 requested conformers; <=12 lowest within 5 kcal/mol selected per molecule; descriptors only.
+Harness comparison,not_run,Same provider/model cost and quota not verified; no model call.
+EPI temperature-property comparison,partial,ASKCOS six °C values preserved; Parrot temperature blank; three reactant properties unavailable.

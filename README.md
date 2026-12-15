@@ -34,3 +34,8 @@
 | `report/` | 최종 검토한 DOCX/PDF |
 
 GitHub에 모델 가중치, 가상환경, 대용량 데이터, 인증 정보는 포함하지 않는다. 보고서 생성 및 선택적 테스트 명령은 `START_HERE.md`와 `OPEN_CODE_START.md`에서 확인한다.
+
+
+### Latest experiment status: Experiment07
+
+Experiment07 adds a partial EPI MPBPWIN result (4-methylacetophenone only), RDKit conformer-based approach descriptors, and a literature/manual review of existing MOPAC values. Details, evidence hashes and uncompleted items are in the integrated run's analysis/experiment07/ directory. No new chemistry model calls or final Solar Pro 4 report were made. The same run now includes a RDKit/Python 3D approach-vector illustration and an EPI original result-window capture; harness model comparison remains unrun because same-provider authorization and cost were not confirmed.

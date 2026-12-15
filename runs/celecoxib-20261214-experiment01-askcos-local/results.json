@@ -908,6 +908,37 @@
       ],
       "calculations": [],
       "limitation": "Existing RDKit visualization conformers only; no optimization or accessibility analysis."
+    },
+    "experiment07": {
+      "status": "partial",
+      "raw_path": "analysis/experiment07/experiment07_results.json",
+      "report_path": "analysis/experiment07/EXPERIMENT07_REPORT.md",
+      "evidence_paths": [
+        "analysis/experiment07/model_status.csv",
+        "analysis/experiment07/experiment07_manifest.json",
+        "analysis/experiment07/epi_temperature_property_comparison.csv",
+        "analysis/experiment07/raw/episuite/episuite_experiment07_results.json",
+        "analysis/experiment07/raw/episuite/mpbp_4_methylacetophenone_output.txt",
+        "analysis/experiment07/raw/identity/substrate_identities.json",
+        "analysis/experiment07/mopac_review/existing_reactant_mopac_values.json",
+        "analysis/experiment07/accessibility/approach_accessibility_by_conformer.csv",
+        "analysis/experiment07/accessibility/approach_accessibility_summary.csv",
+        "analysis/experiment07/accessibility/atom_mapping_and_method.json",
+        "analysis/experiment07/accessibility/execution_result.json",
+        "analysis/experiment07/harnesses/common_task.md",
+        "analysis/experiment07/harnesses/evaluation_rubric.csv"
+      ],
+      "figure_paths": [
+        "analysis/experiment07/figures/approach_accessibility_summary.png",
+        "analysis/experiment07/figures/reaction_center_approach_vectors_3d.png",
+        "analysis/experiment07/figures/epi_s01_temperature_mp_comparison.png",
+        "analysis/experiment07/raw/episuite/mpbp_4_methylacetophenone_result_screen.png",
+        "analysis/experiment07/figures/4-methylacetophenone_atom_indices.png",
+        "analysis/experiment07/figures/ethyl_trifluoroacetate_atom_indices.png",
+        "analysis/experiment07/figures/diketone_atom_indices.png",
+        "analysis/experiment07/figures/4-sulfamidophenylhydrazine_atom_indices.png"
+      ],
+      "notes": "Figures are indexed by path and hash in report_bundle.json. The accessibility figures are RDKit/Python, not Discovery Studio results."
     }
   }
 }

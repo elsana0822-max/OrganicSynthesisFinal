@@ -4,7 +4,7 @@
 
 통합 run: `runs/celecoxib-20261214-experiment01-askcos-local/`
 
-최신 분석: `analysis/experiment06/`
+최신 분석: `runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment07/`
 
 최종 Solar Pro 4 보고서: 아직 작성하지 않음.
 
@@ -40,8 +40,13 @@
 | Experiment05 | 고정 USPTO data audit, 누출 점검, DRFP RF 탐색 평가. 수율 채택 없음 |
 | Experiment06 | Discovery Studio Client 3D/CPK 전체 구조 시각화, EPI KOWWIN/MPBPWIN 기존 결과와 WSKOW 물 용해도 실제 GUI 추론, Pi/Feynman 격리 설치·CLI 점검, Skill 및 보고서 준비 갱신 |
 
-Experiment01–05 원본과 보고서는 보존한다. 최신 세부사항, 해시, 실행 시간, 미완료 원인은 `analysis/experiment06/EXPERIMENT06_REPORT.md`와 `experiment06_results.json`에 연결한다.
+Experiment01–06 원본과 보고서는 보존한다. Experiment06 및 Experiment07의 세부사항과 해시는 각각 해당 분석 폴더의 보고서와 결과 JSON/manifest에 연결한다.
 
 ## 보고서 준비 상태
 
 경로·조건·수율(미산출 사유 포함)과 주요 분석 증거가 bundle에 연결되면 파일 준비 검사는 통과할 수 있다. `ready_for_report`는 기록/참조 충족 상태이며, 화학적 타당성이나 실험 검증을 뜻하지 않는다. Solar Pro 4 작성 전 문헌 인용, 그림 렌더링, DOCX 페이지 수와 출력을 다시 확인한다. EPI 값은 실제 추정 출력만 사용하고 추가 미실행 물성은 산출하지 않는다.
+
+
+## Experiment07 (latest follow-up)
+
+Latest follow-up: runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment07/. EPI MPBPWIN v1.43 was verified for 4-methylacetophenone only: estimated MP 7.85 °C and BP 209.72 °C; its EPI database reference fields are separate. The other three requested reactants were not obtained due to the GUI modal. Existing Celecoxib EPI results were reused. RDKit conformer approach descriptors, indexed structures and CSV/figures were generated. MOPAC acid/base review reuses prior SCF/normal termination records while GNORM remains unmet. Harness comparison was prepared but not called; cost/model identity remain unverified. Accepted AI yields remain null. See Experiment07 report/status/manifest.

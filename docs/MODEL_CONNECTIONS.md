@@ -12,8 +12,9 @@ This document distinguishes the reusable input/output helpers from models that w
 | Yield-BERT | Actual raw USPTO checkpoint outputs preserved | Matching training split/scaler is not established; no inverse transform and no accepted percent yield. Accepted Celecoxib step yields remain `null`. |
 | DRFP | Fingerprints and Experiment05 exploratory RF evaluation preserved | DRFP is a feature generator. The USPTO splits contain repeated records, and the exploratory RF has weak evaluation and limited reaction similarity; it is not accepted for S01/S02. |
 | MOPAC | Six PM6/COSMO calculations and limited retries preserved | Normal termination/SCF convergence are distinct from geometry convergence. No geometry met GNORM 0.1. Never execute `mopac-bz.exe`; computed descriptors are not yield or barrier evidence. |
-| EPI Suite | Experiment06 GUI results captured under `analysis/experiment06/epi_suite/` | Observed window EPI v4.10; KOWWIN v1.68, MPBPWIN v1.43 and follow-up WSKOW v1.42. Celecoxib water solubility is 4.341 mg/L at 25 °C (log S −4.944 mol/L), estimated using the previously recorded log Kow 3.47 as user input, with melting point left blank. Original `.dat` and result screenshot are linked from `experiment06_results.json`. The separate `MP (exp database)` is not a model prediction and remains unverified independently. |
+| EPI Suite | Experiment06 Celecoxib properties plus Experiment07 MPBPWIN v1.43 for 4-methylacetophenone only | The Experiment07 estimate is MP 7.85 C and BP 209.72 C; EPI internal DB comparison values are MP 28 C and BP 226 C, not independently verified literature measurements. The other three requested structures were not calculated. Original text and result-window image are linked in `analysis/experiment07/`. Reused Celecoxib WSKOWWIN solubility is 4.341 mg/L at 25 C. |
 | Discovery Studio | Existing BIOVIA Discovery Studio Client 2025 opened the source six-entry SDF; CPK view selected | Complete report images for Celecoxib, the diketone, and 4-sulfamidophenylhydrazine are listed in `discovery_studio_followup.images`. Fit To Screen was used for the one-entry intermediate views. These are RDKit ETKDGv3/MMFF visualization conformers, not optimized structures; no calculation or accessibility analysis was run. |
+| RDKit accessibility | Experiment07 ETKDGv3/MMFF conformer ensemble, atom maps, 265 approach-path observations and summary/3D figures | Geometry-only descriptors for isolated molecules; no encounter complex, solvent, transition state, rate, regioselectivity, or yield prediction. The 3D arrow figure is RDKit/Matplotlib, not Discovery Studio. |
 | Pi / Feynman | Pi 1.10.0 version/help verified; Feynman 0.5.83 version verified, help did not return | Isolated project npm prefix, lifecycle scripts disabled. No model calls or same-model comparison. |
 
 ## Reproducing model I/O for a new run
@@ -54,3 +55,8 @@ python scripts/prepare_solar_pro4_request.py --run-dir runs/<run-id> --output-na
 ## Versioned source map
 
 Repository/source revisions and official model links are maintained in `config/model_sources.json`. Machine-specific environment locations are in local installation records, not hard-coded as portable requirements. Model weights, datasets, API credentials, and virtual environments remain outside Git.
+
+
+## Experiment07 additional analyses
+
+See the experiment07 report/results/manifest. EPI scope is one new MPBPWIN result plus reused Experiment06 Celecoxib output. RDKit accessibility is an independent geometry descriptor workflow. Existing MOPAC results are reinterpreted only; no new MOPAC run or unsupported C-H/N-H pKa is claimed. Harness inference was not executed; same model/provider and cost authorization were not verified. The report bundle links Experiment07 text evidence and figures.

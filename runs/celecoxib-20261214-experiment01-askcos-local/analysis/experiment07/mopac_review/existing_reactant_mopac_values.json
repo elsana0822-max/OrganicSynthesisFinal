@@ -1,0 +1,81 @@
+{
+  "source": "analysis/experiment02/mopac/parsed/mopac_results.json",
+  "source_sha256": "ce5b6547a20e77d666c4872492d89fabf3951a28684b15bae63230bf80b2f956",
+  "repeated": false,
+  "values": [
+    {
+      "structure_id": "4-methylacetophenone",
+      "canonical_smiles": "CC(=O)c1ccc(C)cc1",
+      "heat_of_formation_kcal_mol": -37.40077,
+      "homo_eV": -9.81,
+      "lumo_eV": -0.72,
+      "homo_lumo_gap_eV": 9.09,
+      "gradient_norm_kcal_mol_A": 0.30596,
+      "gnorm_target_met": false,
+      "scf_converged": true,
+      "job_ended_normally": true,
+      "output_sha256": "82f7c93de7514982c3ca6c49ecb10d543c3c2651cfe487a1d4d1f2e2d0fb4a87",
+      "arc_sha256": "c1faa97179e0d7eef51afcfde54f134b59987f3048aa9562e4352d49717093ac"
+    },
+    {
+      "structure_id": "ethyl trifluoroacetate",
+      "canonical_smiles": "CCOC(=O)C(F)(F)F",
+      "heat_of_formation_kcal_mol": -250.89123,
+      "homo_eV": -11.948,
+      "lumo_eV": -0.61,
+      "homo_lumo_gap_eV": 11.338000000000001,
+      "gradient_norm_kcal_mol_A": 0.88204,
+      "gnorm_target_met": false,
+      "scf_converged": true,
+      "job_ended_normally": true,
+      "output_sha256": "56dbb806e1a2c84d38e6ea83d7b4618d6dba257e5501d19fb194ab260967cc9a",
+      "arc_sha256": "a404d7e4acac2e3f21f706db8d6bdb5045f34648cf0eaa2ec4c072282ff56a65"
+    },
+    {
+      "structure_id": "4,4,4-trifluoro-1-(4-methylphenyl)butane-1,3-dione",
+      "canonical_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1",
+      "heat_of_formation_kcal_mol": -220.72638,
+      "homo_eV": -9.945,
+      "lumo_eV": -1.157,
+      "homo_lumo_gap_eV": 8.788,
+      "gradient_norm_kcal_mol_A": 1.26959,
+      "gnorm_target_met": false,
+      "scf_converged": true,
+      "job_ended_normally": true,
+      "output_sha256": "d9064a896bd2efe586aa3e1de676577ed584d77eb025d9d8ba7c7f862123516a",
+      "arc_sha256": "d930dc49dbab7f036c04b705157aded2fa5b801eb4f039da34bdf18a0ae0b19b"
+    },
+    {
+      "structure_id": "4-sulfamidophenylhydrazine",
+      "canonical_smiles": "NNc1ccc(S(N)(=O)=O)cc1",
+      "heat_of_formation_kcal_mol": -60.33245,
+      "homo_eV": -8.858,
+      "lumo_eV": -0.546,
+      "homo_lumo_gap_eV": 8.312000000000001,
+      "gradient_norm_kcal_mol_A": 9.28653,
+      "gnorm_target_met": false,
+      "scf_converged": true,
+      "job_ended_normally": true,
+      "output_sha256": "3e8e79e74e81b193d69a2adc18c695ec698d952d1a5eef65ec01e0661b2d895e",
+      "arc_sha256": "b9a64969eed29ada5f30ca800aaabd750d49202f476e5e54ed35530087459f2e"
+    }
+  ],
+  "pka_scope": {
+    "official_manual": "https://openmopac.net/Manual/pka.html",
+    "documented_scope": "hydrogens bonded to oxygen only",
+    "C_H_N_H_in_this_project": "not calculated; course O-H method not applied"
+  },
+  "chemistry": {
+    "S01": "DMSO compilation gives pKa 25.2 for p-methylacetophenone and 29.0 for methanol. These same-solvent analog values qualitatively support methoxide deprotonation of the ketone alpha C-H; NaH is stronger and releases H2, but no numerical pKa for H2 is asserted. DMSO values are not transferable to MTBE/MeOH/THF. NaH releases H2. Ethyl ester traditionally matches ethoxide; methoxide may cause alkoxy exchange. Ethyl trifluoroacetate has no alpha H on the CF3 carbon. HCl with alkoxide/hydride consumes base; the raw Cl model token role is unresolved.",
+    "S02": "Catalytic acid can activate the carbonyl, while excess acid protonates hydrazine and reduces nucleophilicity. This is chemical interpretation, not MOPAC mechanistic prediction."
+  },
+  "literature": [
+    "https://medchem.unistra.fr/fileadmin/upload/DUN/umr7200/SOMP/Documents/pka-compilation-reich-bordwell.pdf",
+    "https://chemistry.ucr.edu/sites/default/files/2019-10/Chapter18.pdf#page=30"
+  ],
+  "limitations": [
+    "DMSO analogue pKa are contextual only.",
+    "Do not interpret heat of formation or frontier orbitals as pKa, barrier, or yield.",
+    "All six existing MOPAC jobs converged SCF and ended normally but missed requested GNORM 0.1."
+  ]
+}

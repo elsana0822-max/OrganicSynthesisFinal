@@ -1,0 +1,10 @@
+metric,scoring
+Execution success,0=not run or failed; 1=ran
+Skill compliance,0-2
+Numeric fidelity,0-2
+Evidence path accuracy,0-2
+Unsupported claims,0-2 reverse scored
+Information omissions,0-2 reverse scored
+Elapsed time,seconds if available
+Tokens,captured only if provider reports
+Cost,verified and authorized only

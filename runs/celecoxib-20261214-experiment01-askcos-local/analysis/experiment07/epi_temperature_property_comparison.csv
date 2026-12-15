@@ -1,0 +1,31 @@
+﻿step_id,model_id,rank,score,temperature_original,temperature_unit_original,temperature_c,analyte,epi_predicted_mp_c,epi_predicted_bp_c,epi_database_mp_c,epi_database_bp_c,scope_note
+AIZ-R01-S01,parrot,1,-2.2676,,,,4-methylacetophenone,7.85,209.72,28,226,Parrot provides no temperature; fields left blank.
+AIZ-R01-S01,parrot,1,-2.2676,,,,ethyl trifluoroacetate,,,,,Parrot provides no temperature; fields left blank.
+AIZ-R01-S01,parrot,2,-2.5014,,,,4-methylacetophenone,7.85,209.72,28,226,Parrot provides no temperature; fields left blank.
+AIZ-R01-S01,parrot,2,-2.5014,,,,ethyl trifluoroacetate,,,,,Parrot provides no temperature; fields left blank.
+AIZ-R01-S01,parrot,3,-2.9515,,,,4-methylacetophenone,7.85,209.72,28,226,Parrot provides no temperature; fields left blank.
+AIZ-R01-S01,parrot,3,-2.9515,,,,ethyl trifluoroacetate,,,,,Parrot provides no temperature; fields left blank.
+AIZ-R01-S02,parrot,1,-1.2558,,,,beta-diketone,,,,,Parrot provides no temperature; fields left blank.
+AIZ-R01-S02,parrot,1,-1.2558,,,,hydrazine,,,,,Parrot provides no temperature; fields left blank.
+AIZ-R01-S02,parrot,1,-1.2558,,,,Celecoxib,212.62,500.04,,,Parrot provides no temperature; fields left blank.
+AIZ-R01-S02,parrot,2,-2.1196,,,,beta-diketone,,,,,Parrot provides no temperature; fields left blank.
+AIZ-R01-S02,parrot,2,-2.1196,,,,hydrazine,,,,,Parrot provides no temperature; fields left blank.
+AIZ-R01-S02,parrot,2,-2.1196,,,,Celecoxib,212.62,500.04,,,Parrot provides no temperature; fields left blank.
+AIZ-R01-S02,parrot,3,-2.5905,,,,beta-diketone,,,,,Parrot provides no temperature; fields left blank.
+AIZ-R01-S02,parrot,3,-2.5905,,,,hydrazine,,,,,Parrot provides no temperature; fields left blank.
+AIZ-R01-S02,parrot,3,-2.5905,,,,Celecoxib,212.62,500.04,,,Parrot provides no temperature; fields left blank.
+AIZ-R01-S01,askcos_context_recommender,1,0.03480020978320285,270.73196086585517,K,-2.4180391341448058,4-methylacetophenone,7.85,209.72,28,226,Pure-component reference only; solvent/concentration matter.
+AIZ-R01-S01,askcos_context_recommender,1,0.03480020978320285,270.73196086585517,K,-2.4180391341448058,ethyl trifluoroacetate,,,,,EPI property not run for this analyte.
+AIZ-R01-S01,askcos_context_recommender,2,0.030121426603923297,269.9738682568073,K,-3.176131743192684,4-methylacetophenone,7.85,209.72,28,226,Pure-component reference only; solvent/concentration matter.
+AIZ-R01-S01,askcos_context_recommender,2,0.030121426603923297,269.9738682568073,K,-3.176131743192684,ethyl trifluoroacetate,,,,,EPI property not run for this analyte.
+AIZ-R01-S01,askcos_context_recommender,3,0.014232483170678153,268.1166935920715,K,-5.033306407928478,4-methylacetophenone,7.85,209.72,28,226,Pure-component reference only; solvent/concentration matter.
+AIZ-R01-S01,askcos_context_recommender,3,0.014232483170678153,268.1166935920715,K,-5.033306407928478,ethyl trifluoroacetate,,,,,EPI property not run for this analyte.
+AIZ-R01-S02,askcos_context_recommender,1,0.28865941850984633,301.81007832884785,K,28.660078328847874,beta-diketone,,,,,EPI property not run for this analyte.
+AIZ-R01-S02,askcos_context_recommender,1,0.28865941850984633,301.81007832884785,K,28.660078328847874,hydrazine,,,,,EPI property not run for this analyte.
+AIZ-R01-S02,askcos_context_recommender,1,0.28865941850984633,301.81007832884785,K,28.660078328847874,Celecoxib,212.62,500.04,,,"Celecoxib is the S02 product, not a reaction substrate."
+AIZ-R01-S02,askcos_context_recommender,2,0.03330038195842342,299.1054120361805,K,25.95541203618052,beta-diketone,,,,,EPI property not run for this analyte.
+AIZ-R01-S02,askcos_context_recommender,2,0.03330038195842342,299.1054120361805,K,25.95541203618052,hydrazine,,,,,EPI property not run for this analyte.
+AIZ-R01-S02,askcos_context_recommender,2,0.03330038195842342,299.1054120361805,K,25.95541203618052,Celecoxib,212.62,500.04,,,"Celecoxib is the S02 product, not a reaction substrate."
+AIZ-R01-S02,askcos_context_recommender,3,0.03227580546155031,298.6392867565155,K,25.489286756515526,beta-diketone,,,,,EPI property not run for this analyte.
+AIZ-R01-S02,askcos_context_recommender,3,0.03227580546155031,298.6392867565155,K,25.489286756515526,hydrazine,,,,,EPI property not run for this analyte.
+AIZ-R01-S02,askcos_context_recommender,3,0.03227580546155031,298.6392867565155,K,25.489286756515526,Celecoxib,212.62,500.04,,,"Celecoxib is the S02 product, not a reaction substrate."

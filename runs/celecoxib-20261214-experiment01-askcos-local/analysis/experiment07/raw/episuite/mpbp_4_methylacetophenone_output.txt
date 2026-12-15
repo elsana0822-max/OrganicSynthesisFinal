@@ -1,0 +1,62 @@
+﻿Experimental Database Structure Match:
+  Name     :  P-METHYLACETOPHENONE
+  CAS Num  :  000122-00-9
+  Exp MP (deg C):  28 
+  Exp BP (deg C):  226 
+  Exp VP (mm Hg):  --- 
+ 
+SMILES : CC(=O)c1ccc(C)cc1
+CHEM   : 
+MOL FOR: C9 H10 O1 
+MOL WT : 134.18
+------------------------ SUMMARY MPBPWIN v1.43 --------------------
+
+
+Boiling Point:  209.72 deg C (Adapted Stein and Brown Method)
+
+Melting Point:    6.90 deg C (Adapted Joback Method)
+Melting Point:    8.79 deg C (Gold and Ogle Method)
+Mean Melt Pt :    7.85 deg C (Joback; Gold,Ogle Methods)
+  Selected MP:    7.85 deg C (Mean Value)
+
+Vapor Pressure Estimations (25 deg C):
+  (Using BP: 226.00 deg C (exp database))
+  (Using MP: 28.00 deg C (exp database))
+    VP:  0.0961 mm Hg (Antoine Method)
+      :  12.8 Pa  (Antoine Method)
+    VP:  0.0849 mm Hg (Modified Grain Method)
+      :  11.3 Pa  (Modified Grain Method)
+    VP:  0.143 mm Hg (Mackay Method)
+      :  19.1 Pa  (Mackay Method)
+  Selected VP:  0.0849 mm Hg (Modified Grain Method)
+             :  11.3 Pa (Modified Grain Method)
+  Subcooled liquid VP:  0.0902 mm Hg (25 deg C, Mod-Grain method)
+                     :  12 Pa  (25 deg C, Mod-Grain method)
+
+-------+-----+--------------------+----------+---------
+ TYPE  | NUM |  BOIL DESCRIPTION  |  COEFF   |  VALUE  
+-------+-----+--------------------+----------+---------
+ Group |  2  |  -CH3              |   21.98  |   43.96
+ Group |  1  |  >C=O (nonring)    |   71.53  |   71.53
+ Group |  4  |  CH (aromatic)     |   28.53  |  114.12
+ Group |  2  |  -C (aromatic)     |   30.76  |   61.52
+   *   |     |  Equation Constant |          |  198.18
+=============+====================+==========+=========
+RESULT-uncorr|  BOILING POINT in deg Kelvin  |  489.31
+RESULT- corr |  BOILING POINT in deg Kelvin  |  482.88
+             |  BOILING POINT in deg C       |  209.72
+-------------------------------------------------------
+
+-------+-----+--------------------+----------+---------
+ TYPE  | NUM |  MELT DESCRIPTION  |  COEFF   |  VALUE  
+-------+-----+--------------------+----------+---------
+ Group |  2  |  -CH3              |   -5.10  |  -10.20
+ Group |  1  |  >C=O (nonring)    |   61.20  |   61.20
+ Group |  4  |  CH (aromatic)     |    8.13  |   32.52
+ Group |  2  |  -C (aromatic)     |   37.02  |   74.04
+   *   |     |  Equation Constant |          |  122.50
+=============+====================+==========+=========
+   RESULT    |  MELTING POINT in deg Kelvin  |  280.06
+             |  MELTING POINT in deg C       |    6.90
+-------------------------------------------------------
+

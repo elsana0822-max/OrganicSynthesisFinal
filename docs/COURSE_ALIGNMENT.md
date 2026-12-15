@@ -36,3 +36,8 @@
 세레콕시브 문헌 비교표도 AI 예측과 별도로 보존한다. 실제 경로와 같다고 미리 가정하지 않는다.
 
 2026-12-15 재대조: W13 17–21쪽의 가산점 분석은 물성-반응온도 비교, O–H pKa 기반 염기 검토, 반응 중심 접근 방향/거리 분석, 동일 Skill 하네스 비교이다. 기존 결과는 부분 수행이며 전체 가산점 충족으로 표시하지 않는다.
+
+
+## Experiment07 status against the rubric
+
+The experiment adds partial EPI physical-property context, MOPAC acid/base applicability review, and RDKit reaction-center accessibility descriptors. It does not add new accepted AI yield estimates or same-model harness comparison. One new MPBPWIN analyte is verified; three are not. Figures and evidence are tied to input structures/step IDs and recorded in a hash manifest. Final reporting must retain these limits and keep the DOCX body at 11 pt and within 20 pages (about 15 pages is the target).
