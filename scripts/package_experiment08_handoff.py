@@ -72,7 +72,7 @@ for rel in [
     "runs/celecoxib-20261214-experiment01-askcos-local/logs",
     "runs/celecoxib-20261214-experiment01-askcos-local/verification",
     "runs/celecoxib-20261214-experiment01-askcos-local/opencode/experiment08-prepared",
-    "runs/celecoxib-20261214-experiment01-askcos-local/opencode/final-preflight-prepared-v9",
+    "runs/celecoxib-20261214-experiment01-askcos-local/opencode/final-preflight-prepared-v11",
 ]:
     paths.update(files_under(rel))
 
@@ -128,4 +128,4 @@ external = {
     "contains_final_report": False, "contains_solar_pro4_call": False,
 }
 EXTERNAL.write_text(json.dumps(external, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-print(json.dumps(external, ensure_ascii=False, indent=2))
+print(json.dumps(external, ensure_ascii=False, indent=2))\n

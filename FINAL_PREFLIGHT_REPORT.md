@@ -1,4 +1,4 @@
-﻿# OrganicSynthesisFinal 최종 사전검증 기록
+# OrganicSynthesisFinal 최종 사전검증 기록
 
 - 확인 기준일: 2026-12-16 (Asia/Seoul)
 - 통합 run: `runs/celecoxib-20261214-experiment01-askcos-local/`
@@ -45,3 +45,6 @@
 ## CRLF/LF hash normalization
 
 Windows working-tree files may use CRLF while Git blobs use LF, so their raw byte SHA-256 values can differ even when text is identical. `project.py` now removes a UTF-8 BOM and normalizes CRLF/CR line endings to LF before hashing text included in the report bundle. A regression test confirms equal bundle text and hashes for LF and CRLF inputs. Experiment08 keeps captured-byte EPI hashes and adds `raw_summary_sha256_lf_normalized` fields for portable text comparisons. Source files remain preserved; the ZIP manifest separately hashes the exact archived bytes.
+## 2026-12-16 설정 동기화 후속 검증
+
+GitHub `main`의 상태 정리 커밋 `48e8d8e9854053490c54e41b27630154981ae1c4`를 fast-forward로 반영했다. 과거 Experiment06–08 스냅샷은 이력으로 유지하고 현재 프로젝트 설정을 우선하도록 시작 안내서의 오래된 Discovery Studio 문구를 수정했다. 최신 report bundle을 재생성하고 OpenCode의 Solar Pro 4 요청 자료를 `final-preflight-prepared-v11`으로 오프라인 준비했다(`model_called=false`). 재검증 시 전체 63개 단위 테스트가 통과했고 `project.py check` 및 OpenCode 오프라인 점검은 `preparation_valid`였다. 이 상태는 보고서 근거 준비를 뜻하며 화학적 타당성이나 최종 DOCX 페이지 수의 검증은 아니다.
