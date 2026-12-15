@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "run_id": "celecoxib-20261214-experiment01-askcos-local",
-  "created_utc": "2026-12-15T07:24:35+00:00",
+  "created_utc": "2026-12-15T07:26:39+00:00",
   "ready_for_report": true,
   "report_coverage": {
     "complete": true,
