@@ -813,20 +813,42 @@
             "method": "MPBPWIN Mod-Grain"
           }
         ],
-        "water_solubility": null,
+        "water_solubility": {
+          "value": 4.341,
+          "unit": "mg/L at 25 deg C",
+          "method": "WSKOW v1.42",
+          "input_log_kow": 3.47,
+          "raw_path": "analysis/experiment06/epi_suite/wskowwin_v1.42_celecoxib.dat",
+          "initial_kowwin_mpbpwin_summary_did_not_include_this_property": true
+        },
         "reported_experimental_database_melting_point": {
           "value": 158,
           "unit": "deg C",
           "note": "EPI output labels this experimental database value; not a model prediction and not independently verified here."
         }
-      }
+      },
+      "initial_summary_water_solubility": null,
+      "followup_note": "The initial KOWWIN/MPBPWIN summary did not include water solubility; a later WSKOW v1.42 follow-up produced the current estimate above. No KOWWIN or MPBPWIN rerun occurred."
     },
     "discovery_studio": {
-      "status": "partial_visualization_capture_frame_incomplete",
+      "status": "VISUALIZATION_CAPTURE_VERIFIED",
       "raw_path": "analysis/experiment06/experiment06_results.json",
-      "image": "analysis/experiment06/figures/discovery_studio_2025_cpk_view_evidence.png",
+      "image": "analysis/experiment06/figures/discovery_studio_celecoxib_figure.png",
       "calculations": [],
-      "limitation": "Client capture confirms the CPK view attempt but the molecule is clipped by viewport framing; do not use as a complete report structure image."
+      "limitation": "Full structure viewport figures are available. They show existing RDKit ETKDGv3/MMFF visualization conformers; no optimization or accessibility analysis was performed. The initial clipped screenshot is retained under initial_capture.",
+      "initial_capture": {
+        "status": "partial_visualization_capture_frame_incomplete",
+        "image": "analysis/experiment06/figures/discovery_studio_2025_cpk_view_evidence.png",
+        "limitation": "Client capture confirms the CPK view attempt but the molecule is clipped by viewport framing; do not use as a complete report structure image."
+      },
+      "figure_paths": [
+        "analysis/experiment06/figures/discovery_studio_celecoxib_figure.png",
+        "analysis/experiment06/figures/discovery_studio_celecoxib_viewport.png",
+        "analysis/experiment06/figures/discovery_studio_diketone_intermediate_fit.png",
+        "analysis/experiment06/figures/discovery_studio_sulfamidophenylhydrazine_figure.png",
+        "analysis/experiment06/figures/discovery_studio_sulfamidophenylhydrazine_fit.png",
+        "analysis/experiment06/figures/ds_intermediate_fit.png"
+      ]
     },
     "experiment05_yield_data": {
       "status": "exploratory_only_no_valid_target_yield",

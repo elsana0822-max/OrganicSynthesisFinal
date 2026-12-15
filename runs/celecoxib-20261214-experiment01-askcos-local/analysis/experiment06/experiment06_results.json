@@ -22,7 +22,7 @@
     "new_data_or_model_downloads": false
   },
   "discovery_studio": {
-    "status": "partial_visualization_capture_frame_incomplete",
+    "status": "VISUALIZATION_CAPTURE_VERIFIED",
     "product": "BIOVIA Discovery Studio 2025 Client",
     "version": "25.1.0.24284",
     "executable": "C:\\Program Files\\BIOVIA\\Discovery Studio 2025\\bin\\DiscoveryStudio2025.exe",
@@ -38,12 +38,28 @@
     "actual_calculations": [],
     "accessibility_analysis": "not performed",
     "image": {
-      "path": "analysis/experiment06/figures/discovery_studio_2025_cpk_view_evidence.png",
-      "sha256": "6ea6155ddf13d65bd7fa180e8656867221bb7a05c054b604e1cdcbbc893015e8",
-      "usable_as_final_structure_figure": false,
+      "path": "analysis/experiment06/figures/discovery_studio_celecoxib_figure.png",
+      "sha256": "bf08c464f9291a09f6d5dc0431e80835c6a86da369111ebabbf169178dadb8cb",
+      "usable_as_final_structure_figure": true,
+      "note": "The follow-up images include three complete DS CPK viewport captures; see discovery_studio_followup.images."
+    },
+    "license_or_additional_feature": "Existing installed Client launched; no feature unlock or license change was attempted.",
+    "initial_capture": {
+      "status": "partial_visualization_capture_frame_incomplete",
+      "image": {
+        "path": "analysis/experiment06/figures/discovery_studio_2025_cpk_view_evidence.png",
+        "sha256": "6ea6155ddf13d65bd7fa180e8656867221bb7a05c054b604e1cdcbbc893015e8",
+        "usable_as_final_structure_figure": false,
+        "limitation": "Client capture confirms the CPK view attempt but the molecule is clipped by viewport framing; do not use as a complete report structure image."
+      },
       "limitation": "Client capture confirms the CPK view attempt but the molecule is clipped by viewport framing; do not use as a complete report structure image."
     },
-    "license_or_additional_feature": "Existing installed Client launched; no feature unlock or license change was attempted."
+    "figure_paths": [
+      "analysis/experiment06/figures/discovery_studio_celecoxib_figure.png",
+      "analysis/experiment06/figures/discovery_studio_diketone_intermediate_fit.png",
+      "analysis/experiment06/figures/discovery_studio_sulfamidophenylhydrazine_figure.png"
+    ],
+    "limitation": "Visualization only. Existing RDKit ETKDGv3/MMFF conformers were displayed; no optimization, chemistry computation, or accessibility analysis."
   },
   "epi_suite": {
     "status": "INFERENCE_VERIFIED_PARTIAL_PROPERTY_SCOPE",

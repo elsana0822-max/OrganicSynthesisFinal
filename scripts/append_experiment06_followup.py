@@ -104,7 +104,7 @@ def main() -> None:
         "version": "25.1.0.24284",
         "source_sdf": "school_handoff/structures/celecoxib_route_structures_3d.sdf",
         "source_coordinates": "Existing RDKit ETKDGv3/MMFF conformers; not MOPAC-optimized coordinates",
-        "operations_observed": ["opened existing source SDF", "used 3D graphics/CPK view", "used View > Transform > Fit To Screen on one-entry intermediate views", "captured full structures; report figures are uncropped viewport regions from application screenshots"],
+        "operations_observed": ["opened existing source SDF", "used 3D graphics/CPK view", "used View > Transform > Fit To Screen on one-entry intermediate views", "captured full structures; report figures are cropped viewport regions from application screenshots"],
         "images": ds_images,
         "calculations_performed": [],
         "accessibility_analysis": "not performed",

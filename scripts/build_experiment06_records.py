@@ -62,6 +62,11 @@ def directory_bytes(path: Path) -> int:
 
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
+    prior_e06 = OUT / "experiment06_results.json"
+    if prior_e06.is_file():
+        previous = json.loads(prior_e06.read_text(encoding="utf-8"))
+        if previous.get("epi_suite", {}).get("followup_wskowwin") or previous.get("discovery_studio_followup"):
+            raise RuntimeError("A later Experiment06 follow-up already exists; refusing to overwrite it. Use append_experiment06_followup.py or add a new dated follow-up.")
     result_path = RUN / "results.json"
     bundle_path = RUN / "report_bundle.json"
     manifest_path = RUN / "manifest.json"

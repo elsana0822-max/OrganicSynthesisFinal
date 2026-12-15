@@ -22,8 +22,10 @@ def main():
  rel=folder.relative_to(ROOT).as_posix()
  text=f'''# Solar Pro 4 report request — prepared, not executed
 
-Run: `{bundle['run_id']}`  
-Evidence bundle: `{rel}/report_bundle.json`  
+Run: `{bundle['run_id']}`
+
+Evidence bundle: `{rel}/report_bundle.json`
+
 Skill: `skill/synthesis-report/SKILL.md`
 OpenCode version observed: `{a.opencode_version}`
 

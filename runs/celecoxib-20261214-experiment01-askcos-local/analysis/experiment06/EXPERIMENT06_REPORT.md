@@ -4,11 +4,11 @@
 
 Experiment06은 기존 통합 실행 `celecoxib-20261214-experiment01-askcos-local`의 후속 기록이다. 기존 AiZynthFinder, ASKCOS, Parrot, Yield-BERT, DRFP, SynthEx 및 MOPAC 추론을 반복하지 않았다. 이번 단계에서 Solar Pro 4를 호출하거나 최종 보고서를 작성하지 않았다.
 
-## Discovery Studio
+## Discovery Studio — initial capture
 
 BIOVIA Discovery Studio 2025 Client 25.1.0.24284를 기존 설치 경로에서 실행하고 `school_handoff/structures/celecoxib_route_structures_3d.sdf`의 6개 구조를 열었다. 이 SDF 좌표는 시각화를 위해 RDKit ETKDGv3/MMFF로 생성한 conformer이며 MOPAC 최적화 좌표가 아니다. 3D Graphics 뷰와 CPK 표시를 확인했다.
 
-저장된 화면 캡처는 분자가 뷰포트에서 잘려 있어 완전한 구조 그림으로 사용할 수 없다. 결합 접근성, 분자 물성 또는 다른 계산은 수행하지 않았다. 해당 캡처는 프로그램에서 CPK 표시를 시도한 증거일 뿐이다. 보고서에는 기존의 완전한 RDKit 구조 그림을 사용할 수 있으나 Discovery Studio 산출물이라고 표시해서는 안 된다.
+초기 저장 화면은 분자가 뷰포트에서 잘려 있어 완전한 구조 그림으로 사용할 수 없었다. 이 상태는 아래 후속 작업에서 전체 구조 그림을 저장하기 전의 역사적 캡처다. 결합 접근성, 분자 물성 또는 다른 계산은 수행하지 않았다.
 
 ## EPI Suite
 
@@ -23,7 +23,7 @@ BIOVIA Discovery Studio 2025 Client 25.1.0.24284를 기존 설치 경로에서 �
 | 녹는점 | 212.62 °C | MPBPWIN v1.43, weighted MP 평균 추정값 |
 | 증기압 (25 °C) | 1.19×10⁻⁹ mmHg; 1.59×10⁻⁷ Pa | MPBPWIN, modified Grain 추정값 |
 | 과냉각 액체 증기압 (25 °C) | 2.74×10⁻⁸ mmHg; 3.65×10⁻⁶ Pa | MPBPWIN Mod-Grain 추정값 |
-| 물 용해도 | 미산출 | 이번 실행에서 해당 모델을 선택하지 않음 |
+| 물 용해도 | 미산출 | 이 초기 KOWWIN/MPBPWIN 요약에는 없음; WSKOW 후속값은 아래 절 참고 |
 
 화면에는 별도로 `MP (exp database): 158 deg C`가 표시됐다. 이것은 프로그램이 실험 데이터베이스 값으로 표기한 참고값이지 예측값이 아니며, 본 작업에서 외부 실측 문헌으로 독립 검증하지 않았다. 원본 GUI 캡처와 사람이 읽을 수 있는 전사는 `analysis/experiment06/epi_suite/`에 있다. 이 값들은 모두 추정치이며 실험 측정값이나 합성 수율을 의미하지 않는다.
 

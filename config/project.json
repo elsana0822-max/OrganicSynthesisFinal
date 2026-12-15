@@ -51,8 +51,8 @@
   "optional_analyses": {
     "harness_comparison": "partial_cli_checks_only; model call pending cost/quota confirmation",
     "mopac": "existing Experiment03 results only; no Experiment06 recalculation",
-    "episuite": "Experiment06 GUI inference captured: EPI v4.10, KOWWIN v1.68, MPBPWIN v1.43; water solubility not run",
-    "discovery_studio": "installed Client opened six-entry SDF and CPK view; capture framing incomplete, no calculation"
+    "episuite": "Experiment06: observed EPI v4.10; existing KOWWIN v1.68/MPBPWIN v1.43 outputs plus WSKOW v1.42 water solubility 4.341 mg/L at 25 C using prior log Kow 3.47 as user input; estimates only",
+    "discovery_studio": "Experiment06: complete Celecoxib and two intermediate CPK viewport figures saved; existing RDKit conformers; no calculation or accessibility analysis"
   },
   "execution_policy": {
     "allow_existing_local_cpu_models": [
@@ -117,7 +117,7 @@
     ]
   },
   "episuite_status": "Experiment06 GUI inference captured; see analysis/experiment06/epi_suite; installed directory is C:\\EPISUITE41 (outside project workspace)",
-  "discovery_studio_visualizer_status": "BIOVIA Discovery Studio Client 2025 v25.1.0.24284 already installed and launched; capture is clipped; no computation",
+  "discovery_studio_visualizer_status": "BIOVIA Discovery Studio Client 2025 v25.1.0.24284; Celecoxib and two intermediate full-structure CPK viewport figures captured; Fit To Screen used on the one-entry intermediate views; no computation or accessibility analysis",
   "experiment05_status": {
     "status": "COMPLETED_PARTIAL_PENDING_SECURITY_AND_COURSE_IDENTITY_DECISIONS",
     "report": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment05/EXPERIMENT05_REPORT.md",
