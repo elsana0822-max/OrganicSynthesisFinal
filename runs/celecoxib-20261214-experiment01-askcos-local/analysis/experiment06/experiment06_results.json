@@ -129,7 +129,14 @@
           "method": "MPBPWIN Mod-Grain"
         }
       ],
-      "water_solubility": null,
+      "water_solubility": {
+        "value": 4.341,
+        "unit": "mg/L at 25 deg C",
+        "method": "WSKOW v1.42",
+        "input_log_kow": 3.47,
+        "raw_path": "analysis/experiment06/epi_suite/wskowwin_v1.42_celecoxib.dat",
+        "previously_not_run": true
+      },
       "reported_experimental_database_melting_point": {
         "value": 158,
         "unit": "deg C",
@@ -141,7 +148,52 @@
     "transcription_path": "analysis/experiment06/epi_suite/celecoxib_epiw_summary_transcription.txt",
     "transcription_sha256": "da2de934fb33597a29792385950cb0f0ae756f0c2e2b514a2fb6a1e2c66b555f",
     "reason": "GUI extraction and installation completed without a displayed security warning or administrator prompt; no new antivirus scan was performed. setup.exe was recorded as NotSigned. EPI summary was captured. The observed GUI says EPI v4.10, so it is recorded as observed rather than relabeled v4.11. Only KOWWIN log Kow and the MPBPWIN outputs shown in the summary were collected. Water solubility was not calculated.",
-    "manual_action": null
+    "manual_action": null,
+    "followup_wskowwin": {
+      "status": "INFERENCE_VERIFIED",
+      "program": "EPA EPI Suite GUI",
+      "suite_window_version": "EPI v4.10 (observed)",
+      "module": "WSKOW v1.42",
+      "input_smiles": "CC1=CC=C(C=C1)C2=CC(=NN2C3=CC=C(C=C3)S(=O)(=O)N)C(F)(F)F",
+      "temperature_c": 25,
+      "melting_point_input": null,
+      "log_kow_input": {
+        "value": 3.47,
+        "unit": "dimensionless",
+        "source": "previously recorded KOWWIN v1.68 result; entered as user value; KOWWIN was not rerun"
+      },
+      "output": {
+        "value": 4.341,
+        "unit": "mg/L",
+        "basis": "water solubility at 25 deg C"
+      },
+      "log_solubility": {
+        "value": -4.944,
+        "unit": "log10(mol/L)"
+      },
+      "equation_reported": "Log S (mol/L) = 0.796 - 0.854 log Kow - 0.00728 MW + Correction; used when melting point is not available",
+      "correction_factors": "No applicable correction factors",
+      "raw_application_output": {
+        "path": "analysis/experiment06/epi_suite/wskowwin_v1.42_celecoxib.dat",
+        "sha256": "eef6e726f45e3a0b9d0bfaa92812a23329b817fd538bc65699ef2afcec1cc24d"
+      },
+      "bundle_text_copy": {
+        "path": "analysis/experiment06/epi_suite/wskowwin_original_output_copy.txt",
+        "sha256": "eef6e726f45e3a0b9d0bfaa92812a23329b817fd538bc65699ef2afcec1cc24d",
+        "byte_identical_to_dat": true
+      },
+      "screen_evidence": {
+        "path": "analysis/experiment06/epi_suite/wskowwin_result_screen.png",
+        "sha256": "3cc9af42789f9bea7b4df677384f61f13ca79e8f59732ca5677780dd414213f1"
+      },
+      "completed_utc": "2026-12-15T06:38:42+00:00",
+      "limitations": [
+        "screening estimate, not an experimental measurement",
+        "no melting point was supplied",
+        "the result depends on the previously obtained log Kow 3.47",
+        "no other EPI property module was rerun"
+      ]
+    }
   },
   "harnesses": {
     "pi": {
@@ -183,8 +235,59 @@
   "solar_pro4_called": false,
   "final_report_written": false,
   "outstanding": [
-    "Optional: run additional EPI property modules such as water solubility if needed",
-    "Capture complete centered Discovery Studio structure figure or use the existing RDKit image without claiming it is DS output",
-    "Optional same-model harness comparison only after cost/quota confirmation"
-  ]
+    "Optional same-model harness comparison only after Solar Pro 4 provider, cost, and quota are verified; no model call was made."
+  ],
+  "discovery_studio_followup": {
+    "status": "VISUALIZATION_CAPTURE_VERIFIED",
+    "product": "BIOVIA Discovery Studio 2025 Client",
+    "version": "25.1.0.24284",
+    "source_sdf": "school_handoff/structures/celecoxib_route_structures_3d.sdf",
+    "source_coordinates": "Existing RDKit ETKDGv3/MMFF conformers; not MOPAC-optimized coordinates",
+    "operations_observed": [
+      "opened existing source SDF",
+      "used 3D graphics/CPK view",
+      "used View > Transform > Fit To Screen on one-entry intermediate views",
+      "captured full structures; report figures are cropped viewport regions from application screenshots"
+    ],
+    "images": [
+      {
+        "compound": "Celecoxib",
+        "path": "analysis/experiment06/figures/discovery_studio_celecoxib_figure.png",
+        "sha256": "bf08c464f9291a09f6d5dc0431e80835c6a86da369111ebabbf169178dadb8cb",
+        "operation": "existing six-entry SDF opened; full 3D CPK structure visible in viewport; figure is a crop of the application screenshot",
+        "source_capture": {
+          "path": "analysis/experiment06/figures/discovery_studio_celecoxib_viewport.png",
+          "sha256": "151524b731c23c49fdaaac6293b33135de515ceacf39afff8c9b683875d84cdd"
+        }
+      },
+      {
+        "compound": "4,4,4-trifluoro-1-(4-methylphenyl)butane-1,3-dione",
+        "path": "analysis/experiment06/figures/discovery_studio_diketone_intermediate_fit.png",
+        "sha256": "9cfa9d9fe51b50d6474630e414fba47ad247413ba81a9069fd9ac18b5fb77557",
+        "operation": "existing SDF-derived one-entry view; View > Transform > Fit To Screen",
+        "source_capture": {
+          "path": "analysis/experiment06/figures/ds_intermediate_fit.png",
+          "sha256": "96da85b01897e016811e3e1e27ca26d75f767e07ec67afcc9db4f53e0e8c2ab2"
+        }
+      },
+      {
+        "compound": "4-sulfamidophenylhydrazine",
+        "path": "analysis/experiment06/figures/discovery_studio_sulfamidophenylhydrazine_figure.png",
+        "sha256": "53c36d5260e9bc02d191429fe4b0a3e86096643b9415d2e9de190129a19b0f47",
+        "operation": "existing SDF-derived one-entry view; View > Transform > Fit To Screen; figure is a crop of the application screenshot",
+        "source_capture": {
+          "path": "analysis/experiment06/figures/discovery_studio_sulfamidophenylhydrazine_fit.png",
+          "sha256": "07c11822babfb48e02d5e2fa154bce71892a3eabad53660c51d3a9f11b8a2a20"
+        }
+      }
+    ],
+    "calculations_performed": [],
+    "accessibility_analysis": "not performed",
+    "limitations": [
+      "visual inspection only",
+      "no geometry optimization or chemical calculation",
+      "images show conformer visualizations and do not validate reactive accessibility"
+    ],
+    "completed_utc": "2026-12-15T06:38:42+00:00"
+  }
 }

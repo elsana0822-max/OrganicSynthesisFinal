@@ -42,7 +42,7 @@
 
 각 단계에는 새 결합과 작용기 변화, 전자쌍의 출발·도착과 형식전하 변화, 시약·촉매·용매의 역할을 짧게 설명하라(강의 `02_반응과_전자이동_개선_v2.pdf`, 80쪽). 기작을 모델이 계산한 것이 아니면 근거를 둔 화학적 해석으로 표시하라. 구조나 원자 대응으로 확인할 수 없는 세부 기작·원자 번호를 만들어 채우지 말라.
 
-Markdown은 제목, 일반 문단, 목록, 단순 pipe 표, 로컬 PNG 그림을 사용하라. 코드 블록·HTML·복잡한 수식에 의존하지 말라. 이미지 경로는 요청 묶음의 figure manifest에 기록된 run 상대경로를 그대로 사용하라. 문서 변환 시 `--image-root runs/<run-id>`를 기준으로 해석한다. 존재하는 그림만 링크하라. Experiment06 Discovery Studio 캡처는 분자 전체가 잘려 있으므로 본문 구조 그림으로 쓰지 않는다. 그림이 없으면 생성 필요를 밝히고 제출 완성본이라고 주장하지 말라.
+Markdown은 제목, 일반 문단, 목록, 단순 pipe 표, 로컬 PNG 그림을 사용하라. 코드 블록·HTML·복잡한 수식에 의존하지 말라. 이미지 경로는 요청 묶음의 figure manifest에 기록된 run 상대경로를 그대로 사용하라. 문서 변환 시 `--image-root runs/<run-id>`를 기준으로 해석한다. 존재하는 그림만 링크하라. Experiment06 Discovery Studio 후속의 Celecoxib 및 중간체 화면 그림은 전체 구조가 보이는 캡처 영역이며 좌표는 RDKit ETKDGv3/MMFF 시각화 conformer임을 밝힌다. 이를 MOPAC 최적화 구조나 반응 접근성 계산으로 부르지 않는다. 그림이 없으면 생성 필요를 밝히고 제출 완성본이라고 주장하지 말라.
 
 ## 증거와 해석
 
@@ -70,4 +70,4 @@ AI 경로가 없으면 문헌 경로를 AI 경로인 것처럼 채우지 말라.
 
 통합 run과 Experiment02–06의 원본을 읽는다. Experiment05의 USPTO split 중복(각 12,188행), 범위 밖 라벨, 라이선스 provenance 불일치, 내부 holdout 표본수/seed/MAE/RMSE/R²와 train-mean baseline은 원본과 대조한다. 공식 split 또는 외부 검증 성능으로 표현하지 않는다. Claisen/pyrazole screen 표본수와 DRFP nearest-neighbor 유사도를 근거로 한 적용 범위 한계를 포함한다. DRFP fingerprint, 기존 out-of-domain 회귀기, 탐색 RandomForest를 구분한다. Yield-BERT standardized output을 %로 환산하지 않는다. 두 단계 및 전체 AI 수율은 미산출이며 문헌 100%/90%와 분리한다.
 
-Experiment03 MOPAC은 SCF 수렴, 정상 종료, GNORM≤0.1 통과를 각각 판정하며 여섯 구조가 GNORM 기준 미달인 사실을 유지한다. Experiment06 Discovery Studio는 실제 실행·입력 SDF·3D/CPK 표시 시도·버전과 이미지 프레임 한계를 기록한다. 이미지는 완전한 구조가 보이지 않으므로 본문용 구조 증거로 쓰지 않는다. EPI Suite의 KOWWIN/MPBPWIN 출력은 추정값으로 표시하고 원본 단위·모듈을 연결한다. EPI 요약의 `MP (exp database)`는 추정값이 아니며 이 과제에서 독립 실측 검증된 문헌값도 아니다. 물 용해도와 기타 미실행 모듈의 결과를 만들지 않는다. Pi/Feynman의 isolated CLI 점검은 동일 모델의 화학 추론 비교가 아님을 밝힌다. SynthEx 재호출 중단은 교수 안내에 따른다. 미실행·실패·미확보 값을 만들어 채우지 않는다.
+Experiment03 MOPAC은 SCF 수렴, 정상 종료, GNORM≤0.1 통과를 각각 판정하며 여섯 구조가 GNORM 기준 미달인 사실을 유지한다. Experiment06 Discovery Studio는 실제 입력 SDF·3D/CPK 표시·Fit To Screen 사용 여부·버전과 전체 구조 그림의 상대경로를 기록한다. 화면 시각화는 계산이나 반응 접근성 결과가 아니다. EPI Suite의 KOWWIN/MPBPWIN/WSKOW 출력은 추정값으로 표시하고 원본 단위·모듈 및 입력을 연결한다. WSKOW의 4.341 mg/L 값은 log Kow 3.47 사용자 입력과 녹는점 미입력 조건에 따른 25 °C 추정치이며 측정값이 아니다. EPI 요약의 `MP (exp database)`는 추정값이 아니며 이 과제에서 독립 실측 검증된 문헌값도 아니다. 다른 미실행 모듈의 결과를 만들지 않는다. Pi/Feynman의 isolated CLI 점검은 동일 모델의 화학 추론 비교가 아님을 밝힌다. SynthEx 재호출 중단은 교수 안내에 따른다. 미실행·실패·미확보 값을 만들어 채우지 않는다.

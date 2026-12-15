@@ -53,9 +53,9 @@ description: 대상 물질의 합성 경로, 단계별 반응 조건, 수율 적
 
 `analysis/experiment02`–최신 Experiment 자료를 재사용한다. MOPAC은 생성열·HOMO/LUMO·gap·전하·좌표·GNORM을 원본 출력과 검산하되 반응 장벽/수율의 증거라고 쓰지 않는다. O–H가 없는 Celecoxib에 수업의 O–H pKa 절차를 그대로 적용하지 않는다.
 
-EPI Suite의 Experiment06 실제 출력은 `analysis/experiment06/epi_suite/`에서 확인한다. 관찰된 GUI는 EPI v4.10이며 KOWWIN v1.68과 MPBPWIN v1.43을 실행했다. log Kow, 끓는점, 녹는점, 증기압 및 과냉각 액체 증기압은 소프트웨어 추정값으로 적고 원본 단위·방법을 연결한다. 출력의 `MP (exp database)`는 소프트웨어가 붙인 별도 데이터베이스 참고값이며 예측값이 아니다. 물 용해도는 실행하지 않았으므로 수치를 쓰지 않는다.
+EPI Suite의 Experiment06 실제 출력을 `analysis/experiment06/epi_suite/`에서 확인한다. 관찰된 GUI는 EPI v4.10이며 KOWWIN v1.68, MPBPWIN v1.43, 후속 WSKOW v1.42 결과를 기록했다. log Kow, 끓는점, 녹는점, 증기압 및 과냉각 액체 증기압은 기존 저장 결과만 인용하고 다시 실행하지 않는다. WSKOWWIN의 물 용해도 4.341 mg/L (25 °C), log S −4.944 mol/L는 기존 log Kow 3.47을 사용자 입력하고 녹는점 입력 없이 계산한 추정값이다. 원본 `.dat`와 화면 캡처에 연결한다. 출력의 `MP (exp database)`는 별도 데이터베이스 참고값이며 예측값이 아니다.
 
-Discovery Studio는 실제 화면에서 사용한 기능, 입력 구조, 버전, 화면·출력 파일을 확인한다. Experiment06의 캡처가 프레임 오류로 완전 구조를 보이지 않으면 증거 이미지로만 취급하고 본문 그림에 넣지 않는다. RDKit/Matplotlib 이미지는 DS 결과라고 표시하지 않는다. 접근성 분석을 수행하지 않았다면 입체적 접근성을 DS에서 분석했다고 주장하지 않는다.
+Discovery Studio는 실제 화면에서 사용한 기능, 입력 구조, 버전, 화면·출력 파일을 확인한다. Experiment06 후속에서 저장한 Celecoxib 및 두 주요 중간체의 전체 CPK 화면 이미지는 `discovery_studio_followup.images`에 기록되어 있다. 좌표는 기존 RDKit ETKDGv3/MMFF 시각화 conformer로, MOPAC 최적화 구조가 아니다. Fit To Screen은 화면 맞춤만 뜻하며 계산이나 반응 접근성 분석을 수행한 것은 아니다. RDKit/Matplotlib 그림은 DS 결과라고 표시하지 않는다.
 
 기존 그림이 충분하면 재생성하지 않는다. 모든 figure는 단계 ID·출처·구조 경로와 연결하고 누락 경로는 검증한다. 서로 다른 점수척도는 같은 축에 비교하지 않으며 미산출 수율을 0으로 그리지 않는다.
 

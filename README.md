@@ -19,8 +19,8 @@
 - 단계별 신뢰 가능한 AI 수율은 없다. Yield-BERT 출력의 scaler가 확인되지 않았고, DRFP와 RandomForest 탐색은 USPTO split 중복·희소한 반응군·약한 내부 holdout 성능 때문에 수율을 채택하지 않았다. 문헌의 100%/90%는 별도 관측값이다.
 - SynthEx 자동 경로는 문제 기록 후 교수 안내에 따라 종료했다.
 - PM6/COSMO MOPAC 결과는 정상 종료·SCF 수렴과 GNORM≤0.1 수렴을 구분한다. Experiment03의 여섯 구조는 GNORM 기준 미달이고 해당 상태를 유지한다. 격리된 `mopac-bz.exe`는 사용하지 않는다.
-- 노트북 Discovery Studio 2025 Client의 실제 실행과 CPK 표시 시도를 Experiment06에 기록한다. EPI Suite GUI 실행에서 KOWWIN/MPBPWIN 물성 추정값을 얻었으며 실험 데이터베이스 참고값과 구분한다.
-- EPI 추정값: log Kow 3.47, 끓는점 500.04 °C, 녹는점 212.62 °C, 25 °C 증기압 1.19×10⁻⁹ mmHg. 이는 측정값이 아니며 EPI 출력의 모듈·한계와 함께 해석한다.
+- 노트북 Discovery Studio 2025 Client의 실제 실행, Celecoxib 및 주요 중간체의 전체 3D/CPK 화면 그림을 Experiment06에 기록한다. 입력 좌표는 RDKit 시각화 conformer이며 계산/접근성 분석은 수행하지 않았다.
+- EPI Suite 추정값은 log Kow 3.47, 끓는점 500.04 °C, 녹는점 212.62 °C, 25 °C 증기압 1.19×10⁻⁹ mmHg, WSKOW 물 용해도 4.341 mg/L (25 °C)다. 물 용해도 계산은 기존 log Kow 3.47을 입력으로 사용했다. 모두 측정값이 아니며 원본과 모듈을 함께 해석한다.
 
 ## 저장소 안내
 

@@ -1,0 +1,26 @@
+
+                  Water Sol: 4.341 mg/L
+
+SMILES : Cc1ccc(cc1)c2cc(nn2c3ccc(cc3)S(=O)(=O)N)C(F)(F)F
+CHEM   : Celecoxib
+MOL FOR: C17 H14 F3 N3 O2 S1 
+MOL WT : 381.37
+---------------------------------- WSKOW v1.42 Results ------------------------
+Log Kow  (estimated)  :  3.47 
+Log Kow (experimental):  not available from database
+Log Kow used by Water solubility estimates:  3.47 (user entered)
+
+Equation Used to Make Water Sol estimate:
+   Log S (mol/L) = 0.796 - 0.854 log Kow - 0.00728 MW + Correction
+       (used when Melting Point NOT available)
+
+      Correction(s):         Value
+      --------------------   -----
+       No Applicable Correction Factors
+
+   Log Water Solubility  (in moles/L) :  -4.944
+   Water Solubility at 25 deg C (mg/L):  4.341
+
+------------------------------------------------------------------------------
+
+

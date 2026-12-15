@@ -846,12 +846,46 @@
       "raw_path": "analysis/experiment06/experiment06_results.json"
     },
     "experiment06": {
-      "status": "partial_laptop_followup",
+      "status": "partial_laptop_followup_with_wskowwin_and_complete_ds_visuals",
       "raw_path": "analysis/experiment06/experiment06_results.json",
       "report_path": "analysis/experiment06/EXPERIMENT06_REPORT.md",
       "figure_paths": [
-        "analysis/experiment06/figures/discovery_studio_2025_cpk_view_evidence.png"
+        "analysis/experiment06/figures/discovery_studio_celecoxib_figure.png",
+        "analysis/experiment06/figures/discovery_studio_diketone_intermediate_fit.png",
+        "analysis/experiment06/figures/discovery_studio_sulfamidophenylhydrazine_figure.png",
+        "analysis/experiment06/epi_suite/wskowwin_result_screen.png"
       ]
+    },
+    "episuite_wskowwin": {
+      "status": "INFERENCE_VERIFIED",
+      "raw_path": "analysis/experiment06/experiment06_results.json",
+      "report_path": "analysis/experiment06/epi_suite/wskowwin_original_output_copy.txt",
+      "figure_paths": [
+        "analysis/experiment06/epi_suite/wskowwin_result_screen.png"
+      ],
+      "prediction": {
+        "value": 4.341,
+        "unit": "mg/L at 25 deg C",
+        "method": "WSKOW v1.42",
+        "input_log_kow": 3.47,
+        "raw_path": "analysis/experiment06/epi_suite/wskowwin_v1.42_celecoxib.dat",
+        "previously_not_run": true
+      }
+    },
+    "discovery_studio_followup": {
+      "status": "VISUALIZATION_CAPTURE_VERIFIED",
+      "raw_path": "analysis/experiment06/experiment06_results.json",
+      "report_path": "analysis/experiment06/EXPERIMENT06_REPORT.md",
+      "figure_paths": [
+        "analysis/experiment06/figures/discovery_studio_celecoxib_figure.png",
+        "analysis/experiment06/figures/discovery_studio_celecoxib_viewport.png",
+        "analysis/experiment06/figures/discovery_studio_diketone_intermediate_fit.png",
+        "analysis/experiment06/figures/discovery_studio_sulfamidophenylhydrazine_figure.png",
+        "analysis/experiment06/figures/discovery_studio_sulfamidophenylhydrazine_fit.png",
+        "analysis/experiment06/figures/ds_intermediate_fit.png"
+      ],
+      "calculations": [],
+      "limitation": "Existing RDKit visualization conformers only; no optimization or accessibility analysis."
     }
   }
 }

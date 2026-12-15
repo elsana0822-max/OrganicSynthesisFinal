@@ -10,8 +10,8 @@
 | 조건 | [Parrot](https://github.com/wangxr0526/Parrot) | 기존 CPU 체크포인트의 공식 CSV inference 출력을 사용한다. 현재 USPTO 모델은 temperature를 주지 않는다. |
 | 수율 | [rxn_yields / Yield-BERT](https://github.com/rxn4chemistry/rxn_yields) | 저장된 두 standardized output은 원값일 뿐이다. 일치하는 checkpoint split와 mean/std가 없으므로 % 수율로 복원하지 않는다. |
 | 지문·탐색 회귀 | [DRFP](https://github.com/reymond-group/drfp) | DRFP 자체는 회귀 예측기가 아니다. BH 회귀기는 OOD이며, Experiment05 RF 실험은 낮은 성능·split leakage·희소 반응군 때문에 대상값을 채택하지 않는다. |
-| 물성 추정 | [EPA EPI Suite](https://www.epa.gov/tsca-screening-tools/download-epi-suitetm-estimation-program-interface-v411) | Experiment06 GUI는 EPI v4.10, KOWWIN v1.68, MPBPWIN v1.43을 표시했다. Celecoxib log Kow, MPBPWIN 온도·증기압 추정값만 보고한다. `MP (exp database)`는 추정이 아닌 소프트웨어 표시 참고값이며 물 용해도는 실행하지 않았다. |
-| 3D viewer | [BIOVIA Discovery Studio](https://www.3ds.com/products/biovia/discovery-studio/visualization/) | Client 2025 v25.1.0.24284에서 6-entry SDF 및 CPK view를 열었다. 캡처가 잘렸고 계산·접근성 분석은 없다. |
+| 물성 추정 | [EPA EPI Suite](https://www.epa.gov/tsca-screening-tools/download-epi-suitetm-estimation-program-interface-v411) | 관찰 GUI EPI v4.10. 기존 KOWWIN v1.68, MPBPWIN v1.43 값을 보존하고 후속 WSKOW v1.42에서 Celecoxib의 물 용해도 4.341 mg/L (25 °C), log S −4.944 mol/L를 추정했다. 기존 log Kow 3.47을 사용자 입력했고 녹는점은 입력하지 않았다. 원본 .dat·화면을 확인한다. `MP (exp database)`는 독립 검증하지 않은 별도 참고값이다. |
+| 3D viewer | [BIOVIA Discovery Studio](https://www.3ds.com/products/biovia/discovery-studio/visualization/) | Client 2025 v25.1.0.24284에서 기존 6-entry SDF를 열고 CPK 화면을 확인했다. Celecoxib와 diketone 및 4-sulfamidophenylhydrazine 중간체의 전체 화면 이미지를 저장했다. 좌표는 RDKit ETKDGv3/MMFF 시각화 conformer이며 계산·접근성 분석은 없다. |
 | 실행 harness | Pi coding agent 1.10.0; Feynman 0.5.83 | 프로젝트 전용 npm prefix. Pi CLI 검증, Feynman version만 확인. 모델 호출과 동일 모델 비교 없음. |
 | 최종 보고서 | Solar Pro 4 | OpenCode 또는 교수가 선택한 Solar Pro 4에서만 최종 본문을 작성한다. 동일 Skill·자료를 넘기고 provider/model ID와 작성 세션을 기록한다. |
 

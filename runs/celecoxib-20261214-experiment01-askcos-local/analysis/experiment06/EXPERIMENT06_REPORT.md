@@ -51,4 +51,35 @@ Experiment06은 기존 Python 환경을 사용했고 새 Python 환경, 모델 �
 
 기존 실행 자료와 Experiment06 상태를 보고서 bundle 및 Solar Pro 4 요청 파일에 연결한다. `ready_for_report`는 근거 파일과 기록 범위 확인 상태이며, 화학적 타당성이나 모든 추가 분석의 완료를 의미하지 않는다. Solar Pro 4는 Skill과 전체 reference를 읽고 DOCX 본문을 작성해야 한다. 최종 문서 분량은 20쪽 이하이며 DOCX 출력 및 페이지 수·그림 배치를 별도로 검사한다.
 
-현재 남은 선택 사항은 EPI Suite의 다른 물성 모델 실행, Discovery Studio의 분자 전체가 보이는 구조 캡처, 그리고 비용·사용량이 확인된 경우에만 수행할 동일 모델 하네스 비교다. 이 항목은 보고서에서 실제 수행 범위만 밝힌다.
+이 후속 작업 뒤 남은 선택 항목은 Solar Pro 4의 제공자·사용 권한·비용 상태를 확인한 뒤 진행할 수 있는 동일 모델 하네스 비교뿐이다. Solar Pro 4 보고서 호출은 아직 하지 않았다.
+
+## Experiment06 후속 작업 — WSKOWWIN 및 Discovery Studio 화면 맞춤
+
+이 절은 앞서 저장한 Experiment06 이력에 추가한 후속 기록이다. 기존 KOWWIN 및 MPBPWIN 결과는 재실행하지 않았다.
+
+### 물 용해도: WSKOWWIN
+
+기존 설치본의 `Wskowwin v1.42` 모듈에 Celecoxib SMILES를 넣어 실행했다. 녹는점 입력은 비워 두었고, 기존 KOWWIN v1.68에서 확보한 log Kow 3.47을 사용자 입력값으로 전달했다. 해당 계산에서 KOWWIN을 다시 실행하지 않았다. WSKOWWIN 화면의 계산식은 녹는점이 없을 때 `Log S (mol/L) = 0.796 − 0.854 log Kow − 0.00728 MW + Correction`이며, 적용된 보정 인자는 없다고 표시됐다.
+
+| 출력 | 값 | 단위/조건 | 출처 |
+|---|---:|---|---|
+| 물 용해도 | 4.341 | mg/L, 25 °C | WSKOW v1.42 실제 GUI 출력 |
+| log 물 용해도 | −4.944 | log10(mol/L) | WSKOW v1.42 실제 GUI 출력 |
+
+원본 결과 파일은 `analysis/experiment06/epi_suite/wskowwin_v1.42_celecoxib.dat`이며 SHA-256은 `eef6e726f45e3a0b9d0bfaa92812a23329b817fd538bc65699ef2afcec1cc24d`이다. 화면 증거는 `analysis/experiment06/epi_suite/wskowwin_result_screen.png`에 저장했다. JSON에는 입력 log Kow, 계산식, 단위, 원본 경로 및 해시를 기록했다. 이 값은 log Kow 입력에 의존하는 모델 추정치이며 실험 측정 용해도가 아니다.
+
+### Discovery Studio 구조 이미지
+
+기존 `school_handoff/structures/celecoxib_route_structures_3d.sdf`의 좌표를 사용했다. Celecoxib의 전체 CPK 구조와, 별도 1-구조 뷰에서 `View > Transform > Fit To Screen`으로 맞춘 diketone 및 4-sulfamidophenylhydrazine 중간체를 저장했다. 이미지 목록과 SHA-256은 `experiment06_results.json`의 `discovery_studio_followup.images`에 있다. 이 구조들은 기존 RDKit ETKDGv3/MMFF 시각화 conformer이며 MOPAC 최적화 좌표가 아니다. 프로그램에서는 시각화만 수행했고 계산, 반응성 또는 입체 접근성 분석은 수행하지 않았다.
+
+새 이미지: `analysis/experiment06/figures/discovery_studio_celecoxib_figure.png`, `analysis/experiment06/figures/discovery_studio_diketone_intermediate_fit.png`, `analysis/experiment06/figures/discovery_studio_sulfamidophenylhydrazine_figure.png`. 이 PNG는 Discovery Studio 화면 캡처에서 분자 뷰포트 영역만 자른 그림이며 분자 좌표나 결합은 편집하지 않았다.
+
+![Discovery Studio CPK view of Celecoxib](figures/discovery_studio_celecoxib_figure.png)
+
+![Discovery Studio CPK view of the diketone intermediate](figures/discovery_studio_diketone_intermediate_fit.png)
+
+![Discovery Studio CPK view of 4-sulfamidophenylhydrazine](figures/discovery_studio_sulfamidophenylhydrazine_figure.png)
+
+![WSKOWWIN v1.42 result screen](epi_suite/wskowwin_result_screen.png)
+
+완료 시각(UTC): 2026-12-15T06:38:42+00:00. Solar Pro 4 호출 및 최종 보고서 본문 작성은 수행하지 않았다.

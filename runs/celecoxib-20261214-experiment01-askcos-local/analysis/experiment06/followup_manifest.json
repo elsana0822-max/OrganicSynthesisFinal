@@ -1,0 +1,45 @@
+{
+  "experiment_id": "experiment06-followup-2026-12-15",
+  "parent_run_id": "celecoxib-20261214-experiment01-askcos-local",
+  "created_utc": "2026-12-15T06:38:42+00:00",
+  "artifacts": [
+    {
+      "path": "analysis/experiment06/figures/discovery_studio_celecoxib_figure.png",
+      "sha256": "bf08c464f9291a09f6d5dc0431e80835c6a86da369111ebabbf169178dadb8cb"
+    },
+    {
+      "path": "analysis/experiment06/figures/discovery_studio_diketone_intermediate_fit.png",
+      "sha256": "9cfa9d9fe51b50d6474630e414fba47ad247413ba81a9069fd9ac18b5fb77557"
+    },
+    {
+      "path": "analysis/experiment06/figures/discovery_studio_sulfamidophenylhydrazine_figure.png",
+      "sha256": "53c36d5260e9bc02d191429fe4b0a3e86096643b9415d2e9de190129a19b0f47"
+    },
+    {
+      "path": "analysis/experiment06/epi_suite/wskowwin_v1.42_celecoxib.dat",
+      "sha256": "eef6e726f45e3a0b9d0bfaa92812a23329b817fd538bc65699ef2afcec1cc24d"
+    },
+    {
+      "path": "analysis/experiment06/epi_suite/wskowwin_result_screen.png",
+      "sha256": "3cc9af42789f9bea7b4df677384f61f13ca79e8f59732ca5677780dd414213f1"
+    },
+    {
+      "path": "analysis/experiment06/epi_suite/wskowwin_original_output_copy.txt",
+      "sha256": "eef6e726f45e3a0b9d0bfaa92812a23329b817fd538bc65699ef2afcec1cc24d"
+    },
+    {
+      "path": "analysis/experiment06/figures/discovery_studio_celecoxib_viewport.png",
+      "sha256": "151524b731c23c49fdaaac6293b33135de515ceacf39afff8c9b683875d84cdd"
+    },
+    {
+      "path": "analysis/experiment06/figures/ds_intermediate_fit.png",
+      "sha256": "96da85b01897e016811e3e1e27ca26d75f767e07ec67afcc9db4f53e0e8c2ab2"
+    },
+    {
+      "path": "analysis/experiment06/figures/discovery_studio_sulfamidophenylhydrazine_fit.png",
+      "sha256": "07c11822babfb48e02d5e2fa154bce71892a3eabad53660c51d3a9f11b8a2a20"
+    }
+  ],
+  "no_model_reexecution": true,
+  "solar_pro4_called": false
+}
