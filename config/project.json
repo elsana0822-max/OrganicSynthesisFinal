@@ -55,7 +55,7 @@
     "harness_comparison": "Experiment08 not run: provider mapping and no-charge/remaining quota not established. Solar Pro 4 was not called.",
     "mopac": "Experiment02/03 outputs only; GNORM target unmet; no Experiment08 execution.",
     "episuite": "Experiment08: MPBPWIN v1.43 estimates for ethyl trifluoroacetate, beta-diketone, and neutral hydrazine free base; reuse Experiment06/07 for Celecoxib and 4-methylacetophenone. Distinguish EPI internal references and literature data.",
-    "discovery_studio": "Experiment06 complete CPK images reused. Experiment08 new DS reaction-center work not completed; RDKit atom highlight figure is not DS output.",
+    "discovery_studio": "Experiment06: three complete CPK views (Celecoxib, beta-diketone intermediate, hydrazine free-base reactant). Experiment08: SDF loaded but black graphics viewport prevented new DS visualization or measurements. Experiment07/08 RDKit accessibility and atom highlighting are separate, not DS calculations.",
     "rdkit_accessibility": "Reuse Experiment07 data; no conformer or quantitative accessibility rerun in Experiment08."
   },
   "execution_policy": {
@@ -90,17 +90,16 @@
       "checkpoint_sha256": "128fa5ef4a03f7bae971c1b72be563dfe3c8b7f0636c46a873d7b1d6431e82bc"
     },
     "mopac_status": "PARTIAL: existing verified mopac.exe executed; mopac-bz.exe excluded; reported geometry gradient norms did not meet requested 0.1 cutoff",
-    "episuite_status": "Experiment06 installed to C:\\EPISUITE41 without an observed admin/security prompt; GUI outputs captured; observed window says v4.10",
-    "discovery_studio_visualizer_status": "installed Client v25.1.0.24284 launched; CPK view captured but cropped; no computation",
+    "episuite_status": "Experiment06–08: GUI MPBPWIN estimates for five neutral target-route substances; Celecoxib WSKOW water solubility estimate captured in Experiment06. Hydrazine free base is not the hydrochloride salt. See Experiment06–08 reports and raw evidence.",
+    "discovery_studio_visualizer_status": "Experiment06: three complete CPK views (Celecoxib, beta-diketone intermediate, hydrazine free-base reactant). Experiment08: SDF loaded but black graphics viewport prevented new DS visualization or measurements. Experiment07/08 RDKit accessibility and atom highlighting are separate, not DS calculations.",
     "yield_training_status": "Experiment05: local exploratory DRFP RandomForest evaluated; train/validation/test rows and labels are identical across official splits, so use internal train-only holdout metrics and retain target yields as null."
   },
   "mopac_status": "PARTIAL: approved existing executable/support hashes reverified; BZ excluded; two bounded ARC restarts per eligible molecule; none met GNORM 0.1; see Experiment03 report",
   "optional_remaining_tasks": [
-    "retain accepted Celecoxib AI yields as null unless the instructor provides a checkpoint with matching training split/scaler or a suitable validated regressor",
-    "EPI Suite: only other property models (for example water solubility) remain unrun; current EPI summary values are in Experiment06",
-    "Discovery Studio: a complete framed structure capture and qualitative accessibility view remain optional; do not relabel the cropped evidence image",
-    "same-model Pi/Feynman/OpenCode comparison only if Solar Pro 4 provider, cost, and remaining quota are verified without compromising final report usage",
-    "do not repeat AiZynthFinder, ASKCOS FP, Parrot, SynthEx, or MOPAC calculations"
+    "No further optional experiments for this submission; Experiment08 closes experimental work.",
+    "Retain accepted Celecoxib AI yields as null; distinguish literature isolated yields from model outputs.",
+    "Same-model harness comparison remains unperformed; document limitation, do not initiate additional calls.",
+    "Proceed with offline report preparation and verified Solar Pro 4 authoring only."
   ],
   "experiment04_status": {
     "status": "SOURCE_REVIEW_COMPLETE_APPROVALS_PENDING",
@@ -120,8 +119,8 @@
       "any quota/cost-bearing Solar Pro 4 inference"
     ]
   },
-  "episuite_status": "Experiment06 GUI inference captured; see analysis/experiment06/epi_suite; installed directory is C:\\EPISUITE41 (outside project workspace)",
-  "discovery_studio_visualizer_status": "BIOVIA Discovery Studio Client 2025 v25.1.0.24284; Celecoxib and two intermediate full-structure CPK viewport figures captured; Fit To Screen used on the one-entry intermediate views; no computation or accessibility analysis",
+  "episuite_status": "Experiment06–08: GUI MPBPWIN estimates for five neutral target-route substances; Celecoxib WSKOW water solubility estimate captured in Experiment06. Hydrazine free base is not the hydrochloride salt. See Experiment06–08 reports and raw evidence.",
+  "discovery_studio_visualizer_status": "Experiment06: three complete CPK views (Celecoxib, beta-diketone intermediate, hydrazine free-base reactant). Experiment08: SDF loaded but black graphics viewport prevented new DS visualization or measurements. Experiment07/08 RDKit accessibility and atom highlighting are separate, not DS calculations.",
   "experiment05_status": {
     "status": "COMPLETED_PARTIAL_PENDING_SECURITY_AND_COURSE_IDENTITY_DECISIONS",
     "report": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment05/EXPERIMENT05_REPORT.md",
@@ -144,5 +143,6 @@
     "epi_suite_gui_inference": true,
     "discovery_studio_computation": false,
     "solar_pro4_called": false
-  }
+  },
+  "historical_status_note": "experiment04_status, experiment05_status and experiment06_status are historical snapshots, not current pending tasks. Current optional-analysis status is given above and in Experiment07/08 evidence."
 }
