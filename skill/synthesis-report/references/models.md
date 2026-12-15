@@ -10,8 +10,8 @@
 | 조건 | [Parrot](https://github.com/wangxr0526/Parrot) | 기존 CPU 체크포인트의 공식 CSV inference 출력을 사용한다. 현재 USPTO 모델은 temperature를 주지 않는다. |
 | 수율 | [rxn_yields / Yield-BERT](https://github.com/rxn4chemistry/rxn_yields) | 저장된 두 standardized output은 원값일 뿐이다. 일치하는 checkpoint split와 mean/std가 없으므로 % 수율로 복원하지 않는다. |
 | 지문·탐색 회귀 | [DRFP](https://github.com/reymond-group/drfp) | DRFP 자체는 회귀 예측기가 아니다. BH 회귀기는 OOD이며, Experiment05 RF 실험은 낮은 성능·split leakage·희소 반응군 때문에 대상값을 채택하지 않는다. |
-| 물성 추정 | [EPA EPI Suite](https://www.epa.gov/tsca-screening-tools/download-epi-suitetm-estimation-program-interface-v411) | 관찰 GUI EPI v4.10. 기존 KOWWIN v1.68, MPBPWIN v1.43 값을 보존하고 후속 WSKOW v1.42에서 Celecoxib의 물 용해도 4.341 mg/L (25 °C), log S −4.944 mol/L를 추정했다. 기존 log Kow 3.47을 사용자 입력했고 녹는점은 입력하지 않았다. 원본 .dat·화면을 확인한다. `MP (exp database)`는 독립 검증하지 않은 별도 참고값이다. |
-| 3D viewer | [BIOVIA Discovery Studio](https://www.3ds.com/products/biovia/discovery-studio/visualization/) | Client 2025 v25.1.0.24284에서 기존 6-entry SDF를 열고 CPK 화면을 확인했다. Celecoxib와 diketone 및 4-sulfamidophenylhydrazine 중간체의 전체 화면 이미지를 저장했다. 좌표는 RDKit ETKDGv3/MMFF 시각화 conformer이며 계산·접근성 분석은 없다. |
+| 물성 추정 | [EPA EPI Suite](https://www.epa.gov/tsca-screening-tools/download-epi-suitetm-estimation-program-interface-v411) | 관찰 GUI EPI v4.10. 기존 KOWWIN v1.68, MPBPWIN v1.43 값을 보존하고 후속 WSKOW v1.42에서 Celecoxib의 물 용해도 4.341 mg/L (25 °C), log S = −4.944 (log10[S/(mol/L)])를 추정했다. 기존 log Kow 3.47을 사용자 입력했고 녹는점은 입력하지 않았다. 원본 .dat·화면을 확인한다. `MP (exp database)`는 독립 검증하지 않은 별도 참고값이다. |
+| 3D viewer | [BIOVIA Discovery Studio](https://www.3ds.com/products/biovia/discovery-studio/visualization/) | Client 2025 v25.1.0.24284에서 기존 6-entry SDF를 열고 CPK 화면을 확인했다. Celecoxib와 diketone 및 4-sulfamidophenylhydrazine 반응물의 전체 화면 이미지를 저장했다. 좌표는 RDKit ETKDGv3/MMFF 시각화 conformer이며 계산·접근성 분석은 없다. |
 | 실행 harness | Pi coding agent 1.10.0; Feynman 0.5.83 | 프로젝트 전용 npm prefix. Pi CLI 검증, Feynman version만 확인. 모델 호출과 동일 모델 비교 없음. |
 | 최종 보고서 | Solar Pro 4 | OpenCode 또는 교수가 선택한 Solar Pro 4에서만 최종 본문을 작성한다. 동일 Skill·자료를 넘기고 provider/model ID와 작성 세션을 기록한다. |
 
@@ -28,3 +28,12 @@
 ## 기존 원본을 가져오기
 
 조건은 `scripts/model_io.py import-conditions`를, 수율 검토는 `import-yield-review`를 사용해 기존 원본에 연결한다. 최신 실행에서 완료된 AiZynthFinder/ASKCOS/Parrot 추론은 다시 실행하지 않는다. 모델별 실행 예시는 `docs/MODEL_CONNECTIONS.md`와 해당 analysis 보고서를 읽는다. Solar 작성 프롬프트 생성은 `scripts/prepare_solar_pro4_request.py` 및 `scripts/opencode_handoff.py`의 `--help`에서 현재 인자를 확인한다.
+
+## 모델별 실행 계약 (W13 16쪽)
+- AiZynthFinder: 목표 SMILES, stock/config/checkpoint → scripts/run_aizynth.py의 현재 --help와 저장된 실행 명령 → raw route trees → 분기·score·문헌 확장 구분.
+- SynthEx: 목표 구조와 실제 API 요청 → 저장된 실행 기록만 재사용 → raw response/error → 불완전 bond edit는 경로 아님, 재호출 금지.
+- ASKCOS FP: 정방향 반응 SMILES, reagents, n_conditions → scripts/run_askcos_fp_local.py 및 실제 WSL 서비스 설정 → request/response JSON → agents role/amt 미정의, K, score는 수율 아님.
+- Parrot: 단계별 TXT SMILES → upstream inference.py와 기록된 CPU checkpoint/명령 → CSV → 슬롯 보존, 온도 미제공, beam score는 수율 아님.
+- Yield-BERT: 조건 포함 반응 SMILES → 기록된 checkpoint 실행 명령 → raw standardized output → split/scaler 및 반응군 확인 전 % 금지.
+- DRFP: 조건 포함 반응 SMILES → 2048-bit fingerprint 및 별도 회귀기 (Experiment05 scripts) → fingerprint/평가 JSON·CSV → 학습 범위와 검증 성능 확인, 지문 자체는 수율 아님.
+실제 명령과 버전은 docs/MODEL_CONNECTIONS.md 및 run 원본을 사용하고 임의 인자를 만들지 않는다.
