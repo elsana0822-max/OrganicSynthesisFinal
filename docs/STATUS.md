@@ -62,3 +62,7 @@ Historical Experiment07 snapshot: runs/celecoxib-20261214-experiment01-askcos-lo
 - OpenCode/Pi/Feynman versions are recorded, but same-provider cost/quota could not be established; no harness model calls were made. No Solar Pro 4 call.
 - AI yield remains null; no MOPAC execution; existing GNORM limitation is unchanged. Report and manifest preserve a missing per-molecule EPI result screenshot for the diketone even though its text summary is complete.
 - See `analysis/experiment08/EXPERIMENT08_REPORT.md`, results, model status, and SHA-256 manifest. `ready_for_report` continues to mean linked evidence coverage only.
+
+## Experiment08 Discovery Studio retry (2026-12-16)
+
+After the user accepted the setup prompt, the existing Discovery Studio Client opened the `celecoxib_route_structures_3d` SDF and showed its six-molecule table. The Graphics view was enabled, but its viewport remained black. Fit-to-screen, reaction-center labels/distances, and new DS image export therefore remain uncompleted. Evidence and hashes are recorded in `analysis/experiment08/discovery_studio_retry.json`; existing Experiment06 DS images remain the only successful DS figures. This is a GUI rendering failure, not a molecular-analysis result.

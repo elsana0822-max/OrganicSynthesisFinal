@@ -1,6 +1,6 @@
-﻿analysis,status,result_or_limitation,evidence_paths
+analysis,status,result_or_limitation,evidence_paths
 EPI Suite / MPBPWIN v1.43,INFERENCE_VERIFIED_PARTIAL_SCREEN_CAPTURE,Three additional inputs returned exact-SMILES-matched full summaries; two result-pane screenshots retained; one screenshot missing,raw/episuite/*.txt; epi_properties.csv
-Discovery Studio 2025 Client,PARTIAL_REUSED_VISUALS,Three prior full-molecule CPK figures reused; Experiment08 launch stopped at Set Up Discovery Studio; no new DS reaction-center annotations,../experiment06/figures/*.png
+Discovery Studio 2025 Client,PARTIAL_REUSE_DS_RENDER_RETRY_FAILED,"Client opened existing six-structure SDF; Graphics view remained black; no new DS structure image, atom labels, fit, or measurements. Prior Experiment06 DS figures reused.",../experiment06/figures/*.png; raw/discovery_studio/experiment08_ds_sdf_open_table_retry.png; raw/discovery_studio/experiment08_ds_blank_graphics_retry.png
 RDKit reaction-center depictions,VISUALIZATION_GENERATED,Highlighted existing indexed atoms; no conformers/accessibility descriptors recalculated,figures/reaction_center_atom_mapping.png
 RDKit accessibility quantitative analysis,REUSED_EXPERIMENT07,Existing conformer summary linked; no rerun,../experiment07/accessibility/approach_accessibility_summary.csv
 OpenCode,INSTALLED_NO_MODEL_CALL,v2.5.1; provider/cost/quota not confirmed,harnesses/environment_status.json

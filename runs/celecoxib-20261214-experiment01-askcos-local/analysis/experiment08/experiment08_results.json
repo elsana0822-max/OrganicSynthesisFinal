@@ -192,7 +192,7 @@
     "parrot_temperature_note": "The existing USPTO Parrot checkpoint did not provide temperature; no values were filled."
   },
   "discovery_studio_and_geometry": {
-    "status": "PARTIAL_REUSE_WITH_RDKit_ANNOTATION; new DS reaction-center GUI work not completed",
+    "status": "PARTIAL_REUSE_WITH_RDKIT_ANNOTATION; DS_RETRY_FAILED_BLACK_GRAPHICS_VIEW",
     "existing_discovery_studio": {
       "product": "BIOVIA Discovery Studio 2025 Client",
       "version": "25.1.0.24284",
@@ -217,7 +217,33 @@
       }
     },
     "existing_quantitative_accessibility": "Experiment07 data reused: 10 selected diketone conformers; median closest nonbonded approach clearances at 2.5 A: aryl-side carbonyl 1.781 A and 3.297 A for its two approach vectors; CF3-side carbonyl 2.666 A for both. These are isolated-molecule geometrical descriptors, not kinetics or regioselectivity predictions.",
-    "new_gui_attempt": "Launching the installed DiscoveryStudio2025.exe with the existing SDF returned a window titled 'Set Up Discovery Studio' instead of the Client workspace; no setup action, molecule operation, new DS image, optimization or analysis was performed."
+    "new_gui_attempt": "Launching the installed DiscoveryStudio2025.exe with the existing SDF returned a window titled 'Set Up Discovery Studio' instead of the Client workspace; no setup action, molecule operation, new DS image, optimization or analysis was performed.",
+    "latest_gui_retry": {
+      "recorded_local": "2026-12-16T02:42:24+09:00",
+      "product": "BIOVIA Discovery Studio Visualizer 2025 Client",
+      "version": "25.1.0.24284 (existing project record)",
+      "status": "FAILED_RENDER_BLACK_GRAPHICS_VIEW",
+      "steps_observed": [
+        "The user accepted the existing setup prompt; the running process opened the Client.",
+        "The existing celecoxib_route_structures_3d SDF document was active and displayed its six-molecule data table.",
+        "The Graphics view was enabled and the Data Table view was toggled to expose the graphics pane.",
+        "The graphics viewport remained black with no visible molecular geometry; fit-to-screen, atom annotation, distance measurement, and image export were not completed."
+      ],
+      "interpretation": "A live Client and loaded SDF were confirmed, but no new Discovery Studio molecular visualization or analysis was produced. Existing Experiment06 Discovery Studio images remain the only successful DS figures; the new reaction-center figure remains RDKit-generated.",
+      "evidence": [
+        {
+          "path": "analysis/experiment08/raw/discovery_studio/experiment08_ds_sdf_open_table_retry.png",
+          "bytes": 179035,
+          "sha256": "dfd7461291ada5cbb86e66e1369654cb50de382d8c8b2a9b33fa1a450570715a"
+        },
+        {
+          "path": "analysis/experiment08/raw/discovery_studio/experiment08_ds_blank_graphics_retry.png",
+          "bytes": 50164,
+          "sha256": "47957cd2429d0475a27b7421ab0d949c894af74eae74be8fd93b37a403ffdcc5"
+        }
+      ]
+    },
+    "prior_gui_attempt_history": "The first launch had shown Set Up Discovery Studio; after the user accepted it, the Client opened the existing SDF, but the graphics viewport rendered black."
   },
   "harnesses": {
     "status": "NOT_RUN_COST_PROVIDER_AND_QUOTA_UNVERIFIED",

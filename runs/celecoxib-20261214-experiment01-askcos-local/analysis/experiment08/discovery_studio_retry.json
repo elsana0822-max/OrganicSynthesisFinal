@@ -1,0 +1,25 @@
+{
+  "recorded_local": "2026-12-16T02:42:24+09:00",
+  "product": "BIOVIA Discovery Studio Visualizer 2025 Client",
+  "version": "25.1.0.24284 (existing project record)",
+  "status": "FAILED_RENDER_BLACK_GRAPHICS_VIEW",
+  "steps_observed": [
+    "The user accepted the existing setup prompt; the running process opened the Client.",
+    "The existing celecoxib_route_structures_3d SDF document was active and displayed its six-molecule data table.",
+    "The Graphics view was enabled and the Data Table view was toggled to expose the graphics pane.",
+    "The graphics viewport remained black with no visible molecular geometry; fit-to-screen, atom annotation, distance measurement, and image export were not completed."
+  ],
+  "interpretation": "A live Client and loaded SDF were confirmed, but no new Discovery Studio molecular visualization or analysis was produced. Existing Experiment06 Discovery Studio images remain the only successful DS figures; the new reaction-center figure remains RDKit-generated.",
+  "evidence": [
+    {
+      "path": "analysis/experiment08/raw/discovery_studio/experiment08_ds_sdf_open_table_retry.png",
+      "bytes": 179035,
+      "sha256": "dfd7461291ada5cbb86e66e1369654cb50de382d8c8b2a9b33fa1a450570715a"
+    },
+    {
+      "path": "analysis/experiment08/raw/discovery_studio/experiment08_ds_blank_graphics_retry.png",
+      "bytes": 50164,
+      "sha256": "47957cd2429d0475a27b7421ab0d949c894af74eae74be8fd93b37a403ffdcc5"
+    }
+  ]
+}

@@ -956,7 +956,8 @@
         "analysis/experiment08/raw/episuite/experiment08_diketone_epi_summary.txt",
         "analysis/experiment08/raw/episuite/experiment08_sulfamidophenylhydrazine_freebase_epi_summary.txt",
         "analysis/experiment08/harnesses/environment_status.json",
-        "analysis/experiment08/harnesses/run_plan.json"
+        "analysis/experiment08/harnesses/run_plan.json",
+        "analysis/experiment08/discovery_studio_retry.json"
       ],
       "figure_paths": [
         "analysis/experiment08/figures/askcos_temperature_epi_mp_comparison.png",
@@ -966,7 +967,7 @@
         "analysis/experiment06/figures/discovery_studio_diketone_intermediate_fit.png",
         "analysis/experiment06/figures/discovery_studio_sulfamidophenylhydrazine_figure.png"
       ],
-      "notes": "New highlighted atom figure is RDKit 2D. Experiment06 images are actual prior Discovery Studio Client figures; Experiment08 did not create new DS reaction-center views. No AI yields accepted."
+      "notes": "New highlighted atom figure is RDKit 2D. Experiment06 images are prior Discovery Studio Client figures. On the user-resumed Experiment08 retry the Client loaded the six-entry SDF, but its Graphics viewport stayed black; no new DS reaction-center views were produced. No AI yields accepted. Screenshot paths and SHA-256 are recorded in discovery_studio_retry.json; raw PNG captures are archived but are not treated as report figures."
     }
   }
 }

@@ -50,3 +50,12 @@ AI 수율은 S01/S02 모두 `null`로 유지한다. Yield-BERT 출력은 scaler/
 - 최신 작업 상태와 파일 hash: `experiment08_results.json`, `model_status.csv`, `experiment08_manifest.json`.
 
 Experiment08은 EPI 세 화합물 추정값과 RDKit 반응 중심 그림 기준으로 부분 완료다. 물성 비교는 상 상태나 반응성 검증이 아니고, 새 DS GUI 분석 및 동일모델 하네스 비교는 미완료다. 최종 보고서 작성은 기존 원본·실패·한계를 포함해 진행할 수 있으나 모든 선택 분석이 완료된 것은 아니다. `ready_for_report`는 근거 기록 준비 상태일 뿐 타당성 인증이 아니다.
+
+## Discovery Studio 재시도 기록 (2026-12-16T02:42:24+09:00)
+
+사용자가 이전 설정 창을 승인한 뒤 Discovery Studio Visualizer Client가 실행되어 기존 `celecoxib_route_structures_3d` SDF 문서와 6개 구조의 데이터 표가 열려 있음을 확인했다. 그래픽 뷰를 활성화하고 데이터 표를 전환해 표시를 시도했으나, 그래픽 뷰포트가 검은 화면으로 남아 분자 구조가 렌더링되지 않았다. 따라서 화면 맞춤, 반응 중심 원자 표시, 거리 측정 및 새 DS 그림 내보내기는 완료하지 못했다. 이는 계산 결과가 아니며, RDKit 생성 그림과 구분한다.
+
+- SDF가 열린 데이터 표 화면: `analysis/experiment08/raw/discovery_studio/experiment08_ds_sdf_open_table_retry.png`
+- DS 그래픽 뷰포트가 검게 표시된 화면: `analysis/experiment08/raw/discovery_studio/experiment08_ds_blank_graphics_retry.png`
+- 각 캡처 SHA-256: `dfd7461291ada5cbb86e66e1369654cb50de382d8c8b2a9b33fa1a450570715a`, `47957cd2429d0475a27b7421ab0d949c894af74eae74be8fd93b37a403ffdcc5`
+- 기존 Experiment06 DS 이미지 3개는 계속 재사용한다. Experiment07의 RDKit 접근성 지표도 재실행하지 않았다.
