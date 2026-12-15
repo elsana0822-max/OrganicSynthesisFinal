@@ -21,3 +21,6 @@ Save a draft only under this run's verified report handoff after the model ident
 - Solar Pro 4 API/model call: not made.
 - Final report body: not written.
 - Exact OpenCode provider/model ID: pending `/models` confirmation.
+
+
+최신 Experiment06 후속 증거를 우선한다. 초기 잘린 DS 캡처는 제외하고 전체 구조 그림 3개를 사용한다. 4-sulfamidophenylhydrazine은 유리 염기 시각화이며 실제 문헌 투입 hydrochloride와 구분한다. WSKOW v1.42 물 용해도 4.341 mg/L (25 °C)는 log Kow 3.47 입력, 녹는점 미입력 추정값이다.
