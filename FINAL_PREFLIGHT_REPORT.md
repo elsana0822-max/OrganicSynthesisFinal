@@ -1,0 +1,47 @@
+﻿# OrganicSynthesisFinal 최종 사전검증 기록
+
+- 확인 기준일: 2026-12-16 (Asia/Seoul)
+- 통합 run: `runs/celecoxib-20261214-experiment01-askcos-local/`
+- 대상/대표 경로: Celecoxib / `AIz-R01-LITEXP`
+- 최종 보고서 본문: 아직 생성하지 않음
+
+## GitHub 동기화
+
+원격 `main`에서 `cf6b827edc69c9fd635b3dd88633cbb1aeb68d0f`를 fetch하고, 로컬 `e41b914` 위에 fast-forward로 반영했다. 이전 로컬 작업과 미추적 파일은 삭제하지 않았다. 이번 패키징 수정 및 검증 자료는 이 기준 커밋 위에 별도 커밋으로 반영한다.
+
+## 패키징 import 오류 수정
+
+`tests/test_aizynth_import.py`는 `scripts/run_aizynth.py`와 그 sibling 의존성인 `scripts/draw_structures.py`를 직접 import한다. `run_aizynth.py`의 트리 정규화·실행 보조는 표준 라이브러리 중심이며, 테스트는 모델 호출을 mocking한다. `scripts/solar_report.py`는 `project.py`와 `render_report.py`에 의존한다. 이 파일들은 패키지 대상에 포함한다. 패키징에서 테스트 파일이나 실패를 제외하지 않는다.
+
+## 검증 결과
+
+- 로컬 `python -m unittest discover -s tests`: **63개 통과, 0 실패**.
+- 수정한 패키징 코드를 사용해 ZIP을 생성하고 저장소 외부의 새 임시 디렉터리에 압축 해제했다. 추출 폴더에서 `PYTHONPATH`를 비우고 동일한 unittest 명령을 실행해 **63개 통과, 0 실패**를 확인했다.
+- 독립 추출 트리에서 `run_aizynth`, `draw_structures`, `solar_report`, `project`, `model_io`, `render_report`가 추출된 `scripts/`에서 로드됨을 확인했다. 원본 저장소가 `sys.path`에 없음을 검증했다.
+- `python -m compileall -q scripts tests`: 성공.
+- `python scripts/project.py check`: `preparation_valid`. 이 점검은 파일 준비 상태이며 화학 구조 검증 또는 모델 실행을 뜻하지 않는다.
+- 기존 통합 run의 `project.py bundle` 재생성: `ready_for_report=True`. 최신 Skill과 참조 문서 4개가 삽입되며 내용 해시가 일치한다. 이 상태는 근거 기록 준비를 나타내며 화학적 타당성 보증이 아니다.
+- 최신 OpenCode handoff 오프라인 검증: 성공. `model_called=false`; Solar Pro 4 요청은 준비 상태이며 실제 호출은 하지 않았다.
+- DOCX smoke test: 한글 본문, Normal 스타일 11pt, 표 1개, 실제 RDKit 구조 그림 1개 삽입 확인.
+- 문서 변환 메타데이터는 페이지 수를 미검증으로 표시한다. 최종 보고서가 아직 없으므로 최종 쪽수는 평가하지 않았다. 보고서 생성 후 DOCX를 PDF로 변환하여 모든 페이지를 확인하는 절차를 유지한다. 최대 20쪽 충족은 최종 파일 생성 후 판정한다.
+- Experiment08 SHA-256 manifest 34개 파일과 참조 파일 경로 검산: 오류 없음. Discovery Studio 재시도 JSON과 두 화면 캡처의 경로 및 해시가 연결된다.
+- 패키저는 포함 파일에서 API key/token 패턴을 검사하고, 모델 가중치·설치파일·가상환경·비밀정보를 제외하도록 설정되어 있다.
+
+## Experiment01~08 근거와 미해결 한계
+
+- 실험 원본과 과거 실패 기록을 유지했다. AiZynthFinder, ASKCOS, Parrot 결과는 기존 근거를 사용하고 추론을 반복하지 않았다. SynthEx는 실패 기록으로 보존한다.
+- AI 수율은 유효한 적용 범위 및 척도 변환 근거가 없어 `null`이다. 문헌의 단계 분리수율 100% 및 90%는 AI 값과 분리한다.
+- EPI Suite Experiment08 예측: ethyl trifluoroacetate MP/BP −85.17/60.16 °C; diketone 56.47/268.17 °C; sulfamidophenylhydrazine neutral free base 131.93/351.92 °C. 모두 모델 추정값이며, hydrazine hydrochloride 염의 값으로 해석하지 않는다. EPI의 기존 Celecoxib 및 4-methylacetophenone 결과는 재사용했다.
+- Experiment06 Discovery Studio 전체 분자 이미지 3개와 Experiment07/08 RDKit 분석을 구분한다. 사용자가 Setup 창을 승인한 뒤 기존 SDF가 Client에서 열렸지만, 이번 재시도에서도 Graphics 뷰포트가 검게 남아 새 DS 분자 렌더링, Fit-to-screen, 반응 중심 라벨·거리 측정은 실패했다. `analysis/experiment08/discovery_studio_retry.json`과 캡처에 기록되어 있다.
+- OpenCode/Pi/Feynman 동일 모델 비교는 provider·비용·quota를 검증하지 못해 미실행이다. MOPAC은 재실행하지 않았고 GNORM 미충족 상태를 유지한다.
+- 교수님 강의자료 원본은 제공되지 않았다. 평가 기준은 저장소의 `docs/COURSE_ALIGNMENT.md` 및 사용자 제공 과제 요건을 기준으로 준비했으며, 강의자료를 직접 확인했다고 주장하지 않는다.
+
+## 보고서 작성 직전 판정
+
+보고서 생성 자료는 준비되었다. Solar Pro 4가 최신 Skill을 읽고 한국어 DOCX를 생성할 수 있다. 설정은 본문 11pt, 최대 20쪽, 이상적 목표 약 15쪽, 구조 그림 포함이며 사람이 보고서 문장을 직접 고치는 방식은 금지한다. 문체나 사실 오류가 있으면 지침 또는 근거를 수정하고 Solar Pro 4 재생성을 요청한다. 작성 모델·세션 및 사용 가능한 출력 이력은 handoff 절차에 따라 기록한다.
+
+이번 기록은 검증 준비 상황을 설명한다. 성공하지 않은 DS 작업, AI 수율 미산출, GNORM 제한 및 하네스 비교 미수행을 성공으로 간주하지 않는다.
+
+## CRLF/LF hash normalization
+
+Windows working-tree files may use CRLF while Git blobs use LF, so their raw byte SHA-256 values can differ even when text is identical. `project.py` now removes a UTF-8 BOM and normalizes CRLF/CR line endings to LF before hashing text included in the report bundle. A regression test confirms equal bundle text and hashes for LF and CRLF inputs. Experiment08 keeps captured-byte EPI hashes and adds `raw_summary_sha256_lf_normalized` fields for portable text comparisons. Source files remain preserved; the ZIP manifest separately hashes the exact archived bytes.

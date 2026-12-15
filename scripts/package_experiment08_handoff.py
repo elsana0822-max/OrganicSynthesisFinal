@@ -12,8 +12,8 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 RUN = REPO / "runs" / "celecoxib-20261214-experiment01-askcos-local"
 OUTDIR = REPO.parent.parent / "handoff"
-ARCHIVE = OUTDIR / "OrganicSynthesis_Experiment08_Handoff.zip"
-EXTERNAL = OUTDIR / "OrganicSynthesis_Experiment08_Handoff.manifest.json"
+ARCHIVE = OUTDIR / "OrganicSynthesis_Final_Handoff.zip"
+EXTERNAL = OUTDIR / "OrganicSynthesis_Final_Handoff.manifest.json"
 INTERNAL = "HANDOFF_MANIFEST.json"
 SKIP_DIRS = {".git", "__pycache__", ".venv", "venv", "envs", "models", "checkpoints", "datasets", "cache", "cache_dir", "node_modules"}
 SKIP_NAMES = {".env", ".env.local", "credentials.json"}
@@ -52,10 +52,11 @@ def files_under(rel: str) -> set[Path]:
 paths: set[Path] = set()
 for rel in [
     "README.md", "START_HERE.md", "OPEN_CODE_START.md", "SCHOOL_START.md", "AGENTS.md",
+    "FINAL_PREFLIGHT_REPORT.md",
     "config/project.json", "config/model_sources.json", "inputs/celecoxib.json",
     "docs/STATUS.md", "docs/COURSE_ALIGNMENT.md", "docs/MODEL_CONNECTIONS.md", "docs/REQUIREMENTS.md",
     "skill/synthesis-report", "scripts/project.py", "scripts/model_io.py", "scripts/render_report.py",
-    "scripts/run_aizynth.py", "scripts/solar_report.py", "scripts/prepare_solar_pro4_request.py", "scripts/opencode_handoff.py", "scripts/finalize_experiment08.py",
+    "scripts/run_aizynth.py", "scripts/draw_structures.py", "scripts/solar_report.py", "scripts/prepare_solar_pro4_request.py", "scripts/opencode_handoff.py", "scripts/finalize_experiment08.py",
     "scripts/package_experiment08_handoff.py", "tests", "report", "templates", "literature",
     "prompts/REPORT_IN_OPEN_CODE.md", "prompts/LAPTOP_PREPARE.md", "school_handoff",
     "runs/celecoxib-20261214-experiment01-askcos-local/target.json",
@@ -71,7 +72,7 @@ for rel in [
     "runs/celecoxib-20261214-experiment01-askcos-local/logs",
     "runs/celecoxib-20261214-experiment01-askcos-local/verification",
     "runs/celecoxib-20261214-experiment01-askcos-local/opencode/experiment08-prepared",
-    "runs/celecoxib-20261214-experiment01-askcos-local/opencode/experiment08-ds-retry-prepared-v3",
+    "runs/celecoxib-20261214-experiment01-askcos-local/opencode/final-preflight-prepared-v9",
 ]:
     paths.update(files_under(rel))
 

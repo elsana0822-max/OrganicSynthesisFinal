@@ -8,14 +8,25 @@ ANALYSIS = Path(__file__).resolve().parents[1]
 RUN = ANALYSIS.parents[1]
 
 
+TEXT_SUFFIXES = {".txt", ".md", ".csv", ".json", ".log", ".py", ".ps1"}
+
+
+def canonical_bytes(p: Path) -> bytes:
+    raw = p.read_bytes()
+    if p.suffix.lower() not in TEXT_SUFFIXES:
+        return raw
+    return raw.decode("utf-8-sig").replace("\r\n", "\n").replace("\r", "\n").encode("utf-8")
+
+
 def sha(p: Path) -> str:
-    return hashlib.sha256(p.read_bytes()).hexdigest()
+    return hashlib.sha256(canonical_bytes(p)).hexdigest()
 
 
 manifest_path = ANALYSIS / "experiment08_manifest.json"
 manifest = json.loads(manifest_path.read_text(encoding="utf-8-sig"))
+manifest["hash_policy"] = "Text files are UTF-8; BOM removed and CRLF/CR normalized to LF before size and SHA-256. Binary files use exact bytes."
 manifest["files"] = [
-    {"path": p.relative_to(RUN).as_posix(), "bytes": p.stat().st_size, "sha256": sha(p)}
+    {"path": p.relative_to(RUN).as_posix(), "bytes": len(canonical_bytes(p)), "sha256": sha(p)}
     for p in sorted(ANALYSIS.rglob("*"))
     if p.is_file() and p != manifest_path
 ]

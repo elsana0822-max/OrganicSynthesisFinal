@@ -120,7 +120,7 @@
     "results": "analysis/experiment08/experiment08_results.json",
     "status_table": "analysis/experiment08/model_status.csv",
     "manifest": "analysis/experiment08/experiment08_manifest.json",
-    "manifest_sha256": "14b49a9622e115de909c45036b854dc4245fa1b28326ca5caee8747951fe9718",
+    "manifest_sha256": "e2f8faa9f1c1e798645ffd16a4bb48f6d23a63b285707f659f9110247ce1616b",
     "summary": "Three additional MPBPWIN outputs verified by input SMILES; RDKit reaction-center illustration and phase comparison generated. User resumed Discovery Studio; existing six-structure SDF loaded but Graphics viewport remained black, so no new DS reaction-center visualization was completed. Same-model harness calls remain unrun due unverified provider/cost/quota.",
     "solar_pro4_called": false,
     "final_report_written": false,

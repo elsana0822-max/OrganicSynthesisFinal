@@ -8,43 +8,43 @@
   "files": [
     {
       "path": "analysis/experiment08/checklist.json",
-      "bytes": 880,
-      "sha256": "99a48e670f707d9db1cd958b8ac82740004270aedbb656df88649a509f8e2ab3"
+      "bytes": 870,
+      "sha256": "5ef102affef4108b939e1298eca1d430a8227fc31af29db54b79f4b5d35b9ce8"
     },
     {
       "path": "analysis/experiment08/discovery_studio_retry.json",
-      "bytes": 1497,
-      "sha256": "3df148e9f2664ab90535d81ae61274263ebfa50213f1ce19bb706632dadaa7bd"
+      "bytes": 1472,
+      "sha256": "660cd052190c39e542ed6253a6d756cf0ee548c592b08b8878b1c206fd70a38f"
     },
     {
       "path": "analysis/experiment08/epi_properties.csv",
-      "bytes": 2768,
-      "sha256": "67cc34b63d8fb97d4a9a7e14dac98163d3c33ba73abb3c549cb7b5b13650c488"
+      "bytes": 3117,
+      "sha256": "75afe00e3261da11ef8faff56c3c0c6000f3ed5a354939e4ef8b8742bea3cd60"
     },
     {
       "path": "analysis/experiment08/epi_properties.json",
-      "bytes": 5380,
-      "sha256": "f31aaaac7696e8b85708885c1b3de115a66ee24141b5de2ea7287b8df91ccbb3"
+      "bytes": 5821,
+      "sha256": "a68a5f070ed8d7708b171e80ee70d871804b2d9a8efd70fcb8959887b3e93e4d"
     },
     {
       "path": "analysis/experiment08/epi_temperature_comparison.csv",
-      "bytes": 4663,
-      "sha256": "ea1bdd60ba3bfdabc5beab1edb896fed2cf24173899824a1456720935ecca5cc"
+      "bytes": 4643,
+      "sha256": "6403fe27d7911a93ad5c366b921312b1de0909123d526c463f3fd8e23757960b"
     },
     {
       "path": "analysis/experiment08/EXPERIMENT08_REPORT.md",
-      "bytes": 8350,
-      "sha256": "fb6f6b288831528ab5a8b7fc3050f96f1db60cb6d1ddeae5041824d7c903339b"
+      "bytes": 8724,
+      "sha256": "fff1e55fcd00b38f5758613634efc81eed0309d918c460cee5839a378afd43c6"
     },
     {
       "path": "analysis/experiment08/experiment08_results.json",
-      "bytes": 15904,
-      "sha256": "f87622c84918255bd85b60364536db2d32e7f25550b2af4d36f2e275c02bf1b6"
+      "bytes": 16189,
+      "sha256": "80f36541798b9733eced5d54c4f02535f16ca7402af7b0894c31e97cc0acfb27"
     },
     {
       "path": "analysis/experiment08/figure_captions.md",
-      "bytes": 1035,
-      "sha256": "87f040f2979de1f36a810d9721e1ffd5d436002ea52a5f4d2d91c7235ed3f33b"
+      "bytes": 1030,
+      "sha256": "0b0a643a179947d66200660c85f4447bdfe51d75b8a694190f2eac1e7d123f69"
     },
     {
       "path": "analysis/experiment08/figures/askcos_temperature_epi_mp_comparison.png",
@@ -58,28 +58,28 @@
     },
     {
       "path": "analysis/experiment08/harnesses/common_task.md",
-      "bytes": 634,
-      "sha256": "7e23803d989e918186628f86e8e55fbdafdf2a9fc4b64649dbf27b212727024d"
+      "bytes": 628,
+      "sha256": "32755ee79def81db3e5e1f0c08a564bdc854a4490eb49f72796a282cd6a21938"
     },
     {
       "path": "analysis/experiment08/harnesses/environment_status.json",
-      "bytes": 831,
-      "sha256": "960cbf281dc8dd8a6cee2584448d71cfff37c6b80fda650334631e04ae35768b"
+      "bytes": 817,
+      "sha256": "ac4d690f68dbf2e9b718c0f4287c46e4dcc045dddd189aa6fa9611c5acc9a7a3"
     },
     {
       "path": "analysis/experiment08/harnesses/evaluation_rubric.csv",
-      "bytes": 327,
-      "sha256": "2a65b5e42be88059185805905a6e584f9929f71fe4aa58c432b2c2d4e63edf8d"
+      "bytes": 317,
+      "sha256": "ae76ba8e62b87c9653e5f737da3144970aa031fe18ca19525d18355d239d3628"
     },
     {
       "path": "analysis/experiment08/harnesses/run_plan.json",
-      "bytes": 867,
-      "sha256": "ce906013c55674929bf6c57750655e2382983db2d082900ad62221bc860f5656"
+      "bytes": 852,
+      "sha256": "1ee89a2fc158f86b49f54ceb698df429e68235047bd89f8d37b8e6a2c8433371"
     },
     {
       "path": "analysis/experiment08/logs/execution_notes.md",
-      "bytes": 1917,
-      "sha256": "d2f215b54cb0f9b2418ec009a3485551a2224e5140baf57108251748debd20a2"
+      "bytes": 1900,
+      "sha256": "bb16c109f3fb2d15d7744596bcfa1310f20fae6a066ee72232e85164dc21a9ff"
     },
     {
       "path": "analysis/experiment08/model_status.csv",
@@ -103,8 +103,8 @@
     },
     {
       "path": "analysis/experiment08/raw/episuite/experiment08_diketone_epi_summary.txt",
-      "bytes": 5237,
-      "sha256": "10fe0e103a2a6a92a617e4b5fb65ed1ab43226fee91770529eff0f56f8792349"
+      "bytes": 5109,
+      "sha256": "95fd3dae82d51fcee4204e4b7ed47321a0bbc521046d32244dbb93f7481b6cd9"
     },
     {
       "path": "analysis/experiment08/raw/episuite/experiment08_epi_initial_screen.png",
@@ -123,8 +123,8 @@
     },
     {
       "path": "analysis/experiment08/raw/episuite/experiment08_ethyl_trifluoroacetate_epi_summary.txt",
-      "bytes": 5366,
-      "sha256": "8b1b3eae6e5b4bee7e9ec4c56cd3bd33d546f0380f60215f1c9d1fe2fec4db4e"
+      "bytes": 5231,
+      "sha256": "24cd93ae9c591d193754720cf1a9a9f5933299cb93fa1f9978dfe8829240e851"
     },
     {
       "path": "analysis/experiment08/raw/episuite/experiment08_hydrazine_duplicate_capture.png",
@@ -138,8 +138,8 @@
     },
     {
       "path": "analysis/experiment08/raw/episuite/experiment08_sulfamidophenylhydrazine_freebase_epi_summary.txt",
-      "bytes": 5276,
-      "sha256": "53352abc06f43af79adf35cb0b810d6bec609707f37f30e3986db15d41fb8607"
+      "bytes": 5147,
+      "sha256": "5f18278b37a42aab0e343f4836963cd69a5779c5ff623090ffb495bc4c9681e8"
     },
     {
       "path": "analysis/experiment08/raw/episuite/experiment08_sulfamidophenylhydrazine_freebase_result_check.png",
@@ -163,13 +163,13 @@
     },
     {
       "path": "analysis/experiment08/scripts/record_ds_retry.py",
-      "bytes": 5444,
-      "sha256": "3d65e8502d0033420a2050d5b20591dbfaf25778f9bc3bf86b9b17d8b00ec97f"
+      "bytes": 5369,
+      "sha256": "a501f2ab2dd1bcd17414a7d2a53d927f619bb31c0c27f283219cfcba0ad2b6eb"
     },
     {
       "path": "analysis/experiment08/scripts/refresh_experiment08_manifest.py",
-      "bytes": 1746,
-      "sha256": "4afa22cf388f319601dadf089eda0fdbbb8e454059c40ff328121ff5370a7b64"
+      "bytes": 2201,
+      "sha256": "23f69288df764b65ca50325fa0ba08d549a202f2a53f608ee3a1416126115eed"
     },
     {
       "path": "analysis/experiment08/scripts/run_epi_suite_additional.ps1",
@@ -208,5 +208,6 @@
       "path": "analysis/experiment08/raw/discovery_studio/experiment08_ds_setup_window.png",
       "reason": "Attempted Discovery Studio launch state only; not a molecule visualization or result."
     }
-  ]
+  ],
+  "hash_policy": "Text files are UTF-8; BOM removed and CRLF/CR normalized to LF before size and SHA-256. Binary files use exact bytes."
 }

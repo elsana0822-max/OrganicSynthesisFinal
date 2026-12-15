@@ -33,7 +33,8 @@
         "raw_summary_sha256": "8b1b3eae6e5b4bee7e9ec4c56cd3bd33d546f0380f60215f1c9d1fe2fec4db4e",
         "raw_summary_file_modified_local": "2026-12-16T01:40:26+09:00",
         "screenshot": "analysis/experiment08/raw/episuite/experiment08_epi_results_screen.png",
-        "screenshot_status": "EPI results pane captured"
+        "screenshot_status": "EPI results pane captured",
+        "raw_summary_sha256_lf_normalized": "24cd93ae9c591d193754720cf1a9a9f5933299cb93fa1f9978dfe8829240e851"
       },
       {
         "name": "4,4,4-trifluoro-1-(4-methylphenyl)butane-1,3-dione",
@@ -57,7 +58,8 @@
         "raw_summary_sha256": "10fe0e103a2a6a92a617e4b5fb65ed1ab43226fee91770529eff0f56f8792349",
         "raw_summary_file_modified_local": "2026-12-16T01:49:32+09:00",
         "screenshot": null,
-        "screenshot_status": "No molecule-specific results-pane screenshot retained; copied complete raw text is primary evidence."
+        "screenshot_status": "No molecule-specific results-pane screenshot retained; copied complete raw text is primary evidence.",
+        "raw_summary_sha256_lf_normalized": "95fd3dae82d51fcee4204e4b7ed47321a0bbc521046d32244dbb93f7481b6cd9"
       },
       {
         "name": "4-sulfamidophenylhydrazine free base",
@@ -81,7 +83,8 @@
         "raw_summary_sha256": "53352abc06f43af79adf35cb0b810d6bec609707f37f30e3986db15d41fb8607",
         "raw_summary_file_modified_local": "2026-12-16T01:55:20+09:00",
         "screenshot": "analysis/experiment08/raw/episuite/experiment08_sulfamidophenylhydrazine_freebase_epi_screen.png",
-        "screenshot_status": "EPI results pane captured"
+        "screenshot_status": "EPI results pane captured",
+        "raw_summary_sha256_lf_normalized": "5f18278b37a42aab0e343f4836963cd69a5779c5ff623090ffb495bc4c9681e8"
       }
     ],
     "reused_molecules": [
@@ -99,7 +102,8 @@
         "epi_internal_database_mp_c": 28.0,
         "epi_internal_database_bp_c": 226.0,
         "raw_summary": "analysis/experiment07/raw/episuite/mpbp_4_methylacetophenone_output.txt",
-        "raw_summary_sha256": "38ddad9024036f897f5af269c50f331468b6014f7e3cce3d2255ffdd917271d9"
+        "raw_summary_sha256": "38ddad9024036f897f5af269c50f331468b6014f7e3cce3d2255ffdd917271d9",
+        "raw_summary_sha256_lf_normalized": "6d25513b849f1cf9881876709a8ad9fe3d8c5dcff2033e8b4bb5479e417c98b9"
       },
       {
         "name": "Celecoxib",
@@ -115,7 +119,8 @@
         "epi_internal_database_mp_c": 158,
         "raw_summary": "analysis/experiment06/epi_suite/celecoxib_epiw_summary_transcription.txt",
         "raw_summary_sha256": "da2de934fb33597a29792385950cb0f0ae756f0c2e2b514a2fb6a1e2c66b555f",
-        "reused_from": "Experiment06; not rerun"
+        "reused_from": "Experiment06; not rerun",
+        "raw_summary_sha256_lf_normalized": "8159533d939184daf1f651452ee0cf584e21c64a7e3e78c551fededfa66a7255"
       }
     ],
     "temperature_comparison_csv": "analysis/experiment08/epi_temperature_comparison.csv",

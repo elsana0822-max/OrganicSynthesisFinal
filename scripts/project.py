@@ -50,6 +50,14 @@ def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def canonical_text(data: bytes, label: str) -> str:
+    """Decode UTF-8 text and normalize BOM/CRLF/CR for portable content hashes."""
+    try:
+        return data.decode("utf-8-sig").replace("\r\n", "\n").replace("\r", "\n")
+    except UnicodeError as exc:
+        raise ValidationError(f"Text must be UTF-8: {label}") from exc
+
+
 def nonempty(value, label: str) -> str:
     if not isinstance(value, str) or not value.strip():
         raise ValidationError(f"{label}: nonempty string required")
@@ -220,10 +228,7 @@ def evidence_entry(run_dir: Path, value: str) -> dict:
     ):
         raise ValidationError(f"Not an allowed evidence file: {value}")
     data = read_small(path)
-    try:
-        content = data.decode("utf-8")
-    except UnicodeError as exc:
-        raise ValidationError(f"Evidence must be UTF-8 text: {value}") from exc
+    content = canonical_text(data, value)
     # Fail closed for common credential formats. This is not a complete secret detector;
     # school users must inspect logs before publishing or sending a bundle to an API.
     patterns = (r"\bsk-[A-Za-z0-9_-]{16,}", r"\bgh[pousr]_[A-Za-z0-9]{20,}",
@@ -231,7 +236,9 @@ def evidence_entry(run_dir: Path, value: str) -> dict:
     if any(re.search(pattern, content) for pattern in patterns):
         raise ValidationError(f"Possible credential in evidence; exclude and inspect locally: {value}")
     return {"path": path.relative_to(run_dir.resolve()).as_posix(),
-            "sha256": sha256_bytes(data), "content": content}
+            "sha256": sha256_bytes(content.encode("utf-8")),
+            "hash_normalization": "UTF-8 BOM removed; CRLF/CR normalized to LF",
+            "content": content}
 
 
 def validate_results(results: dict, target: dict, run_dir: Path) -> list[dict]:
@@ -260,7 +267,8 @@ def validate_results(results: dict, target: dict, run_dir: Path) -> list[dict]:
             raise ValidationError("Literature record target does not match the saved run target")
         path = nonempty(record.get("raw_path"), "literature.raw_path")
         entry = evidence_entry(run_dir, path)
-        if record.get("sha256") != entry["sha256"]:
+        source_path = contained_path(run_dir, path, "literature.raw_path")
+        if record.get("sha256") != sha256_bytes(read_small(source_path)):
             raise ValidationError("Literature snapshot hash mismatch")
         literature_paths.add(path)
 
@@ -544,8 +552,11 @@ def build_bundle(run_dir: str | Path, repo_root: Path = ROOT) -> dict:
     instructions = []
     for path in INSTRUCTION_FILES:
         data = read_small(contained_path(repo_root, path, "instruction file"))
-        instructions.append({"path": path, "sha256": sha256_bytes(data),
-                             "content": data.decode("utf-8")})
+        content = canonical_text(data, path)
+        instructions.append({"path": path,
+                             "sha256": sha256_bytes(content.encode("utf-8")),
+                             "hash_normalization": "UTF-8 BOM removed; CRLF/CR normalized to LF",
+                             "content": content})
     followup_keys = ("experiment02_summary", "experiment03_followup", "experiment04_followup",
                      "experiment05_followup", "experiment06_followup", "experiment07_followup",
                      "experiment08_followup")

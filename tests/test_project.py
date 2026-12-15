@@ -52,6 +52,26 @@ class ProjectTests(unittest.TestCase):
         with self.assertRaises(project.ValidationError):
             project.init_run("test-run", self.root)
 
+    def test_bundle_text_hash_is_stable_across_crlf_and_lf(self):
+        evidence_path = self.run / "raw/line_endings.txt"
+        evidence_path.write_bytes(b"\xef\xbb\xbffirst\r\nsecond\r\n")
+        first = project.evidence_entry(self.run, "raw/line_endings.txt")
+        evidence_path.write_bytes(b"first\nsecond\n")
+        second = project.evidence_entry(self.run, "raw/line_endings.txt")
+        self.assertEqual(first["content"], "first\nsecond\n")
+        self.assertEqual(first["sha256"], second["sha256"])
+        self.assertEqual(first["hash_normalization"], "UTF-8 BOM removed; CRLF/CR normalized to LF")
+
+        instruction = self.root / project.INSTRUCTION_FILES[0]
+        instruction.write_bytes(b"skill line one\r\nskill line two\r\n")
+        lf_bundle = project.build_bundle(self.run, self.root)
+        lf_instruction = lf_bundle["instructions"][0]
+        instruction.write_bytes(b"skill line one\nskill line two\n")
+        normalized_bundle = project.build_bundle(self.run, self.root)
+        normalized_instruction = normalized_bundle["instructions"][0]
+        self.assertEqual(lf_instruction["content"], normalized_instruction["content"])
+        self.assertEqual(lf_instruction["sha256"], normalized_instruction["sha256"])
+
     def test_traversal_and_escape_rejected(self):
         with self.assertRaises(project.ValidationError):
             project.init_run("../escape", self.root)

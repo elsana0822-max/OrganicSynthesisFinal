@@ -59,3 +59,7 @@ Experiment08은 EPI 세 화합물 추정값과 RDKit 반응 중심 그림 기준
 - DS 그래픽 뷰포트가 검게 표시된 화면: `analysis/experiment08/raw/discovery_studio/experiment08_ds_blank_graphics_retry.png`
 - 각 캡처 SHA-256: `dfd7461291ada5cbb86e66e1369654cb50de382d8c8b2a9b33fa1a450570715a`, `47957cd2429d0475a27b7421ab0d949c894af74eae74be8fd93b37a403ffdcc5`
 - 기존 Experiment06 DS 이미지 3개는 계속 재사용한다. Experiment07의 RDKit 접근성 지표도 재실행하지 않았다.
+
+## Checksum and line-ending note
+
+`raw_summary_sha256` preserves the original captured-byte digest. `raw_summary_sha256_lf_normalized` is added for comparing the same UTF-8 text after CRLF/CR-to-LF normalization across Windows and Git checkouts. The Experiment08 manifest applies that normalized policy to text records; binary screenshots continue to use exact-byte SHA-256. ZIP manifest entries always hash the exact packaged bytes.
