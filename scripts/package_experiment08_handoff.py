@@ -128,4 +128,4 @@ external = {
     "contains_final_report": False, "contains_solar_pro4_call": False,
 }
 EXTERNAL.write_text(json.dumps(external, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-print(json.dumps(external, ensure_ascii=False, indent=2))\n
+print(json.dumps(external, ensure_ascii=False, indent=2))
