@@ -101,15 +101,15 @@ OpenCode/Pi/Feynman 비교는 동일 Skill hash, 입력 및 같은 모델/provid
 결과 상태, 미산출/실패, AI 수율 null 및 문헌값을 구분하고 실제 파일 경로 근거를 인용한다. 최종 DOCX는 본문 11pt, 이상적 약 15쪽, 절대 최대 20쪽이다.
 
 
-## 12. Experiment08 — EPI phase comparison, atom maps and optional harness gate
+## 12. Experiment08 — EPI 물질 상태 비교, 원자 매핑 및 선택적 하네스 실행 조건
 
-Read `analysis/experiment08/EXPERIMENT08_REPORT.md`, `experiment08_results.json`, `model_status.csv`, and `experiment08_manifest.json`. Experiment08 added MPBPWIN estimates for ethyl trifluoroacetate, 4,4,4-trifluoro-1-(4-methylphenyl)butane-1,3-dione, and neutral 4-sulfamidophenylhydrazine free base. The reaction literature uses the hydrochloride salt; do not assign free-base properties to the salt. Reuse prior Celecoxib and 4-methylacetophenone results.
+`analysis/experiment08/EXPERIMENT08_REPORT.md`, `experiment08_results.json`, `model_status.csv`, `experiment08_manifest.json`을 읽는다. Experiment08에서는 ethyl trifluoroacetate, 4,4,4-trifluoro-1-(4-methylphenyl)butane-1,3-dione 및 중성 4-sulfamidophenylhydrazine 자유 염기(free base)의 MPBPWIN 추정값을 추가했다. 반응 문헌에서는 염산염을 사용하므로 자유 염기의 물성을 염산염에 적용하지 않는다. 기존 Celecoxib 및 4-methylacetophenone 결과를 재사용한다.
 
-Use `epi_temperature_comparison.csv` and its figure to compare ASKCOS candidate temperatures and the separate SR2021 literature temperatures against MPBPWIN pure-component estimates. Parrot temperature remains missing. EPI internal database matches are not independent measurements. Phase comparison does not establish dissolution, reaction feasibility, yield, or success.
+`epi_temperature_comparison.csv`와 해당 그림을 이용하여 ASKCOS 조건 후보의 온도 및 별도로 구분된 SR2021 문헌 반응 온도를 MPBPWIN의 순수 성분 물성 추정값과 비교한다. Parrot의 온도 정보는 여전히 미확보 상태이다. EPI 내부 데이터베이스의 일치 항목은 독립적인 측정값이 아니다. 물질 상태 비교만으로 용해 여부, 반응 가능성, 수율 또는 반응 성공 여부를 확정할 수 없다.
 
-The new `reaction_center_atom_mapping.png` is RDKit 2D annotation. Experiment07 accessibility values and Experiment06 Discovery Studio CPK captures are linked as prior work. Experiment08 did not create new Discovery Studio reaction-center views because the initial launch opened `Set Up Discovery Studio` and the subsequent retry loaded the SDF but left the graphics viewport black (`FAILED_RENDER_BLACK_GRAPHICS_VIEW`); do not attribute RDKit analysis to Discovery Studio.
+새로운 `reaction_center_atom_mapping.png`는 RDKit을 이용한 2차원 주석 이미지이다. Experiment07의 접근성 분석 수치와 Experiment06의 Discovery Studio CPK 캡처는 선행 작업으로 연결되어 있다. Experiment08에서는 최초 실행 시 `Set Up Discovery Studio` 창이 열렸고, 이후 재시도에서 SDF 파일을 불러왔으나 그래픽 뷰포트가 검은 화면으로 남아(`FAILED_RENDER_BLACK_GRAPHICS_VIEW`) 새로운 Discovery Studio 반응 중심 시각화 이미지를 생성하지 못했다. RDKit 분석을 Discovery Studio의 결과로 기술하지 않는다.
 
-OpenCode/Pi/Feynman CLI versions were available, but no identical model/provider with verified zero-cost entitlement and quota was established. No harness model call was made. Keep that comparison marked not run. Existing AI yield values remain null, MOPAC GNORM remains unmet, and Solar Pro 4 was not called.
+OpenCode/Pi/Feynman CLI 버전은 확인할 수 있었으나, 무료 사용 권한과 사용량 한도가 검증된 동일 모델 및 제공자를 확보하지 못했다. 하네스를 통한 모델 호출은 수행하지 않았다. 해당 비교는 미실행 상태로 유지한다. 기존 AI 수율 값은 null로 유지하며, MOPAC의 GNORM 기준은 여전히 미충족 상태이고 Solar Pro 4는 호출하지 않았다.
 
 ## 13. 최종 작성 우선순위
 기본 배점 80점(정보 다양성 30, 구조 이미지 중심 가독성 30, Solar Pro 4 재현성 20)을 우선한다. Experiment08로 추가 실험을 종료하며 가산점 미수행 항목 때문에 보고서 작성을 지연하지 않는다. 최신 결과가 과거 기록보다 우선한다. DS 재시도 근거는 analysis/experiment08/raw/discovery_studio/discovery_studio_retry.json을 확인하되 실제 경로는 manifest를 따른다.
