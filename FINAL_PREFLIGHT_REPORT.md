@@ -48,11 +48,3 @@ Windows working-tree files may use CRLF while Git blobs use LF, so their raw byt
 ## 2026-12-16 설정 동기화 후속 검증
 
 GitHub `main`의 상태 정리 커밋 `48e8d8e9854053490c54e41b27630154981ae1c4`를 fast-forward로 반영했다. 과거 Experiment06–08 스냅샷은 이력으로 유지하고 현재 프로젝트 설정을 우선하도록 시작 안내서의 오래된 Discovery Studio 문구를 수정했다. 최신 report bundle을 재생성하고 OpenCode의 Solar Pro 4 요청 자료를 `final-preflight-prepared-v11`으로 오프라인 준비했다(`model_called=false`). 재검증 시 전체 63개 단위 테스트가 통과했고 `project.py check` 및 OpenCode 오프라인 점검은 `preparation_valid`였다. 이 상태는 보고서 근거 준비를 뜻하며 화학적 타당성이나 최종 DOCX 페이지 수의 검증은 아니다.
-
-## 2026-12-16 Solar Pro 4 handoff v13
-
-GitHub main의 Skill 기반 작성 재현 변경사항을 fast-forward로 반영하고 최신 bundle 및 `final-preflight-prepared-v13`을 생성했다. 현재 OpenCode 2.5.1 모델 목록에는 `upstage/solar-pro4`가 있고 `opencode auth list`에는 Upstage credential entry가 저장된 것으로 나타났지만, 로컬 설정에 활성 기본 모델은 없었다. 따라서 v13에는 해당 ID를 요청 모델로 기록하되 실제 UI 선택과 응답 모델 확인은 작성 시점에 요구한다. API 키는 읽거나 저장하지 않았다.
-
-Upstage 공식 API 안내는 `https://api.upstage.ai/v1`, `solar-pro-4` alias, 512K context 및 최대 131,072 output tokens를 제시하며 기존 `solar-pro4` alias도 계속 지원한다. 설정 안내는 개발·문서 준비에 reasoning medium, 최종 보고서 재현 검증에 max를 권장하고 사용자가 실제 선택한 설정을 바꾸지 않도록 한다. 준비 단계에서 모델 호출은 하지 않았다. v13 runtime profile과 요청 자료에 해당 값, 확인 수준, 운영 지침의 원본 SHA-256을 기록했다.
-
-이 갱신에서 단위 테스트 63개가 모두 통과했고 `project.py check` 및 OpenCode 오프라인 검증은 `preparation_valid`였다. 새 handoff ZIP과 manifest는 현재 commit 기준으로 다시 생성·검증한다. 이 결과는 준비 상태이며 Solar Pro 4 실제 실행 또는 최종 보고서 작성의 증거가 아니다.
