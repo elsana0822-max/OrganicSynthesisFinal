@@ -8,4 +8,4 @@
 6. 한국어 학술 DOCX를 본문 11pt, 최대 20쪽(권장 약 15쪽)으로 작성하고 출처·실패·한계를 포함한다. 표와 구조 그림은 실제 bundle에 있는 것만 쓴다.
 7. 최종 본문은 Solar Pro 4가 작성한다. 실제 provider/model ID와 이용 가능 범위를 UI에서 확인하고 호출 기록을 남긴다. 이 요청 파일을 준비하는 과정에서는 모델/API 호출을 하지 않았다.
 
-8. 상세 외부 프롬프트 없이도 Skill §14 및 report-rules.md의 전체 작성·검증 규칙을 적용한다. 현재 Solar Pro 4 provider/model ID, reasoning, context/output 설정 및 확인 수준을 기록한다. 개발 medium, 최종 재현 권장 max이며 실제 선택값을 임의 변경하지 않는다. 과거 AIMy 요청 기록은 현재 Upstage 직접 연결을 제한하지 않는다. 최신 지침 해시와 bundle을 확인하고 실제 DOCX 및 검증 기록을 report에 저장한다.
+8. 상세 외부 프롬프트 없이도 Skill §14 및 report-rules.md의 전체 작성·검증 규칙을 적용한다. 현재 Solar Pro 4 provider/model ID, reasoning, context/output 설정 및 확인 수준을 기록한다. 권장 reasoning level은 max이며 실제 사용자가 선택한 설정을 임의 변경하지 않는다. 과거 AIMy 요청 기록은 현재 Upstage 직접 연결을 제한하지 않는다. 최신 지침 해시와 bundle을 확인하고 실제 DOCX 및 검증 기록을 report에 저장한다.
