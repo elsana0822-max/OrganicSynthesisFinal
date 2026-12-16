@@ -6,4 +6,4 @@
 
 현재 파일은 내부 작성 지침이며, Solar Pro 4 호출이나 최종 보고서 본문을 포함하지 않는다.
 
-상세 외부 프롬프트 없이도 Skill §14 및 references/report-rules.md의 필수 작성·검증 규칙을 모두 적용한다. 현재 Solar Pro 4 provider/model ID, reasoning, context/output 설정 및 확인 수준을 기록한다. 권장 reasoning level은 max이며 실제 사용자가 선택한 설정을 임의 변경하지 않는다. 과거 provider 기록을 현재 실행값으로 사용하지 않는다. 실제 DOCX와 검증 기록을 report에 저장한다.
+상세 외부 프롬프트 없이도 Skill §14 및 references/report-rules.md의 필수 작성·검증 규칙을 모두 적용한다. 현재 Solar Pro 4 provider/model ID, reasoning, context/output 설정 및 확인 수준을 기록한다. 현재 OpenCode 환경에 저장된 Upstage 인증 항목과 `upstage/solar-pro4` 모델 목록을 확인했으나 기본 선택 모델은 고정되어 있지 않으므로, 실제 실행 화면과 응답의 모델 ID를 다시 확인한다. Upstage 공식 API alias는 `solar-pro-4`이며 기존 `solar-pro4` alias도 지원된다. 개발·문서 준비 중에는 reasoning medium을 사용하고, 최종 보고서 재현 검증에는 max를 권장한다. 사용자가 실제 선택한 설정을 임의 변경하지 않고 전달·적용 여부를 기록한다. 과거 provider 기록을 현재 실행값으로 사용하지 않는다. 실제 DOCX와 검증 기록을 report에 저장한다.

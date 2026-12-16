@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "environment": {
+    "harness": "OpenCode",
+    "harness_version": "2.5.1",
+    "provider_credential_state": "Upstage entries reported as stored by opencode auth list; secret values were not read or copied",
+    "model_catalog_state": "upstage/solar-pro4 listed by opencode models",
+    "active_model_state": "No top-level active/default model found in local opencode.jsonc; verify UI selection and response model at authoring time",
+    "requested_model": "upstage/solar-pro4",
+    "actual_api_response_model": null
+  },
+  "official_upstage_api": {
+    "base_url": "https://api.upstage.ai/v1",
+    "model_alias": "solar-pro-4",
+    "legacy_alias_supported": "solar-pro4",
+    "context_window_official": 524288,
+    "max_output_tokens_official": 131072,
+    "reasoning_effort_values_official": [
+      "none",
+      "minimal",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "source_urls": [
+      "https://console.upstage.ai/docs/capabilities/generate/chat",
+      "https://console.upstage.ai/docs/capabilities/generate/reasoning",
+      "https://console.upstage.ai/api/responses",
+      "https://console.upstage.ai/ko/docs/models/compare/generative-intelligence"
+    ]
+  },
+  "requested_reasoning_profile": {
+    "development_and_document_preparation": "medium",
+    "final_report_reproduction_verification_recommendation": "max",
+    "override_user_selected_setting": false,
+    "actual_parameter_delivery_or_server_application": "not verified; no model/API call was made"
+  },
+  "source_documents": [
+    {
+      "path": "OPEN_CODE_START.md",
+      "sha256_raw": "ec9837c9bb0dc47ad4e8a5a78624968d6c5c3aaa8d8181636d7aa45ea2be92ac",
+      "bytes": 2610
+    },
+    {
+      "path": "prompts/REPORT_IN_OPEN_CODE.md",
+      "sha256_raw": "b8b2228843613a02150e88664a2838ece822c68b68293ff2c54aa498b50d78cf",
+      "bytes": 2040
+    }
+  ],
+  "model_called": false
+}
