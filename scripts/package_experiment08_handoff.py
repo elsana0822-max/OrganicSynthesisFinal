@@ -72,7 +72,7 @@ for rel in [
     "runs/celecoxib-20261214-experiment01-askcos-local/logs",
     "runs/celecoxib-20261214-experiment01-askcos-local/verification",
     "runs/celecoxib-20261214-experiment01-askcos-local/opencode/experiment08-prepared",
-    "runs/celecoxib-20261214-experiment01-askcos-local/opencode/final-preflight-prepared-v12",
+    "runs/celecoxib-20261214-experiment01-askcos-local/opencode/final-preflight-prepared-v13",
 ]:
     paths.update(files_under(rel))
 

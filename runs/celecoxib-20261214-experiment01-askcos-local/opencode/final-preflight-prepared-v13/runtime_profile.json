@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "environment": {
+    "harness": "OpenCode",
+    "harness_version": "2.5.1",
+    "provider_credential_state": "Upstage entries reported as stored by opencode auth list; secret values were not read or copied",
+    "model_catalog_state": "upstage/solar-pro4 listed by opencode models",
+    "active_model_state": "No active/default model is configured in local opencode.jsonc; verify UI selection and response model at authoring time",
+    "requested_model": "upstage/solar-pro4",
+    "actual_api_response_model": null
+  },
+  "official_upstage_api": {
+    "base_url": "https://api.upstage.ai/v1",
+    "model_alias": "solar-pro-4",
+    "legacy_alias_supported": "solar-pro4",
+    "context_window_official": 524288,
+    "max_output_tokens_official": 131072,
+    "reasoning_effort_values_official": [
+      "none",
+      "minimal",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "source_urls": [
+      "https://console.upstage.ai/docs/capabilities/generate/chat",
+      "https://console.upstage.ai/docs/capabilities/generate/reasoning",
+      "https://console.upstage.ai/ko/docs/models/compare/generative-intelligence"
+    ]
+  },
+  "reasoning_guidance": {
+    "recommended_level": "max",
+    "preserve_user_selected_level": true,
+    "stage_specific_level_policy": "none; no development/final stage split is imposed",
+    "actual_request_parameter_or_server_application": "not verified; no model/API call was made"
+  },
+  "source_documents": [
+    {
+      "path": "skill/synthesis-report/SKILL.md",
+      "sha256_raw": "48bb0db17b5657fbd01b9b7cf19260667f57fee001f9beda752d0d13c8096373",
+      "bytes": 17351
+    },
+    {
+      "path": "skill/synthesis-report/references/report-rules.md",
+      "sha256_raw": "c16071eb24d67fcb3416eb20b25e87c3e7e3f094626b67141961307cbec33319",
+      "bytes": 17972
+    },
+    {
+      "path": "OPEN_CODE_START.md",
+      "sha256_raw": "6c6289fe306c9004dfdae94906065b413cc5690ba7df6f79dc7a711cf17b4c92",
+      "bytes": 2194
+    },
+    {
+      "path": "prompts/REPORT_IN_OPEN_CODE.md",
+      "sha256_raw": "fe60c5279373c90183c61f3a8d07791bab67761b6e99399beb012f74b805468e",
+      "bytes": 1585
+    }
+  ],
+  "model_called": false
+}

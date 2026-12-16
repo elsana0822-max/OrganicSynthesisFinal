@@ -48,3 +48,9 @@ Windows working-tree files may use CRLF while Git blobs use LF, so their raw byt
 ## 2026-12-16 설정 동기화 후속 검증
 
 GitHub `main`의 상태 정리 커밋 `48e8d8e9854053490c54e41b27630154981ae1c4`를 fast-forward로 반영했다. 과거 Experiment06–08 스냅샷은 이력으로 유지하고 현재 프로젝트 설정을 우선하도록 시작 안내서의 오래된 Discovery Studio 문구를 수정했다. 최신 report bundle을 재생성하고 OpenCode의 Solar Pro 4 요청 자료를 `final-preflight-prepared-v11`으로 오프라인 준비했다(`model_called=false`). 재검증 시 전체 63개 단위 테스트가 통과했고 `project.py check` 및 OpenCode 오프라인 점검은 `preparation_valid`였다. 이 상태는 보고서 근거 준비를 뜻하며 화학적 타당성이나 최종 DOCX 페이지 수의 검증은 아니다.
+
+## 2026-12-16 requested v13 synchronization
+
+The interim v13 changes from the previous task were reverted with normal commits; no history was rewritten. Based on the corrected request and current main through `455040bdb67bcf9787d0d179dfb2e2d9c7a0e681`, the report bundle and v13 OpenCode handoff were regenerated. The environment check found OpenCode 2.5.1, stored Upstage credential entries, and `upstage/solar-pro4` in the model catalog; no active default model is set. The v13 handoff records `max` as the recommended reasoning level while preserving the user's actual selection. It does not impose development/final stage settings. API credentials were not read and no model call was made.
+
+The Upstage official API alias, endpoint, published limits, runtime observation, and source-document hashes are recorded in the v13 runtime profile. The actual model selected in the eventual report-writing session and whether its reasoning parameter is applied remain unverified until that session. This update is preparation only; it did not rerun experiments or author the final report.
