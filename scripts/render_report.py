@@ -148,6 +148,8 @@ def render(markdown: Path, output: Path, image_root: Path | None = None) -> dict
             headers = table_cells(line)
             if len(table_cells(lines[index + 1])) != len(headers):
                 raise ValueError("Table header and separator column counts differ")
+            if len(headers) > 6:
+                raise ValueError("Split wide table into compact tables (maximum six columns)")
             table = document.add_table(rows=1, cols=len(headers))
             table.style = "Table Grid"
             for cell, text in zip(table.rows[0].cells, headers):

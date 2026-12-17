@@ -7,6 +7,8 @@ from pathlib import Path
 
 from rdkit import Chem
 from rdkit.Chem import rdMolDescriptors
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from report_semantic_checks import EPI_ROWS, MOPAC_TUPLES
 
 ROOT = Path(__file__).resolve().parents[1]
 RUN = ROOT / "runs/celecoxib-20261214-experiment01-askcos-local"
@@ -86,6 +88,25 @@ class CelecoxibOriginalEvidenceAuditTests(unittest.TestCase):
             self.assertAlmostEqual(best["gradient_norm_kcal_mol_A"], new["best_gradient_norm_kcal_mol_A"], places=9)
             self.assertFalse(new["gnorm_target_met"])
 
+    def test_content_gate_mopac_tuples_match_same_attempt_raw_records(self):
+        e02 = read_json(RUN / "analysis/experiment02/mopac/parsed/mopac_results.json")["results"]
+        e03 = read_json(RUN / "analysis/experiment03/mopac_best_results.json")["structures"]
+        aliases = {"4,4,4-trifluoro-1-(4-methylphenyl)butane-1,3-dione": "diketone",
+                   "4-sulfamidophenylhydrazine": "hydrazine", "hydrogen chloride": "hcl"}
+        for old in e02:
+            identity = old["structure_id"]
+            expected_old, expected_new = MOPAC_TUPLES[aliases.get(identity, identity)]
+            values_old = (old["heat_of_formation_kcal_mol"], old["homo_eV"], old["lumo_eV"],
+                          old["homo_lumo_gap_eV"], old["gradient_norm_kcal_mol_A"])
+            for actual, expected in zip(values_old, expected_old):
+                self.assertAlmostEqual(actual, float(expected), places=5)
+            new = next(item for item in e03 if item["structure_id"] == identity)
+            best = next(item for item in new["attempts"] if item["attempt_label"] == new["best_attempt"])
+            values_new = (best["heat_of_formation_kcal_mol"], best["homo_eV"], best["lumo_eV"],
+                          best["homo_lumo_gap_eV"], best["gradient_norm_kcal_mol_A"])
+            for actual, expected in zip(values_new, expected_new):
+                self.assertAlmostEqual(actual, float(expected), places=5)
+
     def test_mopac_reaction_center_charge_indices_match_sdf_atom_order(self):
         start_dir = RUN / "analysis/experiment02/mopac/preparation_v4/starting_structures_mmff94"
         best_sdf = RUN / "analysis/experiment03/mopac_best_arc_geometries_partial.sdf"
@@ -117,6 +138,11 @@ class CelecoxibOriginalEvidenceAuditTests(unittest.TestCase):
         audit = read_json(RUN / "analysis/experiment05/uspto_yield_audit.json")
         self.assertEqual(metrics["rows"], {"train": 9564, "test": 2391})
         self.assertEqual(metrics["seed"], 42)
+        self.assertEqual(metrics["model"], "scikit-learn RandomForestRegressor")
+        self.assertEqual(metrics["settings"], {"n_estimators": 120, "max_depth": 20,
+                                               "min_samples_leaf": 3, "max_features": "sqrt",
+                                               "n_jobs": 2, "random_state": 42})
+        self.assertEqual(metrics["fingerprint"], "DRFP 2048-bit, default min_radius=0 radius=3 rings=true")
         self.assertAlmostEqual(metrics["test"]["MAE_percentage_points"], 19.985710208757766)
         self.assertAlmostEqual(metrics["test"]["RMSE_percentage_points"], 23.830592820675115)
         self.assertAlmostEqual(metrics["test"]["R2"], 0.0782459018197108)
@@ -154,6 +180,27 @@ class CelecoxibOriginalEvidenceAuditTests(unittest.TestCase):
                          "FAILED_RENDER_BLACK_GRAPHICS_VIEW")
         self.assertTrue((RUN / "analysis/experiment08/figures/askcos_temperature_epi_mp_comparison.png").is_file())
         self.assertTrue((RUN / "analysis/experiment08/figures/reaction_center_atom_mapping.png").is_file())
+
+    def test_content_gate_epi_mp_bp_facts_match_experiment_records(self):
+        e07 = read_json(RUN / "analysis/experiment07/experiment07_results.json")["episuite"]["tested_compound"]
+        predictions = e07["predictions"]
+        self.assertEqual(EPI_ROWS["4-methylacetophenone"],
+                         (f"{predictions['selected_mp_c']:.2f}", f"{predictions['bp_c']:.2f}"))
+        e08 = read_json(RUN / "analysis/experiment08/experiment08_results.json")["epi_suite"]["additional_molecules"]
+        mapping = {item["name"].casefold(): item for item in e08}
+        expected = {
+            "ethyl trifluoroacetate": "Ethyl trifluoroacetate",
+            "4,4,4-trifluoro-1-(4-methylphenyl)butane-1,3-dione": "4,4,4-trifluoro-1-(4-methylphenyl)butane-1,3-dione",
+            "4-sulfamidophenylhydrazine": "4-sulfamidophenylhydrazine free base",
+        }
+        for contract_name, source_name in expected.items():
+            item = mapping[source_name.casefold()]
+            self.assertEqual(EPI_ROWS[contract_name],
+                             (f"{item['predicted_mp_c']:.2f}", f"{item['predicted_bp_c']:.2f}"))
+        e06 = read_json(RUN / "analysis/experiment06/experiment06_results.json")
+        celecoxib = e06["epi_suite"]["predicted_properties"]
+        self.assertEqual(EPI_ROWS["celecoxib"],
+                         (f"{celecoxib['melting_point']['value']:.2f}", f"{celecoxib['boiling_point']['value']:.2f}"))
 
 
 if __name__ == "__main__":

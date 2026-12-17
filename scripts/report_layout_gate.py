@@ -10,6 +10,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -34,6 +35,25 @@ def pdf_pages(path: Path) -> int:
             if pdf.is_encrypted:
                 raise RuntimeError("Rendered PDF is encrypted; page count cannot be verified")
             return pdf.page_count
+
+
+def assert_no_blank_pages(path: Path) -> None:
+    """Reject rendered pages with no text and no images."""
+    try:
+        import pymupdf
+    except ImportError:
+        try:
+            from pypdf import PdfReader
+        except ImportError as exc:
+            raise RuntimeError("Blank-page verification requires PyMuPDF or pypdf") from exc
+        for number, page in enumerate(PdfReader(str(path)).pages, 1):
+            if not (page.extract_text() or "").strip():
+                raise RuntimeError(f"Rendered PDF contains an empty page: {number}")
+        return
+    with pymupdf.open(path) as pdf:
+        for number, page in enumerate(pdf, 1):
+            if not page.get_text().strip() and not page.get_images(full=True):
+                raise RuntimeError(f"Rendered PDF contains an empty page: {number}")
 
 
 def run_word(shell: str, script: Path, docx: Path, pdf: Path) -> dict:
@@ -70,6 +90,16 @@ def run_word(shell: str, script: Path, docx: Path, pdf: Path) -> dict:
 def set_layout(document) -> None:
     from docx.oxml.ns import qn
     from docx.shared import Mm, Pt
+
+    appendix_titles = []
+    for paragraph in document.paragraphs:
+        title = re.sub(r"\s+", " ", paragraph.text).strip().casefold()
+        is_heading = paragraph.style.name.startswith("Heading") or paragraph.style.name.startswith("제목")
+        if is_heading and re.match(r"^(?:appendix|부록)(?:\s|$)", title):
+            appendix_titles.append(title)
+    duplicate_appendices = sorted({title for title in appendix_titles if appendix_titles.count(title) > 1})
+    if duplicate_appendices:
+        raise ValueError("REVISE: duplicate appendix heading(s): " + ", ".join(duplicate_appendices))
 
     for section in document.sections:
         section.page_width, section.page_height = Mm(210), Mm(297)
@@ -110,6 +140,20 @@ def set_layout(document) -> None:
         if count == 0:
             raise ValueError("REVISE: table has no columns")
         table.autofit = False
+        # Keep data rows intact across page breaks and repeat the first row as
+        # a header. Word honors these OOXML flags during repagination.
+        from docx.oxml import OxmlElement
+        for row_index, row in enumerate(table.rows):
+            tr_pr = row._tr.get_or_add_trPr()
+            cant_split = tr_pr.find(qn("w:cantSplit"))
+            if cant_split is None:
+                tr_pr.append(OxmlElement("w:cantSplit"))
+            if row_index == 0:
+                tbl_header = tr_pr.find(qn("w:tblHeader"))
+                if tbl_header is None:
+                    tbl_header = OxmlElement("w:tblHeader")
+                    tbl_header.set(qn("w:val"), "true")
+                    tr_pr.append(tbl_header)
         weights = []
         for index in range(count):
             lengths = [len(row.cells[index].text) for row in table.rows if len(row.cells) > index]
@@ -203,6 +247,7 @@ def main(argv: list[str] | None = None) -> int:
                     exported_pages = pdf_pages(primary_pdf)
                     if word_pages != exported_pages:
                         raise RuntimeError(f"Word page count ({word_pages}) differs from exported PDF ({exported_pages})")
+                    assert_no_blank_pages(primary_pdf)
             except FileNotFoundError:
                 if not renderer:
                     raise RuntimeError("UNVERIFIED: Microsoft Word is not available and LibreOffice is absent")
@@ -215,6 +260,7 @@ def main(argv: list[str] | None = None) -> int:
             try:
                 convert_libreoffice(renderer, normalized, primary_pdf, root / "lo-profile-primary")
                 primary_pages = pdf_pages(primary_pdf)
+                assert_no_blank_pages(primary_pdf)
             except (RuntimeError, OSError, subprocess.TimeoutExpired) as exc:
                 raise SystemExit(f"UNVERIFIED: conversion/rendering failed: {exc}") from exc
             renderer_used = "LibreOffice"
@@ -227,6 +273,7 @@ def main(argv: list[str] | None = None) -> int:
             try:
                 convert_libreoffice(renderer, normalized, lo_pdf, root / "lo-profile-secondary")
                 lo_pages = pdf_pages(lo_pdf)
+                assert_no_blank_pages(lo_pdf)
             except (RuntimeError, OSError, subprocess.TimeoutExpired) as exc:
                 raise SystemExit(f"UNVERIFIED: secondary LibreOffice check failed: {exc}") from exc
             renderer_checks.append({"renderer": "LibreOffice", "pages": lo_pages})

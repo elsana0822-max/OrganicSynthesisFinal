@@ -16,6 +16,8 @@ import zipfile
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
+from report_semantic_checks import REQUIRED_SEMANTIC_CHECKS, validate_semantic_review
+
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED = {
     "structure_mechanism": ("N1", "C3", "C5", "Claisen", "pyrazole", "sulfonamide"),
@@ -28,6 +30,7 @@ EXPECTED = {
 }
 MIN_FIGURES = {"structure_mechanism": 1, "yields_drfp": 2, "epi_ds_rdkit": 3}
 STATUS = {"PASS", "FAIL", "NOT_AVAILABLE", "PENDING"}
+SEMANTIC_CHECK_IDS = REQUIRED_SEMANTIC_CHECKS
 
 
 class GateError(ValueError):
@@ -52,10 +55,18 @@ def safe_relative(root: Path, value: str) -> Path:
     return resolved
 
 
-def extract_report(path: Path) -> tuple[str, set[str]]:
+def extract_report(path: Path) -> tuple[str, set[str], list[list[str]]]:
     suffix = path.suffix.lower()
     if suffix in {".md", ".txt"}:
-        return path.read_text(encoding="utf-8-sig"), set()
+        text = path.read_text(encoding="utf-8-sig")
+        rows: list[list[str]] = []
+        for line in text.splitlines():
+            if line.strip().startswith("|") and line.strip().endswith("|"):
+                cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+                if not cells or all(re.fullmatch(r":?-{3,}:?", cell) for cell in cells):
+                    continue
+                rows.append(cells)
+        return text, set(), rows
     if suffix != ".docx":
         raise GateError("Report must be Markdown, TXT, or DOCX")
     try:
@@ -64,9 +75,15 @@ def extract_report(path: Path) -> tuple[str, set[str]]:
             ns = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
             text = "\n".join("".join(t.text or "" for t in p.findall(".//w:t", ns))
                               for p in xml.findall(".//w:p", ns))
+            table_rows = [
+                ["".join(t.text or "" for t in cell.findall(".//w:t", ns)).strip()
+                 for cell in row.findall("w:tc", ns)]
+                for row in xml.findall(".//w:tbl/w:tr", ns)
+            ]
+            text += "\n" + "\n".join(" | ".join(row) for row in table_rows)
             media = {digest(zf.read(name)) for name in zf.namelist()
                      if name.startswith("word/media/") and not name.endswith("/")}
-            return text, media
+            return text, media, table_rows
     except (KeyError, zipfile.BadZipFile, ET.ParseError) as exc:
         raise GateError(f"Cannot read DOCX body/media: {exc}") from exc
 
@@ -74,7 +91,7 @@ def extract_report(path: Path) -> tuple[str, set[str]]:
 def run_gate(report_path: Path, review_path: Path, bundle_path: Path,
              repo_root: Path) -> dict:
     report_path, review_path, bundle_path = (p.resolve() for p in (report_path, review_path, bundle_path))
-    body, embedded_media = extract_report(report_path)
+    body, embedded_media, table_rows = extract_report(report_path)
     body_n = norm(body)
     review = json.loads(review_path.read_text(encoding="utf-8-sig"))
     bundle = json.loads(bundle_path.read_text(encoding="utf-8-sig"))
@@ -83,8 +100,8 @@ def run_gate(report_path: Path, review_path: Path, bundle_path: Path,
     by_id = {row.get("id"): row for row in criteria if isinstance(row, dict)}
     failures: list[str] = []
     required_ids = list(EXPECTED)
-    if review.get("schema_version") != 2:
-        failures.append("Review JSON schema_version must be 2")
+    if review.get("schema_version") != 3:
+        failures.append("Review JSON schema_version must be 3")
     if set(by_id) != set(required_ids):
         failures.append("Review criteria IDs do not exactly match the required content gate")
     evidence_paths = {x.get("path") for x in bundle.get("evidence", []) if isinstance(x, dict)}
@@ -151,6 +168,10 @@ def run_gate(report_path: Path, review_path: Path, bundle_path: Path,
                 failures.append(f"{criterion_id}: cannot verify figure {figure_path}: {exc}")
         if status == "NOT_AVAILABLE" and not row.get("reviewer_notes"):
             failures.append(f"{criterion_id}: NOT_AVAILABLE requires a specific reason")
+    target_ids = {item.get("target_id") for item in bundle.get("target_evidence", [])
+                  if isinstance(item, dict)}
+    if "celecoxib" in target_ids:
+        failures.extend(validate_semantic_review(review, body, table_rows, bundle, repo_root))
     result = {
         "schema_version": 1,
         "status": "PASS" if not failures else "FAIL",
@@ -158,6 +179,7 @@ def run_gate(report_path: Path, review_path: Path, bundle_path: Path,
         "report_sha256": digest(report_path.read_bytes()),
         "criteria_checked": len(by_id),
         "embedded_image_count": len(embedded_media),
+        "structured_table_row_count": len(table_rows),
         "failures": failures,
         "scope_note": "Automated content coverage only; chemical interpretation, source validity, and scholarly correctness still require human review against originals.",
     }

@@ -7,6 +7,7 @@ from docx import Document
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import report_content_gate as gate
+import report_semantic_checks as semantics
 
 ROOT = Path(__file__).resolve().parents[1]
 RUN = ROOT / "runs/celecoxib-20261214-experiment01-askcos-local"
@@ -42,8 +43,31 @@ class ReportContentGateTests(unittest.TestCase):
                 "## MOPAC GNORM HOMO LUMO gap 미수렴을 함께 대조했다. "
                 "## 물성 분석 MPBPWIN WSKOWWIN Discovery Studio RDKit Bürgi-Dunitz. "
                 "## 종합 판단 문헌 100% 90% AI 우선 검토. "
-                "## 참고문헌 DOI 10.1039/D0RE00346H revision 출처 미실행.")
-        body = source + "\n\n" + text + "\n"
+                "## 참고문헌 DOI 10.1039/D0RE00346H revision 출처 미실행. "
+                "RDKit 0-based와 MOPAC 1-based 원자 번호를 구별했다. S02에서는 탈수로 물이 빠진다. "
+                "S01 literature conditions and AI yield null were assessed together. "
+                "S02 literature conditions and AI yield null were assessed together.")
+        rows = [
+            ["S02", "terminal NH2-derived N2", "bonds to", "CF3-side carbonyl-derived C3"],
+            ["S02", "aryl-bound N1", "bonds to", "aryl-side carbonyl-derived C5"],
+            ["S02", "beta-diketone aryl-side carbonyl C5", "probe distance Å", "1.781 / 3.297", "RDKit 0-based"],
+            ["S02", "beta-diketone CF3-side carbonyl C8", "probe distance Å", "2.666 / 2.666", "RDKit 0-based"],
+            ["S01", "4-methylacetophenone", "temperature °C", "-5.03 to -2.42", "estimated MP °C", "7.85", "pure solid"],
+            ["EPI", "4-methylacetophenone", "MP °C", "7.85", "BP °C", "209.72"],
+            ["EPI", "ethyl trifluoroacetate", "MP °C", "-85.17", "BP °C", "60.16"],
+            ["EPI", "4,4,4-trifluoro-1-(4-methylphenyl)butane-1,3-dione", "MP °C", "56.47", "BP °C", "268.17"],
+            ["EPI", "4-sulfamidophenylhydrazine free base", "MP °C", "131.93", "BP °C", "351.92"],
+            ["EPI", "Celecoxib", "MP °C", "212.62", "BP °C", "500.04"],
+            ["Experiment05 DRFP Random Forest", "jablonkagroup/uspto_yield", "revision 6dc5f59536eb7fa882bce73f3e3361452a2d2da0", "36564 rows; 11955 accepted; 9564/2391", "DRFP 2048 radius=3 min_radius=0 rings=true", "120 trees max depth 20 min leaf 3 sqrt; MAE 19.9857 RMSE 23.8306 R² 0.0782; baseline 20.9479 24.8301 -0.0007"],
+            ["Buchwald-Hartwig Yield-BERT", "XGBoost", "separate model family"],
+            ["MOPAC", "Celecoxib", "E02", "-173.31626 / -9.477 / -1.319 / 8.158 / 6.35967", "E03", "-173.21660 / -9.488 / -1.318 / 8.170 / 0.59832"],
+            ["MOPAC", "4-methylacetophenone", "E02", "-37.40077 / -9.810 / -0.720 / 9.090 / 0.30596", "E03", "-37.32308 / -9.808 / -0.717 / 9.091 / 0.24989"],
+            ["MOPAC", "ethyl trifluoroacetate", "E02", "-250.89123 / -11.948 / -0.610 / 11.338 / 0.88204", "E03", "-250.89355 / -11.947 / -0.610 / 11.337 / 0.41486"],
+            ["MOPAC", "diketone", "E02", "-220.72638 / -9.945 / -1.157 / 8.788 / 1.26959", "E03", "-221.68246 / -9.953 / -1.133 / 8.820 / 0.50798"],
+            ["MOPAC", "hydrazine free base", "E02", "-60.33245 / -8.858 / -0.546 / 8.312 / 9.28653", "E03", "-60.62200 / -8.839 / -0.583 / 8.256 / 1.34845"],
+            ["MOPAC", "HCl", "E02", "-36.23526 / -11.744 / 2.561 / 14.305 / 1.80826", "E03-best (E02 retained)", "-36.23526 / -11.744 / 2.561 / 14.305 / 1.80826"],
+        ]
+        body = source + "\n\n" + text + "\n\n" + "\n".join("| " + " | ".join(row) + " |" for row in rows) + "\n"
         refs = {"route.png": "Figure 1", "holdout.png": "Figure 2", "domain.png": "Figure 3",
                 "epi.png": "Figure 4", "ds.png": "Figure 5", "rdkit.png": "Figure 6"}
         body += "\n".join(f"{label}: ![{label}]({name})" for name, label in refs.items())
@@ -62,10 +86,28 @@ class ReportContentGateTests(unittest.TestCase):
                                  ["epi.png", "ds.png", "rdkit.png"] if key == "epi_ds_rdkit" else []),
                 "reviewer_notes": "fixture only",
             })
-        self.review.write_text(json.dumps({"schema_version": 2, "content_review": {"criteria": criteria}},
+        semantic_ids = gate.SEMANTIC_CHECK_IDS
+        semantic_checks = []
+        for check_id in semantic_ids:
+            semantic_checks.append({
+                "id": check_id, "status": "PASS", "manually_verified": True,
+                "reviewer_id": "test-reviewer", "review_method": "Compared the row and prose with the fixture source record.",
+                "report_excerpt": text,
+                "evidence_paths": (["evidence.json", "ds.png"] if check_id == "figure_axis_caption_review"
+                                   else ["evidence.json"]),
+                "reviewer_notes": "Fixture review: checked the cited row relationships against source evidence.",
+                **({"visual_inspection": {"reviewer_id": "test-reviewer", "axes_checked": True,
+                                           "legend_checked": True, "caption_checked": True,
+                                           "figure_path": "ds.png", "caption_excerpt": "Figure 5: ![Figure 5](ds.png)"}}
+                   if check_id == "figure_axis_caption_review" else {}),
+            })
+        self.review.write_text(json.dumps({"schema_version": 3, "content_review": {"criteria": criteria},
+                                           "semantic_review": {"schema_version": 1, "target_id": "celecoxib",
+                                                               "checks": semantic_checks}},
                                           ensure_ascii=False), encoding="utf-8")
         self.bundle.write_text(json.dumps({
             "evidence": [{"path": "evidence.json"}],
+            "target_evidence": [{"path": "evidence.json", "target_id": "celecoxib"}],
             "figures": [{"path": name, "sha256": gate.digest(data)} for name, data in figure_bytes.items()],
         }), encoding="utf-8")
 
@@ -92,11 +134,127 @@ class ReportContentGateTests(unittest.TestCase):
         self.assertTrue(any("Path must be repository relative" in error or "not linked in bundle" in error
                             for error in result["failures"]))
 
+    def semantic_failures(self, edit):
+        rows = [line.strip().strip("|").split("|") for line in self.report.read_text(encoding="utf-8").splitlines()
+                if line.strip().startswith("|")]
+        rows = [[cell.strip() for cell in row] for row in rows]
+        text = self.report.read_text(encoding="utf-8")
+        text, rows = edit(text, rows)
+        return semantics.check_celecoxib_report(text, rows)
+
+    def test_reversed_pyrazole_nitrogen_mapping_is_rejected_but_correct_rows_pass(self):
+        failures = self.semantic_failures(lambda text, rows: (text, [r for r in rows if not (r[0] == "S02" and "N2" in " ".join(r))] + [
+            ["S02", "terminal NH2-derived N2", "aryl-side C5"], ["S02", "aryl-bound N1", "CF3-side C3"]]))
+        self.assertTrue(any("s02_connectivity" in failure for failure in failures))
+        self.assertFalse(any("s02_connectivity" in failure for failure in semantics.check_celecoxib_report(
+            self.report.read_text(encoding="utf-8"), [[c.strip() for c in line.strip().strip("|").split("|")]
+                                                     for line in self.report.read_text(encoding="utf-8").splitlines()
+                                                     if line.strip().startswith("|")])))
+
+    def test_s02_dealkoxylation_claim_is_rejected(self):
+        failures = self.semantic_failures(lambda text, rows: (text + " S02 pyrazole formation eliminates ethoxide by dealkoxylation.", rows))
+        self.assertTrue(any("s02_mechanism" in failure for failure in failures))
+
+    def test_explicit_correction_of_wrong_mechanism_is_not_false_blocked(self):
+        text = self.report.read_text(encoding="utf-8") + " S02 dealkoxylation is an incorrect description; this step is dehydration."
+        failures = self.semantic_failures(lambda original, rows: (text, rows))
+        self.assertFalse(any("S02 alcohol/ethoxide" in failure for failure in failures))
+
+    def test_s01_probe_values_cannot_be_bound_to_acetophenone(self):
+        def edit(text, rows):
+            rows = [r for r in rows if "1.781" not in " ".join(r) and "2.666" not in " ".join(r)]
+            rows += [["S01", "4-methylacetophenone", "probe distances", "1.781 / 3.297 / 2.666"]]
+            return text, rows
+        self.assertTrue(any("s01_accessibility_scope" in failure for failure in self.semantic_failures(edit)))
+
+    def test_rdkit_and_mopac_index_bases_are_not_interchanged(self):
+        failures = self.semantic_failures(lambda text, rows: (text, rows + [["RDKit 0-based atom 6 maps to aryl-side carbonyl C5"]]))
+        self.assertTrue(any("atom_index_convention" in failure for failure in failures))
+
+    def test_liquid_claim_below_melting_point_is_rejected(self):
+        failures = self.semantic_failures(lambda text, rows: (text, rows + [["S01", "4-methylacetophenone", "-5.03 to -2.42", "MP 7.85", "liquid"]]))
+        self.assertTrue(any("labeled liquid" in failure for failure in failures))
+
+    def test_explicitly_unclaimed_liquid_state_is_not_false_blocked(self):
+        failures = self.semantic_failures(lambda text, rows: (text, rows + [["S01", "4-methylacetophenone", "-5.03 to -2.42", "MP 7.85", "liquid assignment is not justified"]]))
+        self.assertFalse(any("labeled liquid" in failure for failure in failures))
+
+    def test_solution_liquid_state_is_not_mistaken_for_neat_reactant_state(self):
+        failures = self.semantic_failures(lambda text, rows: (text, rows + [["S01", "4-methylacetophenone", "-5.03 to -2.42", "MP 7.85", "solution mixture is liquid"]]))
+        self.assertFalse(any("labeled liquid" in failure for failure in failures))
+
+    def test_askcos_amount_is_not_promoted_to_equivalents(self):
+        failures = self.semantic_failures(lambda text, rows: (text, rows + [["ASKCOS", "amount 1.0", "1.0 eq"]]))
+        self.assertTrue(any("experimental equivalent" in failure for failure in failures))
+
+    def test_explicit_askcos_amount_caveat_is_not_false_blocked(self):
+        failures = self.semantic_failures(lambda text, rows: (text, rows + [["ASKCOS", "amount 1.0", "not validated as experimental equivalents"]]))
+        self.assertFalse(any("experimental equivalent" in failure for failure in failures))
+
+    def test_all_five_epi_species_require_paired_mp_bp_rows(self):
+        def edit(text, rows):
+            return text, [r for r in rows if "hydrazine" not in " ".join(r).casefold()]
+        self.assertTrue(any("4-sulfamidophenylhydrazine" in failure for failure in self.semantic_failures(edit)))
+
+    def test_drfp_rf_settings_and_xgboost_family_are_separate(self):
+        def edit(text, rows):
+            rows = [r for r in rows if "random forest" not in " ".join(r).casefold()]
+            rows.append(["Experiment05 XGBoost", "120", "20", "3", "sqrt"])
+            text = text.replace("Experiment05 DRFP Random Forest", "Experiment05 DRFP XGBoost")
+            return text, rows
+        self.assertTrue(any("drfp_model_and_rf_settings" in failure for failure in self.semantic_failures(edit)))
+
+    def test_mopac_attempt_values_must_share_material_row(self):
+        def edit(text, rows):
+            rows = [r for r in rows if "celecoxib" not in " ".join(r).casefold()]
+            rows += [["MOPAC", "Celecoxib", "E02", "-173.21660 / -9.488 / -1.318 / 8.170 / 0.59832", "E03", "-173.31626 / -9.477 / -1.319 / 8.158 / 6.35967"]]
+            return text, rows
+        self.assertTrue(any("celecoxib E02/E03" in failure for failure in self.semantic_failures(edit)))
+
+    def test_missing_stage_level_integration_is_rejected(self):
+        failures = self.semantic_failures(lambda text, rows: (text.replace("S02 literature conditions and AI yield null were assessed together.", "S02 conditions remain under discussion."), rows))
+        self.assertTrue(any("S02 needs a same-step" in failure for failure in failures))
+
+    def test_visual_axis_caption_review_requires_actual_attestation(self):
+        review = json.loads(self.review.read_text(encoding="utf-8"))
+        visual = next(row for row in review["semantic_review"]["checks"] if row["id"] == "figure_axis_caption_review")
+        visual["visual_inspection"]["axes_checked"] = False
+        self.review.write_text(json.dumps(review, ensure_ascii=False), encoding="utf-8")
+        result = gate.run_gate(self.report, self.review, self.bundle, self.root)
+        self.assertEqual(result["status"], "FAIL")
+        self.assertTrue(any("actual visual inspection" in failure for failure in result["failures"]))
+
+    def test_unreviewed_semantic_check_cannot_be_marked_complete_by_content_checklist(self):
+        review = json.loads(self.review.read_text(encoding="utf-8"))
+        review["semantic_review"]["checks"][0]["manually_verified"] = False
+        self.review.write_text(json.dumps(review, ensure_ascii=False), encoding="utf-8")
+        result = gate.run_gate(self.report, self.review, self.bundle, self.root)
+        self.assertEqual(result["status"], "FAIL")
+        self.assertTrue(any("actual semantic review" in failure for failure in result["failures"]))
+
     def test_docx_pass_requires_actual_indexed_figure_bytes(self):
         report = self.root / "report.docx"
         body = Document()
         body.add_heading("## 검수 section", level=1)
+        markdown_lines = self.report.read_text(encoding="utf-8").splitlines()
         body.add_paragraph(self.report.read_text(encoding="utf-8"))
+        table_rows = []
+        for line in markdown_lines:
+            if line.strip().startswith("|") and line.strip().endswith("|"):
+                cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+                if not all(cell.replace(":", "").replace("-", "") == "" for cell in cells):
+                    table_rows.append(cells)
+                continue
+            if line.startswith("## "):
+                body.add_heading(line[3:], level=2)
+            elif line.startswith("Figure"):
+                body.add_paragraph(line)
+            elif line and not line.startswith("!["):
+                body.add_paragraph(line)
+        for rowdata in table_rows:
+            table = body.add_table(rows=1, cols=len(rowdata))
+            for cell, value in zip(table.rows[0].cells, rowdata):
+                cell.text = value
         for index, name in enumerate(("route.png", "holdout.png", "domain.png", "epi.png", "ds.png", "rdkit.png"), 1):
             body.add_paragraph(f"Figure {index}")
             body.add_picture(str(self.root / name), width=None)

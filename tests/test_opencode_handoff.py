@@ -74,12 +74,18 @@ class OpenCodeHandoffTests(unittest.TestCase):
         self.assertIn("Current required instruction", prompt)
         self.assertFalse((output / "report.md").exists())
         review = project.read_json(output / "author_review.template.json")
-        self.assertEqual(review["schema_version"], 2)
+        self.assertEqual(review["schema_version"], 3)
         self.assertEqual(review["content_review"]["report_path"], "report.md")
         self.assertEqual({x["id"] for x in review["content_review"]["criteria"]},
                          {"structure_mechanism", "conditions", "yields_drfp", "mopac",
                           "epi_ds_rdkit", "synthesis_integration", "references_scope"})
         self.assertTrue(all(x["status"] == "PENDING" for x in review["content_review"]["criteria"]))
+        semantic = review["semantic_review"]
+        self.assertEqual(semantic["schema_version"], 1)
+        self.assertEqual(semantic["target_id"], "fixture")
+        self.assertIn("s02_connectivity", {x["id"] for x in semantic["checks"]})
+        self.assertTrue(all(x["status"] == "PENDING" for x in semantic["checks"]))
+        self.assertTrue(all(x["manually_verified"] is False for x in semantic["checks"]))
         with self.assertRaisesRegex(project.ValidationError, "not_run"):
             self.prepare("report", mode="report")
         session = self.save_opaque_session_and_report(output)

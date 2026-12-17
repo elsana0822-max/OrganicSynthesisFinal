@@ -160,7 +160,7 @@ LibreOffice PDF 렌더링 게이트는 DOCX의 Word 페이지 수를 인증하�
 7. 가독성: 그림과 캡션 일치, 중복 캡션 제거, 표 행 페이지 분할 방지 및 반복 머리글, 긴 경로/해시/로그는 별도 기록으로 이동. 표 최대 6열, 긴 해석은 본문으로 분리. 필수 수치 삭제 금지.
 기존 유효 분석의 재작성 중 누락 방지를 위해 작성 전후 체크리스트 적용. 권장 14–16쪽은 유연하게 적용하고 17–19쪽 허용. 전체 20쪽 및 본문 11pt 절대 기준. FAIL이 남으면 Solar가 같은 세션에서 수정하고 레이아웃 게이트와 내용 검수 반복. 원본 부재로 해결 불가하면 미검증 초안으로 기록. 추가 실험/유료 호출 금지.
 
-## 실행형 2차 내용 검수 게이트
+## 실행형 기본 내용 커버리지 검수 게이트
 
 Solar 작성 후 DOCX/Markdown 본문을 실제 검사 JSON과 함께 `python scripts/report_content_gate.py --report <report.md|report.docx> --review <author_review.json> --bundle <report_bundle.json> --output <content_gate.json>`로 검사한다. 작성 요청의 review template을 복사해 필수 criterion별로 실제 본문 heading/location, 본문에 실제 포함된 50자 이상의 excerpt, bundle에 연결된 원본 상대경로, 수치 검산 방법/결과, figure caption/reference 및 사용된 figure path, 검수자 메모를 기록한다. 시작 template의 `PENDING`은 검수 완료가 아니다.
 
@@ -173,3 +173,7 @@ Solar 작성 후 DOCX/Markdown 본문을 실제 검사 JSON과 함께 `python sc
 추가 분석은 수치 제시→화학적 의미→단계별 조건 평가→한계의 흐름으로 작성한다. 이전 보고서의 유효 분석 및 모델 설정을 누락하지 않는다. MOPAC, EPI, DS/RDKit, DRFP 각 절과 단계별 종합 판단에 실제 근거가 있어야 한다. 모델 원논문/실제 버전은 검증된 서지만 인용. 반복 부록, 긴 해시, 기술 설정은 별도 기록으로 이동한다.
 표는 최대 6열, 행 분할 금지 및 머리글 반복을 실제 DOCX에서 확인한다. 17–19쪽도 허용하며 20쪽 이하/11pt 유지. 그림마다 실제 축·범례·내용과 캡션 대조. _SUCCESSFUL 같은 로그 토큰, 혼입 언어, 오타 제거. 보고서 작성 Solar 호출과 추가 실험 호출을 구분한다.
 FAIL 발견 시 Solar가 같은 세션에서 본문을 재작성하고 내용 및 레이아웃 게이트를 다시 실행한다. 자동 검사에서 놓친 오류도 실패로 처리한다. 원본/렌더러 부재로 검증 불가하면 초안으로 명시한다. 기존 실험 재실행, 추가 유료 호출 금지.
+
+구현 계약은 `author_review.template.json` schema v3의 `semantic_review`이다. 현재 Celecoxib 대상은 11개 check ID를 모두 실제 본문 excerpt·근거 경로·검수자·검수 방법과 함께 작성해야 한다. 자동 비교 가능한 구조화 표/행은 content gate가 원본 판정값과 비교하며, 기작·그림의 축/범례/캡션 의미·단계 종합 해석은 수동 검수 대상으로 남긴다. `manually_verified=true`는 검수 기록 필드이며 자동 검수기가 실제 사람의 판단을 독립 인증한다는 뜻이 아니다. 사용자는 해당 검수 기록이 실제 원본과 본문을 대조해 작성되었는지 확인해야 한다.
+
+Celecoxib 자동 내용 gate는 S02 N2→C3/N1→C5 행 매핑과 탈수 경로, S01/S02 반응 중심 거리의 물질 귀속, RDKit 0-based/MOPAC 1-based 원자 매핑, EPI 5개 물질 MP/BP 짝, MP 미만 순물질 액체 주장, ASKCOS amount와 실험 당량의 혼동, DRFP Random Forest/XGBoost 구분과 RF 설정, MOPAC E02/E03 선택 물질별 생성열/HOMO/LUMO/gap/GNORM 튜플, 단계별 문헌 조건 및 AI 수율 미산출 연결을 확인한다. HCl처럼 E03 최선 레코드가 이전 E02 시도를 유지한 경우 재시도와 동일시하지 않도록 표기한다. S02 반응 기작, 실제 물질의 용해/상태, 문헌 적용, 그림과 실제 축·범례의 대응은 구조화 표 검사만으로 충분하지 않으므로 별도 수동 검수를 유지한다. 부정·정정 문맥은 오류 주장과 구분한다.

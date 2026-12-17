@@ -96,6 +96,13 @@ class ReportLayoutGateTests(unittest.TestCase):
             render_report.render(source, self.root / "escape.docx", self.root)
 
     @unittest.skipUnless(importlib.util.find_spec("docx"), "python-docx unavailable")
+    def test_markdown_converter_rejects_tables_over_six_columns(self):
+        source = self.root / "wide.md"
+        source.write_text("| A | B | C | D | E | F | G |\n|---|---|---|---|---|---|---|\n| 1 | 2 | 3 | 4 | 5 | 6 | 7 |\n", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "maximum six"):
+            render_report.render(source, self.root / "wide.docx", self.root)
+
+    @unittest.skipUnless(importlib.util.find_spec("docx"), "python-docx unavailable")
     def test_gate_table_width_and_long_cell_fail_closed(self):
         from docx import Document
         from docx.shared import Pt
@@ -119,6 +126,30 @@ class ReportLayoutGateTests(unittest.TestCase):
         self.assertAlmostEqual(total / 36000, 170, delta=0.1)
         self.assertEqual(custom.font.size.pt, 11)
         self.assertEqual(paragraph.runs[0].font.size.pt, 11)
+
+        from docx.oxml.ns import qn
+        self.assertIsNotNone(table.rows[0]._tr.trPr.find(qn("w:cantSplit")))
+        self.assertIsNotNone(table.rows[0]._tr.trPr.find(qn("w:tblHeader")))
+
+    @unittest.skipUnless(importlib.util.find_spec("docx"), "python-docx unavailable")
+    def test_duplicate_appendix_headings_are_rejected(self):
+        from docx import Document
+        document = Document()
+        document.add_heading("Appendix A — MOPAC", level=1)
+        document.add_heading("Appendix A — MOPAC", level=1)
+        with self.assertRaisesRegex(ValueError, "duplicate appendix"):
+            gate.set_layout(document)
+
+    @unittest.skipUnless(importlib.util.find_spec("pymupdf"), "PyMuPDF unavailable")
+    def test_blank_rendered_pdf_page_is_rejected(self):
+        import pymupdf
+        path = self.root / "blank.pdf"
+        document = pymupdf.open()
+        document.new_page()
+        document.save(path)
+        document.close()
+        with self.assertRaisesRegex(RuntimeError, "empty page"):
+            gate.assert_no_blank_pages(path)
 
     @unittest.skipUnless(importlib.util.find_spec("docx") and importlib.util.find_spec("pymupdf"),
                          "python-docx/PyMuPDF unavailable")

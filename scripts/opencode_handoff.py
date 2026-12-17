@@ -18,6 +18,7 @@ from pathlib import Path
 from project import (ROOT, ValidationError, build_bundle, check_project,
                      contained_path, finite_tree, git_head, read_json, read_small,
                      resolve_run, sha256_bytes, utc_now, write_json)
+from report_semantic_checks import REQUIRED_SEMANTIC_CHECKS
 
 MAX_HANDOFF_BYTES = 8 * 1024 * 1024
 MAX_EXPORT_BYTES = 8 * 1024 * 1024
@@ -131,7 +132,7 @@ First read and follow the current repository `skill/synthesis-report/SKILL.md` a
 
 Target `{manifest['target_id']}`, run `{manifest['run_id']}`. Use only evidence and figures linked by the current bundle, manifest paths, and SHA-256 records. Do not rerun experiments or make model/API calls. Separate AI estimates, literature observations, embedded program references, chemical interpretation, failures, and missing values. Never invent numerical results, conditions, citations, or figures. `ready_for_report` is a record-coverage status, not chemical validation.
 
-Save the Solar-authored body to `{relative_folder}/report.md`. Convert that same body with the repository's `scripts/render_report.py`, then run `scripts/report_content_gate.py` with the generated content-review JSON and current report bundle, followed by `scripts/report_layout_gate.py` under the current Skill's page and format contract. The content gate checks the actual report text, source links, numeric review records, and embedded figure assets; a completed checklist alone cannot pass. By default produce both DOCX and PDF from the same DOCX. Do not have a person edit report prose; if wording or factual corrections are needed, update the Skill/evidence and ask Solar Pro 4 to regenerate.
+Save the Solar-authored body to `{relative_folder}/report.md`. Convert that same body with the repository's `scripts/render_report.py`, then run `scripts/report_content_gate.py` with the generated schema-v3 content-review JSON and current report bundle, followed by `scripts/report_layout_gate.py` under the current Skill's page and format contract. For Celecoxib, complete all 11 semantic-review items: use correct S02 atom-pair rows, bind properties and indices to their actual molecules/experiments, keep RF and XGBoost separate, and manually inspect figure axes/legend/captions and chemical interpretations against originals. The gate checks report rows, facts, paths, hashes, and the recorded manual-review fields; a completed checklist alone cannot pass and automated checks do not certify chemistry. By default produce both DOCX and PDF from the same DOCX. Do not have a person edit report prose; if wording or factual corrections are needed, update the Skill/evidence and ask Solar Pro 4 to regenerate.
 """
 
     sections = [opening, "## Bound input files and source paths\n",
@@ -204,8 +205,9 @@ def prepare_handoff(run_dir: str | Path, attempt: str, model: str,
     (output / "prompt.md").write_bytes(prompt_data)
     (output / "report_bundle.json").write_bytes(bundle_data)
     write_json(output / "handoff_manifest.json", manifest)
+    semantic_ids = REQUIRED_SEMANTIC_CHECKS
     write_json(output / "author_review.template.json", {
-        "schema_version": 2, "review_status": "pending",
+        "schema_version": 3, "review_status": "pending",
         "session_id": None, "observed_provider_id": None, "observed_model_id": None,
         "model_identity_source": None, "writer_message_ids": [],
         "skill_read_evidence": None, "report_write_evidence": None,
@@ -222,7 +224,19 @@ def prepare_handoff(run_dir: str | Path, attempt: str, model: str,
                 {"id": "references_scope", "status": "PENDING", "report_location": None, "body_excerpt": None, "evidence_paths": [], "numeric_check": {"status": "PENDING", "method": None, "notes": None}, "figure_refs": [], "figure_paths": [], "reviewer_notes": None},
             ],
         },
-        "note": "A reviewer must inspect actual OpenCode message/model metadata, Skill reads and report writes. A model self-claim is not evidence. The content gate checks report body excerpts and figure assets independently; the checklist alone is not an attestation.",
+        "semantic_review": {
+            "schema_version": 1, "target_id": bundle["target"]["target_id"],
+            "checks": [{"id": check_id, "status": "PENDING", "manually_verified": False,
+                        "reviewer_id": None, "review_method": None, "report_excerpt": None,
+                        "evidence_paths": [], "reviewer_notes": None,
+                        **({"visual_inspection": {"reviewer_id": None, "figure_path": None,
+                                                   "caption_excerpt": None,
+                                                   "axes_checked": False, "legend_checked": False,
+                                                   "caption_checked": False}}
+                           if check_id == "figure_axis_caption_review" else {})}
+                       for check_id in semantic_ids],
+        },
+        "note": "A reviewer must inspect actual OpenCode message/model metadata, Skill reads and report writes. A model self-claim is not evidence. The content gate cross-checks row-local chemistry/evidence relationships and actual report excerpts; manual mechanism and figure-semantic review remain required.",
     })
     return output
 
