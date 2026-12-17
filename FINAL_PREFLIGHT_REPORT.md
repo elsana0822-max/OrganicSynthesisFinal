@@ -1,53 +1,60 @@
-﻿# 최종 보고서 작성 전 통합 검증 — 완료
+# 최종 보고서 작성 전 통합 검증 — 3차 보완
 
 - 검증일: 2026-12-17 (Asia/Seoul)
-- 저장소: `elsana0822-max/OrganicSynthesisFinal`, `main`
+- 대상: Celecoxib / `AIz-R01-LITEXP`
 - 기준 run: `runs/celecoxib-20261214-experiment01-askcos-local/`
-- 대상/대표 경로: Celecoxib / `AIz-R01-LITEXP`
-- 최종 판정: **READY_FOR_SOLAR** — 근거·준비자료·검증체계가 보고서 작성에 사용할 상태임을 뜻한다. 화학 결과의 타당성 전체나 아직 작성되지 않은 최종 보고서를 인증하지 않는다.
-- 새 실험, 모델 재추론, 유료 API, Solar Pro 4 호출, 제출 본문 작성: 없음.
+- 검증 범위: Skill, 자동 내용 게이트, 문서 레이아웃, 최신 준비자료 및 기존 회귀 테스트
+- 화학 실험·모델 재추론·Solar Pro 4 호출·최종 보고서 작성: 수행하지 않음
+- 판정: **READY_FOR_SOLAR**. 이는 보고서 작성 근거와 오프라인 준비의 상태를 의미한다. 아직 생성되지 않은 보고서의 내용, 화학적 해석 또는 제출 적합성을 인증하지 않는다.
 
-## 최신 원본 대조
+## 변경 사항
 
-- PubChem CID 2662의 입력 구조는 RDKit 분자식 `C17H14F3N3O2S`, InChIKey `RZEKVGVHFLEQIL-UHFFFAOYSA-N`와 일치한다. pyrazole은 N1=p-sulfamoylphenyl, C3=CF3, C5=p-tolyl, C4=H이며 S02 후 sulfonamide가 보존된다.
-- RDKit이 해석한 `Cl`/`[ClH]`는 중성 HCl, `[Cl-]`는 chloride 음이온, `[Cl]`은 중성 radical chlorine atom이다. SMILES의 그래프 의미와 실제 투입 역할/당량은 분리한다.
-- ASKCOS S01 원본 K 값 270.7319608659, 269.9738682568, 268.1166935921은 −2.418039, −3.176132, −5.033306 °C로 환산된다. S01 2순위는 270.00 K가 아니다. 1순위에는 methanol이 없고 2순위에는 있으며 3순위에는 Cl이 없다. S02 상위 3개도 각 원본 온도와 환산값을 대조했다. Parrot 상위 3개 점수와 조건 필드는 CSV와 일치하고 온도는 제공되지 않았다. 점수는 확률/수율이 아니며 모델 agent 숫자는 검증된 당량이 아니다.
-- Scholtz & Riley 원문에서 *React. Chem. Eng.* 2021, 6, 138–146, DOI `10.1039/D0RE00346H`; S01 Na 1.4 eq로 in situ NaOEt 생성, 100% 분리수율; S02 90%; optimized batch 전체 20 h/90%를 확인했다. 단계 수율을 곱해 전체 수율로 재계산하지 않는다. FDA 최초 승인 날짜는 FDA 원 승인 PDF 본문을 이번 검사에서 추출하지 못했다. FDA 후속 공식 행정기록이 명시한 1998-12-31 및 NDA 20-998을 출처 범위와 함께 기록했다.
-- DRFP Experiment05: `jablonkagroup/uspto_yield` revision `6dc5f59536eb7fa882bce73f3e3361452a2d2da0`; official split은 세 split 각 12,188행이 동일해 누출 평가에 부적합, 전체 36,564행. train 유효 11,955행, 내부 seed-42 holdout 9,564/2,391. MAE 19.9857102 %p, RMSE 23.8305928 %p, R² 0.0782459; mean baseline 20.9479256/24.8300645/−0.0006936. 근사 반응군 95/14, 목표 최대 Tanimoto 0.274/0.386. 두 성능/domain 그림의 경로를 검증했다. 적용 범위와 성능을 고려해 AI 수율은 null이다.
-- MOPAC Experiment02/03의 같은 시도별 생성열, HOMO, LUMO, gap, GNORM을 대조하고 gap=LUMO−HOMO를 확인했다. 반응중심 전하 인덱스는 출발/후속 SDF 원자 순서가 같은 경우에 한해 구조에 매핑했다. 모든 GNORM은 0.1 기준을 충족하지 않는다. 전자구조·전하는 부분수렴 구조의 탐색적 지표이지 barrier/수율/확정 최적 구조가 아니다.
-- EPI Suite Celecoxib WSKOWWIN 4.341 mg/L (25 °C), Experiment08 세 분자의 MPBPWIN 원본 요약 해시와 hydrazine 자유 염기 입력을 확인했다. EPI 모델 추정치·내부 DB 참고값·문헌값을 구분한다. Discovery Studio Experiment06의 CPK 이미지 3개는 실제 DS 화면 산출물이고, Experiment08의 검은 viewport는 별도 실패로 남겼다. RDKit 결과를 DS 출력으로 취급하지 않는다.
+- `scripts/report_semantic_checks.py` 추가: 보고서의 실제 표 행과 문장을 Celecoxib의 대상별 구조화 근거에 연결하는 조건부 검사를 구현했다. S02 pyrazole N/C 연결 및 탈알코올화 오류, S01/S02 반응 중심 귀속 혼동, RDKit/MOPAC 원자 번호 기준 혼동, MP 미만의 순물질 액체 주장, ASKCOS amount를 검증된 실험 당량으로 오인하는 표현, 5개 물질 EPI MP/BP 누락, DRFP RF/XGBoost 혼동 및 RF 설정 누락, 서로 다른 MOPAC 실행 수치 혼합, 단계 종합 논의 누락을 검출한다.
+- `scripts/report_content_gate.py`: DOCX 표 셀까지 실제 본문으로 파싱하고 schema v3의 의미 검수 기록을 요구한다. 11개 대상별 의미 검수 항목은 실제 본문 발췌·근거 경로·검수자·방법 기록을 요구하며, 체크리스트만으로 통과하지 않는다.
+- `scripts/report_layout_gate.py`, `scripts/render_report.py`: 6열 제한, 긴 표 설명 분리, 행 분할 방지, 반복 머리글, 중복 부록 차단, 빈 PDF 페이지 확인, 누락/외부 이미지 경로 차단과 6열 초과 입력 차단을 보강했다.
+- `scripts/opencode_handoff.py`, `scripts/package_experiment08_handoff.py`: 최신 handoff template 및 패키징 대상에 의미 검수 구조와 새 검수 모듈을 포함했다.
+- `skill/synthesis-report/SKILL.md`, `skill/synthesis-report/references/report-rules.md`: 오래된 버전 번호 및 2차 검수 명칭을 정리하고 구조화 자동 검사와 수동 의미 검수의 경계를 명확히 했다.
+- 회귀 테스트를 확장하고 통합 bundle을 최신 지침 해시로 재생성했다. Experiment01~08 원본과 `celecoxib-evidence.md`의 화학 결과는 변경하지 않았다.
 
-## 변경 파일과 검수 계약
+## 오류 유형별 검수 계약
 
-- `skill/synthesis-report/SKILL.md`: §18에 Solar 작성 후 실제 본문 내용 게이트와 원본 기반 수동 검토 절차 추가.
-- `skill/synthesis-report/references/report-rules.md`: 일곱 필수 내용 기준에 본문 위치/excerpt, 원본 경로, 수치 검산, 그림 삽입 및 판단 주체를 연결하고 자동 검수 한계를 명시.
-- `skill/synthesis-report/references/celecoxib-evidence.md`: 대상 전용 구조/염소 표기, ASKCOS·Parrot 정밀값, DRFP 지표, MOPAC 전자구조/원자별 전하 대응, 문헌 조건과 출처 범위 보강. 실험 원본 변경 없음.
-- `scripts/report_content_gate.py`: 실제 Markdown/DOCX 본문 excerpt와 기준 표식, bundle source, 숫자 확인 기록, figure manifest 및 DOCX 내 이미지 바이트를 확인. review template에 PASS만 표시해서는 통과할 수 없다. 구조/기작/학술적 해석은 이 도구가 인증하지 않으며 별도 원본 검토를 요구한다.
-- `scripts/opencode_handoff.py`, `scripts/package_experiment08_handoff.py`: 내용 게이트 실행 흐름 및 handoff 패키징 반영.
-- 신규 회귀 테스트: `tests/test_report_content_gate.py`, `tests/test_celecoxib_source_audit.py`; handoff template 시험은 `tests/test_opencode_handoff.py`에 추가.
+회귀 테스트는 잘못된 pyrazole N 연결, S02 탈알코올화 설명, S01 반응물에 S02 접근성 수치 연결, RDKit/MOPAC 인덱스 혼동, MP보다 낮은 온도에서 순물질을 액체라 단정, ASKCOS amount를 eq로 확정, EPI 물질 행 누락, DRFP 회귀기·설정 혼동, MOPAC 시도 간 수치 혼합 및 단계 통합 논의 누락을 실패시켰다. 해당 오류를 명시적으로 정정하거나 용액 상태와 순물질 상태를 구분한 정상 사례는 거짓 차단되지 않았다.
+
+그림의 축·범례·캡션과 실제 이미지 내용, 상세 반응기작 및 화학적 타당성은 자동 검수로 완전히 판정할 수 없다. 11개 의미 검수 항목과 그림 시각 검수 기록은 Solar 작성 후 사람이 실제 본문과 원본을 대조해야 한다. 검수자가 실제 검토하지 않은 항목은 PASS로 기록할 수 없다.
 
 ## 실행 검증
 
-- `python -m compileall -q scripts tests`: 로컬 및 독립 ZIP 폴더 모두 통과.
-- `python -m unittest discover -s tests -v`: 로컬 **88/88 통과**, 독립 ZIP에서 **88/88 통과**.
-- `python scripts/project.py check`: `preparation_valid` (파일 준비 검사만).
-- 통합 run의 `project.py bundle`: 성공, `ready_for_report=true` (근거 기록 연결 상태일 뿐 화학적 검증은 아님).
-- `opencode_handoff.py check` 및 버전 미지정 최신 자료 선택: 통과, v20 선택. 준비 과정 모델/API 호출 0회.
-- 실제 Microsoft Word COM 16.0 시험: 20쪽 fixture 통과 및 PDF 내보냄, 21쪽 fixture는 실제 21쪽을 측정한 뒤 차단(exit 1, PDF 미생성).
-- 실제 DOCX smoke test는 Solar 본문이 아닌 한글 fixture다. Markdown→DOCX, 표 및 저장된 전체 2단계 구조 그림 1개 삽입, Word 렌더링, DOCX-only/PDF-only/both 출력을 실행했다. PDF는 Word에서 생성됐고 실제 1쪽이었다. 한글 표시와 배치를 시각 확인했고 DOCX 내부 Normal 11pt, A4 210×297 mm, 사방 20 mm를 확인했다. 반환물과 layout JSON의 SHA-256 일치.
-- LibreOffice를 찾지 못해 대조 렌더링은 미수행. `report/`에는 과거 51쪽 최종 문서가 없어 그 파일 검증은 불가했다. 실제 최종 Solar 보고서는 아직 없으므로 그 내용·페이지는 미검증.
-- 첫 ZIP 추출 시 PowerShell `Expand-Archive`가 중첩 경로 삭제/생성 오류를 냈다. 파일을 삭제하거나 덮지 않고 짧은 독립 경로 `C:\OSV_test_1b172027`에 Python 표준 `zipfile`로 새로 풀어 검증했다. 압축 CRC 및 478개 패키지 파일 해시가 통과했다.
+- `python -m compileall -q scripts tests`: 통과.
+- `python -m unittest discover -s tests -v`: **109/109 통과, 실패 0, 오류 0, skip 0**. 기존 테스트를 삭제하거나 skip하지 않았다. Windows Word COM 20/21쪽 시험도 포함된다.
+- `python scripts/project.py check`: `preparation_valid`. 체크는 파일 준비만 확인하며 구조나 모델 검증을 주장하지 않는다.
+- `python scripts/project.py bundle --run-dir runs/celecoxib-20261214-experiment01-askcos-local`: 성공, `ready_for_report=true` (근거 기록 커버리지 상태).
+- `python scripts/opencode_handoff.py check`: `preparation_valid`.
+- `python scripts/opencode_handoff.py select-latest`: v23 선택, 실패한 더 최신 후보 0건, 모델/API 호출 없음.
+- Microsoft Word COM 16.0: 정확히 20쪽 fixture 통과 및 Word PDF 20쪽 확인. 21쪽 fixture는 Word가 실제 21쪽으로 재페이지화한 후 차단했으며 DOCX/PDF/layout JSON을 만들지 않았다.
+- 한글, 표, 기존 Celecoxib 2D 구조 PNG가 든 별도 smoke test: Markdown→DOCX→Word COM/PDF 완료. DOCX에서 본문 Normal 11pt, Malgun Gothic, A4 210×297mm, 사방 20mm, 표 1개, 실제 구조 이미지 1개를 확인했다. Word와 PDF 모두 1쪽이며 출력 파일 SHA-256과 검증 JSON이 일치했다.
+- DOCX-only, PDF-only, 동시 출력, 기존 출력 덮어쓰기 방지, 렌더러 부재 및 변환 실패 차단은 109개 전체 테스트에서 실행 검증했다.
+- LibreOffice는 사용 가능한 명령/렌더러를 찾지 못해 비교 미실행. Word COM을 실제 렌더러로 사용했다.
+- 최종 Solar 보고서가 없으므로 최종 본문의 의미 검수나 실제 제출본 페이지 검증은 아직 수행할 대상이 없다.
 
-## 최신 Solar 준비자료
+## 최신 준비 자료
 
-- handoff: `runs/celecoxib-20261214-experiment01-askcos-local/opencode/final-preflight-prepared-v20/`
-- 간단 요청 포인터: `runs/celecoxib-20261214-experiment01-askcos-local/opencode/solar_pro4_request_preflight_v20.md`
-- bundle: `runs/celecoxib-20261214-experiment01-askcos-local/report_bundle.json`
-- root bundle과 v20 bundle 바이트가 동일하고 SHA-256은 `1bb85aa516913b5849188032f0cb11c1405da4d2969f3698dac40515b4b7058a` (419,581 bytes). Bundle은 evidence 47건, 그림 26건, figure manifest 1건을 포함한다.
-- 정규화된 Skill/reference hash: SKILL `3f8c149e0d29c1b9cd2f72261b998c0982a4efcde1c8f392ef298b44b7681bfd`; report-rules `0f6b29af4e046b8e15b9500d73963a8aac8ce53ca9cb3e54ad3ebdb01f066cdf`; models `76550a6731de4e3684ddf3645f7d92653411627cb22cf66b3b3e501d7120bfe3`; result-contract `5372193270371c817e6950947d023adfd9cc8aa22c1efaf3285f69d679d80642`; Celecoxib evidence `8c54243d13a9bbf65fbf403e70db0442e54a7aa8be6d8aba59ee4ead595ca137`.
-- ZIP은 최종 동기화된 원격 main의 `source_git_commit`을 외부 manifest에 기록한 뒤 생성하고, 별도 경로에서 CRC·파일 해시·compileall·전체 테스트를 다시 검증한다. 최종 archive SHA와 외부 manifest를 handoff 파일과 함께 제공한다.
+- 통합 bundle: `runs/celecoxib-20261214-experiment01-askcos-local/report_bundle.json`
+- handoff v23: `runs/celecoxib-20261214-experiment01-askcos-local/opencode/final-preflight-prepared-v23/`
+- Solar 요청 파일: `runs/celecoxib-20261214-experiment01-askcos-local/opencode/solar_pro4_request_preflight_v23.md`
+- bundle SHA-256: `bd97ae9bc3e662879ea6887aae641f64e98b247229d1aed74ed090cde0c46322` (root와 v23 bundle 바이트 동일)
+- handoff manifest SHA-256: `a36d929b356c4a3f52a2693c50bae4e235104bb570a75de7b227946e28b5f810`
+- 요청 파일 SHA-256: `888b23cae2e7727fa7988c672441654e81867f184706f827145e74b0f6b18120`
+- Skill SHA-256: `ebe301a6f716e319b5c9bd002e1b4874d78fab0c846ececf41c564a8bcb97f8e`
+- report-rules SHA-256: `6036ca477038442ee6e7869140d9f868208a5e9625c98182ccc724c4b8ac2f0d`
+- 대상별 근거 `celecoxib-evidence.md`는 report bundle의 target evidence 경로 및 해시 기록에 포함된다. 실험 원본 경로와 그림 해시는 handoff manifest에 수록된다.
+- 요청 모델은 handoff 메타데이터 `upstage/solar-pro-4`로 기록했다. 이는 실제 provider 연결, Solar 호출, 세션 모델 확인 또는 저자 인증을 뜻하지 않는다.
 
-## 보고서 작성 상태
+## GitHub 및 인수인계
 
-최종 구조화된 근거와 offline preparation은 통과했다. Solar Pro 4가 v20을 선택하고 Skill 및 참조를 읽은 뒤 본문을 작성해도 된다. 실제 provider/model 설정과 저자 기록은 Solar 세션에서 확인해야 한다. 최종 DOCX/PDF의 내용·페이지 검수는 본문 생성 후 수행한다. DOCX 제출 기준은 한국어, 본문 11pt, 전체 최대 20쪽이다.
+- 검수 코드 및 테스트 커밋: `f67b40003a62a036b507aa89445f8eb63344925f` (main push 및 원격 SHA 확인 완료).
+- v23 handoff, 요청 파일, 이 보고서 및 최종 패키지 검증 결과는 후속 동기화 커밋에 반영한다. **이 최종 보고서 파일이 GitHub에 push되고 독립 ZIP 검증이 완료되기 전까지 최종 동기화가 미완료다.**
+- 최종 handoff ZIP은 최신 commit이 원격 main과 일치한 후 생성하고, 새 독립 폴더에 풀어 CRC, 파일 SHA-256 및 전체 테스트를 검증한다. 검증이 끝나면 이 절을 실제 결과와 커밋으로 갱신한다.
 
+## 보고서 작성 상태와 한계
+
+현재 준비자료는 Solar Pro 4가 최신 Skill, 참조 문서 및 v23 bundle을 읽고 새 보고서 작성을 시작할 수 있는 상태다. 제출 DOCX는 한국어, 본문 11pt, 전체 최대 20쪽 기준을 유지한다. 모델/화학 결과의 사실성은 보고서 작성 뒤 원본 대조 및 의미 검수로 확정해야 한다. Word 페이지 시험은 fixture에 대한 검증이며 최종 보고서 페이지 수를 보증하지 않는다.
