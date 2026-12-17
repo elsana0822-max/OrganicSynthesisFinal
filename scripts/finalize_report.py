@@ -34,6 +34,68 @@ def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def _write_json(path: Path, value: dict) -> None:
+    """Atomically persist deterministic draft bindings without fabricating review evidence."""
+    temp = path.with_suffix(path.suffix + ".tmp")
+    temp.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    os.replace(temp, path)
+
+
+def _invalidate_draft_approvals(review: dict) -> None:
+    """Revoke approvals tied to earlier bytes; retain evidence and identity fields."""
+    review["review_status"] = "PENDING"
+    review["authorship_verified"] = False
+    review["submission_ready"] = False
+    for key in ("criteria", "numeric_checks", "semantic_checks", "required_figure_review"):
+        rows = review.get(key)
+        if isinstance(rows, list):
+            for row in rows:
+                if isinstance(row, dict):
+                    row["status"] = "PENDING"
+                    if "manually_verified" in row:
+                        row["manually_verified"] = False
+    visual = review.get("visual_review")
+    if isinstance(visual, dict):
+        visual["status"] = "PENDING"
+        visual["all_pages_inspected"] = False
+
+
+def synchronize_draft_bindings(review_path: Path, session_record_path: Path,
+                               draft: Path) -> bool:
+    """Bind current draft bytes; invalidate prior review if a previously bound draft changed.
+
+    Returns True when a prior hash mismatch was detected. Hashes are mechanical
+    metadata only: this function never creates authorship/session evidence or PASS states.
+    """
+    if not draft.is_file():
+        raise ValidationError("Draft is missing")
+    draft_path = draft.relative_to(ROOT).as_posix()
+    draft_hash = sha(draft.read_bytes())
+    records = []
+    changed = False
+    for path, is_review in ((review_path, True), (session_record_path, False)):
+        if not path.is_file():
+            raise ValidationError(f"Required draft record is missing: {path.name}")
+        value = json.loads(path.read_text(encoding="utf-8-sig"))
+        prior_hash = value.get("draft_sha256")
+        prior_path = value.get("draft_path")
+        mismatch = ((prior_hash is not None and prior_hash != draft_hash) or
+                    (prior_path is not None and prior_path != draft_path))
+        changed = changed or mismatch
+        value["draft_path"] = draft_path
+        value["draft_sha256"] = draft_hash
+        records.append((path, value, is_review))
+    if changed:
+        for _, value, is_review in records:
+            if is_review:
+                _invalidate_draft_approvals(value)
+    for path, value, _ in records:
+        _write_json(path, value)
+    if changed:
+        raise ValidationError("Draft bytes changed since prior binding; hash updated and prior review approvals reset. Re-review the draft before rendering.")
+    return False
+
+
 def within(path: Path, base: Path) -> bool:
     try:
         path.resolve().relative_to(base.resolve())
@@ -275,6 +337,7 @@ def render_draft(draft: Path, review_path: Path, session_record_path: Path,
     session_id = session_id_for(draft)
     if not draft.read_text(encoding="utf-8-sig").strip():
         raise ValidationError("Draft Markdown is empty")
+    synchronize_draft_bindings(review_path, session_record_path, draft)
     selected = select_latest_verified_handoff(repo_root=ROOT)
     current = ROOT / selected["path"]
     handoff_manifest_path = current / "handoff_manifest.json"
@@ -364,6 +427,7 @@ def approve_render(render_dir: Path, review_path: Path, session_record_path: Pat
     if proof.get("render_id") != render_dir.name:
         raise ValidationError("Render directory name does not match its proof")
     draft = (ROOT / proof["draft_path"]).resolve()
+    synchronize_draft_bindings(review_path, session_record_path, draft)
     session_id = session_id_for(draft)
     if render_dir.parent.parent.resolve() != draft.parent.resolve():
         raise ValidationError("Render directory belongs to another staging session")
@@ -473,13 +537,13 @@ def main(argv=None) -> int:
     sub.add_parser("verify-current", help="Verify only current handoff; no fallback")
     draft_cmd = sub.add_parser("render-draft", help="Render a reviewed Solar draft to versioned staging; never publishes")
     draft_cmd.add_argument("--draft", type=Path, required=True)
-    draft_cmd.add_argument("--review", type=Path, required=True)
-    draft_cmd.add_argument("--session-record", type=Path, required=True)
+    draft_cmd.add_argument("--review", type=Path)
+    draft_cmd.add_argument("--session-record", type=Path)
     approve_cmd = sub.add_parser("approve-render", help="Publish only a hash-bound render after human page review")
     approve_cmd.add_argument("--render-dir", type=Path, required=True)
-    approve_cmd.add_argument("--review", type=Path, required=True)
-    approve_cmd.add_argument("--session-record", type=Path, required=True)
-    approve_cmd.add_argument("--visual-review", type=Path, required=True)
+    approve_cmd.add_argument("--review", type=Path)
+    approve_cmd.add_argument("--session-record", type=Path)
+    approve_cmd.add_argument("--visual-review", type=Path)
     cmd = sub.add_parser("finalize", help="Release a verified Solar-authored staging draft")
     cmd.add_argument("--draft", type=Path, required=True)
     cmd.add_argument("--review", type=Path, required=True)
@@ -490,9 +554,15 @@ def main(argv=None) -> int:
         if args.command == "verify-current":
             result = select_latest_verified_handoff()
         elif args.command == "render-draft":
-            result = render_draft(args.draft, args.review, args.session_record)
+            result = render_draft(args.draft,
+                                  args.review or args.draft.parent / "review.json",
+                                  args.session_record or args.draft.parent / "session_record.json")
         elif args.command == "approve-render":
-            result = approve_render(args.render_dir, args.review, args.session_record, args.visual_review)
+            session_dir = args.render_dir.parent.parent
+            result = approve_render(args.render_dir,
+                                    args.review or session_dir / "review.json",
+                                    args.session_record or session_dir / "session_record.json",
+                                    args.visual_review or args.render_dir / "visual_review.json")
         else:
             result = finalize(args.draft, args.review, args.session_record, args.format)
         print(json.dumps(result, ensure_ascii=False, indent=2))

@@ -11,7 +11,7 @@ description: 대상 물질의 합성 경로, 단계별 반응 조건, 수율 적
 
 1. 저장소 루트에서 `python scripts/finalize_report.py verify-current`를 한 번 실행한다. 실패하면 중단한다. 성공하면 current의 report_facts.md, report_outline.md, required_figures.json 및 references/report-rules.md와 해당 대상 evidence를 먼저 읽는다. report_facts.json과 report_bundle.json은 필요한 항목만 조회한다. 기계적 해시 검증은 프로그램 결과를 이용하고 원본 전체를 대화에 반복 적재하지 않는다. 원본은 누락·충돌·정확한 인용 확인에 필요한 부분만 추가 조회한다. 아래 실험 및 품질 기준은 모두 유지한다.
 2. Solar Pro 4가 개요의 정확한 제목과 필수 수치·표·단계별 화학 분석을 포함한 Markdown 본문을 staging에 작성한다. 그림은 manifest가 삽입하므로 별도 이미지 링크나 경로 목록을 본문에 넣지 않는다. SMILES는 일반 문단 또는 코드 블록으로 작성할 수 있다. 세션 정보는 별도 기록에 둔다.
-3. 실제 세션 증거와 초안 검토 기록을 작성하고 §15의 공식 render-draft 명령을 실제 실행한다. 임의 DOCX 변환 스크립트를 만들지 않는다. 그림 10개와 실제 렌더링 결과가 확인되기 전에는 보고서 완성이라고 응답하지 않는다.
+3. Keep actual session evidence and content review beside the staged draft. The finalizer computes and writes the draft path/SHA-256; do not calculate hashes manually. Run the single official render command in section 15. Do not create a separate DOCX converter.
 4. 실패하면 오류를 모아 한 번의 수정으로 해결하고 한 번만 재렌더링한다. 동일 오류 반복, API 제한, 환경·코드 오류 또는 두 번째 실패 시 즉시 중단하여 오류와 staging 경로를 보고한다. 검수기를 수정하거나 우회하지 않는다. 기존 자료나 실험을 다시 생성하지 않는다.
 5. 성공하면 실제 그림이 삽입된 DOCX/PDF와 검수 상태를 반환하고 사람의 시각 검토를 기다린다. approve-render만 최종 게시한다. 승인 전 파일은 검토용으로 명시한다.
 
@@ -153,10 +153,10 @@ OpenCode/Pi CLI 버전과 Feynman 설치 패키지 버전은 확인했으나 Fey
 3. current의 canonical facts를 최종값 선택표로 사용한다. 각 수치의 원본 상대경로와 SHA-256을 확인하고 initial/follow-up 결과를 혼합하지 않는다. 허용·금지 해석을 따른다.
 4. Solar Pro 4가 `report_outline.md`의 정확한 제목을 사용하여 staging에 Markdown 본문을 작성한다. 실제 세션의 provider, model, reasoning 등은 세션 기록에서 관찰한 값만 기록한다. 기술적 해시와 절대경로는 본문에 싣지 않는다.
 5. 작성자는 본문 내용 검토표를 실제 초안 근거에 연결한다. 자동 검수는 학술적 의미 전체를 인증하지 않는다. 화학적 의미와 인용을 직접 검토한다.
-6. `python scripts/finalize_report.py render-draft --draft ... --review ... --session-record ...`를 실행한다. 공식 renderer가 `required_figures.json`의 필수 그림을 지정된 정확한 제목 뒤에 자동 삽입한다. 초안에 이미지 링크가 있어도 필수 manifest를 대체하지 않는다. 제목·그림·해시가 하나라도 맞지 않으면 렌더링은 실패한다.
+6. Run `python scripts/finalize_report.py render-draft --draft report/staging/<session-id>/report.md`. Adjacent `review.json` and `session_record.json` are defaults. The renderer synchronizes the draft path/hash. If bound bytes changed, prior approvals are reset and rendering stops until re-review. Required figures are inserted automatically.
 7. 결과는 버전별 `report/staging/<session-id>/renders/<render-id>/`에만 생성된다. 실제 Word 또는 지원되는 renderer로 페이지 수, DOCX/PDF, 이미지 객체, 표, A4, 여백, 본문 11pt 및 그림을 검사한다. 성공해도 상태는 `AWAITING_HUMAN_VISUAL_REVIEW`이며 공식 제출물이 아니다.
 8. 사람이 동일 렌더의 모든 페이지에서 잘림, 그림 표시, 캡션과 배치를 확인하고 DOCX/PDF/proof 해시에 연결된 visual review를 작성한다. 검토 전 자동으로 PASS 처리하지 않는다.
-9. `python scripts/finalize_report.py approve-render --render-dir ... --review ... --session-record ... --visual-review ...`만 공식 게시할 수 있다. current를 다시 검증하고 모든 검사와 해시를 재확인한 뒤 동일 파일만 `report/final/<release-id>/`로 게시한다. 미실행·실패 항목이 있으면 승인을 차단한다.
+9. After a human completes visual review, only `python scripts/finalize_report.py approve-render --render-dir report/staging/<session-id>/renders/<render-id>` may publish. Review/session/visual-review paths default to the session/render directories. Current sources and output hashes are checked again; missing or failed gates block publication.
 
 Solar가 임의 경로에 별도 DOCX를 생성하는 행위 자체를 완전히 막을 수는 없다. 다만 공식 `render-draft`와 `approve-render` 이외의 결과는 미검증 초안이며 제출용 승인 산출물이 아니다.
 

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "status": "FOUND",
+  "report_basename": "Celecoxib_Synthesis_Report.docx",
+  "markdown_draft_available": false,
+  "sha256": "d66a5b74353d0d8bd22650a56f1c5bb38de7fc5ff96470cc41820a466442139c",
+  "bytes": 52906,
+  "official_required_figure_gate_status": "BLOCKED",
+  "blocking_error": "DOCX has no embedded figure objects"
+}

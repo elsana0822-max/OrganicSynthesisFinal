@@ -3,8 +3,9 @@
 
 Requires python-docx in the selected local report environment. This script
 does not install packages, call a language model or certify a page count.
-Supported blocks: headings, paragraphs, fenced literal text, lists, pipe tables and standalone
-local PNG/JPEG images. Supply --image-root runs/RUN for figures/... links.
+Supported blocks: headings, paragraphs, fenced literal text, lists, blockquotes,
+pipe tables, inline emphasis/code/links, and standalone local PNG/JPEG images.
+Supply --image-root runs/RUN for figures/... links.
 """
 from __future__ import annotations
 
@@ -22,10 +23,42 @@ def sha256(path: Path) -> str:
 
 
 def table_cells(line: str) -> list[str]:
-    # Escaped pipes are not accepted so chemistry strings cannot be split silently.
-    if r"\|" in line:
-        raise ValueError("Escaped pipes in tables are unsupported; ask Solar to use ordinary text cells")
-    return [cell.strip() for cell in line.strip().strip("|").split("|")]
+    """Split a Markdown table row while respecting escaped pipes and code spans."""
+    cells: list[str] = []
+    current: list[str] = []
+    code_ticks = 0
+    index = 0
+    while index < len(line):
+        char = line[index]
+        if char == "\\" and index + 1 < len(line):
+            following = line[index + 1]
+            current.append("|" if following == "|" else "\\" + following)
+            index += 2
+            continue
+        if char == "`":
+            end = index
+            while end < len(line) and line[end] == "`":
+                end += 1
+            count = end - index
+            if not code_ticks:
+                code_ticks = count
+            elif code_ticks == count:
+                code_ticks = 0
+            current.extend("`" * count)
+            index = end
+            continue
+        if char == "|" and not code_ticks:
+            cells.append("".join(current).strip())
+            current.clear()
+        else:
+            current.append(char)
+        index += 1
+    cells.append("".join(current).strip())
+    if line.lstrip().startswith("|") and cells and not cells[0]:
+        cells.pop(0)
+    if line.rstrip().endswith("|") and cells and not cells[-1]:
+        cells.pop()
+    return cells
 
 
 def is_table_separator(line: str) -> bool:
@@ -50,17 +83,28 @@ def resolve_image(link: str, markdown: Path, image_root: Path) -> Path:
 
 
 def add_inline(paragraph, text: str) -> None:
-    """Retain words and links; only apply explicit Markdown styling."""
+    """Render common inline Markdown while preserving visible text verbatim."""
     from docx.oxml import OxmlElement
     from docx.oxml.ns import qn
     from docx.opc.constants import RELATIONSHIP_TYPE
-    token_re = re.compile(r"(\[[^\]]+\]\(https?://[^\s)]+\)|\*\*[^*]+\*\*|`[^`]+`|(?<!\*)\*[^*]+\*(?!\*))")
-    for token in token_re.split(text):
-        if not token:
-            continue
-        link = re.fullmatch(r"\[([^\]]+)\]\((https?://[^\s)]+)\)", token)
-        if link:
-            rel = paragraph.part.relate_to(link.group(2), RELATIONSHIP_TYPE.HYPERLINK, is_external=True)
+    token_re = re.compile(
+        r"(?P<escape>\\[\\`*_{}\[\]()#+\-.!|>])"
+        r"|(?P<link>\[([^\]]+)\]\(((?:https?://|mailto:)[^\s)]+)\))"
+        r"|(?P<code>`+)(.+?)(?P=code)"
+        r"|(?P<strong>\*\*|__)(?=\S)(.+?\S)(?P=strong)"
+        r"|(?P<strike>~~)(?=\S)(.+?\S)(?P=strike)"
+        r"|(?P<italic>\*|_)(?=\S)(.+?\S)(?P=italic)"
+    )
+    cursor = 0
+    for match in token_re.finditer(text):
+        if match.start() > cursor:
+            paragraph.add_run(text[cursor:match.start()])
+        token = match.group(0)
+        if match.group("escape"):
+            paragraph.add_run(token[1:])
+        elif match.group("link"):
+            label, target = match.group(3), match.group(4)
+            rel = paragraph.part.relate_to(target, RELATIONSHIP_TYPE.HYPERLINK, is_external=True)
             hyperlink = OxmlElement("w:hyperlink")
             hyperlink.set(qn("r:id"), rel)
             run = OxmlElement("w:r")
@@ -70,18 +114,27 @@ def add_inline(paragraph, text: str) -> None:
             props.append(color)
             run.append(props)
             node = OxmlElement("w:t")
-            node.text = link.group(1)
+            node.text = label
             run.append(node)
             hyperlink.append(run)
             paragraph._p.append(hyperlink)
-        elif token.startswith("**") and token.endswith("**"):
-            paragraph.add_run(token[2:-2]).bold = True
-        elif token.startswith("`") and token.endswith("`"):
-            paragraph.add_run(token[1:-1]).font.name = "Consolas"
-        elif token.startswith("*") and token.endswith("*"):
-            paragraph.add_run(token[1:-1]).italic = True
+        elif match.group("code"):
+            run = paragraph.add_run(match.group(6))
+            run.font.name = "Consolas"
+        elif match.group("strong"):
+            run = paragraph.add_run(match.group(8))
+            run.bold = True
+        elif match.group("strike"):
+            run = paragraph.add_run(match.group(10))
+            run.font.strike = True
+        elif match.group("italic"):
+            run = paragraph.add_run(match.group(12))
+            run.italic = True
         else:
             paragraph.add_run(token)
+        cursor = match.end()
+    if cursor < len(text):
+        paragraph.add_run(text[cursor:])
 
 
 def render(markdown: Path, output: Path, image_root: Path | None = None,
@@ -192,7 +245,8 @@ def render(markdown: Path, output: Path, image_root: Path | None = None,
             if index == len(lines):
                 raise ValueError("Unclosed Markdown code fence")
             paragraph = document.add_paragraph()
-            paragraph.add_run("\n".join(literal_lines))
+            literal_run = paragraph.add_run("\n".join(literal_lines))
+            literal_run.font.name = "Consolas"
             index += 1
             continue
         heading = re.match(r"^(#{1,6})\s+(.+)$", line)
@@ -245,28 +299,50 @@ def render(markdown: Path, output: Path, image_root: Path | None = None,
                     add_inline(cell.paragraphs[0], text)
                 index += 1
             continue
-        if re.fullmatch(r"[-*_]{3,}", line):
-            document.add_paragraph()
+        if re.fullmatch(r"(?:-{3,}|\*{3,}|_{3,})", line):
             index += 1
             continue
-        if re.match(r"^(?:[-*+]\s+|\d+[.)]\s+|>\s*)", line):
+        unordered = re.match(r"^\s*([-*+])\s+(.*)$", lines[index])
+        ordered = re.match(r"^\s*(\d+)[.)]\s+(.*)$", lines[index])
+        quote = re.match(r"^\s*>\s?(.*)$", lines[index])
+        if unordered:
+            paragraph = document.add_paragraph(style="List Bullet")
+            add_inline(paragraph, unordered.group(2))
+            index += 1
+            continue
+        if ordered:
             paragraph = document.add_paragraph()
-            paragraph.paragraph_format.left_indent = Cm(0.4)
-            # Preserve literal numbering; Word's auto-numbering could renumber it.
-            add_inline(paragraph, line)
+            add_inline(paragraph, f"{ordered.group(1)}. {ordered.group(2)}")
             index += 1
             continue
-        paragraph_lines = [line]
+        if quote:
+            paragraph = document.add_paragraph(style="Quote")
+            add_inline(paragraph, quote.group(1))
+            index += 1
+            continue
+        paragraph_lines = [(line, lines[index])]
         index += 1
         while index < len(lines) and lines[index].strip():
             following = lines[index].strip()
-            if re.match(r"^(?:#{1,6}\s|!\[|[-*+]\s|\d+[.)]\s|>\s*|`{3,}|~{3,})", following):
+            if re.match(r"^(?:#{1,6}\s|!\[|[-*+]\s|\d+[.)]\s|>\s*|`{3,}|~{3,}|(?:-{3,}|\*{3,}|_{3,})$)", following):
                 break
             if "|" in following and index + 1 < len(lines) and is_table_separator(lines[index + 1]):
                 break
-            paragraph_lines.append(following)
+            paragraph_lines.append((following, lines[index]))
             index += 1
-        add_inline(document.add_paragraph(), " ".join(paragraph_lines))
+        paragraph = document.add_paragraph()
+        for line_index, (visible, raw) in enumerate(paragraph_lines):
+            hard_break = raw.endswith("  ") or raw.endswith("\\")
+            if hard_break:
+                visible = raw.rstrip()
+                if raw.endswith("\\"):
+                    visible = visible[:-1].rstrip()
+            add_inline(paragraph, visible)
+            if line_index < len(paragraph_lines) - 1:
+                if hard_break:
+                    paragraph.add_run().add_break()
+                else:
+                    paragraph.add_run(" ")
 
     missing = {item["id"] for item in required_figures} - inserted_required
     if missing:
@@ -277,8 +353,9 @@ def render(markdown: Path, output: Path, image_root: Path | None = None,
     for paragraph in list(document.paragraphs) + [p for table in document.tables for row in table.rows for cell in row.cells for p in cell.paragraphs]:
         for run in paragraph.runs:
             run.font.size = Pt(11)
-            run.font.name = "Malgun Gothic"
-            run._element.get_or_add_rPr().get_or_add_rFonts().set(qn("w:eastAsia"), "Malgun Gothic")
+            if run.font.name != "Consolas":
+                run.font.name = "Malgun Gothic"
+                run._element.get_or_add_rPr().get_or_add_rFonts().set(qn("w:eastAsia"), "Malgun Gothic")
 
     output.parent.mkdir(parents=True, exist_ok=True)
     temporary = output.with_suffix(".docx.tmp")

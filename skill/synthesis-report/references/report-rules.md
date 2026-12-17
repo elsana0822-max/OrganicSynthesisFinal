@@ -79,10 +79,12 @@ Read the current Skill and all references plus current `report_facts.json`, `rep
 
 Solar Pro 4 writes the Korean Markdown draft, completed content review, and actual session record under `report/staging/<session-id>/`. Record provider/model/reasoning/context/output and Skill-read/write evidence from that actual session; preparation metadata is not session evidence. Do not claim an unobserved model setting. The content review links every criterion to body location/excerpt, source path, numeric check, and relevant figure IDs. Human chemical/mechanism/citation review is required where automation cannot decide.
 
+Write ordinary Markdown paragraphs, headings, tables (up to six columns), lists, blockquotes, inline emphasis/links, and fenced literal/code blocks as needed. The converter preserves fenced SMILES/code content as text. Do not use embedded HTML. The official renderer inserts figures from the manifest. Hashes are calculated by the renderer, not by the author.
+
 Render the reviewed draft:
 
 ```powershell
-python scripts/finalize_report.py render-draft --draft report/staging/<session-id>/report.md --review report/staging/<session-id>/review.json --session-record report/staging/<session-id>/session_record.json
+python scripts/finalize_report.py render-draft --draft report/staging/<session-id>/report.md
 ```
 
 This creates a unique `report/staging/<session-id>/renders/<render-id>/` containing one DOCX body, a PDF made from that DOCX, hash-bound content/layout records, and a pending visual-review template. It automatically inserts manifest figures, sets A4/20 mm/11 pt, checks table rules, verifies every required DOCX drawing/relationship/source hash/caption, checks actual rendered PDF image objects, invokes an installed actual renderer, and enforces at most 20 pages. It does not publish and cannot mark visual review PASS.
@@ -90,7 +92,7 @@ This creates a unique `report/staging/<session-id>/renders/<render-id>/` contain
 A human must inspect every page of the exact rendered DOCX/PDF, including clipping, structure visibility, captions, tables, and pagination. Fill `visual_review.json` with reviewer identity and the exact `render_proof.json`, DOCX, and PDF SHA-256 values. Then run:
 
 ```powershell
-python scripts/finalize_report.py approve-render --render-dir report/staging/<session-id>/renders/<render-id> --review report/staging/<session-id>/review.json --session-record report/staging/<session-id>/session_record.json --visual-review report/staging/<session-id>/renders/<render-id>/visual_review.json
+python scripts/finalize_report.py approve-render --render-dir report/staging/<session-id>/renders/<render-id>
 ```
 
 Approval rechecks current bundle/Skill, review/session hashes, DOCX/PDF bytes, content gate, required figure IDs and image objects, actual page counts, A4 margins, 11 pt body, and the human review. Only the exact reviewed files are atomically published under `report/final/<release-id>/`. Single-step `finalize`, direct `report/final/` writes, renderer absence, review pending, any missing figure, or any failed check blocks release. An arbitrary external DOCX can be created outside the repository, but it is not an approved submission unless published by this gate.

@@ -148,6 +148,44 @@ class FinalizeReportTests(unittest.TestCase):
         self.assertEqual(json.loads((release/"release_manifest.json").read_text(encoding="utf-8"))["actual_rendered_pages"],20)
         self.assertEqual(digest((release/"celecoxib_report.docx").read_bytes()),proof["docx_sha256"])
 
+    def test_changed_draft_rebinds_hash_and_invalidates_prior_approvals(self):
+        review = json.loads(self.review.read_text(encoding="utf-8"))
+        review["semantic_checks"] = [{"id": "chemistry", "status": "PASS", "manually_verified": True}]
+        self.review.write_text(json.dumps(review), encoding="utf-8")
+        record_before = json.loads(self.record.read_text(encoding="utf-8"))
+        export_hash = record_before["evidence_files"][0]["sha256"]
+        self.draft.write_text("# Korean test report\n\nChanged after review.\n", encoding="utf-8")
+        with self.assertRaisesRegex(finalizer.ValidationError, "bytes changed"):
+            finalizer.synchronize_draft_bindings(self.review, self.record, self.draft)
+        updated = json.loads(self.review.read_text(encoding="utf-8"))
+        record = json.loads(self.record.read_text(encoding="utf-8"))
+        self.assertEqual(updated["draft_sha256"], digest(self.draft.read_bytes()))
+        self.assertEqual(record["draft_sha256"], digest(self.draft.read_bytes()))
+        self.assertEqual(updated["review_status"], "PENDING")
+        self.assertFalse(updated["authorship_verified"])
+        self.assertFalse(updated["submission_ready"])
+        self.assertEqual(updated["semantic_checks"][0]["status"], "PENDING")
+        self.assertFalse(updated["semantic_checks"][0]["manually_verified"])
+        self.assertEqual(record["evidence_files"][0]["sha256"], export_hash)
+        self.assertEqual(record["skill_reads"], record_before["skill_reads"])
+
+    def test_first_hash_binding_is_deterministic_without_creating_pass(self):
+        review = json.loads(self.review.read_text(encoding="utf-8"))
+        review["review_status"] = "PENDING"
+        review["authorship_verified"] = False
+        review["draft_sha256"] = None
+        review["draft_path"] = None
+        self.review.write_text(json.dumps(review), encoding="utf-8")
+        record = json.loads(self.record.read_text(encoding="utf-8"))
+        record["draft_sha256"] = None
+        record["draft_path"] = None
+        self.record.write_text(json.dumps(record), encoding="utf-8")
+        self.assertFalse(finalizer.synchronize_draft_bindings(self.review, self.record, self.draft))
+        updated = json.loads(self.review.read_text(encoding="utf-8"))
+        self.assertEqual(updated["draft_sha256"], digest(self.draft.read_bytes()))
+        self.assertEqual(updated["review_status"], "PENDING")
+        self.assertFalse(updated["authorship_verified"])
+
     def test_21_and_32_page_renders_never_publish(self):
         for page_count in (21,32):
             self.pages=page_count

@@ -60,3 +60,40 @@ The 20-page limit is enforced against actual renderer output. Regression tests u
 Automated gates establish file, source-binding, formatting, figure, and rendering checks. They do not certify chemical meaning, citation quality, or the Solar-authored prose. A human must review those items and visually inspect every page. The actual Solar report has not yet been regenerated, so its content and page count are not claimed as verified.
 
 **READY_FOR_SOLAR — authoring preparation only.** Use the one-sentence request in `prompts/REPORT_IN_OPEN_CODE.md`; the Skill leads the writer through the fixed current materials. The official report remains a draft until the exact Solar-authored output passes content review, actual rendering, human visual review, and the official finalizer. The matching ZIP manifest records the exact final ZIP digest and packaged-file digests.
+
+
+## Follow-up: bounded authoring context, literal Markdown, and automatic hash binding
+
+Date: 2026-12-18. Baseline GitHub commits `5341406a1475867e2ee799e93bbcb55aa1bca635` and `59b3413d41acee3d331c252596a5d1291f86fc1f` were present locally and the working tree had no tracked local changes before this follow-up. Existing untracked local material was preserved and excluded from staging.
+
+### Incident evidence clarification
+
+The image-less DOCX remains available as `C:\Users\elsan\Downloads\Celecoxib_Synthesis_Report.docx` (52,906 bytes; SHA-256 `d66a5b74353d0d8bd22650a56f1c5bb38de7fc5ff96470cc41820a466442139c`). The official package/required-figure check rejects it with `DOCX has no embedded figure objects`. The referenced Markdown draft at `C:\Users\elsan\home\celecoxib_report_draft.md` is not present now, so its exact text and whether it contained image links cannot be independently rechecked in this follow-up. The prior incident narrative above records the earlier investigation; this availability limitation is explicit. No report file was modified.
+
+### Changes and deterministic authoring material
+
+- `scripts/render_report.py` now preserves literal fenced code/SMILES and common Markdown used in the report (inline code/emphasis/links, escaped table pipes, lists, blockquotes, and hard breaks). Regression coverage checks exact reaction-SMILES text after conversion and all ten manifest figures in the same DOCX.
+- `scripts/finalize_report.py` calculates and synchronizes the draft path/SHA-256 in adjacent review/session records. If previously bound bytes change, earlier review approvals are reset to pending and rendering is blocked until a fresh review. This updates hash metadata only; it does not create session evidence, authorship evidence, or PASS decisions. `render-draft --draft <path>` and `approve-render --render-dir <path>` now use documented adjacent-record defaults.
+- `scripts/opencode_handoff.py` no longer embeds the full bundle, full reference text, source registry, and source corpus in the active model-facing report prompt. The active prompt is 4,911 bytes and points to the verified Skill/reference/facts files. The current report facts markdown is 23,898 bytes and contains selected route/conditions/yield status, DRFP metrics and caveats, distinct initial/follow-up MOPAC values, five-compound EPI MP/BP, Celecoxib WSKOWWIN facts, RDKit accessibility table, limitations, and source registry. The JSON remains section-queryable and binds 16 source files by relative path and SHA-256.
+- The current manifest binds ten required figures. The active request remains the existing one-sentence user prompt; no Solar or other model was called.
+- Four generated current-generation snapshots and the partial failed preparation were preserved locally. Original historical handoffs, experiment data, reports, and pre-existing untracked files were not deleted.
+
+### Verification performed
+
+- `python -m compileall -q scripts tests verification`: passed.
+- `python -m unittest discover -s tests`: **129/129 passed** (includes the previous 122-test base plus regression checks). Word COM boundary tests passed at exactly 20 pages and blocked 21 and 32 pages; finalizer tests also block 21/32-page candidates and pass a reviewed 20-page fixture.
+- `python scripts/project.py check`: `preparation_valid`.
+- `python scripts/current_report_handoff.py verify`, `python scripts/opencode_handoff.py verify-current`, and `python scripts/finalize_report.py verify-current`: all selected the fixed `opencode/current` with no fallback. Root/current report bundle equality and instruction hashes passed.
+- Integrated synthetic Markdown-to-DOCX/PDF smoke: Microsoft Word 16.0 rendered 6 pages. It verified Korean text/table, a fenced literal SMILES round-trip, A4, 20 mm margins, 11 pt, exactly ten required DOCX drawings, and ten rendered PDF image objects. Visual review remains required for a real report.
+- Image-less DOCX gate: blocked as above. Its source Markdown was not available.
+- Rate-limit limitation: Skill asks the agent to stop after one correction/rerender and stop immediately for rate limits, execution errors, or a second failure. A Skill cannot control OpenCode/provider transport retries or internal context-compaction behavior; this limitation remains documented.
+
+### Current hashes
+
+- Root/current report bundle SHA-256: `fcb78f23ed6eb60f4826ec957efcad5538a7fa07d8c7054ea6443dffa665e8a5`.
+- Current handoff manifest SHA-256: `10238eeb0a55737677c2ee0eba821c057dd5da09fe2ead3c7c649943112ca41d`.
+- Current `report_facts.json`: `2de666d28a7d2df2d120f223fd1d3657d80b7a987f32e719687851ac6b05398e`.
+- Current `report_facts.md`: `6ea92e2b50641a579da8d444241e4a802e00e0a2d4ea896da6f122c94d843297`.
+- Fixed request prompt SHA-256 is unchanged: `2b8ca421fa73d6a1248a779daffbf2835c0bf632c1c2c46d33a0a365750aff0a`.
+
+Handoff packaging and independent ZIP tests are performed only after the source changes are committed and pushed, because the packager intentionally includes committed tracked files only. This preflight does not claim those later steps have passed yet.

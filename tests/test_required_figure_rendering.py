@@ -70,6 +70,45 @@ class RequiredFigureRenderingTests(unittest.TestCase):
             with self.assertRaisesRegex(Exception, "no embedded figure"):
                 verify_docx_package(path, self.manifest_path)
 
+    def test_smiles_fences_inline_markdown_lists_quotes_and_escaped_table_pipes(self):
+        from docx import Document
+        smiles = "CC(=O)c1ccc(C)cc1.CCOC(=O)C(F)(F)F>>Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1"
+        second = "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1>>Celecoxib"
+        body = (
+            "# Literal Markdown integration\n\n"
+            + f"## {self.headings[0]}\n\n"
+            + "SMILES: `" + smiles + "` and **bold**, *italic*, ~~removed~~, "
+              "[source](https://example.org/source).\n\n"
+            + "```smiles\n" + smiles + "\n" + second + "\n```\n\n"
+            + "| token | value |\n|---|---|\n| `A|B` | left\\|right |\n\n"
+            + "- bullet item\n1. numbered item\n> quoted line\n\n"
+            + "\n\n".join(f"## {heading}\n\nContext." for heading in self.headings[1:])
+        )
+        with tempfile.TemporaryDirectory() as temp:
+            source, output = Path(temp) / "literal.md", Path(temp) / "literal.docx"
+            source.write_text(body, encoding="utf-8")
+            result = render(source, output, self.current, self.manifest_path)
+            document = Document(output)
+        self.assertEqual(result["required_figures_inserted"], 10)
+        self.assertTrue(any(smiles in p.text for p in document.paragraphs))
+        self.assertTrue(any(second in p.text for p in document.paragraphs))
+        self.assertIn("SMILES: " + smiles + " and bold, italic, removed, source.",
+                      [p.text for p in document.paragraphs])
+        self.assertIn("bullet item", [p.text for p in document.paragraphs])
+        self.assertIn("1. numbered item", [p.text for p in document.paragraphs])
+        self.assertIn("quoted line", [p.text for p in document.paragraphs])
+        self.assertEqual(len(document.tables), 1)
+        self.assertEqual([c.text for c in document.tables[0].rows[1].cells], ["A|B", "left|right"])
+        self.assertEqual(len(document.inline_shapes), 10)
+
+    def test_unclosed_code_fence_is_rejected_without_partial_docx(self):
+        with tempfile.TemporaryDirectory() as temp:
+            source, output = Path(temp) / "unclosed.md", Path(temp) / "unclosed.docx"
+            source.write_text("# Test\n\n```smiles\nCC>>N\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Unclosed Markdown code fence"):
+                render(source, output, self.current, None)
+            self.assertFalse(output.exists())
+
 
 if __name__ == "__main__":
     unittest.main()

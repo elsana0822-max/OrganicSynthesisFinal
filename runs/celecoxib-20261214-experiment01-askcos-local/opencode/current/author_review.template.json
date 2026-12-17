@@ -257,8 +257,8 @@
   },
   "note": "A reviewer must inspect actual OpenCode message/model metadata, Skill reads and report writes. A model self-claim is not evidence. The content gate cross-checks row-local chemistry/evidence relationships and actual report excerpts; manual mechanism and figure-semantic review remain required.",
   "current_authoring_materials": {
-    "report_facts.json": "a1fe6e2324665a9159c7fe59215f0b077a0e96d9cbe63ea6777888114c68687e",
-    "report_facts.md": "5e1026c8cdc05679f6ba29779307c54b9615c442fda67eb13f6e5f3c9e99fb79",
+    "report_facts.json": "2de666d28a7d2df2d120f223fd1d3657d80b7a987f32e719687851ac6b05398e",
+    "report_facts.md": "6ea92e2b50641a579da8d444241e4a802e00e0a2d4ea896da6f122c94d843297",
     "report_outline.md": "e7a6cc2ebe9ad47851ba6db0bbdc9d9af4841cac91bc54604abd30195f1b1f37",
     "required_figures.json": "38eff5f2981077d3d53c7783cd3270b79157d11878e449a4e768d011bdbae8f8"
   },

@@ -120,6 +120,7 @@ def build(repo: Path, current: Path) -> dict:
     domain = load(repo / source_paths["drfp_domain"])
     dataset_audit = load(repo / source_paths["drfp_audit"])
     epi = load(repo / source_paths["epi"])
+    experiment06 = load(repo / source_paths["experiment06"])
     initial = load(repo / source_paths["mopac_initial"])["results"]
     followup = load(repo / source_paths["mopac_followup"])["structures"]
     yb = load(repo / source_paths["yieldbert_raw"])
@@ -144,6 +145,16 @@ def build(repo: Path, current: Path) -> dict:
         followup_slim.append({
             "structure_id": structure.get("structure_id"),
             "formula": structure.get("formula"),
+            "best_attempt": structure.get("best_attempt"),
+            "best_gradient_norm_kcal_mol_A": structure.get("best_gradient_norm_kcal_mol_A"),
+            "best_heat_of_formation_kcal_mol": structure.get("best_heat_of_formation_kcal_mol"),
+            "best_homo_eV": structure.get("best_homo_eV"),
+            "best_lumo_eV": structure.get("best_lumo_eV"),
+            "best_gap_eV": structure.get("best_gap_eV"),
+            "gnorm_target": structure.get("gnorm_target"),
+            "gnorm_target_met": structure.get("gnorm_target_met"),
+            "normal_termination": structure.get("normal_termination"),
+            "scf_converged": structure.get("scf_converged"),
             "attempts": [{k: attempt.get(k) for k in (*descriptor_fields, "attempt", "optimization_method", "charges")
                           if k in attempt} for attempt in structure.get("attempts", [])],
             "selected_attempt_index": structure.get("selected_attempt_index"),
@@ -180,7 +191,14 @@ def build(repo: Path, current: Path) -> dict:
             "followup_experiment03": followup_slim,
             "interpretation": "Keep runs separate; report best follow-up result alongside initial result. All six best structures remain above requested GNORM 0.1; no full geometry convergence claim. HCl was not retried. Descriptors are not yield/barrier evidence."
         },
-        "epi_suite": epi,
+        "epi_suite": epi | {"celecoxib_experiment06": {
+            "status": experiment06.get("epi_suite", {}).get("status"),
+            "input_smiles": experiment06.get("epi_suite", {}).get("input_smiles"),
+            "input_formula_and_mw_as_reported": experiment06.get("epi_suite", {}).get("input_formula_and_mw_as_reported"),
+            "predicted_properties": experiment06.get("epi_suite", {}).get("predicted_properties"),
+            "source_path": source_paths["experiment06"],
+            "source_sha256": sources["experiment06"]["sha256"],
+        }},
         "temperature_comparison": f"{RUN_ID}/analysis/experiment08/epi_temperature_comparison.csv",
         "rdkit_accessibility": {
             "method": load(repo / source_paths["atom_mapping"]),
@@ -199,8 +217,90 @@ def build(repo: Path, current: Path) -> dict:
     }
     (current / "report_facts.json").write_text(json.dumps(facts, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     md = ["# Canonical report facts (generated from retained source records)", "",
-          "Use this as the single-value selection map; verify any number against the linked source record. It is not a report draft.", "",
-          "## Source hash registry", ""]
+          "This is a compact, report-ready fact sheet generated from the retained experiment files. It is not a report draft. Values below preserve AI output, literature observations, program estimates, and interpretation as separate categories.",
+          "", "## Bounded JSON lookup index", "",
+          "Query only the named object in `report_facts.json` when a detail is needed; do not load the full file into the writing context.",
+          "- Selected route, steps, candidate routes, literature source/yields, SynthEx: `route`.",
+          "- Model condition top-three candidates by step: `conditions` (each item has `model_id`, `step_id`, `candidates`, and source path).",
+          "- Yield-BERT raw scale and accepted values: `yieldbert`.",
+          "- DRFP data audit, model metrics, split, parameters, domain counts/similarity: `drfp_experiment05`.",
+          "- MOPAC initial and follow-up attempt values and per-atom charges: `mopac`.",
+          "- EPI estimates and embedded database references for five route compounds: `epi_suite.compounds`.",
+          "- RDKit conformer protocol and reactive-atom map: `rdkit_accessibility.method`.",
+          "- Global allowed/forbidden interpretation rules: `interpretation_contract`.",
+          "", "## Route and literature evidence", "",
+          f"Selected route: `{facts['route']['selected_route_id']}`. {facts['route']['selection_reason']}",
+          "AI route steps and literature-expanded steps are distinct. Report S01 as literature expansion; S02 as the AiZynthFinder R01 step matching the cited literature cyclocondensation.", ""]
+    for step in facts["route"]["reaction_steps"]:
+        cond = step.get("literature_conditions", {})
+        y = step.get("literature_yield", {})
+        md.append(f"### {step['step_id']} — {step['source_type']}")
+        md.append(f"- Reaction SMILES: `{step['reaction_smiles']}`")
+        if cond:
+            md.append("- Literature conditions: " + json.dumps(cond, ensure_ascii=False, separators=(",", ":")))
+        if y:
+            md.append(f"- Isolated literature yield: {y.get('value_percent')}% (not an AI prediction).")
+        md.append("")
+    md += ["Route candidate comparison:"]
+    for candidate in facts["route"].get("all_route_candidates", []):
+        md.append(f"- `{candidate.get('route_id')}` ({candidate.get('status')}): {candidate.get('selection_reason')}")
+    md.append("SynthEx outcomes (failed/partial only; none is an adopted route):")
+    for item in facts["route"].get("synth_ex", []):
+        if item.get("model_id") == "synthex":
+            md.append(f"- {item.get('status')}: {item.get('reason')} Raw evidence: `{item.get('raw_path')}`.")
+    md += ["", "## Conditions: actual model outputs", "",
+           "Candidate scores are model scores, not reaction success probabilities or yield. ASKCOS temperatures are stored in Kelvin; Celsius is K − 273.15. ASKCOS `amt` is not verified experimental equivalents. Parrot provides no temperature for these runs; do not fill one.", ""]
+    for condition_result in facts["conditions"]:
+        md.append(f"### {condition_result['step_id']} / {condition_result['model_id']} — top {len(condition_result.get('candidates', []))}")
+        for c in condition_result.get("candidates", []):
+            if condition_result["model_id"] == "askcos_context_recommender":
+                agents = "; ".join(f"{a.get('smi_or_name')} [{a.get('role')}; amt={a.get('amt')} {a.get('amt_unit')}]" for a in c.get("agents", []))
+                temp = c.get("temperature_original")
+                temp_text = f"{temp:.2f} K / {temp-273.15:.2f} °C" if isinstance(temp, (int, float)) else "not provided"
+                md.append(f"- rank {c['rank']}: score={c.get('score')}; T={temp_text}; agents={agents}")
+            else:
+                md.append(f"- rank {c['rank']}: score={c.get('score')}; solvent={c.get('solvents')}; reagents={c.get('reagents')}; temperature=not provided")
+        md.append(f"- Interpretation limit: {condition_result.get('score_note')} Raw: `{condition_result.get('raw_path')}`.")
+        md.append("")
+    md += ["## Yield evidence", ""]
+    for row in facts["yieldbert"]["raw_outputs"]:
+        md.append(f"- {row['step_id']}: Yield-BERT raw standardized output `{row['normalized_output']}`; accepted AI yield `{row['accepted_yield_percent']}`. No matching training scaler and target applicability evidence; do not convert to percent.")
+    metric = facts["drfp_experiment05"]["metrics"]
+    test = metric["test"]; base = metric["baseline_test"]
+    md += ["", "- DRFP target AI yield remains null for S01 and S02. Literature isolated yields are separate.",
+           f"- Experiment05 model: {metric['model']}; DRFP settings `{metric['fingerprint']}`; RF settings `{json.dumps(metric['settings'], separators=(',', ':'))}`.",
+           f"- Internal holdout {metric['rows']}: MAE {test['MAE_percentage_points']:.4f} percentage points, RMSE {test['RMSE_percentage_points']:.4f}, R² {test['R2']:.5f}; training-mean baseline MAE {base['MAE_percentage_points']:.4f}, RMSE {base['RMSE_percentage_points']:.4f}, R² {base['R2']:.5f}.",
+           f"- Dataset audit `{facts['drfp_experiment05']['dataset_audit']['source_dataset']}` revision `{facts['drfp_experiment05']['dataset_audit']['revision']}`: {facts['drfp_experiment05']['dataset_audit']['rows']} source rows; internal evaluated train/test {metric['rows']['train']}/{metric['rows']['test']}. Official split duplication makes official split metrics unusable; internal holdout is exploratory.",
+           "- The metrics are not target-specific calibration. Sparse reaction-family support and low/moderate nearest-neighbor similarity make both target predictions inapplicable.",
+           "", "## MOPAC values: keep executions separate", "",
+           "PM6/COSMO descriptors are not reaction barriers, yield evidence, or proof of full optimization. `initial_experiment02` and `followup_experiment03` are separate runs. For the follow-up, present the lowest-GNORM recorded attempt per molecule and retain the attempt identity; no result meets GNORM 0.1.", ""]
+    for row in facts["mopac"]["initial_experiment02"]:
+        md.append(f"- Initial E02 `{row['structure_id']}`: ΔHf {row['heat_of_formation_kcal_mol']} kcal/mol; HOMO {row['homo_eV']} eV; LUMO {row['lumo_eV']} eV; gap {row['homo_lumo_gap_eV']} eV; GNORM {row['gradient_norm_kcal_mol_A']} kcal mol⁻¹ Å⁻¹; SCF={row['scf_converged']}; normal end={row['job_ended_normally']}.")
+    for row in facts["mopac"]["followup_experiment03"]:
+        md.append(f"- Follow-up E03 `{row['structure_id']}` selected by original analysis as `{row.get('best_attempt')}`: ΔHf {row.get('best_heat_of_formation_kcal_mol')} kcal/mol; HOMO {row.get('best_homo_eV')} eV; LUMO {row.get('best_lumo_eV')} eV; gap {row.get('best_gap_eV')} eV; GNORM {row.get('best_gradient_norm_kcal_mol_A')} kcal mol⁻¹ Å⁻¹; SCF={row.get('scf_converged')}; normal end={row.get('normal_termination')}; GNORM target met={row.get('gnorm_target_met')}.")
+    md += ["", "## EPI Suite estimates and compound states", "",
+           "EPI values are predictions; database references are separate. Pure-compound MP/BP comparisons do not determine solution phase, solubility, reaction success, or thermal stability. Hydrazine free base and hydrochloride must not be conflated.", ""]
+    for compound in facts["epi_suite"]["compounds"]:
+        md.append(f"- {compound['name']} (CAS {compound.get('cas')}; `{compound['input_smiles']}`): predicted MP {compound.get('predicted_mp_c')} °C; predicted BP {compound.get('predicted_bp_c')} °C; EPI database MP/BP {compound.get('epi_internal_database_mp_c')}/{compound.get('epi_internal_database_bp_c')} °C; water solubility estimate {compound.get('wskowwin_water_solubility_mg_l_25c')} mg/L. Source: `{compound.get('raw_summary')}`.")
+    celecoxib_epi = facts["epi_suite"].get("celecoxib_experiment06", {})
+    md.append("- Celecoxib (Experiment06, reused): " + json.dumps(celecoxib_epi.get("predicted_properties", {}), ensure_ascii=False, separators=(",", ":")) + f" Source: `{celecoxib_epi.get('source_path')}`.")
+    md += ["", "## Structure, accessibility, and analysis limits", "",
+           f"- RDKit method and atom mapping: `{facts['rdkit_accessibility']['method']['source_sdf']}`; ETKDGv3 seed {facts['rdkit_accessibility']['method']['seed']}; conformer selection is per molecule and recorded in `rdkit_accessibility.method.molecule_atom_maps`. Atom indices are zero-based; MOPAC charge indices are one-based.",
+           f"- Access summary: `{facts['rdkit_accessibility']['summary_csv']}`. This is intramolecular geometry only, not intermolecular docking, reaction rate, regioselectivity, or yield.",
+           "- Accessibility CSV columns below are model-derived geometric descriptors across selected conformers. At carbonyls, approach directions are the two BD107 plane vectors; only the listed atom and bonded-atom exclusions apply.", "",
+           "| Molecule/site | Direction | Path Å | Conformers | Median nearest Å | Minimum nearest Å | Median heavy atoms within 2 Å |",
+           "|---|---|---:|---:|---:|---:|---:|"]
+    access_path = repo / facts["rdkit_accessibility"]["summary_csv"]
+    with access_path.open(encoding="utf-8-sig", newline="") as handle:
+        for row in csv.DictReader(handle):
+            md.append(f"| {row['molecule']} / {row['reactive_site']} | {row['approach_model']} | {row['path_distance_A']} | {row['n_conformer_directions']} | {row['median_nearest_heavy_atom_A']} | {row['min_nearest_heavy_atom_A']} | {row['median_heavy_atom_count_within_2A']} |")
+    md += ["", "### Verified literature source", ""]
+    for citation in facts["route"].get("literature_records", []):
+        md.append(f"- `{citation['source_id']}`: DOI [{citation['doi']}]({citation['url']}); scope: {citation.get('scope')}. This is literature evidence, not an AI inference.")
+    md += ["", "## Additional analysis scope", "",
+           f"- Discovery Studio: {facts['discovery_studio']['status']} It did not calculate reaction centers, transition states, energy, or quantitative accessibility.",
+           f"- Same-model OpenCode/Pi/Feynman comparison: {facts['harnesses']['same_model_comparison']}.",
+           "", "## Source hash registry", ""]
     for key, item in sources.items():
         md.append(f"- `{key}`: `{item['path']}` — SHA-256 `{item['sha256']}`")
     md += ["", "## Non-negotiable interpretation", "",

@@ -1,7 +1,7 @@
 {
   "status": "PASS",
   "source": "synthetic test prose; no Solar/model call",
-  "rendered_docx_sha256": "62d5dcb4c33f8200a43faa1a4a77b68e1b10d13f3b2033ef97e5e8bca01de525",
+  "rendered_docx_sha256": "dc0caa79351db7134375024a6af167f19d0a5e12de2e858d89fbba43d7c46ac4",
   "docx": {
     "sections": 1,
     "tables": 1,
@@ -24,5 +24,7 @@
     "rendered_pdf_image_xrefs": 10,
     "required_count": 10,
     "rendered_image_objects_verified": true
-  }
+  },
+  "fenced_smiles_roundtrip": "PASS",
+  "actual_word_pages": 6
 }

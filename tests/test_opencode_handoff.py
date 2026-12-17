@@ -110,16 +110,19 @@ class OpenCodeHandoffTests(unittest.TestCase):
         with self.assertRaisesRegex(project.ValidationError, "Preparation handoff"):
             handoff.collect_record(output, session, self.root)
 
-    def test_documented_failure_includes_full_instructions_and_evidence(self):
+    def test_report_prompt_is_bounded_and_points_to_verified_source_files(self):
         self.make_ready_failure()
         output = self.prepare(mode="report")
         prompt = (output / "prompt.md").read_text(encoding="utf-8")
         bundle = project.read_json(output / "report_bundle.json")
         for instruction in bundle["instructions"]:
-            self.assertIn(instruction["content"].replace("\r\n", "\n"), prompt)
-            self.assertIn(instruction["sha256"], prompt)
-        self.assertIn("Synthetic execution error.", prompt)
-        self.assertIn("raw/failure.txt", prompt)
+            self.assertIn(instruction["path"], prompt)
+            self.assertNotIn(instruction["content"].replace("\r\n", "\n"), prompt)
+        self.assertLess(len(prompt.encode("utf-8")), 12_000)
+        self.assertIn("report_facts.json", prompt)
+        self.assertIn("specific missing fact", prompt)
+        self.assertNotIn("Synthetic execution error.", prompt)
+        self.assertNotIn("raw/failure.txt", prompt)
         manifest = project.read_json(output / "handoff_manifest.json")
         self.assertEqual(manifest["mode"], "report_handoff")
         self.assertFalse(manifest["model_called"])
@@ -140,9 +143,8 @@ class OpenCodeHandoffTests(unittest.TestCase):
         prompt = (output / "prompt.md").read_text(encoding="utf-8")
         bundle = project.read_json(output / "report_bundle.json")
         entry = bundle["target_evidence"][0]
-        self.assertIn("Target-specific evidence for `celecoxib`", prompt)
-        self.assertIn(entry["sha256"], prompt)
-        self.assertIn("Target-scoped fact for fixture test.", prompt)
+        self.assertIn(entry["path"], prompt)
+        self.assertNotIn("Target-scoped fact for fixture test.", prompt)
         manifest = project.read_json(output / "handoff_manifest.json")
         self.assertIn("skill/synthesis-report/references/celecoxib-evidence.md",
                       [item["path"] for item in manifest["source_files"]])

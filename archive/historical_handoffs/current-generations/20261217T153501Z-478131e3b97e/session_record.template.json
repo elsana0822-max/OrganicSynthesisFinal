@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "session_id": null,
+  "harness": "opencode",
+  "opencode_version": null,
+  "provider_id": null,
+  "model_id": null,
+  "reasoning_level": null,
+  "context_window": null,
+  "output_limit": null,
+  "draft_path": null,
+  "draft_sha256": null,
+  "evidence_files": [
+    {
+      "kind": "session_metadata",
+      "path": null,
+      "sha256": null
+    },
+    {
+      "kind": "skill_read_events",
+      "path": null,
+      "sha256": null
+    },
+    {
+      "kind": "report_write_event",
+      "path": null,
+      "sha256": null
+    }
+  ],
+  "skill_reads": [
+    {
+      "path": "skill/synthesis-report/SKILL.md",
+      "sha256": "d8b263780ffe5f0a8694c49d7e68ed51b74298f10da1a02fc1cbcb58e343ea21"
+    },
+    {
+      "path": "skill/synthesis-report/references/report-rules.md",
+      "sha256": "56cdca929d16fdc05d4586cb9d01eaee0c775ff38fd29669ba8d92d19bc19d59"
+    },
+    {
+      "path": "skill/synthesis-report/references/models.md",
+      "sha256": "76550a6731de4e3684ddf3645f7d92653411627cb22cf66b3b3e501d7120bfe3"
+    },
+    {
+      "path": "skill/synthesis-report/references/result-contract.md",
+      "sha256": "5372193270371c817e6950947d023adfd9cc8aa22c1efaf3285f69d679d80642"
+    }
+  ],
+  "report_write_event": null,
+  "note": "Fill from the actual OpenCode session export/log. Do not copy preparation-time values as session facts."
+}

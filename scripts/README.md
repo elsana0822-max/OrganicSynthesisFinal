@@ -14,10 +14,10 @@ The fixed report handoff is `runs/celecoxib-20261214-experiment01-askcos-local/o
 
 ## Official report staging and approval
 
-Solar's Korean Markdown draft, content review, and actual session record belong in `report/staging/<session-id>/`. First render to a unique staging subdirectory:
+Solar's Korean Markdown draft, content review, and actual session record belong in `report/staging/<session-id>/`. The finalizer computes draft hashes; editing those hashes by hand is unnecessary. First render to a unique staging subdirectory:
 
 ```powershell
-python scripts/finalize_report.py render-draft --draft report/staging/<session-id>/report.md --review report/staging/<session-id>/review.json --session-record report/staging/<session-id>/session_record.json
+python scripts/finalize_report.py render-draft --draft report/staging/<session-id>/report.md
 ```
 
 The command validates current materials, inserts required images, produces DOCX and PDF from one body, checks the required image relationships/captions, invokes an available real renderer, and verifies A4, 20 mm margins, 11 pt text, tables, and actual page limits. It returns `AWAITING_HUMAN_VISUAL_REVIEW` and never publishes.
@@ -25,8 +25,10 @@ The command validates current materials, inserts required images, produces DOCX 
 A human inspects every page of the exact rendered DOCX/PDF and completes the render-hash-bound `visual_review.json`. Then run:
 
 ```powershell
-python scripts/finalize_report.py approve-render --render-dir report/staging/<session-id>/renders/<render-id> --review report/staging/<session-id>/review.json --session-record report/staging/<session-id>/session_record.json --visual-review report/staging/<session-id>/renders/<render-id>/visual_review.json
+python scripts/finalize_report.py approve-render --render-dir report/staging/<session-id>/renders/<render-id>
 ```
+
+Both commands default to `review.json` and `session_record.json` adjacent to the draft; approval also defaults to `visual_review.json` in the selected render directory. Draft changes after an earlier binding reset approvals and require a fresh review. This updates hash metadata only and never fabricates actual session evidence or PASS decisions.
 
 Only `approve-render` publishes the exact reviewed files under `report/final/<release-id>/`. The legacy single-phase `finalize` command is intentionally blocked. Do not write directly to `report/final/`. An external unverified DOCX may exist elsewhere, but it is not an approved deliverable.
 

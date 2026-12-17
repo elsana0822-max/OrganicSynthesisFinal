@@ -142,6 +142,38 @@ Target `{manifest['target_id']}`, run `{manifest['run_id']}`. This is the sole a
 Save the Solar-authored Markdown and a completed review record only under `report/staging/<session-id>/`. Use `scripts/finalize_report.py` as the sole official release path; it independently verifies current handoff, content review, actual Word/LibreOffice rendering, page count, format, and output hashes. Never write to `report/final/` directly. Any failed, missing, or unverified gate blocks release; do not fallback. For Celecoxib, retain all chemical semantic checks, correct molecule/step/atom mapping, distinct model outputs, and manual figure/mechanism review. Automated gates do not certify chemistry. The finalizer produces requested formats from one DOCX body, with both DOCX and PDF as default. If a correction is needed, regenerate the draft from the current Skill/evidence; do not manually edit report prose.
 """
 
+        # Keep the active model-facing prompt small. Full bundle JSON, Skill text,
+        # source records, and images are already hash-bound as files in current;
+        # duplicating them here consumed context without adding evidence.
+        required_refs = "\n".join(
+            f"- `{item['path']}`" for item in bundle.get("instructions", [])
+        )
+        target_refs = "\n".join(
+            f"- `{item['path']}` (only when target is `{item['target_id']}`)"
+            for item in bundle.get("target_evidence", [])
+        ) or "- No target-specific evidence file is registered."
+        return opening + f"""
+## Read only the bounded authoring set
+
+- `skill/synthesis-report/SKILL.md`
+- `skill/synthesis-report/references/report-rules.md`
+- `skill/synthesis-report/references/celecoxib-evidence.md` (only for this target)
+- `runs/{manifest['run_id']}/opencode/current/report_facts.md`
+- `runs/{manifest['run_id']}/opencode/current/report_outline.md`
+- `runs/{manifest['run_id']}/opencode/current/required_figures.json`
+
+Also read these current hash-bound instruction/reference files (the verifier checks their SHA-256):
+{required_refs}
+Target-specific references, when applicable:
+{target_refs}
+
+Use `report_facts.json` by querying only the section named in the facts index. Do not read or paste the complete run bundle, raw source corpus, all model logs, or every original output into the writing context. Open a linked original only to resolve a specific missing fact, discrepancy, calculation, or citation. The handoff verifier has already checked all bound paths and SHA-256 values; if a source changes afterward, stop and refresh current.
+
+The prepared report outline contains the exact figure anchors. The renderer inserts every manifest figure; author no image links and do not repeat figure paths, hashes, or captions as a technical appendix. Keep prose within the Skill's 15–18 page target and 20-page limit without omitting required chemistry, numerical results, or limitations.
+
+On an API rate limit, context/resource limit, execution-environment failure, or code error, stop the report attempt and preserve the current draft/error. The Skill can limit its own single correction-and-rerender loop but cannot control OpenCode's transport-layer retries or internal context compaction. Never retry indefinitely. Do not make an automatic API retry if the harness is rate-limited.
+"""
+
     sections = [opening]
     current = repo_root / relative_folder
     if manifest["mode"] == "report_handoff":
