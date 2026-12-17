@@ -68,3 +68,13 @@ The Experiment02 starting SDF and Experiment03 best-geometry SDF retain the same
 - DS 세 그림의 실제 표시 모드 확인, 불확실하면 3D 구조 화면. diketone carbonyl 주변 및 hydrazine 두 N의 공간적 환경을 정성 관찰하고 별도 RDKit 결과와 연결. DS 정량 계산을 했다고 쓰지 않는다. Pi 버전 확인과 Feynman help/version timeout을 구분하고 원본 확인.
 - S01 온도 그림은 가로축 온도/MP, 세 점과 4-MAP 추정 MP7.85 및 DB MP28 수직선이다. 문헌25/80°C 선이 있다고 쓰지 않는다. 다른 그림도 실제 픽셀/축/범례 확인. 전체 2D 경로 그림과 원자 매핑 그림은 역할이 다르다.
 - 단계별 종합 논의: S01 조건 후보 우선순위+염기/산 중화+저온 물성+전자 환경+문헌 비교; S02 EtOH 일치+온도 차이+염 형태+두 carbonyl 전하/방향별 접근성+문헌 비교. 각 단계 AI 수율 null 및 실험 미검증을 연결하여 판단한다. 기존 산염기 문헌 분석은 용매와 출처 확인 후 활용. 새 실험 금지.
+
+
+## 29쪽 비공식 변환 초안 재발 방지 — 최신 필수 판정
+- Celecoxib: pyrazole N1=4-sulfamoylphenyl, C3=CF3, C5=p-tolyl. p-CF3 phenyl 금지. S01 화학량론적 염기 사용; sodium 1.4 equiv 투입과 실제 소비량 구분. S02 연결성은 확정 구조, 공격 순서는 가설.
+- SMILES CCOCC=diethyl ether, COC(C)(C)C=MTBE, CO=methanol, CCO=ethanol, Cl/[ClH]=중성 HCl 표현(RDKit), [Cl-]=chloride. 실제 혼합물 해리 상태는 미확정. S02 ASKCOS rank2 ethyl acetate(아세트산 에틸), acetic acid 아님: 원본 JSON 구조 대조. 모든 후보 score/amt/SMILES는 원본에서 가져오고 임의 이름·숫자 생성 금지. S01 HCl/NaOMe 중화, NaH/THF 무수 조건, 산 없는 ASKCOS rank3 상대적 검토; S02 산 활성화와 N 양성자화, 물의 탈수 평형 영향.
+- MOPAC E03 선택값 원자 ID/전하(e): 4-MAP 1 −0.659809, 2 +0.658777; ETFA 4 +0.587136; diketone 6 aryl +0.652541, 9 CF3 +0.560169; hydrazine 1 terminal −0.430976, 2 aryl-bound −0.324624. E02 값은 위 원본 대응표 참조. −0.265/+0.732/+0.730/+0.674/−0.641/−0.508은 이번 초안의 미확인 값으로 사용 금지. E03 GNORM 순서 Celecoxib/4-MAP/ETFA/diketone/hydrazine/HCl: 0.59832/0.24989/0.41486/0.50798/1.34845/1.80826 (HCl E02 재사용). 같은 시도 ΔHf/HOMO/LUMO/gap과 함께 표시. 전하로 pKa 또는 선택성 증명 금지. 동일 용매 문헌 pKa만 비교하고 enolate 평형과 생성물 탈양성자화 연결. O-H 절차의 한계를 EPI 전체 기능으로 일반화 금지.
+- RDKit C5=aryl, C8=CF3 (0-based), N0=terminal, N1=aryl-bound; MOPAC C6/C9, N1/N2 (1-based); 생성물 pyrazole 번호와 구분. 2.5 Å probe 10 conformers: C5 side-1/+1 1.781/3.297 Å, C8 2.666/2.666 Å. 최근접 비결합 중원자까지의 거리이며 짧을수록 주변 혼잡 가능성, 접근 용이성의 증거가 아니다. N outward도 동일한 거리 정의; side 부호를 aryl 반대편으로 임의 해석 금지. 원본에 없는 최소값/개수/seed 금지.
+- EPI 5종 MP/BP 단일 표, Celecoxib WSKOW 4.341 mg/L 및 logS −4.944 일관 유지. 다른 물질 용해도는 해당 원본 필드/모델/단위 확인 전 사용 금지(8063/1388/258800 미확인). ETFA 휘발 가능성, 생성물 분리 가능성은 가설로만. DS 표시 모드 불명확하면 일반 3D 구조, 실제 보이는 배치와 RDKit 별도 분석 연결.
+- DRFP 36564→공식 train12188→유효11955→9564/2391, 전체 범위 밖 699행, label 정의 및 baseline 유지. 그래프 실제 축/범례 확인: holdout MAE/RMSE만, domain count/max similarity만. 현재 온도 그림은 실제 manifest 그림의 축/범례를 확인하고 과거 그림 설명을 복사하지 않는다.
+- SR2021 DOI 10.1039/D0RE00346H, 권6 pp138–146; 제목/저자 정확한 원본 서지 레코드에서 복사, 107–113 금지. S02 Yield-BERT 입력은 실제 모델 원본에서 확인하여 [ClH] 포함 여부를 임의 통일하지 않는다. AI 수율 null은 채택 가능한 % 미산출이며 raw 출력 존재와 구분. 문헌 전체 90%/20h 직접 보고 유지.
