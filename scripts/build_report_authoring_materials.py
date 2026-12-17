@@ -98,6 +98,8 @@ def build(repo: Path, current: Path) -> dict:
         "integrated_results": f"runs/{RUN_ID}/results.json",
         "integrated_manifest": f"runs/{RUN_ID}/manifest.json",
         "route_manifest": f"runs/{RUN_ID}/analysis/experiment08/figure_manifest.json",
+        "aizynthfinder_routes": f"runs/{RUN_ID}/raw/aizynthfinder/route_reactions.json",
+        "aizynthfinder_route_analysis": f"runs/{RUN_ID}/raw/aizynthfinder/route_analysis.md",
         "conditions": f"runs/{RUN_ID}/results.json",
         "yieldbert_raw": f"runs/{RUN_ID}/raw/yields/yieldbert_uspto_milligram_exploratory.json",
         "drfp_metrics": f"runs/{RUN_ID}/analysis/experiment05/drfp_rf_metrics.json",
@@ -116,6 +118,7 @@ def build(repo: Path, current: Path) -> dict:
     sources = {key: record(repo, rel) for key, rel in source_paths.items() if (repo / rel).is_file()}
     results = load(repo / source_paths["integrated_results"])
     route = load(repo / source_paths["route_manifest"])
+    aizynthfinder_routes = load(repo / source_paths["aizynthfinder_routes"])
     drfp = load(repo / source_paths["drfp_metrics"])
     domain = load(repo / source_paths["drfp_domain"])
     dataset_audit = load(repo / source_paths["drfp_audit"])
@@ -171,6 +174,27 @@ def build(repo: Path, current: Path) -> dict:
             "selection_reason": results.get("selected_route_reason"),
             "reaction_steps": (selected_route or {}).get("steps", []),
             "all_route_candidates": results.get("routes", []),
+            "aizynthfinder_source": {
+                "model": aizynthfinder_routes.get("source_model"),
+                "revision": aizynthfinder_routes.get("source_revision"),
+                "raw_execution_path": aizynthfinder_routes.get("source_raw_path"),
+                "raw_execution_sha256": aizynthfinder_routes.get("source_raw_sha256"),
+                "comparison_source_path": source_paths["aizynthfinder_routes"],
+                "comparison_source_sha256": sources["aizynthfinder_routes"]["sha256"],
+                "analysis_path": source_paths["aizynthfinder_route_analysis"],
+                "analysis_sha256": sources["aizynthfinder_route_analysis"]["sha256"],
+            },
+            "route_comparison": [{
+                "route_id": item.get("route_id"),
+                "raw_tree_index": item.get("raw_tree_index"),
+                "retrosynthetic_reaction_smiles": item.get("retrosynthetic_reaction_smiles", []),
+                "precursors": item.get("precursors", []),
+                "score": item.get("score", {}),
+                "search_metadata": item.get("search_metadata", {}),
+            } for item in aizynthfinder_routes.get("route_comparison", [])],
+            "tautomer_analysis": aizynthfinder_routes.get("tautomer_analysis", {}),
+            "route_interpretation": aizynthfinder_routes.get("route_interpretation", {}),
+            "route_interpretation_cautions": aizynthfinder_routes.get("interpretation_cautions", []),
             "literature_records": results.get("literature", []),
             "route_manifest": route,
             "ai_vs_literature": "S02 is linked to the AiZynthFinder pyrazole-forming disconnection; S01 is a literature-supported Claisen expansion, not an independent AiZynthFinder prediction.",
@@ -244,6 +268,13 @@ def build(repo: Path, current: Path) -> dict:
     md += ["Route candidate comparison:"]
     for candidate in facts["route"].get("all_route_candidates", []):
         md.append(f"- `{candidate.get('route_id')}` ({candidate.get('status')}): {candidate.get('selection_reason')}")
+    md.append("AiZynthFinder R01–R05 source comparison (precursor structures, stock flags, and search scores are in `route.route_comparison`; original route JSON is hash-linked in `route.aizynthfinder_source`):")
+    for candidate in facts["route"].get("route_comparison", []):
+        precursors = "; ".join(f"{p.get('smiles')} (in_stock={p.get('in_stock')}; InChIKey={p.get('inchikey')})" for p in candidate.get("precursors", []))
+        score = candidate.get("score", {}).get("state score")
+        rxns = "; ".join(candidate.get("retrosynthetic_reaction_smiles", []))
+        md.append(f"- {candidate.get('route_id')} (raw tree {candidate.get('raw_tree_index')}): score={score}; precursors={precursors}; retrosynthetic edit={rxns}")
+    md.append("Route comparison interpretation is linked to `route.route_interpretation` and the retained route analysis source; do not treat stock flags or state score as experimental validation.")
     md.append("SynthEx outcomes (failed/partial only; none is an adopted route):")
     for item in facts["route"].get("synth_ex", []):
         if item.get("model_id") == "synthex":

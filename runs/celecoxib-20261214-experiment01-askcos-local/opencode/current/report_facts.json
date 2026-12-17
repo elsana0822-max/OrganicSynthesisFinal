@@ -18,6 +18,16 @@
       "sha256": "c069a3b3eca91d8323a2dfb53198587d4d0d3f82f145afa12d0dea781a28a8de",
       "bytes": 1334
     },
+    "aizynthfinder_routes": {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/raw/aizynthfinder/route_reactions.json",
+      "sha256": "0852fb03da1028d1d931ee98a7ccfcb8f35f832af5eada592a0be1f895bc6df8",
+      "bytes": 14855
+    },
+    "aizynthfinder_route_analysis": {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/raw/aizynthfinder/route_analysis.md",
+      "sha256": "4338c3f6a6ff4420532fb1a7104aa5493b6185a161f93004d028f1defe619663",
+      "bytes": 3359
+    },
     "conditions": {
       "path": "runs/celecoxib-20261214-experiment01-askcos-local/results.json",
       "sha256": "0cd664cad9947d96efb4e2ff764c0e213c14d85ee2bc257c19f5e799666ed456",
@@ -211,6 +221,259 @@
           }
         ]
       }
+    ],
+    "aizynthfinder_source": {
+      "model": "AiZynthFinder 4.4.1",
+      "revision": "v4.4.1 (9859f5bc6c04c342b828aff20001504c238d7ac1)",
+      "raw_execution_path": "raw/aizynthfinder/celecoxib_local_search.original.json",
+      "raw_execution_sha256": "4e335d6575ec52c92bb9ffd269e673b7af43ee1c8490c300cfe72eeb911290c1",
+      "comparison_source_path": "runs/celecoxib-20261214-experiment01-askcos-local/raw/aizynthfinder/route_reactions.json",
+      "comparison_source_sha256": "0852fb03da1028d1d931ee98a7ccfcb8f35f832af5eada592a0be1f895bc6df8",
+      "analysis_path": "runs/celecoxib-20261214-experiment01-askcos-local/raw/aizynthfinder/route_analysis.md",
+      "analysis_sha256": "4338c3f6a6ff4420532fb1a7104aa5493b6185a161f93004d028f1defe619663"
+    },
+    "route_comparison": [
+      {
+        "route_id": "AIz-R01",
+        "raw_tree_index": 1,
+        "retrosynthetic_reaction_smiles": [
+          "[cH:1]1[c:2][c:3](-[cH3:4])[n:6](-[cH3:7])[n:5]1>>O=[CH:1][C:2][C:3](=O)[cH3:4].[N:5][N:6][cH3:7]"
+        ],
+        "precursors": [
+          {
+            "smiles": "NNc1ccc(S(N)(=O)=O)cc1",
+            "in_stock": true,
+            "inchikey": "NBJSNAGTUCWQRO-UHFFFAOYSA-N"
+          },
+          {
+            "smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1",
+            "in_stock": true,
+            "inchikey": "WRZMHTIRFOFFPY-UHFFFAOYSA-N"
+          }
+        ],
+        "score": {
+          "state score": 0.9976287063411217,
+          "number of reactions": 1,
+          "number of pre-cursors": 2,
+          "number of pre-cursors in stock": 2
+        },
+        "search_metadata": {
+          "created_at_iteration": 1,
+          "is_solved": true
+        }
+      },
+      {
+        "route_id": "AIz-R02",
+        "raw_tree_index": 2,
+        "retrosynthetic_reaction_smiles": [
+          "[cH:1]1[c:2][c:3](-[cH3:4])[n:6](-[cH3:7])[n:5]1>>O=[C:3]([C:2]=[CH:1]O)[cH3:4].[N:5][N:6][cH3:7]"
+        ],
+        "precursors": [
+          {
+            "smiles": "NNc1ccc(S(N)(=O)=O)cc1",
+            "in_stock": true,
+            "inchikey": "NBJSNAGTUCWQRO-UHFFFAOYSA-N"
+          },
+          {
+            "smiles": "Cc1ccc(C(=O)C=C(O)C(F)(F)F)cc1",
+            "in_stock": true,
+            "inchikey": "SLHAPDLXLHGRKY-UHFFFAOYSA-N"
+          }
+        ],
+        "score": {
+          "state score": 0.9976287063411217,
+          "number of reactions": 1,
+          "number of pre-cursors": 2,
+          "number of pre-cursors in stock": 2
+        },
+        "search_metadata": {
+          "created_at_iteration": 3,
+          "is_solved": true
+        }
+      },
+      {
+        "route_id": "AIz-R03",
+        "raw_tree_index": 3,
+        "retrosynthetic_reaction_smiles": [
+          "[cH:1]1[c:3][c:2](-[cH3:4])[n:6](-[cH3:7])[n:5]1>>CCO[CH:1]=O.O=[C:2]([C:3])[cH3:4].[N:5][N:6][cH3:7]"
+        ],
+        "precursors": [
+          {
+            "smiles": "CC(=O)c1ccc(C)cc1",
+            "in_stock": true,
+            "inchikey": "GNKZMNRKLCTJAY-UHFFFAOYSA-N"
+          },
+          {
+            "smiles": "CCOC(=O)C(F)(F)F",
+            "in_stock": true,
+            "inchikey": "STSCVKRWJPWALQ-UHFFFAOYSA-N"
+          },
+          {
+            "smiles": "NNc1ccc(S(N)(=O)=O)cc1",
+            "in_stock": true,
+            "inchikey": "NBJSNAGTUCWQRO-UHFFFAOYSA-N"
+          }
+        ],
+        "score": {
+          "state score": 0.9976287063411217,
+          "number of reactions": 1,
+          "number of pre-cursors": 3,
+          "number of pre-cursors in stock": 3
+        },
+        "search_metadata": {
+          "created_at_iteration": 5,
+          "is_solved": true
+        }
+      },
+      {
+        "route_id": "AIz-R04",
+        "raw_tree_index": 4,
+        "retrosynthetic_reaction_smiles": [
+          "[c:1]([cH2:2])([cH2:3])-[n:5](:[NH:4])[cH2:6]>>F[c:1]([cH2:2])[cH2:3].[NH:4]:[n:5][cH2:6]"
+        ],
+        "precursors": [
+          {
+            "smiles": "NS(=O)(=O)c1ccc(F)cc1",
+            "in_stock": true,
+            "inchikey": "LFLSATHZMYYIAQ-UHFFFAOYSA-N"
+          },
+          {
+            "smiles": "Cc1ccc(-c2cc(C(F)(F)F)n[nH]2)cc1",
+            "in_stock": true,
+            "inchikey": "NQEFIPVOJGJVRG-UHFFFAOYSA-N"
+          }
+        ],
+        "score": {
+          "state score": 0.9976287063411217,
+          "number of reactions": 1,
+          "number of pre-cursors": 2,
+          "number of pre-cursors in stock": 2
+        },
+        "search_metadata": {
+          "created_at_iteration": 8,
+          "is_solved": true
+        }
+      },
+      {
+        "route_id": "AIz-R05",
+        "raw_tree_index": 5,
+        "retrosynthetic_reaction_smiles": [
+          "[c:1]([cH2:2])([cH2:3])-[n:5](:[NH:4])[cH2:6]>>Br[c:1]([cH2:2])[cH2:3].[NH:4]:[n:5][cH2:6]"
+        ],
+        "precursors": [
+          {
+            "smiles": "Cc1ccc(-c2cc(C(F)(F)F)n[nH]2)cc1",
+            "in_stock": true,
+            "inchikey": "NQEFIPVOJGJVRG-UHFFFAOYSA-N"
+          },
+          {
+            "smiles": "NS(=O)(=O)c1ccc(Br)cc1",
+            "in_stock": true,
+            "inchikey": "STYQHICBPYRHQK-UHFFFAOYSA-N"
+          }
+        ],
+        "score": {
+          "state score": 0.9976287063411217,
+          "number of reactions": 1,
+          "number of pre-cursors": 2,
+          "number of pre-cursors in stock": 2
+        },
+        "search_metadata": {
+          "created_at_iteration": 9,
+          "is_solved": true
+        }
+      }
+    ],
+    "tautomer_analysis": {
+      "R01_keto_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1",
+      "R02_enol_smiles": "Cc1ccc(C(=O)C=C(O)C(F)(F)F)cc1",
+      "same_formula": true,
+      "same_rdkit_canonical_tautomer": true,
+      "formula": "C11H9F3O2",
+      "interpretation": "R01 and R02 differ only by beta-diketone keto/enol tautomer representation; count them as one chemical disconnection family, not independent route diversity."
+    },
+    "route_interpretation": {
+      "ai_original_forward_reaction_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+      "expanded_forward_steps": [
+        {
+          "route_id": "AIz-R01-LITEXP",
+          "step_id": "AIZ-R01-S01",
+          "source_type": "literature_expansion_of_AIz_stock_leaf",
+          "reaction_smiles": "CC(=O)c1ccc(C)cc1.CCOC(=O)C(F)(F)F>>Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1",
+          "balanced_equation": "CC(=O)c1ccc(C)cc1.CCOC(=O)C(F)(F)F>>Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.CCO",
+          "reaction_class": "Claisen condensation",
+          "reactants": [
+            "CC(=O)c1ccc(C)cc1",
+            "CCOC(=O)C(F)(F)F"
+          ],
+          "product_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1",
+          "conditions": {
+            "base": "sodium ethoxide in situ from sodium metal",
+            "base_equiv": 1.4,
+            "solvent": "absolute ethanol",
+            "temperature_c": 25,
+            "duration_h": 3,
+            "equiv": {
+              "4-methylacetophenone": 1.0,
+              "ethyl trifluoroacetate": 1.1
+            },
+            "concentration_m": 0.71,
+            "concentration_basis": "4-methylacetophenone"
+          },
+          "reported_yield": {
+            "value_percent": 100,
+            "type": "isolated",
+            "source_id": "SR2021",
+            "note": "author-reported isolated yield; not remeasured or an AI prediction."
+          }
+        },
+        {
+          "route_id": "AIz-R01-LITEXP",
+          "step_id": "AIZ-R01-S02",
+          "source_type": "AiZynthFinder_R01; independently literature-matched",
+          "reaction_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1.[ClH]>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+          "balanced_equation": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1.[ClH]>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1.O.O.[ClH]",
+          "parrot_model_input_reaction_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1.[ClH]>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+          "reaction_class": "pyrazole cyclocondensation",
+          "reactants": [
+            "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1",
+            "NNc1ccc(S(N)(=O)=O)cc1",
+            "[ClH]"
+          ],
+          "product_smiles": "Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+          "conditions": {
+            "reactant_salt": "4-sulfamidophenylhydrazine hydrochloride",
+            "equiv": {
+              "diketone": 1.1,
+              "hydrazine_hydrochloride": 1.0
+            },
+            "solvent": "absolute ethanol",
+            "temperature_c": 80,
+            "duration_h": 17,
+            "concentration_m": 0.08,
+            "concentration_basis": "diketone [5]",
+            "base": "not specified in selected protocol"
+          },
+          "reported_yield": {
+            "value_percent": 90,
+            "type": "isolated",
+            "source_id": "SR2021",
+            "note": "author-reported step yield; hydrazine hydrochloride basis; not an AI prediction."
+          }
+        }
+      ],
+      "stoichiometric_validation": {
+        "target_inchikey_matches": true,
+        "step1_atom_balanced_with_ethanol": true,
+        "step2_atom_balanced_with_two_waters_and_regenerated_hcl": true
+      }
+    },
+    "route_interpretation_cautions": [
+      "AIzynthFinder original R01 contains only the cyclocondensation because its diketone leaf is already in the configured stock.",
+      "The expanded first step is taken from the selected paper and is not an AiZynthFinder prediction.",
+      "R03 lists 4-methylacetophenone, ethyl trifluoroacetate and hydrazine as three co-precursors in one template. The selected paper reports a separate Claisen condensation and cyclocondensation; treat R03 as a compressed/telescoped-looking model representation, not proof of a one-step reaction.",
+      "R04/R05 are alternative aryl-fluoride/aryl-bromide N-arylation disconnections and were not selected because their one-step reaction conditions and regioselective feasibility lack literature validation in the selected baseline.",
+      "AiZynthFinder solved/in-stock flags are model-stock classifications, not experimental yield or route validation."
     ],
     "literature_records": [
       {
