@@ -160,6 +160,25 @@ class OpenCodeHandoffTests(unittest.TestCase):
         with patch.object(handoff.subprocess, "run", side_effect=subprocess.TimeoutExpired("opencode", 5)):
             self.assertEqual(handoff.probe_version(self.root)["status"], "timed_out")
 
+    def test_latest_selection_validates_candidates_and_needs_no_version_argument(self):
+        self.make_ready_failure()
+        older = self.prepare("final-preflight-prepared-v2", mode="report")
+        newer = self.prepare("final-preflight-prepared-v10", mode="report")
+        (newer / "prompt.md").write_text("stale prompt\n", encoding="utf-8")
+        selected = handoff.select_latest_verified_handoff(self.run, self.root)
+        self.assertEqual(selected["path"], older.relative_to(self.root).as_posix())
+        self.assertEqual(selected["version"], 2)
+        self.assertEqual(selected["status"], "selected_latest_verified")
+        self.assertEqual(selected["rejected_newer_candidates"][0]["version"], 10)
+        self.assertFalse(selected["model_called"])
+
+    def test_latest_selection_default_run_is_a_validated_version_discovery(self):
+        self.make_ready_failure()
+        output = self.prepare("final-preflight-prepared-v3", mode="report")
+        selected = handoff.select_latest_verified_handoff(self.run, self.root)
+        self.assertEqual(selected["path"], output.relative_to(self.root).as_posix())
+        self.assertTrue(selected["instruction_hashes"])
+
 
 if __name__ == "__main__":
     unittest.main()

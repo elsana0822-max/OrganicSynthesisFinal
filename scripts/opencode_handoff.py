@@ -23,6 +23,7 @@ MAX_HANDOFF_BYTES = 8 * 1024 * 1024
 MAX_EXPORT_BYTES = 8 * 1024 * 1024
 MAX_FIGURE_BYTES = 10 * 1024 * 1024
 FIGURE_SUFFIXES = {".png", ".svg", ".jpg", ".jpeg"}
+DEFAULT_RUN = "runs/celecoxib-20261214-experiment01-askcos-local"
 
 
 def json_bytes(value: dict) -> bytes:
@@ -240,10 +241,13 @@ def check_handoff(handoff_dir: str | Path, repo_root: Path = ROOT) -> tuple[Path
     manifest = read_json(output / "handoff_manifest.json")
     if manifest.get("schema_version") != 1 or manifest.get("mode") not in {"report_handoff", "preparation_handoff"}:
         raise ValidationError("Unrecognized handoff manifest")
-    for name in ("prompt.md", "report_bundle.json"):
+    for name in manifest.get("artifacts", {}):
         data = read_small(output / name, MAX_HANDOFF_BYTES)
         if sha256_bytes(data) != manifest.get("artifacts", {}).get(name):
-            raise ValidationError(f"Handoff artifact changed: {name}; create a new attempt")
+            raise ValidationError(f"Handoff artifact changed or is missing: {name}; create a new attempt")
+    for name in ("prompt.md", "report_bundle.json"):
+        if name not in manifest.get("artifacts", {}):
+            raise ValidationError(f"Handoff manifest does not bind required artifact: {name}")
     current = build_bundle(folder, repo_root)
     if source_records(folder, current, repo_root) != manifest["source_files"]:
         raise ValidationError("Inputs/instructions/evidence changed after preparation; create a new attempt")
@@ -259,6 +263,48 @@ def check_handoff(handoff_dir: str | Path, repo_root: Path = ROOT) -> tuple[Path
     if figure_records(folder) != manifest["figures"]:
         raise ValidationError("Figures changed after preparation; create a new attempt")
     return output, folder, manifest
+
+
+def select_latest_verified_handoff(run_dir: str | Path = DEFAULT_RUN,
+                                   repo_root: Path = ROOT) -> dict:
+    """Find the highest numbered current, hash-valid report preparation.
+
+    Version numbers are only an ordering hint: every candidate is checked
+    against the current bundle, instructions, source evidence, figures, and
+    its immutable artifacts before it can be selected.
+    """
+    repo_root = repo_root.resolve()
+    folder = resolve_run(run_dir, repo_root)
+    parent = contained_path(folder, "opencode", "OpenCode output")
+    candidates = []
+    for path in parent.glob("final-preflight-prepared-v*"):
+        match = re.fullmatch(r"final-preflight-prepared-v(\d+)", path.name)
+        if path.is_dir() and match:
+            candidates.append((int(match.group(1)), path))
+    candidates.sort(key=lambda item: item[0], reverse=True)
+    rejected = []
+    for version, path in candidates:
+        try:
+            output, _, manifest = check_handoff(path, repo_root)
+        except (ValidationError, OSError, UnicodeError, KeyError, TypeError, ValueError) as exc:
+            rejected.append({"version": version, "path": path.relative_to(repo_root).as_posix(),
+                             "status": "rejected", "reason": str(exc)})
+            continue
+        return {
+            "status": "selected_latest_verified",
+            "version": version,
+            "path": output.relative_to(repo_root).as_posix(),
+            "mode": manifest["mode"],
+            "manifest_sha256": sha256_bytes(read_small(output / "handoff_manifest.json")),
+            "bundle_sha256": manifest["artifacts"]["report_bundle.json"],
+            "instruction_hashes": [
+                {"path": item["path"], "sha256": item["sha256"]}
+                for item in read_json(output / "report_bundle.json")["instructions"]
+            ],
+            "rejected_newer_candidates": rejected,
+            "model_called": False,
+        }
+    raise ValidationError("No numbered final-preflight preparation passed current source and instruction checks")
 
 
 def collect_record(handoff_dir: str | Path, session_export: str | Path,
@@ -307,6 +353,9 @@ def main(argv=None) -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("check", help="Offline preparation file checks")
     commands.add_parser("version", help="Run installed opencode --version only (5s limit)")
+    select = commands.add_parser("select-latest", help="Select the newest current, hash-verified report preparation; no model call")
+    select.add_argument("--run-dir", default=DEFAULT_RUN,
+                        help=f"Integrated run (default: {DEFAULT_RUN})")
     prepare = commands.add_parser("prepare", help="Create immutable report handoff; no model call")
     prepare.add_argument("--run-dir", required=True)
     prepare.add_argument("--attempt", required=True)
@@ -323,6 +372,8 @@ def main(argv=None) -> int:
             result = probe_version()
         elif args.command == "check":
             result = check_project()
+        elif args.command == "select-latest":
+            result = select_latest_verified_handoff(args.run_dir)
         elif args.command == "prepare":
             output = prepare_handoff(args.run_dir, args.attempt, args.model, args.opencode_version,
                                      mode=args.mode)

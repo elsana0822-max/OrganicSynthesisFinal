@@ -9,8 +9,11 @@ import subprocess
 import zipfile
 from pathlib import Path
 
+from opencode_handoff import select_latest_verified_handoff
+
 REPO = Path(__file__).resolve().parents[1]
 RUN = REPO / "runs" / "celecoxib-20261214-experiment01-askcos-local"
+LATEST_PREPARATION = select_latest_verified_handoff(repo_root=REPO)["path"]
 OUTDIR = REPO.parent.parent / "handoff"
 ARCHIVE = OUTDIR / "OrganicSynthesis_Final_Handoff.zip"
 EXTERNAL = OUTDIR / "OrganicSynthesis_Final_Handoff.manifest.json"
@@ -72,7 +75,7 @@ for rel in [
     "runs/celecoxib-20261214-experiment01-askcos-local/logs",
     "runs/celecoxib-20261214-experiment01-askcos-local/verification",
     "runs/celecoxib-20261214-experiment01-askcos-local/opencode/experiment08-prepared",
-    "runs/celecoxib-20261214-experiment01-askcos-local/opencode/final-preflight-prepared-v13",
+    LATEST_PREPARATION,
 ]:
     paths.update(files_under(rel))
 
