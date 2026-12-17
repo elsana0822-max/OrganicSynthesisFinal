@@ -51,9 +51,11 @@
 
 ## GitHub 및 인수인계
 
-- 검수 코드 및 테스트 커밋: `f67b40003a62a036b507aa89445f8eb63344925f` (main push 및 원격 SHA 확인 완료).
-- v23 handoff, 요청 파일, 이 보고서 및 최종 패키지 검증 결과는 후속 동기화 커밋에 반영한다. **이 최종 보고서 파일이 GitHub에 push되고 독립 ZIP 검증이 완료되기 전까지 최종 동기화가 미완료다.**
-- 최종 handoff ZIP은 최신 commit이 원격 main과 일치한 후 생성하고, 새 독립 폴더에 풀어 CRC, 파일 SHA-256 및 전체 테스트를 검증한다. 검증이 끝나면 이 절을 실제 결과와 커밋으로 갱신한다.
+- 검수 코드·Skill·테스트 커밋 `f67b40003a62a036b507aa89445f8eb63344925f`와 handoff/report 커밋 `dcfddb72b701cf6d66e957aac9190aa950904578`를 main에 push했고, 두 시점 모두 원격 SHA를 확인했다.
+- v23이 선택된 상태로 handoff ZIP을 만들었다. 첫 패키지는 479개 추적 파일, 5,925,210 bytes였고 내부 CRC 및 개별 SHA-256을 검증했다. root와 ZIP handoff bundle SHA 일치도 패키저에서 검사했다.
+- 첫 ZIP을 별도 임시 경로 `C:\Users\elsan\AppData\Local\Temp\OSF_independent_dcfddb7_wmly705c`에 풀었다. `PYTHONPATH` 제거 상태에서 manifest 479개 파일 해시 확인, compileall, 전체 **109/109 테스트**가 통과했다.
+- 이 보고서를 독립 실행 결과로 갱신한 뒤 최신 원격 main SHA를 기준으로 ZIP/manifest를 다시 만든다. 보고서 파일 외 소스·테스트·bundle·handoff 입력은 변경하지 않는다. 최종 ZIP은 재생성 뒤 CRC와 manifest 파일 해시를 다시 확인한다.
+- ZIP 출력 경로: `C:\OrganicSynthesisWorkspace\handoff\OrganicSynthesis_Final_Handoff.zip`; 외부 manifest: `C:\OrganicSynthesisWorkspace\handoff\OrganicSynthesis_Final_Handoff.manifest.json`.
 
 ## 보고서 작성 상태와 한계
 
