@@ -89,7 +89,7 @@ for rel in [
 ]:
     paths.update(files_under(rel))
 
-for required in (LATEST_PREPARATION, LATEST_REQUEST):
+for required in (REPO / LATEST_PREPARATION, LATEST_REQUEST):
     if required.is_file() and required.relative_to(REPO).as_posix() not in {
         p.relative_to(REPO).as_posix() for p in paths
     }:
