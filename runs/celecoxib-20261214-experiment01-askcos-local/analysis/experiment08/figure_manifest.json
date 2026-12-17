@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "figure_id": "celecoxib_full_two_step_route",
+  "route_id": "AIz-R01-LITEXP",
+  "source_results": "runs/celecoxib-20261214-experiment01-askcos-local/results.json",
+  "source_results_sha256": "0cd664cad9947d96efb4e2ff764c0e213c14d85ee2bc257c19f5e799666ed456",
+  "source_steps": [
+    {
+      "step_id": "AIZ-R01-S01",
+      "source_type": "literature_expansion_not_ai_prediction",
+      "reaction_smiles": "CC(=O)c1ccc(C)cc1.CCOC(=O)C(F)(F)F>>Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1"
+    },
+    {
+      "step_id": "AIZ-R01-S02",
+      "source_type": "AiZynthFinder_R01_literature_matched",
+      "reaction_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1.[ClH]>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1"
+    }
+  ],
+  "script": "scripts/draw_full_route.py",
+  "script_sha256": "c7ae9403e5f07dff7766daadf5b49d05ca09e5da05d49c683ef99835b03713c2",
+  "figure": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment08/figures/celecoxib_full_two_step_route.png",
+  "figure_sha256": "cc053693d5365fb777e2bb47adb13ee85839004a34ee0a6f4fc5ff52e50f1fbe",
+  "pixels": {
+    "width": 3000,
+    "height": 1740
+  },
+  "dpi": 300,
+  "target_inchikey": "RZEKVGVHFLEQIL-UHFFFAOYSA-N",
+  "figure_type": "RDKit 2D reaction scheme; derived from saved route SMILES"
+}

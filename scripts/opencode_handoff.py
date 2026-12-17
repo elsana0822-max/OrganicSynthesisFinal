@@ -86,6 +86,8 @@ def file_record(path: Path, base: Path, limit: int = MAX_HANDOFF_BYTES) -> dict:
 def source_records(folder: Path, bundle: dict, repo_root: Path) -> list[dict]:
     paths = [folder / name for name in ("target.json", "config.json", "manifest.json", "results.json")]
     paths += [repo_root / item["path"] for item in bundle["instructions"]]
+    paths += [repo_root / item["path"] for item in bundle.get("target_evidence", [])]
+    paths += [folder / item["path"] for item in bundle.get("figure_manifests", [])]
     paths += [folder / item["path"] for item in bundle["evidence"]]
     return [file_record(path, repo_root) for path in sorted(set(paths))]
 
@@ -137,6 +139,13 @@ Save the Solar-authored body to `{relative_folder}/report.md`. Convert that same
             f"## Current required instruction: {instruction['path']}\n",
             f"SHA-256: `{instruction['sha256']}`\n",
             fenced(instruction["content"], "markdown"),
+        ])
+    for item in bundle.get("target_evidence", []):
+        sections.extend([
+            f"## Target-specific evidence for `{item['target_id']}`: {item['path']}\n",
+            f"SHA-256: `{item['sha256']}`\n",
+            "Apply this material only when the selected target ID matches. Confirm claims against linked source records; do not carry any fact or number over to another target.\n",
+            fenced(item["content"], "markdown"),
         ])
     payload = {key: value for key, value in bundle.items() if key != "instructions"}
     sections.extend([
@@ -221,7 +230,8 @@ def check_handoff(handoff_dir: str | Path, repo_root: Path = ROOT) -> tuple[Path
     saved = json.loads(read_small(output / "report_bundle.json", MAX_HANDOFF_BYTES).decode("utf-8"))
     if not isinstance(saved, dict):
         raise ValidationError("Saved report bundle must be an object")
-    for key in ("target", "config", "manifest", "results", "instructions", "evidence",
+    for key in ("target", "config", "manifest", "results", "instructions",
+                "target_evidence", "evidence", "figures", "figure_manifests",
                 "ready_for_report", "report_coverage"):
         if saved.get(key) != current.get(key):
             raise ValidationError(f"Report bundle changed after preparation ({key}); create a new attempt")

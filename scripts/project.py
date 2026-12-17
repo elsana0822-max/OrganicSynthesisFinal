@@ -21,7 +21,9 @@ STAGES = ("routes", "conditions", "yields")
 FAILURE_STATUSES = STATUSES - {"not_run", "ok"}
 MAX_FILE_BYTES = 2 * 1024 * 1024
 MAX_EVIDENCE_BYTES = 4 * 1024 * 1024
+MAX_FIGURE_BYTES = 10 * 1024 * 1024
 EVIDENCE_SUFFIXES = {".json", ".csv", ".txt", ".log", ".md"}
+FIGURE_SUFFIXES = {".png", ".svg", ".jpg", ".jpeg"}
 REQUIRED_FILES = (
     "README.md", "START_HERE.md", "SCHOOL_START.md", "OPEN_CODE_START.md",
     "skill/synthesis-report/SKILL.md",
@@ -36,6 +38,9 @@ INSTRUCTION_FILES = (
     "skill/synthesis-report/references/models.md",
     "skill/synthesis-report/references/result-contract.md",
 )
+TARGET_EVIDENCE_FILES = {
+    "celecoxib": ("skill/synthesis-report/references/celecoxib-evidence.md",),
+}
 
 
 class ValidationError(ValueError):
@@ -540,6 +545,30 @@ def report_coverage(results: dict, config: dict) -> dict:
             "note": "Coverage is a recording check, not chemical validation or model performance."}
 
 
+def report_artifacts(run_dir: Path) -> tuple[list[dict], list[dict]]:
+    """Index run figures and figure manifests as explicit hash-bound artifacts."""
+    figures = []
+    for path in sorted(run_dir.rglob("*")):
+        if not path.is_file() or path.suffix.lower() not in FIGURE_SUFFIXES:
+            continue
+        if "figures" not in {part.lower() for part in path.relative_to(run_dir).parts[:-1]}:
+            continue
+        data = read_small(path, MAX_FIGURE_BYTES)
+        figures.append({"path": path.relative_to(run_dir).as_posix(),
+                        "bytes": len(data), "sha256": sha256_bytes(data)})
+    if len(figures) > 100:
+        raise ValidationError("More than 100 run figures; curate the report figure set")
+    figure_manifests = []
+    for path in sorted(run_dir.rglob("figure_manifest.json")):
+        data = read_small(path, MAX_EVIDENCE_BYTES)
+        content = canonical_text(data, str(path))
+        figure_manifests.append({"path": path.relative_to(run_dir).as_posix(),
+                                 "sha256": sha256_bytes(content.encode("utf-8")),
+                                 "hash_normalization": "UTF-8 BOM removed; CRLF/CR normalized to LF",
+                                 "content": content})
+    return figures, figure_manifests
+
+
 def build_bundle(run_dir: str | Path, repo_root: Path = ROOT) -> dict:
     folder = resolve_run(run_dir, repo_root)
     target = read_json(folder / "target.json")
@@ -550,13 +579,23 @@ def build_bundle(run_dir: str | Path, repo_root: Path = ROOT) -> dict:
     evidence = validate_results(results, target, folder)
     coverage = report_coverage(results, config)
     instructions = []
-    for path in (*INSTRUCTION_FILES, *(("skill/synthesis-report/references/celecoxib-evidence.md",) if target["target_id"] == "celecoxib" else ())):
+    for path in INSTRUCTION_FILES:
         data = read_small(contained_path(repo_root, path, "instruction file"))
         content = canonical_text(data, path)
         instructions.append({"path": path,
                              "sha256": sha256_bytes(content.encode("utf-8")),
                              "hash_normalization": "UTF-8 BOM removed; CRLF/CR normalized to LF",
                              "content": content})
+    target_evidence = []
+    for path in TARGET_EVIDENCE_FILES.get(target["target_id"], ()):
+        data = read_small(contained_path(repo_root, path, "target evidence file"))
+        content = canonical_text(data, path)
+        target_evidence.append({"path": path,
+                                "target_id": target["target_id"],
+                                "sha256": sha256_bytes(content.encode("utf-8")),
+                                "hash_normalization": "UTF-8 BOM removed; CRLF/CR normalized to LF",
+                                "content": content})
+    figures, figure_manifests = report_artifacts(folder)
     followup_keys = ("experiment02_summary", "experiment03_followup", "experiment04_followup",
                      "experiment05_followup", "experiment06_followup", "experiment07_followup",
                      "experiment08_followup")
@@ -567,7 +606,9 @@ def build_bundle(run_dir: str | Path, repo_root: Path = ROOT) -> dict:
         "ready_for_report": all(results["stage_status"][s] != "not_run" for s in STAGES) and coverage["complete"],
         "report_coverage": coverage,
         "target": target, "config": config, "manifest": manifest,
-        "results": results, "instructions": instructions, "evidence": evidence,
+        "results": results, "instructions": instructions,
+        "target_evidence": target_evidence, "evidence": evidence,
+        "figures": figures, "figure_manifests": figure_manifests,
         "experiment_followups": experiment_followups,
         "note": "Readiness checks provenance structure, not chemical validity or experimental success.",
     }

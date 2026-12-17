@@ -1,5 +1,7 @@
 # Experiment08 figure captions
 
+- `figures/celecoxib_full_two_step_route.png`: Full two-step structure scheme generated with RDKit from the saved, validated forward reaction SMILES in `results.json`. S01 is a literature-based route expansion rather than an AiZynthFinder prediction; S02 is the R01 pyrazole disconnection matched to the literature. The hydrochloride input is rendered from the saved hydrazine and `[ClH]` components. Conditions/yields displayed are the linked literature values, not AI outputs. See `figure_manifest.json` for source and figure SHA-256 records.
+
 - `figures/reaction_center_atom_mapping.png`: RDKit 2D structural depictions highlighting S01 alpha-C of 4-methylacetophenone (atom 0), electrophilic carbonyl C of ethyl trifluoroacetate (atom 3), S02 diketone carbonyl carbons (atoms 5 and 8), and hydrazine nitrogens (atoms 0 and 1). Atom indices match the Experiment07 SDF mapping/analysis. These are structure annotations, not Discovery Studio calculations.
 - `figures/askcos_temperature_epi_mp_comparison.png`: ASKCOS Kelvin output converted to Celsius and literature batch temperature (green diamond) compared with each EPI estimated MP–BP range (gray line). Use the CSV for exact pairings. This plot does not represent reaction feasibility or solubility.
 - Experiment06 `figures/discovery_studio_celecoxib_figure.png`, `...diketone_intermediate_fit.png`, and `...sulfamidophenylhydrazine_figure.png` are reused Discovery Studio 2025 Client CPK screenshots; no new DS calculation or reaction-center annotation was performed in Experiment08.

@@ -52,6 +52,50 @@ class ProjectTests(unittest.TestCase):
         with self.assertRaises(project.ValidationError):
             project.init_run("test-run", self.root)
 
+    def test_target_specific_evidence_is_separate_and_not_leaked(self):
+        evidence = self.root / "skill/synthesis-report/references/celecoxib-evidence.md"
+        evidence.parent.mkdir(parents=True, exist_ok=True)
+        evidence.write_text("Celecoxib-only synthetic fact.\n", encoding="utf-8")
+
+        celecoxib_target = {"schema_version": 1, "target_id": "celecoxib", "smiles": "CCO"}
+        project.write_json(self.root / "inputs/celecoxib.json", celecoxib_target)
+        project.write_json(self.root / "config/project.json", {
+            "schema_version": 1, "target_file": "inputs/celecoxib.json",
+            "report": {"limit_pages": 20}})
+        celecoxib_run = project.init_run("celecoxib-fixture", self.root)
+        celecoxib_bundle = project.build_bundle(celecoxib_run, self.root)
+        self.assertEqual([item["path"] for item in celecoxib_bundle["target_evidence"]],
+                         ["skill/synthesis-report/references/celecoxib-evidence.md"])
+        self.assertEqual(celecoxib_bundle["target_evidence"][0]["target_id"], "celecoxib")
+        self.assertEqual(celecoxib_bundle["target_evidence"][0]["content"],
+                         "Celecoxib-only synthetic fact.\n")
+        self.assertNotIn("celecoxib-evidence.md",
+                         [item["path"] for item in celecoxib_bundle["instructions"]])
+
+        other_target = {"schema_version": 1, "target_id": "other", "smiles": "CCO"}
+        project.write_json(self.root / "inputs/other.json", other_target)
+        project.write_json(self.root / "config/project.json", {
+            "schema_version": 1, "target_file": "inputs/other.json",
+            "report": {"limit_pages": 20}})
+        other_run = project.init_run("other-fixture", self.root)
+        other_bundle = project.build_bundle(other_run, self.root)
+        self.assertEqual(other_bundle["target_evidence"], [])
+        self.assertNotIn("Celecoxib-only synthetic fact.", json.dumps(other_bundle))
+
+    def test_bundle_indexes_figures_and_manifest_hashes(self):
+        figure = self.run / "analysis/figures/route.png"
+        figure.parent.mkdir(parents=True)
+        figure.write_bytes(b"synthetic image bytes")
+        figure_manifest = self.run / "analysis/figure_manifest.json"
+        figure_manifest.write_text('{"figure":"analysis/figures/route.png"}\n', encoding="utf-8")
+        bundle = project.build_bundle(self.run, self.root)
+        self.assertEqual(bundle["figures"], [{
+            "path": "analysis/figures/route.png", "bytes": len(b"synthetic image bytes"),
+            "sha256": project.sha256_bytes(b"synthetic image bytes")}])
+        self.assertEqual(bundle["figure_manifests"][0]["path"], "analysis/figure_manifest.json")
+        self.assertEqual(bundle["figure_manifests"][0]["sha256"],
+                         project.sha256_bytes(figure_manifest.read_text(encoding="utf-8").encode()))
+
     def test_bundle_text_hash_is_stable_across_crlf_and_lf(self):
         evidence_path = self.run / "raw/line_endings.txt"
         evidence_path.write_bytes(b"\xef\xbb\xbffirst\r\nsecond\r\n")

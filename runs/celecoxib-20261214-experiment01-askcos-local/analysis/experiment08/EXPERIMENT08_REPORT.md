@@ -42,9 +42,11 @@ AI 수율은 S01/S02 모두 `null`로 유지한다. Yield-BERT 출력은 scaler/
 
 ## 재현 및 파일
 
+보고서 작성 전 준비 과정에서 통합 경로 구조도가 추가되었다. `figures/celecoxib_full_two_step_route.png`는 저장된 검증 순방향 reaction SMILES를 RDKit으로 그린 파생 그림이며, 새 모델 추론이나 화학 실험이 아니다. S01의 문헌 기반 경로 확장과 S02의 AiZynthFinder R01/문헌 일치를 구분하고, S02 입력의 별도 `[ClH]` 성분을 그대로 표현했다. 원본 SMILES와 그림 SHA-256은 `figure_manifest.json`에 기록한다.
+
 - 입력/원본: `raw/episuite/` — summary text는 EPI 결과 pane의 Copy 기능으로 보존. 각 summary의 SMILES/formula를 검사.
 - EPI 비교 table / structured output: `epi_properties.csv`, `epi_properties.json`, `epi_temperature_comparison.csv`.
-- 시각화: `figures/askcos_temperature_epi_mp_comparison.png`, `figures/reaction_center_atom_mapping.png`.
+- 시각화: `figures/celecoxib_full_two_step_route.png` (보고서 준비 파생물), `figures/askcos_temperature_epi_mp_comparison.png`, `figures/reaction_center_atom_mapping.png`.
 - 코드: `scripts/build_experiment08.py`, `scripts/run_epi_suite_additional.ps1`.
 - 하네스: `harnesses/common_task.md`, `harnesses/evaluation_rubric.csv`, `harnesses/run_plan.json`.
 - 최신 작업 상태와 파일 hash: `experiment08_results.json`, `model_status.csv`, `experiment08_manifest.json`.

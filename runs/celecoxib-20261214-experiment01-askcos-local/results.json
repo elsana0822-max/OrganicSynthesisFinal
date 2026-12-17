@@ -962,12 +962,16 @@
       "figure_paths": [
         "analysis/experiment08/figures/askcos_temperature_epi_mp_comparison.png",
         "analysis/experiment08/figures/reaction_center_atom_mapping.png",
+        "analysis/experiment08/figures/celecoxib_full_two_step_route.png",
         "analysis/experiment07/figures/reaction_center_approach_vectors_3d.png",
         "analysis/experiment06/figures/discovery_studio_celecoxib_figure.png",
         "analysis/experiment06/figures/discovery_studio_diketone_intermediate_fit.png",
         "analysis/experiment06/figures/discovery_studio_sulfamidophenylhydrazine_figure.png"
       ],
-      "notes": "New highlighted atom figure is RDKit 2D. Experiment06 images are prior Discovery Studio Client figures. On the user-resumed Experiment08 retry the Client loaded the six-entry SDF, but its Graphics viewport stayed black; no new DS reaction-center views were produced. No AI yields accepted. Screenshot paths and SHA-256 are recorded in discovery_studio_retry.json; raw PNG captures are archived but are not treated as report figures."
+      "evidence_paths": [
+        "analysis/experiment08/figure_manifest.json"
+      ],
+      "notes": "New highlighted atom figure and the complete two-step report scheme are RDKit 2D depictions derived from saved structures/reaction SMILES; the route scheme is a report artifact, not new chemical inference. Experiment06 images are prior Discovery Studio Client figures. On the user-resumed Experiment08 retry the Client loaded the six-entry SDF, but its Graphics viewport stayed black; no new DS reaction-center views were produced. No AI yields accepted. Screenshot paths and SHA-256 are recorded in discovery_studio_retry.json; raw PNG captures are archived but are not treated as report figures."
     }
   }
 }

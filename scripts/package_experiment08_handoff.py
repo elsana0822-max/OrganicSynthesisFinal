@@ -13,7 +13,11 @@ from opencode_handoff import select_latest_verified_handoff
 
 REPO = Path(__file__).resolve().parents[1]
 RUN = REPO / "runs" / "celecoxib-20261214-experiment01-askcos-local"
-LATEST_PREPARATION = select_latest_verified_handoff(repo_root=REPO)["path"]
+LATEST_SELECTION = select_latest_verified_handoff(repo_root=REPO)
+LATEST_PREPARATION = LATEST_SELECTION["path"]
+LATEST_REQUEST = (
+    RUN / "opencode" / f"solar_pro4_request_preflight_v{LATEST_SELECTION['version']}.md"
+)
 OUTDIR = REPO.parent.parent / "handoff"
 ARCHIVE = OUTDIR / "OrganicSynthesis_Final_Handoff.zip"
 EXTERNAL = OUTDIR / "OrganicSynthesis_Final_Handoff.manifest.json"
@@ -47,9 +51,13 @@ def files_under(rel: str) -> set[Path]:
     path = REPO / rel
     if not path.exists():
         return set()
+    # Package only files committed to this repository. This prevents unrelated
+    # untracked local captures or scratch data from silently entering handoff.
+    tracked = set(run_git("ls-files", "--", rel).splitlines())
     if path.is_file():
-        return {path} if safe_file(path) else set()
-    return {p for p in path.rglob("*") if p.is_file() and safe_file(p)}
+        return {path} if rel.replace("\\", "/") in tracked and safe_file(path) else set()
+    return {REPO / name for name in tracked
+            if (REPO / name).is_file() and safe_file(REPO / name)}
 
 
 paths: set[Path] = set()
@@ -60,7 +68,7 @@ for rel in [
     "docs/STATUS.md", "docs/COURSE_ALIGNMENT.md", "docs/MODEL_CONNECTIONS.md", "docs/REQUIREMENTS.md",
     "skill/synthesis-report", "scripts/project.py", "scripts/model_io.py", "scripts/render_report.py",
     "scripts/report_layout_gate.py", "scripts/word_page_gate.ps1",
-    "scripts/run_aizynth.py", "scripts/draw_structures.py", "scripts/solar_report.py", "scripts/prepare_solar_pro4_request.py", "scripts/opencode_handoff.py", "scripts/finalize_experiment08.py",
+    "scripts/run_aizynth.py", "scripts/draw_structures.py", "scripts/draw_full_route.py", "scripts/solar_report.py", "scripts/prepare_solar_pro4_request.py", "scripts/opencode_handoff.py", "scripts/finalize_experiment08.py",
     "scripts/package_experiment08_handoff.py", "tests", "report", "templates", "literature",
     "prompts/REPORT_IN_OPEN_CODE.md", "prompts/LAPTOP_PREPARE.md", "school_handoff",
     "runs/celecoxib-20261214-experiment01-askcos-local/target.json",
@@ -76,10 +84,16 @@ for rel in [
     "runs/celecoxib-20261214-experiment01-askcos-local/logs",
     "runs/celecoxib-20261214-experiment01-askcos-local/verification",
     "runs/celecoxib-20261214-experiment01-askcos-local/opencode/experiment08-prepared",
-    "runs/celecoxib-20261214-experiment01-askcos-local/opencode/solar_pro4_request_preflight_v15.md",
+    LATEST_REQUEST.relative_to(REPO).as_posix(),
     LATEST_PREPARATION,
 ]:
     paths.update(files_under(rel))
+
+for required in (LATEST_PREPARATION, LATEST_REQUEST):
+    if required.is_file() and required.relative_to(REPO).as_posix() not in {
+        p.relative_to(REPO).as_posix() for p in paths
+    }:
+        raise SystemExit(f"Required latest handoff file is not tracked or packageable: {required}")
 
 head = run_git("rev-parse", "HEAD")
 remote = run_git("ls-remote", "origin", "refs/heads/main").split()[0]

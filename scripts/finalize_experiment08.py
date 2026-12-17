@@ -31,6 +31,19 @@ def put(path: Path, text: str):
 
 
 def main():
+    existing_manifest = AN / "experiment08_manifest.json"
+    if existing_manifest.is_file():
+        try:
+            current = load(existing_manifest)
+            listed = {item.get("path") for item in current.get("files", [])}
+        except (OSError, ValueError, TypeError):
+            listed = set()
+        if "analysis/experiment08/figures/celecoxib_full_two_step_route.png" in listed:
+            raise SystemExit(
+                "Experiment08 is already finalized with the current report artifacts. "
+                "Refusing to overwrite historical/latest results; use scripts/draw_full_route.py "
+                "only when regenerating the derived route figure."
+            )
     stamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
     epi = load(AN / "epi_properties.json")
     comparison = list(csv.DictReader((AN / "epi_temperature_comparison.csv").open(encoding="utf-8-sig", newline="")))

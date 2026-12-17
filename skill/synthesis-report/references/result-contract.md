@@ -76,6 +76,8 @@ EPI Suite 물성 추정은 프로그램/모듈 버전, 입력 구조, 출력 방
 
 ## 검증 범위
 
+`report_bundle.json`은 공통 절차/규칙을 `instructions`, target ID에 한정된 사실 메모를 `target_evidence`, 실험에서 실제 연결한 원본을 `evidence`로 분리한다. 대상별 근거 항목에는 target ID, 상대경로 및 정규화된 SHA-256이 연결된다. report figure 목록은 run 상대경로·크기·바이트 SHA-256을 기록하고, figure manifest도 내용과 해시를 포함한다. handoff 생성 및 검사 과정은 이 모든 항목을 source record에 묶어 최신 bundle과 대조한다. 다른 대상의 근거 문서를 현재 대상 bundle에 포함하거나 적용하지 않는다.
+
 `bundle`은 파일 연결·경로/단계 참조·상태·수율 범위·문헌 유형/해시를 확인한다. `report_coverage`는 대표 경로의 각 단계와 설정한 조건/수율 모델에 실제 결과 또는 구체적인 미산출 근거가 있는지 검사한다. 누락은 `report_coverage.missing`에 남기며 `ready_for_report`를 false로 유지한다. 복수 경로이면 대표 경로를 선택해야 한다. 실제 경로가 없을 때는 상위 실행 실패와 하위 차단 사유를 검사한다.
 
 **화학적 타당성, 원본이 실제 연구 실행인지, 적용 범위 판단의 정확성까지 자동 증명하지 않는다.** 기록 검사를 통과해도 구조·조건·수율 해석과 실제 Solar 작성 기록, 최종 그림·분량 검토는 필요하다.

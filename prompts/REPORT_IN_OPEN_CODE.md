@@ -1,6 +1,6 @@
 # Solar Pro 4 보고서 요청 지침
 
-먼저 `skill/synthesis-report/SKILL.md`, references 전체, 최신 통합 run의 `report_bundle.json`, Experiment01–08 원본과 그림을 읽는다. 실험 근거 없는 값을 만들지 말고, 부족/미완료 결과를 상태와 이유로 기록한다. Experiment08 EPI estimates, EPI embedded DB reference values, literature measurements, AI predictions, and chemical interpretation must remain distinct. The hydrazine estimate is for free base while the literature uses hydrochloride. Cite Experiment06 Discovery Studio CPK screenshots only as DS output; Experiment08 reaction-center drawing is RDKit. Parrot temperature and accepted AI yields remain null.
+먼저 `skill/synthesis-report/SKILL.md`, references 전체, 최신 통합 run의 `report_bundle.json`, Experiment01–08 원본과 그림을 읽는다. bundle의 `instructions`는 범용 규칙, `target_evidence`는 현재 target ID에만 해당하는 근거 메모, `evidence`는 run 원본이다. 실험 근거 없는 값을 만들지 말고, 부족/미완료 결과를 상태와 이유로 기록한다. Experiment08 EPI estimates, EPI embedded DB reference values, literature measurements, AI predictions, and chemical interpretation must remain distinct. The hydrazine estimate is for free base while the literature uses hydrochloride. Insert the hash-verified full two-step 2D reaction scheme from the figure manifest; cite Experiment06 Discovery Studio CPK screenshots only as DS output and Experiment07/08 RDKit drawings only as RDKit output. Parrot temperature and accepted AI yields remain null.
 
 작성 조건: Celecoxib, 한국어 학술 문체, DOCX, 본문 11 pt, 총 20쪽 이하(약 15쪽 목표, 권장 14–16쪽), 실제 경로 구조도·단계별 조건/수율·모델 역할/한계·추가 분석·실패·참고문헌 포함. `ready_for_report`는 근거 연결 상태다.
 
@@ -18,6 +18,6 @@ Solar Pro 4가 본문을 작성하고 초안 DOCX를 만든 뒤 반드시 저장
 
 
 ## 최종 통합 출력 계약 — 이전 출력 형식 지침보다 우선
-출력 형식 미지정 시 동일 Solar 본문으로 DOCX와 PDF를 모두 생성한다. 명시적 요청 시 해당 형식을 우선한다. 저장소 루트에서 python scripts/report_layout_gate.py <초안.docx> <새 출력.docx> --format both (또는 docx/pdf)를 실행한다. PDF는 반드시 보정된 동일 DOCX에서 렌더링한다. 독립 Markdown→PDF 변환으로 대체하지 않는다. Windows Word가 있으면 Word 재페이지화 및 PDF export를 우선하며 없으면 LibreOffice를 사용한다. Word 검증 미수행은 DOCX 검증 기록에 명시하되 PDF 검증과 구분한다. 양쪽 렌더러가 사용 가능하면 각각 실제 페이지 수를 확인하고 어느 쪽이든 20쪽 초과 시 수정한다. 14–16쪽은 권장이지 통과 보장이 아니다. 글꼴 대체 여부 및 실제 배치를 확인한다. layout.json의 해시와 반환 파일을 대조하고 육안 및 내용 검증을 별도로 기록한다. 렌더러나 의존성이 없으면 설치를 임의 수행하지 않고 미검증 초안으로 남긴다. 기존 준비 자료의 해시가 달라졌으면 §15에 따라 오프라인 갱신 후 작성한다. 51쪽 보고서의 이전 서식/본문을 최종 템플릿으로 사용하지 않는다.
+출력 형식 미지정 시 동일 Solar 본문으로 DOCX와 PDF를 모두 생성한다. 명시적 요청 시 해당 형식을 우선한다. 저장소 루트에서 python scripts/report_layout_gate.py <초안.docx> <새 출력.docx> --format both (또는 docx/pdf)를 실행한다. PDF는 반드시 보정된 동일 DOCX에서 렌더링한다. 독립 Markdown→PDF 변환으로 대체하지 않는다. Windows Word가 있으면 Word 재페이지화 및 PDF export를 우선하며 없으면 LibreOffice를 사용한다. Word 검증 미수행은 DOCX 검증 기록에 명시하되 PDF 검증과 구분한다. 양쪽 렌더러가 사용 가능하면 각각 실제 페이지 수를 확인하고 어느 쪽이든 20쪽 초과 시 수정한다. 14–16쪽은 권장이지 통과 보장이 아니다. 글꼴 대체 여부 및 실제 배치를 확인한다. layout.json의 해시와 반환 파일을 대조하고 육안 및 내용 검증을 별도로 기록한다. 렌더러나 의존성이 없으면 설치를 임의 수행하지 않고 미검증 초안으로 남긴다. 기존 준비 자료의 해시가 달라졌으면 §15에 따라 오프라인 갱신 후 작성한다. 과거 51쪽/25쪽 렌더링 주장은 원본 DOCX와 로그가 없어 검증되지 않았다. 이를 템플릿이나 실측 근거로 사용하지 않는다.
 
 최종 내용 검수는 `skill/synthesis-report/references/report-rules.md`의 '내용 검수 필수 계약 (15쪽 초안 검토 반영)'을 반드시 적용한다. Solar 작성 환경은 별도 재현성 기록에만 필수이며 보고서 본문 필수 항목이 아니다. 전체 2D 반응식 및 최신 MOPAC 결과를 실제 삽입·대조하고 항목별 검수 기록을 작성한 뒤 레이아웃 게이트를 통과해야 한다.

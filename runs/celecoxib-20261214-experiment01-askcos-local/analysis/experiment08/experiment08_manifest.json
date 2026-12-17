@@ -33,8 +33,8 @@
     },
     {
       "path": "analysis/experiment08/EXPERIMENT08_REPORT.md",
-      "bytes": 8724,
-      "sha256": "fff1e55fcd00b38f5758613634efc81eed0309d918c460cee5839a378afd43c6"
+      "bytes": 9301,
+      "sha256": "bdefaf2245e0e0210b7948e599d321bd82b9adfa425b1df4752385e0a2c37293"
     },
     {
       "path": "analysis/experiment08/experiment08_results.json",
@@ -43,13 +43,23 @@
     },
     {
       "path": "analysis/experiment08/figure_captions.md",
-      "bytes": 1030,
-      "sha256": "0b0a643a179947d66200660c85f4447bdfe51d75b8a694190f2eac1e7d123f69"
+      "bytes": 1576,
+      "sha256": "147ee1a825720eb5091ea41c8db7c92118d115f223d78612817339c395756e45"
+    },
+    {
+      "path": "analysis/experiment08/figure_manifest.json",
+      "bytes": 1304,
+      "sha256": "677aa0befc566b07472f5960a9688524f94e8150ab23c12d2055f0b23db82d0e"
     },
     {
       "path": "analysis/experiment08/figures/askcos_temperature_epi_mp_comparison.png",
       "bytes": 108591,
       "sha256": "2e749a5adc5980746adc67327c4d5df7c5a04d16158ef76b3be107db4587a342"
+    },
+    {
+      "path": "analysis/experiment08/figures/celecoxib_full_two_step_route.png",
+      "bytes": 252437,
+      "sha256": "cc053693d5365fb777e2bb47adb13ee85839004a34ee0a6f4fc5ff52e50f1fbe"
     },
     {
       "path": "analysis/experiment08/figures/reaction_center_atom_mapping.png",

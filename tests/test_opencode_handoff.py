@@ -92,6 +92,28 @@ class OpenCodeHandoffTests(unittest.TestCase):
         self.assertFalse(manifest["model_called"])
         self.assertFalse(manifest["authorship_verified"])
 
+    def test_target_evidence_is_present_with_bound_hash_and_correct_scope(self):
+        evidence_path = self.root / "skill/synthesis-report/references/celecoxib-evidence.md"
+        evidence_path.parent.mkdir(parents=True, exist_ok=True)
+        evidence_path.write_text("Target-scoped fact for fixture test.\n", encoding="utf-8")
+        project.write_json(self.root / "inputs/celecoxib.json", {
+            "schema_version": 1, "target_id": "celecoxib", "smiles": "CCO"})
+        project.write_json(self.root / "config/project.json", {
+            "schema_version": 1, "target_file": "inputs/celecoxib.json",
+            "report": {"limit_pages": 20}})
+        self.run = project.init_run("celecoxib-fixture", self.root)
+        self.make_ready_failure()
+        output = self.prepare("target-evidence")
+        prompt = (output / "prompt.md").read_text(encoding="utf-8")
+        bundle = project.read_json(output / "report_bundle.json")
+        entry = bundle["target_evidence"][0]
+        self.assertIn("Target-specific evidence for `celecoxib`", prompt)
+        self.assertIn(entry["sha256"], prompt)
+        self.assertIn("Target-scoped fact for fixture test.", prompt)
+        manifest = project.read_json(output / "handoff_manifest.json")
+        self.assertIn("skill/synthesis-report/references/celecoxib-evidence.md",
+                      [item["path"] for item in manifest["source_files"]])
+
     def test_existing_attempt_and_path_traversal_are_rejected(self):
         self.prepare()
         with self.assertRaisesRegex(project.ValidationError, "already exists"):
@@ -120,7 +142,7 @@ class OpenCodeHandoffTests(unittest.TestCase):
         output = self.prepare()
         session = self.save_opaque_session_and_report(output)
         image.write_bytes(b"changed fixture")
-        with self.assertRaisesRegex(project.ValidationError, "Figures changed"):
+        with self.assertRaisesRegex(project.ValidationError, "(?i)(figures changed|report bundle changed.*figures)"):
             handoff.collect_record(output, session, self.root)
 
     def test_collect_hashes_never_certifies_self_claim_or_invents_model(self):

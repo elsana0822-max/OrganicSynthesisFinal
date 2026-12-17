@@ -2,6 +2,8 @@
 
 이 파일은 보고서 문체와 구성을 고치는 원본 지시문이다. 최종 본문을 사람이 직접 수정하지 말고 이 지시문을 수정하여 Solar Pro 4로 재생성하라.
 
+대상 선택 및 범위: 문서 형식·문체·출처 검증은 범용 규칙이다. 아래 Celecoxib run/단계/실험 수치에 관한 규칙은 bundle의 `target.target_id`가 `celecoxib`이고 해당 run을 재현할 때에만 적용한다. 다른 물질에는 `target_evidence`가 해당 target ID와 일치하는 항목만 사용하고, Celecoxib의 ID·수치·결론을 복사하지 않는다. target-specific evidence는 일반 `instructions`가 아니며 보고서의 사실은 연결된 원본 결과와 독립 출처에서 다시 확인한다.
+
 ## 작성 목적
 
 입력 분자의 합성 경로·단계별 조건·수율 예측을 원본 증거에 따라 정리하고, 실제 합성에 관해 무엇을 판단할 수 있는지 결론을 작성하라. 경로 미발견·조건 부적합·수율 범위 밖·실행 오류도 결과로 설명하라.
@@ -34,7 +36,7 @@
 
 ## 그림과 표
 
-실제 대표 경로 ID `AIz-R01-LITEXP`와 단계 ID `AIZ-R01-S01`, `AIZ-R01-S02`를 유지하라. 약칭 S01/S02를 사용하면 처음에 대응 관계를 명시하라. 실제 구조 이미지를 넣고 같은 단계의 조건과 수율을 연결하라.
+현재 대상의 검증된 대표 경로·단계 ID를 source result에서 확인해 사용하라. **Celecoxib 기존 사례**에서는 경로 `AIz-R01-LITEXP`, 단계 `AIZ-R01-S01`, `AIZ-R01-S02`를 유지하고, 약칭을 쓰면 첫 등장에 대응 관계를 명시한다. 해당 단계의 실제 구조 이미지와 같은 ID의 조건·수율을 연결한다.
 
 | 경로·단계 | 변환/반응 그림 | 조건 모델·후보 | 시약·촉매·용매 | 온도·시간 | 수율·적용 범위 | 근거 |
 |---|---|---|---|---|---|---|
@@ -46,6 +48,8 @@
 각 단계에는 새 결합과 작용기 변화, 전자쌍의 출발·도착과 형식전하 변화, 시약·촉매·용매의 역할을 짧게 설명하라(강의 `02_반응과_전자이동_개선_v2.pdf`, 80쪽). 기작을 모델이 계산한 것이 아니면 근거를 둔 화학적 해석으로 표시하라. 구조나 원자 대응으로 확인할 수 없는 세부 기작·원자 번호를 만들어 채우지 말라.
 
 Markdown은 제목, 일반 문단, 목록, 단순 pipe 표, 로컬 PNG 그림을 사용하라. 코드 블록·HTML·복잡한 수식에 의존하지 말라. 이미지 경로는 요청 묶음의 figure manifest에 기록된 run 상대경로를 그대로 사용하라. 문서 변환 시 `--image-root runs/<run-id>`를 기준으로 해석한다. 존재하는 그림만 링크하라. Experiment06 Discovery Studio 후속의 Celecoxib, diketone 중간체 및 hydrazine 반응물 화면 그림은 전체 구조가 보이는 캡처 영역이며 좌표는 RDKit ETKDGv3/MMFF 시각화 conformer임을 밝힌다. 이를 MOPAC 최적화 구조나 반응 접근성 계산으로 부르지 않는다. 그림이 없으면 생성 필요를 밝히고 제출 완성본이라고 주장하지 말라.
+
+Celecoxib 사례에서는 `analysis/experiment08/figures/celecoxib_full_two_step_route.png`와 검증된 figure manifest를 우선 사용한다. 이는 기존 순방향 반응 SMILES를 그린 RDKit 2D 경로도이며 S01 문헌 확장과 S02 AiZynthFinder R01의 문헌 일치를 구분한다. 다른 대상에 이 그림을 사용하지 않는다.
 
 ## 증거와 해석
 
@@ -69,7 +73,7 @@ AI 경로가 없으면 문헌 경로를 AI 경로인 것처럼 채우지 말라.
 
 작성 모델·원본·Skill 버전·출처를 확인하고, 선택 이유, 경로, 조건, 수율 또는 미제공 사유, 성능/한계, 구조 그림, 종합 결론을 포함하라. DOCX의 페이지 수를 추정만 하지 말고 PDF 출력에서 페이지와 배치를 확인하라.
 
-## 최신 Celecoxib 후속 실험의 필수 보고 범위
+## Celecoxib 후속 실험 기록 (target_id=celecoxib에만 적용)
 
 통합 run과 Experiment02–08의 원본을 읽는다. Experiment05의 USPTO split 중복(각 12,188행), 범위 밖 라벨, 라이선스 provenance 불일치, 내부 holdout 표본수/seed/MAE/RMSE/R²와 train-mean baseline은 원본과 대조한다. 공식 split 또는 외부 검증 성능으로 표현하지 않는다. Claisen/pyrazole screen 표본수와 DRFP nearest-neighbor 유사도를 근거로 한 적용 범위 한계를 포함한다. DRFP fingerprint, 기존 out-of-domain 회귀기, 탐색 RandomForest를 구분한다. Yield-BERT standardized output을 %로 환산하지 않는다. 두 단계 및 전체 AI 수율은 미산출이며 문헌 100%/90%와 분리한다.
 
@@ -132,7 +136,7 @@ Solar Pro 4가 본문을 작성하고 초안 DOCX를 만든 뒤 반드시 저장
 
 
 ## 최종 제출 형식별 페이지 검증 (우선 적용)
-LibreOffice PDF 렌더링 게이트는 DOCX의 Word 페이지 수를 인증하지 않는다. DOCX 제출 시 동일 최종 파일을 Microsoft Word에서 재페이지화하여 실제 페이지 수를 확인한다. Windows와 Word가 사용 가능하면 `powershell -File scripts/word_page_gate.ps1 -Docx <최종.docx>`를 실행하고 출력 JSON 및 SHA-256을 기록한다. Word가 없으면 Word 검증 미수행으로 명시하고 DOCX 제출 검증 완료를 선언하지 않는다. PDF 제출을 사용자가 선택하면 실제 제출할 PDF 자체를 검증하며 별도 DOCX 페이지 수를 보장하지 않는다. 어느 경우에도 app.xml Pages 또는 추정값으로 대체하지 않는다. 기존 51쪽 문서의 LibreOffice 실측은 51쪽, A4 및 20mm 여백만 보정한 실측은 25쪽이었다. 따라서 서식 보정만으로 충분하다고 가정하지 말고 Solar가 중복과 표 구성을 개선한 뒤 재검증한다.
+LibreOffice PDF 렌더링 게이트는 DOCX의 Word 페이지 수를 인증하지 않는다. DOCX 제출 시 동일 최종 파일을 Microsoft Word에서 재페이지화하여 실제 페이지 수를 확인한다. Windows와 Word가 사용 가능하면 `powershell -File scripts/word_page_gate.ps1 -Docx <최종.docx>`를 실행하고 출력 JSON 및 SHA-256을 기록한다. Word가 없으면 Word 검증 미수행으로 명시하고 DOCX 제출 검증 완료를 선언하지 않는다. PDF 제출을 사용자가 선택하면 실제 제출할 PDF 자체를 검증하며 별도 DOCX 페이지 수를 보장하지 않는다. 어느 경우에도 app.xml Pages 또는 추정값으로 대체하지 않는다. 과거 51쪽/25쪽 측정 주장은 이를 뒷받침하는 원본 DOCX와 렌더러 로그가 현재 검증 자료에서 확인되지 않아 미검증으로 취급한다. 그 주장을 템플릿 또는 실측 근거로 인용하지 말고 실제 최종 파일을 다시 렌더링해 측정한다.
 
 
 ## 최종 통합 출력 계약 — 이전 출력 형식 지침보다 우선
