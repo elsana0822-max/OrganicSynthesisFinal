@@ -111,7 +111,7 @@ def render(markdown: Path, output: Path, image_root: Path | None = None) -> dict
     for style_name in ("Normal", "Title", "Heading 1", "Heading 2", "Heading 3", "Caption"):
         style = document.styles[style_name]
         style.font.name = "Malgun Gothic"
-        style.element.get_or_add_rPr().get_or_add_rFonts().set(qn("w:eastAsia"), "맑은 고딕")
+        style.element.get_or_add_rPr().get_or_add_rFonts().set(qn("w:eastAsia"), "Malgun Gothic")
         style.font.size = Pt(11)
     document.styles["Normal"].font.size = Pt(11)
     document.styles["Normal"].paragraph_format.space_after = Pt(6)
@@ -191,7 +191,7 @@ def render(markdown: Path, output: Path, image_root: Path | None = None) -> dict
         for run in paragraph.runs:
             run.font.size = Pt(11)
             run.font.name = "Malgun Gothic"
-            run._element.get_or_add_rPr().get_or_add_rFonts().set(qn("w:eastAsia"), "맑은 고딕")
+            run._element.get_or_add_rPr().get_or_add_rFonts().set(qn("w:eastAsia"), "Malgun Gothic")
 
     output.parent.mkdir(parents=True, exist_ok=True)
     temporary = output.with_suffix(".docx.tmp")

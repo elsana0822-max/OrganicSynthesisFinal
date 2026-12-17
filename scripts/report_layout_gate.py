@@ -1,117 +1,278 @@
-"""Normalize DOCX layout and fail closed on actual rendered page count.
-Requires python-docx, pypdf and an existing LibreOffice installation.
-Usage: python scripts/report_layout_gate.py draft.docx output.docx
-No model calls; does not author or rewrite prose.
+"""Normalize a Solar-authored DOCX and fail closed on actual rendered pages.
+
+No model call or prose authoring occurs. Requires python-docx and either
+Microsoft Word on Windows or an existing LibreOffice installation. PDF page
+counting uses pypdf or PyMuPDF when present.
 """
+from __future__ import annotations
+
 import argparse
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import tempfile
 from pathlib import Path
 
-def main():
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("draft", type=Path)
-    p.add_argument("output", type=Path)
-    p.add_argument("--format", choices=["both","docx","pdf"], default="both")
-    a = p.parse_args()
-    from docx import Document
-    from docx.shared import Mm, Pt
+
+def sha(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def pdf_pages(path: Path) -> int:
+    """Return a parsed PDF page count; never infer it from DOCX metadata."""
+    try:
+        from pypdf import PdfReader
+        return len(PdfReader(str(path)).pages)
+    except ImportError:
+        try:
+            import pymupdf
+        except ImportError as exc:
+            raise RuntimeError("PDF page-count verification requires pypdf or PyMuPDF") from exc
+        with pymupdf.open(path) as pdf:
+            if pdf.is_encrypted:
+                raise RuntimeError("Rendered PDF is encrypted; page count cannot be verified")
+            return pdf.page_count
+
+
+def run_word(shell: str, script: Path, docx: Path, pdf: Path) -> dict:
+    proc = subprocess.run(
+        [shell, "-NoProfile", "-NonInteractive", "-File", str(script),
+         "-Docx", str(docx), "-Pdf", str(pdf)],
+        capture_output=True, text=True, timeout=240, check=False,
+    )
+    if proc.returncode == 3:
+        raise FileNotFoundError(proc.stdout.strip() or "Microsoft Word COM is unavailable")
+    try:
+        result = json.loads(proc.stdout)
+    except json.JSONDecodeError as exc:
+        detail = proc.stderr.strip() or proc.stdout.strip() or f"exit {proc.returncode}"
+        raise RuntimeError(f"Microsoft Word page gate failed or returned invalid JSON: {detail}") from exc
+    if not isinstance(result.get("pages"), int):
+        raise RuntimeError("Microsoft Word page gate did not verify the DOCX")
+    if result.get("docx_sha256") != sha(docx.read_bytes()):
+        raise RuntimeError("Microsoft Word page gate DOCX hash does not match the rendered input")
+    if proc.returncode == 1 and result["pages"] > 20:
+        return result
+    if proc.returncode != 0:
+        detail = proc.stderr.strip() or proc.stdout.strip() or f"exit {proc.returncode}"
+        raise RuntimeError(f"Microsoft Word page gate failed: {detail}")
+    if not 1 <= result["pages"] <= 20:
+        return result
+    if result.get("word_page_gate_pass") is not True:
+        raise RuntimeError("Microsoft Word page gate failed its hash or PDF export check")
+    if not pdf.is_file() or pdf.stat().st_size < 8 or not pdf.read_bytes().startswith(b"%PDF-"):
+        raise RuntimeError("Microsoft Word did not produce a valid PDF export")
+    return result
+
+
+def set_layout(document) -> None:
     from docx.oxml.ns import qn
-    from pypdf import PdfReader
-    if a.output.suffix.lower() != ".docx":
-        raise SystemExit("Output must be a .docx base path")
-    if a.draft.resolve() == a.output.resolve() or any(x.exists() for x in [a.output, a.output.with_suffix(".pdf"), a.output.with_suffix(".layout.json")]):
-        raise SystemExit("Use a new output path; never overwrite.")
-    renderer = shutil.which("soffice") or shutil.which("libreoffice")
-    word_shell = shutil.which("powershell") or shutil.which("pwsh")
-    word_script = Path(__file__).with_name("word_page_gate.ps1")
-    if not renderer and not word_shell:
-        raise SystemExit("UNVERIFIED: no renderer; no final output")
-    d = Document(a.draft)
-    for s in d.sections:
-        s.page_width, s.page_height = Mm(210), Mm(297)
-        s.top_margin = s.bottom_margin = s.left_margin = s.right_margin = Mm(20)
-        s.gutter = Mm(0)
-    normal = d.styles["Normal"]
-    normal.font.size = Pt(11)
-    normal.font.name = "Malgun Gothic"
-    normal.element.get_or_add_rPr().rFonts.set(qn("w:eastAsia"), "Malgun Gothic")
+    from docx.shared import Mm, Pt
+
+    for section in document.sections:
+        section.page_width, section.page_height = Mm(210), Mm(297)
+        section.top_margin = section.bottom_margin = Mm(20)
+        section.left_margin = section.right_margin = Mm(20)
+        section.gutter = Mm(0)
+
+    for style in document.styles:
+        if style.type == 1:  # WD_STYLE_TYPE.PARAGRAPH
+            style.font.size = Pt(11)
+            style.font.name = "Malgun Gothic"
+            style.element.get_or_add_rPr().get_or_add_rFonts().set(qn("w:eastAsia"), "Malgun Gothic")
+    normal = document.styles["Normal"]
     normal.paragraph_format.line_spacing = 1.15
     normal.paragraph_format.space_after = Pt(4)
-    for para in d.paragraphs:
-        if para.style.name == "Normal":
-            para.paragraph_format.line_spacing = 1.15
-            para.paragraph_format.space_after = Pt(4)
-            for run in para.runs:
+
+    for paragraph in document.paragraphs:
+        if paragraph.style.name == "Normal":
+            paragraph.paragraph_format.line_spacing = 1.15
+            paragraph.paragraph_format.space_after = Pt(4)
+            for run in paragraph.runs:
                 run.font.size = Pt(11)
-    for table in d.tables:
-        n = len(table.columns)
-        if n > 6:
-            raise SystemExit("REVISE: split wide table into compact tables (max 6 columns)")
+
+    all_paragraphs = list(document.paragraphs) + [
+        paragraph for table in document.tables for row in table.rows
+        for cell in row.cells for paragraph in cell.paragraphs
+    ]
+    for paragraph in all_paragraphs:
+        for run in paragraph.runs:
+            run.font.size = Pt(11)
+            run.font.name = "Malgun Gothic"
+            run._element.get_or_add_rPr().get_or_add_rFonts().set(qn("w:eastAsia"), "Malgun Gothic")
+
+    for table in document.tables:
+        count = len(table.columns)
+        if count > 6:
+            raise ValueError("REVISE: split wide table into compact tables (maximum six columns)")
+        if count == 0:
+            raise ValueError("REVISE: table has no columns")
         table.autofit = False
-        weights = [1] * n
-        for i in range(n):
-            lengths = [len(row.cells[i].text) for row in table.rows if len(row.cells)>i]
-            weights[i] = max(1, min(3, (max(lengths, default=1)/12)**0.5))
-        for i, col in enumerate(table.columns):
-            width = Mm(170 * weights[i]/sum(weights))
-            col.width = width
-            for cell in col.cells:
+        weights = []
+        for index in range(count):
+            lengths = [len(row.cells[index].text) for row in table.rows if len(row.cells) > index]
+            weights.append(max(1.0, min(3.0, (max(lengths, default=1) / 12) ** 0.5)))
+        for index, column in enumerate(table.columns):
+            width = Mm(170 * weights[index] / sum(weights))
+            column.width = width
+            for cell in column.cells:
                 cell.width = width
-                for para in cell.paragraphs:
-                    para.paragraph_format.space_after = Pt(2)
-                    for run in para.runs:
+                for paragraph in cell.paragraphs:
+                    paragraph.paragraph_format.space_after = Pt(2)
+                    for run in paragraph.runs:
                         run.font.size = Pt(11)
         for row in table.rows:
-            if any(len(c.text)>160 for c in row.cells):
-                raise SystemExit("REVISE: move long table commentary into prose")
-    for shape in d.inline_shapes:
-        scale = min(1, Mm(165)/max(1,shape.width), Mm(105)/max(1,shape.height))
+            if any(len(cell.text) > 160 for cell in row.cells):
+                raise ValueError("REVISE: move long table commentary into prose")
+
+    from docx.shared import Mm
+    for shape in document.inline_shapes:
+        scale = min(1, Mm(165) / max(1, shape.width), Mm(105) / max(1, shape.height))
         if scale < 1:
-            shape.width, shape.height = int(shape.width*scale), int(shape.height*scale)
-    if not d.inline_shapes:
-        raise SystemExit("REVISE: no embedded inline figures")
-    with tempfile.TemporaryDirectory() as td:
-        root = Path(td)
-        draft = root / "candidate.docx"
-        d.save(draft)
-        pdf = root/"candidate.pdf"
-        word = None
-        if word_shell and __import__("os").name == "nt":
-            wp = subprocess.run([word_shell,"-NoProfile","-File",str(word_script),"-Docx",str(draft),"-Pdf",str(pdf)],capture_output=True,text=True,timeout=180)
-            if wp.returncode == 1:
-                raise SystemExit("REVISE: Word page gate failed: "+wp.stdout)
-            if wp.returncode == 0:
-                word = json.loads(wp.stdout)
-        if not pdf.is_file() and renderer:
-            proc = subprocess.run([renderer, "-env:UserInstallation="+(root/"profile").as_uri(),
-            "--headless","--convert-to","pdf","--outdir",str(root),str(draft)],
-            capture_output=True,text=True,timeout=180)
-            if proc.returncode:
-                raise SystemExit("UNVERIFIED: rendering failed: "+proc.stderr)
-        if not pdf.is_file():
-            raise SystemExit("UNVERIFIED: no rendered PDF")
-        pages = len(PdfReader(pdf).pages)
-        print(json.dumps({"rendered_pages":pages,"renderer":renderer,
-            "layout_gate_pass":0<pages<=20,"visual_review_required":True}))
-        if not 0<pages<=20:
-            raise SystemExit("REVISE: actual page count outside 1–20")
-        a.output.parent.mkdir(parents=True,exist_ok=True)
-        if a.format != "pdf":
-            shutil.copyfile(draft,a.output)
-        evidence = a.output.with_suffix(".pdf")
-        shutil.copyfile(pdf,evidence)
-        a.output.with_suffix(".layout.json").write_text(json.dumps({
-            "rendered_pages":pages,"renderer":"Microsoft Word" if word else renderer,
-            "word_verification":word,
-            "docx_sha256":hashlib.sha256(draft.read_bytes()).hexdigest(),
-            "docx_word_verified":bool(word),
-            "requested_format":a.format,
-            "pdf_sha256":hashlib.sha256(evidence.read_bytes()).hexdigest(),
-            "layout_gate_pass":True,"visual_review_required":True},indent=2),encoding="utf-8")
+            shape.width, shape.height = int(shape.width * scale), int(shape.height * scale)
+
+
+def convert_libreoffice(renderer: str, docx: Path, pdf: Path, profile: Path) -> None:
+    proc = subprocess.run(
+        [renderer, "-env:UserInstallation=" + profile.as_uri(), "--headless",
+         "--convert-to", "pdf", "--outdir", str(pdf.parent), str(docx)],
+        capture_output=True, text=True, timeout=240, check=False,
+    )
+    if proc.returncode or not pdf.is_file():
+        detail = proc.stderr.strip() or proc.stdout.strip() or f"exit {proc.returncode}"
+        raise RuntimeError(f"LibreOffice PDF rendering failed: {detail}")
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("draft", type=Path)
+    parser.add_argument("output", type=Path, help="New .docx base path; PDF uses the same stem")
+    parser.add_argument("--format", choices=("both", "docx", "pdf"), default="both")
+    args = parser.parse_args(argv)
+
+    if not args.draft.is_file():
+        raise SystemExit(f"UNVERIFIED: draft DOCX not found: {args.draft}")
+    if args.output.suffix.lower() != ".docx":
+        raise SystemExit("Output must be a .docx base path")
+    if args.draft.resolve() == args.output.resolve():
+        raise SystemExit("Use a new output path; never overwrite the draft.")
+
+    docx_out = args.output
+    pdf_out = args.output.with_suffix(".pdf")
+    layout_out = args.output.with_suffix(".layout.json")
+    wanted = (args.format in {"both", "docx"}, args.format in {"both", "pdf"})
+    if (wanted[0] and docx_out.exists()) or (wanted[1] and pdf_out.exists()) or layout_out.exists():
+        raise SystemExit("Use new output paths; existing files are never overwritten.")
+
+    renderer = shutil.which("soffice") or shutil.which("libreoffice")
+    shell = shutil.which("powershell.exe") or shutil.which("powershell") or shutil.which("pwsh")
+    word_script = Path(__file__).with_name("word_page_gate.ps1")
+    can_try_word = os.name == "nt" and bool(shell) and word_script.is_file()
+    if not renderer and not can_try_word:
+        raise SystemExit("UNVERIFIED: no supported Word or LibreOffice renderer is available")
+
+    try:
+        from docx import Document
+    except ImportError as exc:
+        raise SystemExit("UNVERIFIED: python-docx is not installed") from exc
+
+    try:
+        document = Document(args.draft)
+        set_layout(document)
+        if not document.inline_shapes:
+            raise ValueError("REVISE: report requires at least one embedded chemical structure figure")
+    except (OSError, ValueError, KeyError) as exc:
+        raise SystemExit(str(exc)) from exc
+
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="report-layout-gate-") as temp:
+        root = Path(temp)
+        normalized = root / "normalized.docx"
+        document.save(normalized)
+        word_result = None
+        primary_pdf = root / "word.pdf"
+        renderer_used = None
+        if can_try_word:
+            try:
+                word_result = run_word(shell, word_script, normalized, primary_pdf)
+                renderer_used = "Microsoft Word"
+                word_pages = int(word_result["pages"])
+                if 1 <= word_pages <= 20:
+                    exported_pages = pdf_pages(primary_pdf)
+                    if word_pages != exported_pages:
+                        raise RuntimeError(f"Word page count ({word_pages}) differs from exported PDF ({exported_pages})")
+            except FileNotFoundError:
+                if not renderer:
+                    raise RuntimeError("UNVERIFIED: Microsoft Word is not available and LibreOffice is absent")
+                word_result = None
+            except (RuntimeError, subprocess.TimeoutExpired) as exc:
+                    raise SystemExit(f"UNVERIFIED: conversion/rendering failed: {exc}") from exc
+
+        if word_result is None:
+            primary_pdf = root / "primary.pdf"
+            try:
+                convert_libreoffice(renderer, normalized, primary_pdf, root / "lo-profile-primary")
+                primary_pages = pdf_pages(primary_pdf)
+            except (RuntimeError, OSError, subprocess.TimeoutExpired) as exc:
+                raise SystemExit(f"UNVERIFIED: conversion/rendering failed: {exc}") from exc
+            renderer_used = "LibreOffice"
+        else:
+            primary_pages = int(word_result["pages"])
+
+        renderer_checks = [{"renderer": renderer_used, "pages": primary_pages}]
+        if renderer and word_result is not None:
+            lo_pdf = root / "libreoffice.pdf"
+            try:
+                convert_libreoffice(renderer, normalized, lo_pdf, root / "lo-profile-secondary")
+                lo_pages = pdf_pages(lo_pdf)
+            except (RuntimeError, OSError, subprocess.TimeoutExpired) as exc:
+                raise SystemExit(f"UNVERIFIED: secondary LibreOffice check failed: {exc}") from exc
+            renderer_checks.append({"renderer": "LibreOffice", "pages": lo_pages})
+
+        if any(not 1 <= check["pages"] <= 20 for check in renderer_checks):
+            raise SystemExit("REVISE: at least one actual rendered page count is outside 1–20")
+
+        # If both renderers exist, return the Word export (the preferred Windows
+        # rendering) while retaining both actual counts in the validation record.
+        pdf_bytes = primary_pdf.read_bytes()
+        docx_bytes = normalized.read_bytes()
+        outputs = {}
+        if wanted[0]:
+            outputs[docx_out] = docx_bytes
+        if wanted[1]:
+            outputs[pdf_out] = pdf_bytes
+        for path, data in outputs.items():
+            if path.exists():
+                raise SystemExit(f"Use a new output path; refusing overwrite: {path}")
+
+        layout = {
+            "schema_version": 1,
+            "status": "layout_gate_pass_visual_review_required",
+            "requested_format": args.format,
+            "rendered_pages": primary_pages,
+            "renderer_checks": renderer_checks,
+            "word_verification": word_result,
+            "input_draft_sha256": sha(args.draft.read_bytes()),
+            "docx_output": docx_out.name if wanted[0] else None,
+            "docx_sha256": sha(docx_bytes) if wanted[0] else None,
+            "normalized_docx_sha256": sha(docx_bytes),
+            "pdf_output": pdf_out.name if wanted[1] else None,
+            "pdf_sha256": sha(pdf_bytes) if wanted[1] else None,
+            "verification_pdf_sha256": sha(pdf_bytes),
+            "visual_review_required": True,
+            "content_review_required": True,
+        }
+        for path, data in outputs.items():
+            path.write_bytes(data)
+        layout_out.write_text(json.dumps(layout, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(json.dumps(layout, ensure_ascii=False, indent=2))
+    return 0
+
 
 if __name__ == "__main__":
-    main()
+    try:
+        raise SystemExit(main())
+    except (OSError, RuntimeError, ValueError, subprocess.TimeoutExpired) as exc:
+        raise SystemExit(f"UNVERIFIED: {exc}") from exc

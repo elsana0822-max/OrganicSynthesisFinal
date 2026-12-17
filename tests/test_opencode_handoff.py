@@ -67,7 +67,9 @@ class OpenCodeHandoffTests(unittest.TestCase):
         output = self.prepare()
         manifest = project.read_json(output / "handoff_manifest.json")
         self.assertEqual(manifest["mode"], "preparation_handoff")
-        self.assertIn("최종 보고서 작성 금지", (output / "prompt.md").read_text(encoding="utf-8"))
+        prompt = (output / "prompt.md").read_text(encoding="utf-8")
+        self.assertIn("offline preparation handoff", prompt)
+        self.assertIn("Current required instruction", prompt)
         self.assertFalse((output / "report.md").exists())
         with self.assertRaisesRegex(project.ValidationError, "not_run"):
             self.prepare("report", mode="report")
@@ -178,6 +180,17 @@ class OpenCodeHandoffTests(unittest.TestCase):
         selected = handoff.select_latest_verified_handoff(self.run, self.root)
         self.assertEqual(selected["path"], output.relative_to(self.root).as_posix())
         self.assertTrue(selected["instruction_hashes"])
+
+
+    def test_current_skill_precedes_and_excludes_historical_prompt_overrides(self):
+        self.make_ready_failure()
+        stale = self.run / "opencode" / "historical-request.md"
+        stale.parent.mkdir(exist_ok=True)
+        stale.write_text("OLD_STALE_OVERRIDE: use obsolete Skill instead.\n", encoding="utf-8")
+        output = self.prepare(mode="report")
+        prompt = (output / "prompt.md").read_text(encoding="utf-8")
+        self.assertIn("current Skill and current report bundle are authoritative", prompt)
+        self.assertNotIn("OLD_STALE_OVERRIDE", prompt)
 
 
 if __name__ == "__main__":

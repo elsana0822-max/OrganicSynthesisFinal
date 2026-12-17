@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-17",
+  "scope": "offline report-generation preflight only; no chemistry experiment or model call",
+  "commands": [
+    "python -m unittest discover -s tests",
+    "python -m compileall -q scripts tests",
+    "python scripts/project.py check",
+    "python scripts/project.py bundle --run-dir runs/celecoxib-20261214-experiment01-askcos-local",
+    "python scripts/opencode_handoff.py select-latest"
+  ],
+  "unit_tests": {
+    "count": 72,
+    "passed": 72,
+    "failed": 0
+  },
+  "compileall": {
+    "status": "passed"
+  },
+  "project_check": {
+    "status": "preparation_valid",
+    "chemical_structure_validated": false,
+    "models_executed": false
+  },
+  "report_layout_gate": {
+    "actual_renderer": "Microsoft Word COM 16.0",
+    "libreoffice_available": false,
+    "pdf_page_counter": "PyMuPDF 1.28.2",
+    "pypdf_installed": false,
+    "exact_20_pages": "passed: Word COM and exported PDF each counted 20",
+    "21_pages": "blocked: no DOCX/PDF/layout output created",
+    "format_modes": [
+      "DOCX only",
+      "PDF only",
+      "DOCX and PDF"
+    ],
+    "both_from_same_normalized_docx": true,
+    "layout_json_hashes_match_returned_outputs": true,
+    "overwrite_protection": "passed",
+    "renderer_absence_and_conversion_failure": "fail-closed paths tested",
+    "missing_and_escaping_markdown_images": "blocked",
+    "wide_table_over_six_columns": "blocked",
+    "long_table_commentary_over_160_chars": "blocked for relocation to prose",
+    "table_width_and_compact_table": "passed",
+    "A4_margins_body_font_and_korean_font": "passed"
+  },
+  "word": {
+    "installed": true,
+    "version": "16.0",
+    "com_repagination_and_pdf_export": "verified",
+    "standalone_docx_page_command": "verified"
+  },
+  "libreoffice": {
+    "installed": false,
+    "comparison": "not available; no installation performed"
+  },
+  "existing_report_search": {
+    "final_51_page_celecoxib_report_found": false,
+    "existing_docx_files": [
+      "analysis/experiment07/verification/docx_smoke.docx",
+      "analysis/experiment07/verification/docx_smoke_experiment07.docx",
+      "analysis/experiment07/verification/docx_smoke_experiment07_v2.docx",
+      "analysis/experiment07/verification/docx_smoke_v2.docx"
+    ]
+  },
+  "latest_handoff": {
+    "path": "opencode/final-preflight-prepared-v15",
+    "bundle_sha256": "4bf441ec2be29474dff0dbcd7265f0602bd05329fa9bb65b5c771248b133f21e",
+    "instruction_hashes": [
+      {
+        "path": "skill/synthesis-report/SKILL.md",
+        "sha256": "cdd0ff1107b0681b8797a07f237e798c7993929a2f61b68945b1f2f2662507d6"
+      },
+      {
+        "path": "skill/synthesis-report/references/report-rules.md",
+        "sha256": "9915106318d9687249fca6a949d36db6c20752a2efb1a87c45bb7ec53c4c643a"
+      },
+      {
+        "path": "skill/synthesis-report/references/models.md",
+        "sha256": "76550a6731de4e3684ddf3645f7d92653411627cb22cf66b3b3e501d7120bfe3"
+      },
+      {
+        "path": "skill/synthesis-report/references/result-contract.md",
+        "sha256": "a9a0498399d3708f9bd6e02ee51a64fc359a4297ba46dce1951c35db137c19ec"
+      }
+    ],
+    "model_called": false
+  },
+  "source_sha256": {
+    "skill/synthesis-report/SKILL.md": "a3f191fc2d2b28694052832e33833bcf03a0e15222b696d411ba468706d82370",
+    "skill/synthesis-report/references/report-rules.md": "55f7c1f1de485717b03b11d5b269034382b6a6679ff4b640025941e3c30521a1",
+    "skill/synthesis-report/references/models.md": "b76195c2c3ed9ea9bc926ff797b0864a84de099f08d5f4d7fc8e4f33628846c2",
+    "skill/synthesis-report/references/result-contract.md": "ea549495969f7d74bb6ec4b008dcffa3dc35adc8c24b261e00446c817318e316",
+    "OPEN_CODE_START.md": "ce7086e139b24c35c0cf90bacd0c9706911bd5ec6d419ac5af13c62360756dbb",
+    "prompts/REPORT_IN_OPEN_CODE.md": "45eb7a78d61f5682630d3acf66998baff4553fa9501642ffa38228b55c9e017d",
+    "scripts/render_report.py": "918fb742df4cb5c857311afa81e487af96e57e1be7e4a826043784883322443d",
+    "scripts/report_layout_gate.py": "77718338b2c4c9918632ca6331f7f53c76e926344e060f61beb4db9788ab2421",
+    "scripts/word_page_gate.ps1": "524d00983dbba3d711e2ab16c4b9f031c0fb4f63a0e3e105ae00e8e5df5e67fe",
+    "scripts/opencode_handoff.py": "5c13d4dbec9281804d90b587283ef2e1e2291f11a8b8f91e97b0321a77857eff",
+    "scripts/prepare_solar_pro4_request.py": "3cba40f528aadd17213a010704ce4d85823ae9c6e043231d799832b6c8a30570"
+  },
+  "report_bundle_sha256": "70183a78bf0b76789040908956840a8cee8e8da6070681ca5168c9867c1ec935",
+  "visual_review_of_final_report": "not applicable; no final report exists; visual review remains required for Solar-authored final PDF",
+  "status": "preflight_passed_with_libreoffice_unavailable_and_final_report_not_yet_created",
+  "report_request_pointer": {
+    "path": "opencode/solar_pro4_request_preflight_v15.md",
+    "sha256_raw": "9beff0d12d8bb3bf75e70a16501572851f3172c824426e8895ef45850a9a92b0",
+    "selected_handoff": "opencode/final-preflight-prepared-v15",
+    "model_called": false
+  },
+  "rendered_sample_visual_review": {
+    "status": "passed_for_smoke_sample",
+    "renderer": "Microsoft Word 16.0 PDF export",
+    "observations": "Korean title/body text, table cell text, and the embedded existing Celecoxib structure image were legible and within the rendered page. This was only a smoke sample, not the final report.",
+    "figure_source": "analysis/experiment06/figures/discovery_studio_celecoxib_figure.png"
+  }
+}
