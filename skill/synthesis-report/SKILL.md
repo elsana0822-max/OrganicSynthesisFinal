@@ -5,9 +5,17 @@ description: 대상 물질의 합성 경로, 단계별 반응 조건, 수율 적
 
 # AI 합성 경로 분석 및 보고서 준비 Skill
 
-## 단일 요청 실행 순서
+## 단일 요청 실행 순서 (기존 검증 run 보고서 작성의 우선 실행 규칙)
 
-사용자가 “제공된 synthesis-report Skill을 활용하여 [대상]의 보고서를 작성해 줘”라고 요청하면 상세 외부 프롬프트를 요구하지 말고 아래 절차를 수행한다. 저장소 루트에서 `python scripts/finalize_report.py verify-current`를 실행하고, 검증된 고정 `runs/<run-id>/opencode/current/`만 연다. 해당 current의 `report_facts.json`, `report_facts.md`, `report_outline.md`, `required_figures.json`, `report_bundle.json`을 읽고 해시를 확인한다. 보고서 본문은 Solar Pro 4가 한국어로 작성한다. 초안은 staging에만 저장한다. `render-draft`가 필수 그림을 manifest 위치에 자동 삽입해 실제 DOCX/PDF를 만든다. 실제 모든 페이지에 대한 사람의 시각 검토가 끝나기 전에는 승인되지 않는다. `approve-render`만 최종 게시할 수 있다. current가 없거나 해시가 맞지 않으면 archive/이전 버전으로 fallback하지 말고 중단한다.
+짧은 보고서 작성 요청만으로 다음을 실제 수행한다. 초안이나 실행 안내만 반환하는 것은 완료가 아니다.
+
+1. 저장소 루트에서 `python scripts/finalize_report.py verify-current`를 한 번 실행한다. 실패하면 중단한다. 성공하면 current의 report_facts.md, report_outline.md, required_figures.json 및 references/report-rules.md와 해당 대상 evidence를 먼저 읽는다. report_facts.json과 report_bundle.json은 필요한 항목만 조회한다. 기계적 해시 검증은 프로그램 결과를 이용하고 원본 전체를 대화에 반복 적재하지 않는다. 원본은 누락·충돌·정확한 인용 확인에 필요한 부분만 추가 조회한다. 아래 실험 및 품질 기준은 모두 유지한다.
+2. Solar Pro 4가 개요의 정확한 제목과 필수 수치·표·단계별 화학 분석을 포함한 Markdown 본문을 staging에 작성한다. 그림은 manifest가 삽입하므로 별도 이미지 링크나 경로 목록을 본문에 넣지 않는다. SMILES는 일반 문단 또는 코드 블록으로 작성할 수 있다. 세션 정보는 별도 기록에 둔다.
+3. 실제 세션 증거와 초안 검토 기록을 작성하고 §15의 공식 render-draft 명령을 실제 실행한다. 임의 DOCX 변환 스크립트를 만들지 않는다. 그림 10개와 실제 렌더링 결과가 확인되기 전에는 보고서 완성이라고 응답하지 않는다.
+4. 실패하면 오류를 모아 한 번의 수정으로 해결하고 한 번만 재렌더링한다. 동일 오류 반복, API 제한, 환경·코드 오류 또는 두 번째 실패 시 즉시 중단하여 오류와 staging 경로를 보고한다. 검수기를 수정하거나 우회하지 않는다. 기존 자료나 실험을 다시 생성하지 않는다.
+5. 성공하면 실제 그림이 삽입된 DOCX/PDF와 검수 상태를 반환하고 사람의 시각 검토를 기다린다. approve-render만 최종 게시한다. 승인 전 파일은 검토용으로 명시한다.
+
+이 실행 순서는 기존 run의 보고서 작성에 한해 아래의 전수 읽기 지시보다 우선한다. 검증 범위, 필수 내용, 화학적 정확성, 11pt 및 20쪽 제한은 완화하지 않는다.
 
 ## 1. 목표와 우선순위
 
@@ -65,7 +73,7 @@ description: 대상 물질의 합성 경로, 단계별 반응 조건, 수율 적
 
 EPI Suite의 Experiment06/07/08 실제 출력을 각각의 `analysis/experimentXX/` 원본 위치에서 확인한다. 관찰된 GUI는 EPI v4.10이며 KOWWIN v1.68, MPBPWIN v1.43, WSKOW v1.42를 사용했다. Celecoxib의 WSKOWWIN 물 용해도 4.341 mg/L (25 °C), log S = −4.944와 4-methylacetophenone의 MP/BP는 다시 계산하지 않는다. Experiment08의 ethyl trifluoroacetate, β-diketone 및 neutral hydrazine free base MP/BP는 추정값이다. Hydrazine hydrochloride 염에는 free-base 수치를 적용하지 않는다. EPI 내부 데이터베이스 참고값과 독립 문헌 실측값을 구분한다. 빠진 개별 화면 캡처는 manifest에서 미보존으로 기록한다.
 
-Discovery Studio는 실제 화면에서 사용한 기능, 입력 구조, 버전, 화면·출력 파일을 확인한다. Experiment06 후속에서 저장한 Celecoxib, diketone 중간체 및 4-sulfamidophenylhydrazine 반응물의 전체 CPK 화면 이미지는 `discovery_studio_followup.images`에 기록되어 있다. 좌표는 기존 RDKit ETKDGv3/MMFF 시각화 conformer로, MOPAC 최적화 구조가 아니다. Fit To Screen은 화면 맞춤만 뜻하며 계산이나 반응 접근성 분석을 수행한 것은 아니다. RDKit/Matplotlib 그림은 DS 결과라고 표시하지 않는다.
+Discovery Studio는 실제 화면에서 사용한 기능, 입력 구조, 버전, 화면·출력 파일을 확인한다. Experiment06 후속에서 저장한 Celecoxib, diketone 중간체 및 4-sulfamidophenylhydrazine 반응물의 전체 3D 구조 화면 이미지는 `discovery_studio_followup.images`에 기록되어 있다. 좌표는 기존 RDKit ETKDGv3/MMFF 시각화 conformer로, MOPAC 최적화 구조가 아니다. Fit To Screen은 화면 맞춤만 뜻하며 계산이나 반응 접근성 분석을 수행한 것은 아니다. RDKit/Matplotlib 그림은 DS 결과라고 표시하지 않는다.
 
 기존 그림이 충분하면 재생성하지 않는다. 모든 figure는 단계 ID·출처·구조 경로와 연결하고 누락 경로는 검증한다. 서로 다른 점수척도는 같은 축에 비교하지 않으며 미산출 수율을 0으로 그리지 않는다.
 
@@ -117,9 +125,9 @@ OpenCode/Pi/Feynman 비교는 동일 Skill hash, 입력 및 같은 모델/provid
 
 `epi_temperature_comparison.csv`와 해당 그림을 이용하여 ASKCOS 조건 후보의 온도 및 별도로 구분된 SR2021 문헌 반응 온도를 MPBPWIN의 순수 성분 물성 추정값과 비교한다. Parrot의 온도 정보는 여전히 미확보 상태이다. EPI 내부 데이터베이스의 일치 항목은 독립적인 측정값이 아니다. 물질 상태 비교만으로 용해 여부, 반응 가능성, 수율 또는 반응 성공 여부를 확정할 수 없다.
 
-새로운 `reaction_center_atom_mapping.png`는 RDKit을 이용한 2차원 주석 이미지이다. Experiment07의 접근성 분석 수치와 Experiment06의 Discovery Studio CPK 캡처는 선행 작업으로 연결되어 있다. Experiment08에서는 최초 실행 시 `Set Up Discovery Studio` 창이 열렸고, 이후 재시도에서 SDF 파일을 불러왔으나 그래픽 뷰포트가 검은 화면으로 남아(`FAILED_RENDER_BLACK_GRAPHICS_VIEW`) 새로운 Discovery Studio 반응 중심 시각화 이미지를 생성하지 못했다. RDKit 분석을 Discovery Studio의 결과로 기술하지 않는다.
+새로운 `reaction_center_atom_mapping.png`는 RDKit을 이용한 2차원 주석 이미지이다. Experiment07의 접근성 분석 수치와 Experiment06의 Discovery Studio 3D 구조 캡처는 선행 작업으로 연결되어 있다. Experiment08에서는 최초 실행 시 `Set Up Discovery Studio` 창이 열렸고, 이후 재시도에서 SDF 파일을 불러왔으나 그래픽 뷰포트가 검은 화면으로 남아(`FAILED_RENDER_BLACK_GRAPHICS_VIEW`) 새로운 Discovery Studio 반응 중심 시각화 이미지를 생성하지 못했다. RDKit 분석을 Discovery Studio의 결과로 기술하지 않는다.
 
-OpenCode/Pi/Feynman CLI 버전은 확인할 수 있었으나, 무료 사용 권한과 사용량 한도가 검증된 동일 모델 및 제공자를 확보하지 못했다. 하네스를 통한 모델 호출은 수행하지 않았다. 해당 비교는 미실행 상태로 유지한다. 기존 AI 수율 값은 null로 유지하며, MOPAC의 GNORM 기준은 여전히 미충족 상태이고 Solar Pro 4는 호출하지 않았다.
+OpenCode/Pi CLI 버전과 Feynman 설치 패키지 버전은 확인했으나 Feynman CLI 버전 명령은 시간 초과되었고,, 무료 사용 권한과 사용량 한도가 검증된 동일 모델 및 제공자를 확보하지 못했다. 하네스를 통한 모델 호출은 수행하지 않았다. 해당 비교는 미실행 상태로 유지한다. 기존 AI 수율 값은 null로 유지하며, MOPAC의 GNORM 기준은 여전히 미충족 상태이고 Solar Pro 4는 호출하지 않았다.
 
 ## 13. 최종 작성 우선순위
 기본 배점 80점(정보 다양성 30, 구조 이미지 중심 가독성 30, Solar Pro 4 재현성 20)을 우선한다. Experiment08로 추가 실험을 종료하며 가산점 미수행 항목 때문에 보고서 작성을 지연하지 않는다. 최신 결과가 과거 기록보다 우선한다. DS 재시도 근거는 analysis/experiment08/discovery_studio_retry.json을 확인하되 실제 경로는 manifest를 따른다.
