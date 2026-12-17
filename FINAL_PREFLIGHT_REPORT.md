@@ -37,7 +37,9 @@
 - `python scripts/project.py check`: `preparation_valid`; 이는 파일 준비 검사이며 구조나 화학적 타당성 검증이 아니다.
 - 기존 run의 `python scripts/project.py bundle --run-dir runs/celecoxib-20261214-experiment01-askcos-local`: 성공, `ready_for_report=True`. 이 플래그는 근거 기록 상태를 뜻한다.
 - OpenCode `check`, 버전 관찰 및 handoff 검증은 오프라인으로 수행한다. v16 요청은 모델을 호출하지 않는다.
+- 최종 handoff ZIP을 별도 경로 `C:\OSV17`에 Python 표준 ZIP 도구로 풀고, 그 폴더를 working directory로 하며 `PYTHONPATH`를 비운 상태에서 compileall 및 전체 unittest를 수행했다. 독립 ZIP 환경에서도 76개 통과, 0 실패.
 - 독립 smoke 문서에서 Markdown→DOCX→Word PDF 변환을 실제 수행했다. Word 16.0이 DOCX를 1쪽으로 재페이지화했고 PDF도 1쪽이었다. 한글 본문, Normal 11pt, A4, 사방 20mm, 표 1개, 실제 전체 반응 그림 1개 및 반환 파일 SHA-256을 확인했다. 렌더된 페이지 이미지도 검토했다. LibreOffice는 설치되지 않아 비교하지 않았다.
+- ZIP 패키저는 저장소에 커밋된 파일만 포함하고, secret 패턴, 파일별 바이트 해시, CRC, 내부/외부 manifest 및 ZIP 안팎의 report bundle SHA를 확인한다. 생성된 파일과 원격 일치 커밋은 외부 manifest를 기준으로 한다.
 - smoke 문서는 `C:\OrganicSynthesisWorkspace\verification\report-smoke-20261217\`에 있으며 최종 제출 보고서가 아니다.
 - `scripts/finalize_experiment08.py`는 전체 경로 그림이 manifest에 있는 최신 Experiment08을 덮어쓰지 않도록 보호 거부를 확인했다.
 - 최신 오프라인 작성 자료는 `opencode/final-preflight-prepared-v16/`이며 no-argument 자동 선택이 v16을 검증·선택했다. handoff mode는 `report_handoff`; 준비 시 모델/API 호출은 없었다. OpenCode `v2.5.1`은 이 컴퓨터의 `--version` 명령으로 관찰했다. `upstage/solar-pro4`는 handoff의 요청 메타데이터이지 실제 활성 세션 모델 확인이 아니다.
