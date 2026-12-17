@@ -122,3 +122,25 @@ This ZIP was built from commit `4a3d46f`; this report update will be committed a
 - Updated source-code file `scripts/build_report_authoring_materials.py`; figure manifest still lists 10 required figures and hashes are validated by the current handoff verifier.
 
 `READY_FOR_SOLAR` remains appropriate for beginning a new Solar Pro 4 report session after this synchronization. It indicates verified preparation evidence only; the report must still pass actual content review, Word/PDF rendering, 11 pt and 20-page checks, and human visual review before approval.
+
+## Final integration follow-up (2026-12-18, requested Skill revision c16a219)
+
+- Fast-forwarded local `main` to `c16a219aa7c7e6f5d0601d4d4cdfef4aa7a1a095`. Pre-existing untracked archive snapshots and EPI GUI output captures were preserved. No Experiment01–08 raw experiment file was edited.
+- Reconciled the c16a219 Skill/evidence corrections with raw records. E03 reactive-site charges match the retained `mopac_best_atomic_charges.csv` and associated retry outputs. EPI summaries identify WSKOWWIN v1.42 route-compound estimates (ETFA 8063, diketone 1388, neutral hydrazine free base 258800 mg/L at 25 °C); the record now explicitly labels them estimates, ties each to its own input SMILES/source hash, and prohibits applying the free-base value to the hydrochloride. Celecoxib remains 4.341 mg/L and log S −4.944.
+- Canonical materials were regenerated with **18 source records** and **10 required figures**. Four condition groups carry three candidates each; ASKCOS raw K/amt/score and Parrot’s missing temperatures remain separate. Yield-BERT outputs remain raw with accepted AI yield `null`; initial/follow-up MOPAC values remain separate. Root/current bundle equality and instruction hashes verified.
+- Added relationship-aware regression cases for molecular substitution, stoichiometric base wording, reagent SMILES/name mapping, chloride/HCl distinction, E03 atom/charge pairing, RDKit C5/C8 reversal and distance interpretation, solvent-specific pKa, EPI solubility/salt scope, exact primary citation metadata, DRFP figure visual review, and conclusion repetition of unverified values. Corrective and explicit limitation wording is tested as a passing case.
+- `python -m compileall -q scripts tests verification`: passed. `python -m unittest discover -s tests`: **142/142 passed** (baseline 129 plus 13 new checks). The suite’s Microsoft Word COM integration test passed a rendered 20-page case and blocked 21- and 32-page cases.
+- Actual prior-file regression evidence: `celecoxib_report_final_v14.docx` (SHA-256 `cef861a36481cad36be42958f58654f2e8aa194cb88a8b193caf8f9f09825a21`) is **32 pages** in Microsoft Word 16.0 and the page gate returns `word_page_gate_pass=false`. The 18-page 2026-12-18 generated DOCX has only **6 inline images**, and its accompanying Markdown produces **46 semantic failures**; its DOCX package check also fails on a page-splitting table row. Both external files were inspected read-only and remain unmodified. No exact 29-page file was found.
+- The DRFP report figures were regenerated deterministically from retained Experiment05 metric/audit/domain JSON. The original Experiment05 plots remain unchanged. Visual inspection confirms the performance legend no longer overlaps its R²/split notes; the domain figure states that counts/similarity are not yield predictions.
+- The official synthetic Markdown→DOCX/PDF smoke passed under Microsoft Word 16.0. The test rendered to 6 pages and verified Korean text, a table, fenced reaction SMILES, A4, 20 mm margins, 11 pt, all **10/10** required DOCX images, and **10/10** rendered PDF image objects. The three Discovery Studio figures are inserted as one readable three-column panel; required captions, image IDs/source hashes, table header repetition, and non-splitting row flags are checked. Human visual review of a future Solar-authored report remains required.
+- `python scripts/project.py check` returned `preparation_valid`; `python scripts/finalize_report.py verify-current` and `python scripts/opencode_handoff.py verify-current` selected the fixed `opencode/current` path and passed. The synthetic smoke is a pipeline test, not a chemical report or final approval.
+
+### Active preparation hashes after this run
+
+- Root and current bundle SHA-256: `3fd1bf515352fb64d856ebe4beb7bb5002be88443ec5aeb69b9f9eec9050d5ef`.
+- Current handoff manifest SHA-256: `1105d6fcf0d103d646a3e194ce152c7953cdb415fec99d01df737a050ce2defd`.
+- `report_facts.json`: `843d67ca688733e60509d12b3378e5ed6e0e21a18155ec9a7aceef6027e9e2cf`.
+- `report_facts.md`: `fc38490c5989a7d56f2413437e6073def6fa20a21d1720c9c9ff30cd32fe427b`.
+- Required figure manifest: `c571440770e91be683457eb73e11376ac48c3555f913ec19cb93422bdac7dd66`.
+
+`READY_FOR_SOLAR`: the fixed preparation and official rendering path are ready for a fresh Solar Pro 4 writing session. This does not approve an authored report. The new draft must pass current content checks and actual Word/PDF layout checks, then a human must inspect the exact rendered files before `approve-render`.

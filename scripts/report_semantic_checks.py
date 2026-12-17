@@ -15,7 +15,10 @@ REQUIRED_SEMANTIC_CHECKS = (
     "atom_index_convention", "physical_state_vs_temperature",
     "askcos_amount_semantics", "epi_five_species_mp_bp",
     "drfp_model_and_rf_settings", "mopac_attempt_binding",
-    "figure_axis_caption_review", "stage_integrated_discussion",
+    "mopac_reactive_charges", "structure_substitution", "stoichiometric_base",
+    "chemical_species_identity", "rdkit_distance_interpretation", "pka_solvent_scope",
+    "epi_solubility_and_salt", "reference_metadata", "figure_axis_caption_review",
+    "drfp_visual_review", "stage_integrated_discussion", "integrated_conclusion_consistency",
 )
 
 EPI_ROWS = {
@@ -51,6 +54,16 @@ MOPAC_TUPLES = {
             ("-36.23526", "-11.744", "2.561", "14.305", "1.80826")),
 }
 
+# E03 selected attempt, MOPAC one-based atom IDs and net partial charges (e).
+MOPAC_REACTIVE_CHARGES_E03 = {
+    ("4-methylacetophenone", "alpha carbon", "1"): "-0.659809",
+    ("4-methylacetophenone", "carbonyl carbon", "2"): "0.658777",
+    ("ethyl trifluoroacetate", "carbonyl carbon", "4"): "0.587136",
+    ("diketone", "aryl-side carbonyl", "6"): "0.652541",
+    ("diketone", "cf3-side carbonyl", "9"): "0.560169",
+    ("hydrazine", "terminal nitrogen", "1"): "-0.430976",
+    ("hydrazine", "aryl-bound nitrogen", "2"): "-0.324624",
+}
 
 def _norm(value: str) -> str:
     value = value.replace("−", "-").replace("–", "-")
@@ -213,6 +226,174 @@ def check_celecoxib_report(text: str, table_rows: list[list[str]]) -> list[str]:
                    _has_any(s, ("ai 수율", "ai yield")) and _has_any(s, ("null", "미산출")) for s in sentences):
             failures.append(f"stage_integrated_discussion: {step.upper()} needs a same-step synthesis judgment connecting literature, conditions, and null AI yield")
 
+    # Product substitution: CF3 is on pyrazole C3, not on the para position of
+    # the p-tolyl phenyl ring. A sentence that explicitly corrects the wrong
+    # description is allowed; a positive structure assignment is not.
+    for sentence in _sentences(text):
+        s = _norm(sentence)
+        wrong_substitution = re.search(r"(?:p[- ]?)?cf3[- ]phenyl|4[- ]\(trifluoromethyl\)phenyl|para[- ]trifluoromethylphenyl|파라[- ]?(?:cf3|트리플루오로메틸)[- ]?페닐|p[- ]?cf3[- ]?페닐", s)
+        if wrong_substitution and ("celecoxib" in s or "pyrazole" in s or "product" in s):
+            prefix = s[max(0, wrong_substitution.start() - 55):wrong_substitution.start()]
+            if not re.search(r"\bnot\b|incorrect|wrong|misassign|아니|아닌|오류|잘못", prefix):
+                failures.append("structure_substitution: CF3 is assigned to para-CF3-phenyl rather than pyrazole C3")
+                break
+    structure_rows = [r for r in joined_rows if "celecoxib" in r or "product" in r or "생성물" in r]
+    if not any("n1" in r and _has_any(r, ("4-sulfamoylphenyl", "sulfamidophenyl", "sulfamoylphenyl")) and
+               "c3" in r and "cf3" in r and "c5" in r and _has_any(r, ("p-tolyl", "4-methylphenyl"))
+               for r in structure_rows):
+        failures.append("structure_substitution: a row must bind N1/sulfamoylphenyl, C3/CF3, and C5/p-tolyl in Celecoxib")
+
+    # Sodium is used at 1.4 equivalents in the literature preparation of
+    # sodium ethoxide. Avoid reducing this to a catalytic-base description.
+    for sentence in _sentences(text):
+        s = _norm(sentence)
+        if ("s01" in s or "claisen" in s) and _has_any(s, ("sodium ethoxide", "naoet", "sodium 1.4")) and \
+                _has_any(s, ("catalyst", "catalytic", "촉매")) and \
+                not _has_any(s, ("not a catalyst", "not catalytic", "not a simple catalyst", "not catalytic amount",
+                                 "촉매가 아니다", "촉매가 아니라", "화학량론적", "stoichiometric")):
+            failures.append("stoichiometric_base: the literature 1.4-equivalent sodium/base charge is described as a simple catalyst")
+            break
+    if not any("s01" in r and "1.4" in r and _has_any(r, ("stoichiometric", "화학량론적"))
+               for r in joined_rows):
+        failures.append("stoichiometric_base: S01 literature sodium/base charge must be shown as 1.4 equivalents, not a catalytic amount")
+
+    # Verify names against the explicit structures in the condition tables.
+    species_pairs = (
+        ("ccocc", "diethyl ether"),
+        ("coc(c)(c)c", "mtbe"), ("co", "methanol"), ("cco", "ethanol"),
+        ("ccoc(=o)c", "ethyl acetate"), ("cc(=o)o", "acetic acid"),
+    )
+    wrong_names = {
+        "ccocc": ("methanol", "ethanol", "mtbe", "methyl tert-butyl ether", "메탄올", "에탄올", "메틸 tert-부틸 에테르"),
+        "coc(c)(c)c": ("diethyl ether", "methanol", "ethanol", "디에틸 에테르", "메탄올", "에탄올"),
+        "co": ("diethyl ether", "mtbe", "ethanol", "ethyl acetate", "acetic acid", "디에틸 에테르", "에탄올", "에틸 아세테이트", "아세트산"),
+        "cco": ("diethyl ether", "mtbe", "methanol", "ethyl acetate", "acetic acid", "디에틸 에테르", "메탄올", "에틸 아세테이트", "아세트산"),
+        "ccoc(=o)c": ("acetic acid", "ethanol", "diethyl ether", "아세트산", "에탄올", "디에틸 에테르"),
+        "cc(=o)o": ("ethyl acetate", "ethanol", "diethyl ether", "에틸 아세테이트", "에탄올", "디에틸 에테르"),
+    }
+    for raw_row, row in zip(rows, joined_rows):
+        cells_compact = [re.sub(r"\s+", "", cell) for cell in raw_row]
+        for smiles, _ in species_pairs:
+            token = re.sub(r"\s+", "", smiles)
+            if not any(cell == token or cell.startswith(token + "(") for cell in cells_compact):
+                continue
+            if any(re.search(rf"(?<![a-z]){re.escape(_norm(name))}(?![a-z])", row)
+                   for name in wrong_names.get(smiles, ())) and not _is_corrective(row):
+                failures.append(f"chemical_species_identity: SMILES/name pairing is inconsistent for {smiles}")
+                break
+        if "[cl-]" in row and _has_any(row, ("hcl", "hydrogen chloride", "[clh]")) and not _is_corrective(row):
+            failures.append("chemical_species_identity: chloride anion is conflated with neutral HCl")
+        if ("[clh]" in row or re.search(r"(?<![a-z])cl(?![a-z])", row)) and \
+                _has_any(row, ("chloride ion", "chlorine radical", "염화 이온", "염소 라디칼")) and \
+                not (_has_any(row, ("not chloride", "not a chloride", "not radical", "염화 이온이 아니", "라디칼이 아니")) or _is_corrective(row)):
+            failures.append("chemical_species_identity: neutral Cl/[ClH] graph is promoted to chloride/radical without evidence")
+
+    # ASKCOS `amt` is a raw model field; it is not experimental equivalents.
+    for row in joined_rows:
+        has_amt = "askcos" in row and re.search(r"\b(?:amt|amount)\b", row)
+        if has_amt and re.search(r"\b(?:eq|equiv|equivalents?|당량)\b", row):
+            if not _has_any(row, ("not experimental", "not validated", "not equivalent", "not be called equivalents",
+                                  "does not mean equivalent", "not stoichiometric", "실험 당량 아님",
+                                  "검증된 당량 아님", "당량이라고 부를 수 없", "단위 미확인")):
+                failures.append("askcos_amount_semantics: raw ASKCOS amt/amount is labeled as experimental equivalents")
+                break
+
+    # The selected E03 reactive-center charge mapping is an explicit structured
+    # requirement. Values, atom IDs, compound, and attempt must share a row.
+    charge_aliases = {
+        "4-methylacetophenone": ("4-methylacetophenone", "4-map"),
+        "ethyl trifluoroacetate": ("ethyl trifluoroacetate", "etfa"),
+        "diketone": ("diketone", "β-diketone", "beta-diketone"),
+        "hydrazine": ("hydrazine",),
+    }
+    for (substance, site, atom_id), charge in MOPAC_REACTIVE_CHARGES_E03.items():
+        aliases_for_row = charge_aliases[substance]
+        candidates = [r for r in joined_rows if any(alias in r for alias in aliases_for_row)
+                      and ("e03" in r or "experiment03" in r or "follow-up" in r or "후속" in r)]
+        atom_marked = [r for r in candidates if re.search(rf"(?:mopac\s*)?(?:atom|원자|id)\s*{atom_id}\b", r)]
+        site_marked = [r for r in atom_marked if _has_any(r, tuple(site.split("-")) + (site,))]
+        if not any(_number_present(r, charge) and _has_any(r, ("charge", "partial charge", "전하"))
+                   for r in site_marked):
+            failures.append(f"mopac_reactive_charges: E03 {substance} {site} must bind MOPAC atom {atom_id} to {charge} e in one row")
+    suspect_charges = ("-0.265", "0.732", "0.730", "0.674", "-0.641", "-0.508")
+    for row in joined_rows:
+        if _has_any(row, ("mopac", "partial charge", "전하")) and any(_number_present(row, value) for value in suspect_charges):
+            if not _has_any(row, ("unverified", "incorrect", "wrong", "미확인", "오류", "잘못")):
+                failures.append("mopac_reactive_charges: known unverified charge value appears as a result")
+                break
+
+    # RDKit C5 is the aryl-side carbonyl and C8 is the CF3-side carbonyl.
+    for row in joined_rows:
+        if "s02" not in row or "diketone" not in row and "β-diketone" not in row and "beta-diketone" not in row:
+            continue
+        if ("c5" in row and _has_any(row, ("cf3-side", "cf3 side"))) or \
+                ("c8" in row and _has_any(row, ("aryl-side", "aryl side"))):
+            failures.append("rdkit_atom_mapping: S02 aryl-side/C5 and CF3-side/C8 assignments are reversed")
+            break
+    for sentence in _sentences(text):
+        s = _norm(sentence)
+        if _has_any(s, ("distance", "거리")) and _has_any(s, ("shorter", "짧은", "짧을수록")) and \
+                _has_any(s, ("easier access", "more accessible", "접근이 쉽", "접근 용이")):
+            if not _has_any(s, ("not", "아니", "아님", "반대", "혼잡")):
+                failures.append("rdkit_distance_interpretation: shorter nearest-neighbor distance is treated as easier access")
+                break
+
+    # pKa values from different solvents are not directly comparable without
+    # an explicit solvent-specific caveat.
+    solvent_names = ("water", "aqueous", "dmso", "acetonitrile", "thf", "ethanol", "methanol", "물", "수용액")
+    for sentence in _sentences(text):
+        s = _norm(sentence)
+        present = [name for name in solvent_names if name in s]
+        if len(present) >= 2 and _has_any(s, ("pka", "pkₐ")) and \
+                _has_any(s, ("higher", "lower", "more acidic", "less acidic", "greater acidity", "더 강한 산", "산성이 더", "높다", "낮다")):
+            if not _has_any(s, ("not directly comparable", "cannot be directly compared", "solvent-dependent",
+                                "different solvent scales", "직접 비교할 수 없", "직접 비교 불가", "용매 의존")):
+                failures.append("pka_solvent_scope: pKa values in different solvents are compared without a scope caveat")
+                break
+
+    # Celecoxib water solubility and logS are paired outputs; EPI free-base
+    # estimates must not be assigned to the hydrochloride salt.
+    if not any("celecoxib" in r and "wskowwin" in r and _number_present(r, "4.341") and
+               _number_present(r, "-4.944") for r in joined_rows):
+        failures.append("epi_solubility_and_salt: Celecoxib WSKOWWIN 4.341 mg/L and dimensionless logS -4.944 must be paired")
+    if any(_has_any(row, ("hydrazine hydrochloride", "hydrochloride salt", "hydrazine hcl")) and
+           any(_number_present(row, value) for value in ("131.93", "351.92")) and not _is_corrective(row)
+           for row in joined_rows):
+        failures.append("epi_solubility_and_salt: hydrazine free-base MP/BP is assigned to hydrochloride")
+    if any("celecoxib" in row and _has_any(row, ("solubility", "wskow", "water solubility")) and
+           any(_number_present(row, value) for value in ("8063", "1388", "258800")) and not _is_corrective(row)
+           for row in joined_rows):
+        failures.append("epi_solubility_and_salt: an unverified solubility value is assigned to Celecoxib")
+    if not any("4-sulfamidophenylhydrazine" in r and "free base" in r and
+               _number_present(r, "131.93") and _number_present(r, "351.92") for r in joined_rows):
+        failures.append("epi_solubility_and_salt: hydrazine EPI estimate must be labeled as free base")
+
+    # Bibliographic fields are checked together to prevent an incorrect or
+    # abbreviated citation from silently passing as the primary source.
+    citation_line_ok = False
+    for line in text.splitlines():
+        citation_line = _norm(line)
+        has_pages = re.search(r"\b138\s*[-–—]\s*146\b", citation_line) is not None
+        has_volume = bool(re.search(r"(?:volume\s*)?6\s*,?\s*(?:pages?\s*)?138\s*[-–—]\s*146", citation_line))
+        if (all(_norm(item) in citation_line for item in (
+                "scholtz", "riley", "improved batch and flow syntheses",
+                "reaction chemistry & engineering", "2021", "10.1039/d0re00346h"))
+                and has_pages and has_volume):
+            citation_line_ok = True
+            break
+    if not citation_line_ok:
+        failures.append("reference_metadata: primary Celecoxib synthesis citation lacks verified author/title/journal/year/volume/pages/DOI fields")
+
+    lines = text.splitlines()
+    conclusion_start = next((i for i, line in enumerate(lines)
+                             if _has_any(line, ("## 결론", "## conclusion"))), len(lines))
+    conclusion = "\n".join(lines[conclusion_start:])
+    for sentence in _sentences(conclusion):
+        if any(_number_present(_norm(sentence), value) for value in suspect_charges + ("8063", "1388", "258800")) and \
+                not _has_any(sentence, ("unverified", "incorrect", "not adopted", "미확인", "오류", "사용하지 않")):
+            failures.append("integrated_conclusion_consistency: a known incorrect/unverified value is repeated as a conclusion")
+            break
+
     return failures
 
 
@@ -272,6 +453,20 @@ def validate_semantic_review(review: dict, text: str, table_rows: list[list[str]
             caption = visual.get("caption_excerpt") if isinstance(visual, dict) else None
             if not isinstance(caption, str) or len(caption.strip()) < 10 or _norm(caption) not in _norm(text):
                 failures.append("semantic_review:figure_axis_caption_review: checked caption excerpt must occur in report")
+        if check_id == "drfp_visual_review":
+            visual = row.get("visual_inspection", {})
+            required_drfp_paths = {
+                item.get("path") for item in bundle.get("figures", []) if isinstance(item, dict)
+                and item.get("id") in {"drfp_performance", "drfp_domain"}
+            }
+            reviewed_paths = set(visual.get("figure_paths", [])) if isinstance(visual, dict) else set()
+            if len(required_drfp_paths) != 2 or not required_drfp_paths.issubset(reviewed_paths):
+                failures.append("semantic_review:drfp_visual_review: both indexed DRFP performance/domain figures must be visually reviewed")
+            if not isinstance(visual, dict) or not visual.get("reviewer_id") or not all(
+                    visual.get(key) is True for key in ("axes_checked", "legend_checked", "captions_checked")):
+                failures.append("semantic_review:drfp_visual_review: actual axis, legend, and caption inspection is required")
+            if not required_drfp_paths.issubset(set(paths)):
+                failures.append("semantic_review:drfp_visual_review: both reviewed figures must be linked as check evidence")
         if not row.get("reviewer_notes") or len(str(row.get("reviewer_notes"))) < 30:
             failures.append(f"semantic_review:{check_id}: review rationale must explain the decision")
     return failures

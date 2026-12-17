@@ -226,6 +226,86 @@
         "reviewer_notes": null
       },
       {
+        "id": "mopac_reactive_charges",
+        "status": "PENDING",
+        "manually_verified": false,
+        "reviewer_id": null,
+        "review_method": null,
+        "report_excerpt": null,
+        "evidence_paths": [],
+        "reviewer_notes": null
+      },
+      {
+        "id": "structure_substitution",
+        "status": "PENDING",
+        "manually_verified": false,
+        "reviewer_id": null,
+        "review_method": null,
+        "report_excerpt": null,
+        "evidence_paths": [],
+        "reviewer_notes": null
+      },
+      {
+        "id": "stoichiometric_base",
+        "status": "PENDING",
+        "manually_verified": false,
+        "reviewer_id": null,
+        "review_method": null,
+        "report_excerpt": null,
+        "evidence_paths": [],
+        "reviewer_notes": null
+      },
+      {
+        "id": "chemical_species_identity",
+        "status": "PENDING",
+        "manually_verified": false,
+        "reviewer_id": null,
+        "review_method": null,
+        "report_excerpt": null,
+        "evidence_paths": [],
+        "reviewer_notes": null
+      },
+      {
+        "id": "rdkit_distance_interpretation",
+        "status": "PENDING",
+        "manually_verified": false,
+        "reviewer_id": null,
+        "review_method": null,
+        "report_excerpt": null,
+        "evidence_paths": [],
+        "reviewer_notes": null
+      },
+      {
+        "id": "pka_solvent_scope",
+        "status": "PENDING",
+        "manually_verified": false,
+        "reviewer_id": null,
+        "review_method": null,
+        "report_excerpt": null,
+        "evidence_paths": [],
+        "reviewer_notes": null
+      },
+      {
+        "id": "epi_solubility_and_salt",
+        "status": "PENDING",
+        "manually_verified": false,
+        "reviewer_id": null,
+        "review_method": null,
+        "report_excerpt": null,
+        "evidence_paths": [],
+        "reviewer_notes": null
+      },
+      {
+        "id": "reference_metadata",
+        "status": "PENDING",
+        "manually_verified": false,
+        "reviewer_id": null,
+        "review_method": null,
+        "report_excerpt": null,
+        "evidence_paths": [],
+        "reviewer_notes": null
+      },
+      {
         "id": "figure_axis_caption_review",
         "status": "PENDING",
         "manually_verified": false,
@@ -244,7 +324,34 @@
         }
       },
       {
+        "id": "drfp_visual_review",
+        "status": "PENDING",
+        "manually_verified": false,
+        "reviewer_id": null,
+        "review_method": null,
+        "report_excerpt": null,
+        "evidence_paths": [],
+        "reviewer_notes": null,
+        "visual_inspection": {
+          "reviewer_id": null,
+          "figure_paths": [],
+          "axes_checked": false,
+          "legend_checked": false,
+          "captions_checked": false
+        }
+      },
+      {
         "id": "stage_integrated_discussion",
+        "status": "PENDING",
+        "manually_verified": false,
+        "reviewer_id": null,
+        "review_method": null,
+        "report_excerpt": null,
+        "evidence_paths": [],
+        "reviewer_notes": null
+      },
+      {
+        "id": "integrated_conclusion_consistency",
         "status": "PENDING",
         "manually_verified": false,
         "reviewer_id": null,
@@ -260,7 +367,7 @@
     "report_facts.json": "843d67ca688733e60509d12b3378e5ed6e0e21a18155ec9a7aceef6027e9e2cf",
     "report_facts.md": "fc38490c5989a7d56f2413437e6073def6fa20a21d1720c9c9ff30cd32fe427b",
     "report_outline.md": "e7a6cc2ebe9ad47851ba6db0bbdc9d9af4841cac91bc54604abd30195f1b1f37",
-    "required_figures.json": "38eff5f2981077d3d53c7783cd3270b79157d11878e449a4e768d011bdbae8f8"
+    "required_figures.json": "c571440770e91be683457eb73e11376ac48c3555f913ec19cb93422bdac7dd66"
   },
   "required_figure_review": [
     {
@@ -275,17 +382,17 @@
       "id": "drfp_performance",
       "status": "PENDING",
       "report_heading": "수율 모델 성능과 적용 범위",
-      "caption": "그림 2. Experiment05 DRFP Random Forest와 학습 평균 baseline의 내부 holdout 성능 비교.",
-      "source_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment05/drfp_holdout_vs_baseline.png",
-      "source_sha256": "0838fc6458a9b2386c1d2bceb06e52c574c7550f4a596c571f4eeb1d8aa943ac"
+      "caption": "그림 2. Experiment05 Random Forest와 train-mean baseline의 내부 holdout MAE/RMSE 및 R² 비교. 공식 split은 중복 누출로 사용하지 않았다.",
+      "source_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment08/figures/drfp_performance_report.png",
+      "source_sha256": "4507b20414aee1f024d9d87dd7b0e6e6e8b557cd86feafce9317e669852ff5bc"
     },
     {
       "id": "drfp_domain",
       "status": "PENDING",
       "report_heading": "수율 모델 성능과 적용 범위",
-      "caption": "그림 3. Claisen 및 pyrazole 후보 반응의 데이터 지원 범위와 유사도 분석.",
-      "source_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment05/drfp_domain_support.png",
-      "source_sha256": "c1e8eab7b8973d16d7fdb0ae1d80b7d6c2631f4f15c48f6cc330257ba663f767"
+      "caption": "그림 3. Experiment05의 거친 SMARTS 반응군 표본 수와 S01/S02 최대 DRFP Tanimoto 유사도. 수율 예측이나 보정 성능을 나타내지 않는다.",
+      "source_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment08/figures/drfp_domain_report.png",
+      "source_sha256": "e3b3f8669f93f157834ef33d7d528cd5520b96119ba1433ef73db7962273f568"
     },
     {
       "id": "epi_s01_temperature",

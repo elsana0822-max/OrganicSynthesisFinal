@@ -97,8 +97,9 @@ class RequiredFigureRenderingTests(unittest.TestCase):
         self.assertIn("bullet item", [p.text for p in document.paragraphs])
         self.assertIn("1. numbered item", [p.text for p in document.paragraphs])
         self.assertIn("quoted line", [p.text for p in document.paragraphs])
-        self.assertEqual(len(document.tables), 1)
-        self.assertEqual([c.text for c in document.tables[0].rows[1].cells], ["A|B", "left|right"])
+        self.assertEqual(len(document.tables), 2)  # one Markdown table plus the three-image Discovery Studio panel
+        escaped_table = next(table for table in document.tables if len(table.columns) == 2)
+        self.assertEqual([c.text for c in escaped_table.rows[1].cells], ["A|B", "left|right"])
         self.assertEqual(len(document.inline_shapes), 10)
 
     def test_unclosed_code_fence_is_rejected_without_partial_docx(self):

@@ -198,6 +198,46 @@ def render(markdown: Path, output: Path, image_root: Path | None = None,
     def insert_required(anchor_paragraph, heading_text: str) -> None:
         matches = [item for item in required_figures
                    if item["insertion_heading"] == heading_text]
+        ds_ids = {"ds_celecoxib", "ds_diketone", "ds_hydrazine"}
+        ds_matches = [item for item in matches if item.get("id") in ds_ids]
+        if ds_matches:
+            if {item.get("id") for item in ds_matches} != ds_ids:
+                raise ValueError("The three Discovery Studio figures must be present together for the comparison panel")
+            panel = document.add_table(rows=1, cols=3)
+            panel.autofit = False
+            panel.style = "Table Grid"
+            panel_width = Cm(16.5 / 3)
+            for cell, item in zip(panel.rows[0].cells, ds_matches):
+                path = resolve_image(item["path"], markdown, image_root)
+                image_hash = sha256(path)
+                if image_hash in image_hashes:
+                    raise ValueError(f"Duplicate image content in required figure manifest: {item['id']}")
+                image_hashes.add(image_hash)
+                cell.width = panel_width
+                paragraph = cell.paragraphs[0]
+                paragraph.alignment = 1
+                shape = paragraph.add_run().add_picture(str(path), width=Cm(float(item["max_width_cm"])))
+                if shape.height > Cm(7.0):
+                    ratio = Cm(7.0) / shape.height
+                    shape.width, shape.height = round(shape.width * ratio), Cm(7.0)
+                shape._inline.docPr.set("descr", f"{item['alt_text']};source-sha256:{item['sha256']}")
+                shape._inline.docPr.set("title", item["id"])
+                caption = cell.add_paragraph(style="Caption")
+                caption.alignment = 1
+                caption.add_run(item["caption"])
+                images.append({"id": item["id"], "path": item["path"], "sha256": image_hash,
+                               "caption": item["caption"], "insertion_heading": heading_text,
+                               "source_path": item.get("source_path"),
+                               "source_sha256": item.get("source_sha256"),
+                               "layout": "three-column Discovery Studio panel"})
+                inserted_required.add(item["id"])
+            panel_row_pr = panel.rows[0]._tr.get_or_add_trPr()
+            panel_row_pr.append(OxmlElement("w:cantSplit"))
+            panel_header = OxmlElement("w:tblHeader")
+            panel_header.set(qn("w:val"), "true")
+            panel_row_pr.append(panel_header)
+            anchor_paragraph._p.addnext(panel._tbl)
+            matches = [item for item in matches if item.get("id") not in ds_ids]
         cursor = anchor_paragraph
         for item in matches:
             path = resolve_image(item["path"], markdown, image_root)

@@ -79,11 +79,13 @@ def make_epi_plot(run: Path, dest: Path, step_id: str) -> None:
 
 
 def ensure_report_figures(repo: Path) -> None:
-    """Materialize derived EPI comparison plots before the run bundle is built."""
+    """Materialize derived report plots from retained experiment records only."""
     run = repo / "runs" / RUN_ID
     folder = run / "analysis/experiment08/figures"
     make_epi_plot(run, folder / "epi_s01_temperature.png", "AIZ-R01-S01")
     make_epi_plot(run, folder / "epi_s02_temperature.png", "AIZ-R01-S02")
+    from experiment05_make_figures import generate_report_figures
+    generate_report_figures(repo)
 
 
 def build(repo: Path, current: Path) -> dict:
@@ -344,13 +346,13 @@ def build(repo: Path, current: Path) -> dict:
 
     figure_specs = [
         ("route_full", f"runs/{RUN_ID}/analysis/experiment08/figures/celecoxib_full_two_step_route.png", "합성 경로와 반응 메커니즘", "그림 1. 문헌 근거로 확장한 S01 Claisen 축합과 S02 pyrazole 고리화의 전체 구조 경로. AI 탐색 단계와 문헌 확장 단계를 구분한다.", 16.0),
-        ("drfp_performance", f"runs/{RUN_ID}/analysis/experiment05/drfp_holdout_vs_baseline.png", "수율 모델 성능과 적용 범위", "그림 2. Experiment05 DRFP Random Forest와 학습 평균 baseline의 내부 holdout 성능 비교.", 15.5),
-        ("drfp_domain", f"runs/{RUN_ID}/analysis/experiment05/drfp_domain_support.png", "수율 모델 성능과 적용 범위", "그림 3. Claisen 및 pyrazole 후보 반응의 데이터 지원 범위와 유사도 분석.", 15.5),
+        ("drfp_performance", f"runs/{RUN_ID}/analysis/experiment08/figures/drfp_performance_report.png", "수율 모델 성능과 적용 범위", "그림 2. Experiment05 Random Forest와 train-mean baseline의 내부 holdout MAE/RMSE 및 R² 비교. 공식 split은 중복 누출로 사용하지 않았다.", 15.5),
+        ("drfp_domain", f"runs/{RUN_ID}/analysis/experiment08/figures/drfp_domain_report.png", "수율 모델 성능과 적용 범위", "그림 3. Experiment05의 거친 SMARTS 반응군 표본 수와 S01/S02 최대 DRFP Tanimoto 유사도. 수율 예측이나 보정 성능을 나타내지 않는다.", 15.5),
         ("epi_s01_temperature", None, "S01 조건 및 물성 검토", "그림 4. S01 ASKCOS 및 문헌 반응 온도와 EPI Suite 순물질 MP/BP 추정치 비교.", 15.5),
         ("epi_s02_temperature", None, "S02 조건 및 물성 검토", "그림 5. S02 ASKCOS 및 문헌 반응 온도와 EPI Suite 순물질 MP/BP 추정치 비교.", 15.5),
-        ("ds_celecoxib", f"runs/{RUN_ID}/analysis/experiment06/figures/discovery_studio_celecoxib_figure.png", "구조 시각화와 반응 중심 접근성", "그림 6. Discovery Studio에서 확보한 Celecoxib 구조 시각화.", 11.0),
-        ("ds_diketone", f"runs/{RUN_ID}/analysis/experiment06/figures/discovery_studio_diketone_intermediate_fit.png", "구조 시각화와 반응 중심 접근성", "그림 7. Discovery Studio에서 확보한 β-diketone 중간체 구조 시각화.", 11.0),
-        ("ds_hydrazine", f"runs/{RUN_ID}/analysis/experiment06/figures/discovery_studio_sulfamidophenylhydrazine_figure.png", "구조 시각화와 반응 중심 접근성", "그림 8. Discovery Studio에서 확보한 sulfamidophenylhydrazine 구조 시각화; 염형 해석은 입력 SDF 기록을 따른다.", 11.0),
+        ("ds_celecoxib", f"runs/{RUN_ID}/analysis/experiment06/figures/discovery_studio_celecoxib_figure.png", "구조 시각화와 반응 중심 접근성", "그림 6. Discovery Studio에서 확보한 Celecoxib 구조 시각화.", 5.25),
+        ("ds_diketone", f"runs/{RUN_ID}/analysis/experiment06/figures/discovery_studio_diketone_intermediate_fit.png", "구조 시각화와 반응 중심 접근성", "그림 7. Discovery Studio에서 확보한 β-diketone 중간체 구조 시각화.", 5.25),
+        ("ds_hydrazine", f"runs/{RUN_ID}/analysis/experiment06/figures/discovery_studio_sulfamidophenylhydrazine_figure.png", "구조 시각화와 반응 중심 접근성", "그림 8. Discovery Studio에서 확보한 sulfamidophenylhydrazine 구조 시각화; 염형 해석은 입력 SDF 기록을 따른다.", 5.25),
         ("rdkit_atom_map", f"runs/{RUN_ID}/analysis/experiment08/figures/reaction_center_atom_mapping.png", "구조 시각화와 반응 중심 접근성", "그림 9. RDKit 기반 반응 중심 및 atom-index 매핑; 원자 인덱스는 0-based.", 15.5),
         ("rdkit_access_vectors", f"runs/{RUN_ID}/analysis/experiment07/figures/reaction_center_approach_vectors_3d.png", "구조 시각화와 반응 중심 접근성", "그림 10. RDKit conformer 기반 반응 중심 접근 방향의 기하학적 시각화; 수율이나 선택성의 직접 계산은 아니다.", 15.5),
     ]

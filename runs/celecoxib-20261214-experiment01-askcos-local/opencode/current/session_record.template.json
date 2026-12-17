@@ -30,11 +30,11 @@
   "skill_reads": [
     {
       "path": "skill/synthesis-report/SKILL.md",
-      "sha256": "ca5e65acda3f9f5d5ed580222791aa506f4b538f713d641254c7d9fb90a28109"
+      "sha256": "a8cc2ae0b31d092401dccf4762f2e0a55ecd91ed4b85ce25a057cf6a0582ccf4"
     },
     {
       "path": "skill/synthesis-report/references/report-rules.md",
-      "sha256": "c1c09cb8144a5197c272b1533b602819e0b91d84a599bc8ce3a1c247c4a56cfc"
+      "sha256": "235d33e5bc147616e18d7003164d3c1fcd013da4aff28154ff4fc535dcf3a0da"
     },
     {
       "path": "skill/synthesis-report/references/models.md",

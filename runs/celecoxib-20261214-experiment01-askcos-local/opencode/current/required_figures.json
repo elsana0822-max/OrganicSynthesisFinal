@@ -18,26 +18,26 @@
     {
       "id": "drfp_performance",
       "path": "figures/drfp_performance.png",
-      "sha256": "0838fc6458a9b2386c1d2bceb06e52c574c7550f4a596c571f4eeb1d8aa943ac",
-      "source_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment05/drfp_holdout_vs_baseline.png",
-      "source_sha256": "0838fc6458a9b2386c1d2bceb06e52c574c7550f4a596c571f4eeb1d8aa943ac",
+      "sha256": "4507b20414aee1f024d9d87dd7b0e6e6e8b557cd86feafce9317e669852ff5bc",
+      "source_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment08/figures/drfp_performance_report.png",
+      "source_sha256": "4507b20414aee1f024d9d87dd7b0e6e6e8b557cd86feafce9317e669852ff5bc",
       "insertion_heading": "수율 모델 성능과 적용 범위",
-      "caption": "그림 2. Experiment05 DRFP Random Forest와 학습 평균 baseline의 내부 holdout 성능 비교.",
+      "caption": "그림 2. Experiment05 Random Forest와 train-mean baseline의 내부 holdout MAE/RMSE 및 R² 비교. 공식 split은 중복 누출로 사용하지 않았다.",
       "max_width_cm": 15.5,
       "alt_text": "report-figure:drfp_performance",
-      "bytes": 34302
+      "bytes": 78413
     },
     {
       "id": "drfp_domain",
       "path": "figures/drfp_domain.png",
-      "sha256": "c1e8eab7b8973d16d7fdb0ae1d80b7d6c2631f4f15c48f6cc330257ba663f767",
-      "source_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment05/drfp_domain_support.png",
-      "source_sha256": "c1e8eab7b8973d16d7fdb0ae1d80b7d6c2631f4f15c48f6cc330257ba663f767",
+      "sha256": "e3b3f8669f93f157834ef33d7d528cd5520b96119ba1433ef73db7962273f568",
+      "source_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment08/figures/drfp_domain_report.png",
+      "source_sha256": "e3b3f8669f93f157834ef33d7d528cd5520b96119ba1433ef73db7962273f568",
       "insertion_heading": "수율 모델 성능과 적용 범위",
-      "caption": "그림 3. Claisen 및 pyrazole 후보 반응의 데이터 지원 범위와 유사도 분석.",
+      "caption": "그림 3. Experiment05의 거친 SMARTS 반응군 표본 수와 S01/S02 최대 DRFP Tanimoto 유사도. 수율 예측이나 보정 성능을 나타내지 않는다.",
       "max_width_cm": 15.5,
       "alt_text": "report-figure:drfp_domain",
-      "bytes": 45673
+      "bytes": 91002
     },
     {
       "id": "epi_s01_temperature",
@@ -71,7 +71,7 @@
       "source_sha256": "bf08c464f9291a09f6d5dc0431e80835c6a86da369111ebabbf169178dadb8cb",
       "insertion_heading": "구조 시각화와 반응 중심 접근성",
       "caption": "그림 6. Discovery Studio에서 확보한 Celecoxib 구조 시각화.",
-      "max_width_cm": 11.0,
+      "max_width_cm": 5.25,
       "alt_text": "report-figure:ds_celecoxib",
       "bytes": 115841
     },
@@ -83,7 +83,7 @@
       "source_sha256": "9cfa9d9fe51b50d6474630e414fba47ad247413ba81a9069fd9ac18b5fb77557",
       "insertion_heading": "구조 시각화와 반응 중심 접근성",
       "caption": "그림 7. Discovery Studio에서 확보한 β-diketone 중간체 구조 시각화.",
-      "max_width_cm": 11.0,
+      "max_width_cm": 5.25,
       "alt_text": "report-figure:ds_diketone",
       "bytes": 68461
     },
@@ -95,7 +95,7 @@
       "source_sha256": "53c36d5260e9bc02d191429fe4b0a3e86096643b9415d2e9de190129a19b0f47",
       "insertion_heading": "구조 시각화와 반응 중심 접근성",
       "caption": "그림 8. Discovery Studio에서 확보한 sulfamidophenylhydrazine 구조 시각화; 염형 해석은 입력 SDF 기록을 따른다.",
-      "max_width_cm": 11.0,
+      "max_width_cm": 5.25,
       "alt_text": "report-figure:ds_hydrazine",
       "bytes": 71549
     },

@@ -143,6 +143,22 @@ class ReportLayoutGateTests(unittest.TestCase):
         self.assertIsNotNone(table.rows[0]._tr.trPr.find(qn("w:tblHeader")))
 
     @unittest.skipUnless(importlib.util.find_spec("docx"), "python-docx unavailable")
+    def test_condition_table_gives_chemical_species_and_temperature_readable_width(self):
+        from docx import Document
+        document = Document()
+        table = document.add_table(rows=2, cols=6)
+        headers = ["Rank", "Score/amt", "SMILES / chemical species", "Role", "Temperature (K)", "Model"]
+        values = ["1", "0.83 / 1.0", "CCOC(=O)C(F)(F)F; sodium ethoxide; long reagent names", "solvent/reagent", "353.15 K / 80 °C", "ASKCOS FP"]
+        for col, value in enumerate(headers):
+            table.cell(0, col).text = value
+            table.cell(1, col).text = values[col]
+        gate.set_layout(document)
+        widths_mm = [table.columns[index].width / 36000 for index in range(6)]
+        self.assertGreater(widths_mm[2], widths_mm[0] * 2)
+        self.assertGreater(widths_mm[4], widths_mm[1])
+        self.assertAlmostEqual(sum(widths_mm), 170, delta=0.1)
+
+    @unittest.skipUnless(importlib.util.find_spec("docx"), "python-docx unavailable")
     def test_duplicate_appendix_headings_are_rejected(self):
         from docx import Document
         document = Document()

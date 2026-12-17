@@ -43,6 +43,41 @@ class CanonicalAuthoringFactsTests(unittest.TestCase):
         self.assertIn("GNORM", self.md)
         self.assertIn("4.341", self.md)
 
+    def test_condition_candidates_preserve_raw_fields_without_inventing_parrot_temperature(self):
+        for step in ("AIZ-R01-S01", "AIZ-R01-S02"):
+            askcos = next(x for x in self.facts["conditions"]
+                          if x["step_id"] == step and x["model_id"] == "askcos_context_recommender")
+            self.assertEqual([x["rank"] for x in askcos["candidates"]], [1, 2, 3])
+            for candidate in askcos["candidates"]:
+                self.assertIn("score", candidate)
+                self.assertEqual(candidate["temperature_unit"], "K")
+                self.assertIn("temperature_original", candidate)
+                for agent in candidate["agents"]:
+                    self.assertIn("smi_or_name", agent)
+                    self.assertIn("role", agent)
+                    self.assertIn("amt", agent)
+                    self.assertIsNone(agent["amt_unit"])
+            parrot = next(x for x in self.facts["conditions"]
+                          if x["step_id"] == step and x["model_id"] == "parrot")
+            self.assertEqual(len(parrot["candidates"]), 3)
+            self.assertTrue(all(x["temperature_original"] is None for x in parrot["candidates"]))
+        self.assertIn("T=270.73 K / -2.42", self.md)
+
+    def test_epi_wskow_solubility_is_bound_to_source_compound_and_model(self):
+        compounds = {x["name"]: x for x in self.facts["epi_suite"]["compounds"]}
+        expected = {
+            "Ethyl trifluoroacetate": (8063.0, "CCOC(=O)C(F)(F)F"),
+            "4,4,4-trifluoro-1-(4-methylphenyl)butane-1,3-dione": (1388.0, "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1"),
+            "4-sulfamidophenylhydrazine free base": (258800.0, "NNc1ccc(S(N)(=O)=O)cc1"),
+        }
+        for name, (value, smiles) in expected.items():
+            row = compounds[name]
+            self.assertEqual(row["wskowwin_water_solubility_mg_l_25c"], value)
+            self.assertEqual(row["water_solubility_source"], "WSKOWWIN v1.42 in EPI summary; estimate")
+            self.assertEqual(row["input_smiles"], smiles)
+            self.assertIn("raw_summary_sha256", row)
+        self.assertIn("treat EPI estimate as measurement", self.facts["interpretation_contract"]["forbidden"])
+
     def test_accessibility_values_and_all_ten_figure_assets_are_available(self):
         with (ROOT / self.facts["rdkit_accessibility"]["summary_csv"]).open(encoding="utf-8-sig", newline="") as f:
             rows = list(csv.DictReader(f))

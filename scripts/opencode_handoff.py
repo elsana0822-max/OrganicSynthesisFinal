@@ -309,7 +309,11 @@ def prepare_handoff(run_dir: str | Path, attempt: str, model: str,
                                                    "caption_excerpt": None,
                                                    "axes_checked": False, "legend_checked": False,
                                                    "caption_checked": False}}
-                           if check_id == "figure_axis_caption_review" else {})}
+                           if check_id == "figure_axis_caption_review" else
+                           {"visual_inspection": {"reviewer_id": None, "figure_paths": [],
+                                                   "axes_checked": False, "legend_checked": False,
+                                                   "captions_checked": False}}
+                           if check_id == "drfp_visual_review" else {})}
                        for check_id in semantic_ids],
         },
         "note": "A reviewer must inspect actual OpenCode message/model metadata, Skill reads and report writes. A model self-claim is not evidence. The content gate cross-checks row-local chemistry/evidence relationships and actual report excerpts; manual mechanism and figure-semantic review remain required.",

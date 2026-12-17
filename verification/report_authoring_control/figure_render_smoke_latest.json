@@ -1,10 +1,10 @@
 {
   "status": "PASS",
   "source": "synthetic test prose; no Solar/model call",
-  "rendered_docx_sha256": "9df10f758c8b28ef6645dbe355868f3de593950a1c3d5a658466fa811949530a",
+  "rendered_docx_sha256": "81f1318f816b94c94e7e579c13613fec8972d50b96f0dae6b02aae1149fe6685",
   "docx": {
     "sections": 1,
-    "tables": 1,
+    "tables": 2,
     "embedded_images": 10,
     "required_figures_checked": [
       "route_full",

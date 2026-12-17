@@ -154,10 +154,32 @@ def set_layout(document) -> None:
                     tbl_header = OxmlElement("w:tblHeader")
                     tbl_header.set(qn("w:val"), "true")
                     tr_pr.append(tbl_header)
+        headers = [re.sub(r"\s+", " ", cell.text).strip().casefold()
+                   for cell in table.rows[0].cells]
         weights = []
         for index in range(count):
             lengths = [len(row.cells[index].text) for row in table.rows if len(row.cells) > index]
-            weights.append(max(1.0, min(3.0, (max(lengths, default=1) / 12) ** 0.5)))
+            header = headers[index]
+            semantic_weight = None
+            if any(key in header for key in ("rank", "순위", "순번")):
+                semantic_weight = 0.58
+            elif any(key in header for key in ("score", "점수", "r²", "r2", "mae", "rmse", "당량", "amt")):
+                semantic_weight = 0.82
+            elif any(key in header for key in ("temperature", "온도", "temperature k", "temperature °c")):
+                semantic_weight = 1.12
+            elif any(key in header for key in ("smiles", "agent", "reagent", "chemical", "species", "시약", "화학종", "구조")):
+                semantic_weight = 2.35
+            elif any(key in header for key in ("role", "역할")):
+                semantic_weight = 1.25
+            elif any(key in header for key in ("model", "모델", "step", "단계")):
+                semantic_weight = 1.05
+            if semantic_weight is None:
+                semantic_weight = max(0.85, min(1.7, (max(lengths, default=1) / 20) ** 0.45))
+            # Increase a semantic column modestly when its actual entries are
+            # longer, without allowing one chemistry field to squeeze every
+            # numeric/rank column to unreadable widths.
+            content_factor = max(0.9, min(1.35, (max(lengths, default=1) / 24) ** 0.2))
+            weights.append(semantic_weight * content_factor)
         for index, column in enumerate(table.columns):
             width = Mm(170 * weights[index] / sum(weights))
             column.width = width

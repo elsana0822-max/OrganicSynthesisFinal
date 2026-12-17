@@ -304,7 +304,7 @@ def verify_docx_package(path: Path, required_figures_path: Path | None = None) -
             blob = document.part.related_parts[rel_id].blob
             if sha(blob) != item["sha256"]:
                 raise ValidationError(f"Embedded media does not match required figure asset: {figure_id}")
-            if item["caption"] not in "\n".join(p.text for p in document.paragraphs):
+            if item["caption"] not in "\n".join(p.text for p in paragraphs):
                 raise ValidationError(f"Required figure caption is absent from DOCX body: {figure_id}")
             if f"source-sha256:{item['sha256']}" not in descr:
                 raise ValidationError(f"DOCX figure source metadata mismatch: {figure_id}")

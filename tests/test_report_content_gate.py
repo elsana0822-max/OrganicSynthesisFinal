@@ -47,7 +47,9 @@ class ReportContentGateTests(unittest.TestCase):
                 "## 참고문헌 DOI 10.1039/D0RE00346H revision 출처 미실행. "
                 "RDKit 0-based와 MOPAC 1-based 원자 번호를 구별했다. S02에서는 탈수로 물이 빠진다. "
                 "S01 literature conditions and AI yield null were assessed together. "
-                "S02 literature conditions and AI yield null were assessed together.")
+                "S02 literature conditions and AI yield null were assessed together. "
+                "The primary source is Chantal Scholtz and Darren L. Riley, Improved batch and flow syntheses of the nonsteroidal anti-inflammatory COX-2 inhibitor celecoxib, Reaction Chemistry & Engineering, 2021, volume 6, pages 138-146, DOI 10.1039/D0RE00346H. "
+                "The EPI Suite Celecoxib WSKOWWIN estimate is 4.341 mg/L and log S is -4.944; this is an estimate, not a measurement.")
         rows = [
             ["S02", "terminal NH2-derived N2", "bonds to", "CF3-side carbonyl-derived C3"],
             ["S02", "aryl-bound N1", "bonds to", "aryl-side carbonyl-derived C5"],
@@ -67,6 +69,16 @@ class ReportContentGateTests(unittest.TestCase):
             ["MOPAC", "diketone", "E02", "-220.72638 / -9.945 / -1.157 / 8.788 / 1.26959", "E03", "-221.68246 / -9.953 / -1.133 / 8.820 / 0.50798"],
             ["MOPAC", "hydrazine free base", "E02", "-60.33245 / -8.858 / -0.546 / 8.312 / 9.28653", "E03", "-60.62200 / -8.839 / -0.583 / 8.256 / 1.34845"],
             ["MOPAC", "HCl", "E02", "-36.23526 / -11.744 / 2.561 / 14.305 / 1.80826", "E03-best (E02 retained)", "-36.23526 / -11.744 / 2.561 / 14.305 / 1.80826"],
+            ["Celecoxib", "pyrazole N1", "4-sulfamoylphenyl", "C3", "CF3", "C5", "p-tolyl"],
+            ["S01 literature", "sodium ethoxide", "sodium 1.4 equivalents", "stoichiometric base, not catalyst"],
+            ["EPI WSKOWWIN", "Celecoxib", "4.341 mg/L", "log S -4.944", "estimated"],
+            ["MOPAC E03 partial charge", "4-methylacetophenone", "MOPAC atom 1 alpha carbon", "-0.659809 e"],
+            ["MOPAC E03 partial charge", "4-methylacetophenone", "MOPAC atom 2 carbonyl carbon", "+0.658777 e"],
+            ["MOPAC E03 partial charge", "ethyl trifluoroacetate", "MOPAC atom 4 carbonyl carbon", "+0.587136 e"],
+            ["MOPAC E03 partial charge", "diketone", "MOPAC atom 6 aryl-side carbonyl", "+0.652541 e"],
+            ["MOPAC E03 partial charge", "diketone", "MOPAC atom 9 CF3-side carbonyl", "+0.560169 e"],
+            ["MOPAC E03 partial charge", "hydrazine", "MOPAC atom 1 terminal nitrogen", "-0.430976 e"],
+            ["MOPAC E03 partial charge", "hydrazine", "MOPAC atom 2 aryl-bound nitrogen", "-0.324624 e"],
         ]
         body = source + "\n\n" + text + "\n\n" + "\n".join("| " + " | ".join(row) + " |" for row in rows) + "\n"
         refs = {"route.png": "Figure 1", "holdout.png": "Figure 2", "domain.png": "Figure 3",
@@ -95,12 +107,18 @@ class ReportContentGateTests(unittest.TestCase):
                 "reviewer_id": "test-reviewer", "review_method": "Compared the row and prose with the fixture source record.",
                 "report_excerpt": text,
                 "evidence_paths": (["evidence.json", "ds.png"] if check_id == "figure_axis_caption_review"
+                                   else ["evidence.json", "holdout.png", "domain.png"] if check_id == "drfp_visual_review"
                                    else ["evidence.json"]),
                 "reviewer_notes": "Fixture review: checked the cited row relationships against source evidence.",
                 **({"visual_inspection": {"reviewer_id": "test-reviewer", "axes_checked": True,
                                            "legend_checked": True, "caption_checked": True,
                                            "figure_path": "ds.png", "caption_excerpt": "Figure 5: ![Figure 5](ds.png)"}}
-                   if check_id == "figure_axis_caption_review" else {}),
+                   if check_id == "figure_axis_caption_review" else
+                   {"visual_inspection": {"reviewer_id": "test-reviewer",
+                                           "figure_paths": ["holdout.png", "domain.png"],
+                                           "axes_checked": True, "legend_checked": True,
+                                           "captions_checked": True}}
+                   if check_id == "drfp_visual_review" else {}),
             })
         self.review.write_text(json.dumps({"schema_version": 3, "content_review": {"criteria": criteria},
                                            "semantic_review": {"schema_version": 1, "target_id": "celecoxib",
@@ -109,7 +127,8 @@ class ReportContentGateTests(unittest.TestCase):
         self.bundle.write_text(json.dumps({
             "evidence": [{"path": "evidence.json"}],
             "target_evidence": [{"path": "evidence.json", "target_id": "celecoxib"}],
-            "figures": [{"path": name, "sha256": gate.digest(data)} for name, data in figure_bytes.items()],
+            "figures": [{"id": {"holdout.png": "drfp_performance", "domain.png": "drfp_domain"}.get(name, name),
+                         "path": name, "sha256": gate.digest(data)} for name, data in figure_bytes.items()],
         }), encoding="utf-8")
 
     def tearDown(self):
@@ -192,6 +211,82 @@ class ReportContentGateTests(unittest.TestCase):
         failures = self.semantic_failures(lambda text, rows: (text, rows + [["ASKCOS", "amount 1.0", "not validated as experimental equivalents"]]))
         self.assertFalse(any("experimental equivalent" in failure for failure in failures))
 
+    def test_species_smiles_name_mismatch_is_rejected_and_correct_pair_is_allowed(self):
+        failures = self.semantic_failures(lambda text, rows: (text, rows + [["ASKCOS", "solvent", "CO", "diethyl ether"]]))
+        self.assertTrue(any("chemical_species_identity" in failure for failure in failures))
+        corrected = self.semantic_failures(lambda text, rows: (text, rows + [["ASKCOS", "solvent", "CO", "methanol"]]))
+        self.assertFalse(any("chemical_species_identity" in failure for failure in corrected))
+
+    def test_wrong_epi_solubility_and_hydrazine_salt_assignment_are_rejected(self):
+        failures = self.semantic_failures(lambda text, rows: (text, rows + [
+            ["EPI WSKOWWIN", "Celecoxib solubility", "8063 mg/L"],
+            ["EPI MPBPWIN", "4-sulfamidophenylhydrazine hydrochloride", "MP 131.93 C", "BP 351.92 C"],
+        ]))
+        self.assertTrue(any("unverified solubility" in failure for failure in failures))
+        self.assertTrue(any("assigned to hydrochloride" in failure for failure in failures))
+
+    def test_rdkit_distance_direction_and_cross_solvent_pka_claims_are_rejected(self):
+        failures = self.semantic_failures(lambda text, rows: (
+            text + " A shorter nearest-neighbor distance means easier access. Water pKa is higher than DMSO pKa.", rows))
+        self.assertTrue(any("rdkit_distance_interpretation" in failure for failure in failures))
+        self.assertTrue(any("pka_solvent_scope" in failure for failure in failures))
+        corrected = self.semantic_failures(lambda text, rows: (
+            text + " A shorter nearest-neighbor distance indicates crowding, not easier access. Water and DMSO pKa values are not directly comparable.", rows))
+        self.assertFalse(any("rdkit_distance_interpretation" in failure or "pka_solvent_scope" in failure for failure in corrected))
+
+    def test_mopac_reactive_charge_error_is_rejected_but_source_value_passes(self):
+        def replace_charge(text, rows):
+            rows = [r for r in rows if "MOPAC E03 partial charge" not in " ".join(r)]
+            rows.append(["MOPAC E03 partial charge", "4-methylacetophenone", "MOPAC atom 1 alpha carbon", "-0.265 e"])
+            return text, rows
+        failures = self.semantic_failures(replace_charge)
+        self.assertTrue(any("mopac_reactive_charges" in failure for failure in failures))
+        baseline = self.semantic_failures(lambda text, rows: (text, rows))
+        self.assertFalse(any("mopac_reactive_charges" in failure for failure in baseline))
+
+    def test_celecoxib_para_cf3_structure_assignment_is_rejected(self):
+        failures = self.semantic_failures(lambda text, rows: (
+            text + " Celecoxib contains a para-CF3-phenyl substituent on the product.", rows))
+        self.assertTrue(any("structure_substitution" in failure for failure in failures))
+        correction = self.semantic_failures(lambda text, rows: (
+            text + " Celecoxib is not a para-CF3-phenyl compound; CF3 is at pyrazole C3.", rows))
+        self.assertFalse(any("assigned to para-CF3-phenyl" in failure for failure in correction))
+
+    def test_s02_rdkit_c5_c8_side_swap_is_rejected(self):
+        failures = self.semantic_failures(lambda text, rows: (text, rows + [
+            ["S02 diketone", "RDKit 0-based C5", "CF3-side carbonyl"],
+            ["S02 diketone", "RDKit 0-based C8", "aryl-side carbonyl"],
+        ]))
+        self.assertTrue(any("aryl-side/C5 and CF3-side/C8 assignments are reversed" in failure
+                            for failure in failures))
+
+    def test_hcl_neutral_species_and_chloride_anion_are_not_conflated(self):
+        failures = self.semantic_failures(lambda text, rows: (text, rows + [
+            ["ASKCOS agent", "[Cl-]", "HCl", "chloride"],
+        ]))
+        self.assertTrue(any("chloride anion is conflated" in failure for failure in failures))
+        corrected = self.semantic_failures(lambda text, rows: (text, rows + [
+            ["SMILES [ClH] is neutral HCl, not chloride ion"],
+        ]))
+        self.assertFalse(any("chemical_species_identity" in failure for failure in corrected))
+
+    def test_catalyst_label_and_bad_value_in_conclusion_are_rejected(self):
+        failures = self.semantic_failures(lambda text, rows: (
+            text + " S01 uses 1.4 equivalents of sodium ethoxide as a simple catalyst.\n"
+                   "## 결론\nCelecoxib water solubility is 8063 mg/L.", rows))
+        self.assertTrue(any("stoichiometric_base" in failure and "simple catalyst" in failure
+                            for failure in failures))
+        self.assertTrue(any("integrated_conclusion_consistency" in failure for failure in failures))
+
+    def test_fragmented_or_incorrect_primary_citation_does_not_satisfy_citation_gate(self):
+        def fragment(text, rows):
+            text = text.replace(
+                "The primary source is Chantal Scholtz and Darren L. Riley, Improved batch and flow syntheses of the nonsteroidal anti-inflammatory COX-2 inhibitor celecoxib, Reaction Chemistry & Engineering, 2021, volume 6, pages 138-146, DOI 10.1039/D0RE00346H.",
+                "The primary source is Scholtz and Riley.\nImproved batch and flow syntheses appeared in Reaction Chemistry & Engineering in 2021.\nVolume 6 pages 138-146.\nDOI 10.1039/D0RE00346H.")
+            return text, rows
+        failures = self.semantic_failures(fragment)
+        self.assertTrue(any("reference_metadata" in failure for failure in failures))
+
     def test_all_five_epi_species_require_paired_mp_bp_rows(self):
         def edit(text, rows):
             return text, [r for r in rows if "hydrazine" not in " ".join(r).casefold()]
@@ -224,6 +319,15 @@ class ReportContentGateTests(unittest.TestCase):
         result = gate.run_gate(self.report, self.review, self.bundle, self.root)
         self.assertEqual(result["status"], "FAIL")
         self.assertTrue(any("actual visual inspection" in failure for failure in result["failures"]))
+
+    def test_drfp_visual_review_requires_both_real_figure_assets(self):
+        review = json.loads(self.review.read_text(encoding="utf-8"))
+        visual = next(row for row in review["semantic_review"]["checks"] if row["id"] == "drfp_visual_review")
+        visual["visual_inspection"]["figure_paths"] = ["holdout.png"]
+        self.review.write_text(json.dumps(review, ensure_ascii=False), encoding="utf-8")
+        result = gate.run_gate(self.report, self.review, self.bundle, self.root)
+        self.assertEqual(result["status"], "FAIL")
+        self.assertTrue(any("both indexed DRFP" in failure for failure in result["failures"]))
 
     def test_cli_json_output_is_safe_for_legacy_cp949_windows_console(self):
         import io
