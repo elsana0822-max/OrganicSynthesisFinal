@@ -53,6 +53,8 @@ At the time of this verification record, the current root/current handoff bundle
 
 The independent ZIP build tested here was sourced from GitHub-synchronized commit `aa457f3499f6a74cf697d9f1e7bd2bf35782179f`. The final package is regenerated after this preflight record is committed; its exact SHA-256 and source commit are recorded in the external handoff manifest and final completion message.
 
+After this report was committed at `1e8eeefdd174cac39586037c1798e1a6dd213063`, the regenerated final ZIP was independently extracted to `C:\OH3`. In that exact package, `compileall`, `project.py check`, fixed-current selection, finalizer current verification, and the full suite all passed; the full suite reported **118/118**. The ZIP had 484 verified entries, passed CRC and entry SHA-256 checks, excluded archive history and final reports, and contained byte-identical root/current bundles. Its SHA-256 is `f393f42a3f36fe56edd6721ad4f4449936626807ef9c738b01c16e0b6f5f8d19`; the external manifest binds the package to source commit `1e8eeefdd174cac39586037c1798e1a6dd213063`.
+
 ## Readiness decision
 
 **READY_FOR_SOLAR (authoring preparation only).** Use the sole fixed paths above. Before writing, OpenCode must verify the current manifest and hashes, read the current Skill/references, confirm the actual Solar Pro 4 provider/model/settings for that session, and write only into staging. The report is not approved until the official finalizer passes. No claim is made about the content or page count of a not-yet-written final report.
