@@ -7,3 +7,5 @@
 현재 파일은 내부 작성 지침이며, Solar Pro 4 호출이나 최종 보고서 본문을 포함하지 않는다.
 
 상세 외부 프롬프트 없이도 Skill §14 및 references/report-rules.md의 필수 작성·검증 규칙을 모두 적용한다. 현재 Solar Pro 4 provider/model ID, reasoning, context/output 설정 및 확인 수준을 기록한다. 권장 reasoning level은 max이며 실제 사용자가 선택한 설정을 임의 변경하지 않는다. 과거 provider 기록을 현재 실행값으로 사용하지 않는다. 실제 DOCX와 검증 기록을 report에 저장한다.
+
+준비 자료 선택은 Skill §15를 따른다. 사용자가 버전명이나 경로를 지정하지 않아도 최신 검증 완료 준비 자료를 자동 탐색하고, 지침 해시와 원본 연결을 확인한다. 유효한 자료가 없으면 원본을 유지한 오프라인 갱신만 수행한다. 선택 버전과 검증 결과를 기록하며 실제 DOCX를 완성한다.
