@@ -40,6 +40,7 @@
 - 독립 smoke 문서에서 Markdown→DOCX→Word PDF 변환을 실제 수행했다. Word 16.0이 DOCX를 1쪽으로 재페이지화했고 PDF도 1쪽이었다. 한글 본문, Normal 11pt, A4, 사방 20mm, 표 1개, 실제 전체 반응 그림 1개 및 반환 파일 SHA-256을 확인했다. 렌더된 페이지 이미지도 검토했다. LibreOffice는 설치되지 않아 비교하지 않았다.
 - smoke 문서는 `C:\OrganicSynthesisWorkspace\verification\report-smoke-20261217\`에 있으며 최종 제출 보고서가 아니다.
 - `scripts/finalize_experiment08.py`는 전체 경로 그림이 manifest에 있는 최신 Experiment08을 덮어쓰지 않도록 보호 거부를 확인했다.
+- 최신 오프라인 작성 자료는 `opencode/final-preflight-prepared-v16/`이며 no-argument 자동 선택이 v16을 검증·선택했다. handoff mode는 `report_handoff`; 준비 시 모델/API 호출은 없었다. OpenCode `v2.5.1`은 이 컴퓨터의 `--version` 명령으로 관찰했다. `upstage/solar-pro4`는 handoff의 요청 메타데이터이지 실제 활성 세션 모델 확인이 아니다.
 
 ## 최종 보고서 판정
 
