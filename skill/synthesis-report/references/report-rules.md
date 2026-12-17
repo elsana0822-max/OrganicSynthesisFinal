@@ -165,3 +165,11 @@ LibreOffice PDF 렌더링 게이트는 DOCX의 Word 페이지 수를 인증하�
 Solar 작성 후 DOCX/Markdown 본문을 실제 검사 JSON과 함께 `python scripts/report_content_gate.py --report <report.md|report.docx> --review <author_review.json> --bundle <report_bundle.json> --output <content_gate.json>`로 검사한다. 작성 요청의 review template을 복사해 필수 criterion별로 실제 본문 heading/location, 본문에 실제 포함된 50자 이상의 excerpt, bundle에 연결된 원본 상대경로, 수치 검산 방법/결과, figure caption/reference 및 사용된 figure path, 검수자 메모를 기록한다. 시작 template의 `PENDING`은 검수 완료가 아니다.
 
 게이트는 actual body text의 criterion 핵심 marker, 위치/excerpt, bundle source path, 숫자 검산 필드 및 figure manifest 해시를 독립 확인한다. DOCX일 경우 figure 원본 해시가 실제 DOCX media에 들어 있는지도 확인한다. Markdown일 경우 해당 그림 경로가 본문에 포함돼야 한다. 단순 review JSON의 `PASS` 표시만으로 실제 본문이 비어 있거나 필수 내용/그림이 빠진 것을 통과시킬 수 없다. `NOT_AVAILABLE`은 본문에 미확보 사실과 구체적 사유가 쓰이고 출처가 연결되어야 하며, 필수 합성 경로/구조 그림 누락을 대체하지 않는다. 게이트는 구조 해석, 논문 주장의 진실성, 기작의 정확성을 자동으로 인증하지 않는다. 그 부분은 원본 대조를 바탕으로 명시적 사람 검토 대상으로 기록한다. 본문에 필수 수치나 해석이 빠졌으면 먼저 Solar가 본문을 수정·재생성하고 게이트를 다시 실행한다.
+
+
+## 3차 내용 검수 — 관계·해석·누락 검증 (최우선)
+기존 marker/excerpt 검사는 필요조건일 뿐 충분조건이 아니다. 작성 전 활성 target evidence의 판정표를 읽고 원본에서 구조화된 근거표를 만든다. 각 행에 step_id, species, atom_index 및 index base(해당 시), experiment/attempt, quantity, value, unit, source path, 해석 범위를 기록한다. 본문 표와 문장 작성 시 이 행을 참조한다. 수치만 맞고 대상/단위/실행이 다르면 FAIL.
+작성 후 실제 DOCX의 표 셀과 문단을 읽어 근거표와 행 단위 대조한다. 반응물-생성물 연결성 및 이탈기, 온도와 MP/BP 부등식 및 순물질 상태, 모델 원본 필드와 실험 단위, 그림 축/범례/캡션을 별개 검수 항목으로 기록한다. Celecoxib는 target evidence의 3차 판정표 전 항목을 검수한다. 자동 검사 PASS로 화학적 정확성을 인증하지 않는다. 각 항목 실제 본문 인용, 위치, 원본, 판정 이유를 별도 review 기록에 남기며 확인하지 않은 PASS 금지.
+추가 분석은 수치 제시→화학적 의미→단계별 조건 평가→한계의 흐름으로 작성한다. 이전 보고서의 유효 분석 및 모델 설정을 누락하지 않는다. MOPAC, EPI, DS/RDKit, DRFP 각 절과 단계별 종합 판단에 실제 근거가 있어야 한다. 모델 원논문/실제 버전은 검증된 서지만 인용. 반복 부록, 긴 해시, 기술 설정은 별도 기록으로 이동한다.
+표는 최대 6열, 행 분할 금지 및 머리글 반복을 실제 DOCX에서 확인한다. 17–19쪽도 허용하며 20쪽 이하/11pt 유지. 그림마다 실제 축·범례·내용과 캡션 대조. _SUCCESSFUL 같은 로그 토큰, 혼입 언어, 오타 제거. 보고서 작성 Solar 호출과 추가 실험 호출을 구분한다.
+FAIL 발견 시 Solar가 같은 세션에서 본문을 재작성하고 내용 및 레이아웃 게이트를 다시 실행한다. 자동 검사에서 놓친 오류도 실패로 처리한다. 원본/렌더러 부재로 검증 불가하면 초안으로 명시한다. 기존 실험 재실행, 추가 유료 호출 금지.
