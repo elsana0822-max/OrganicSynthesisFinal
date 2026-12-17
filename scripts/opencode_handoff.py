@@ -27,8 +27,12 @@ DEFAULT_RUN = "runs/celecoxib-20261214-experiment01-askcos-local"
 
 
 def json_bytes(value: dict) -> bytes:
-    return (json.dumps(value, ensure_ascii=False, indent=2,
-                       allow_nan=False) + "\n").encode("utf-8")
+    text = json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+    # Match Path.write_text/write_json newline translation so the integrated
+    # run bundle and its immutable handoff are byte-identical on Windows too.
+    if os.linesep != "\n":
+        text = text.replace("\n", os.linesep)
+    return text.encode("utf-8")
 
 
 def validate_model_reference(value: str) -> str:
@@ -173,6 +177,9 @@ def prepare_handoff(run_dir: str | Path, attempt: str, model: str,
     output = contained_path(parent, attempt, "attempt")
     if output.exists():
         raise ValidationError(f"Handoff already exists; use a new attempt: {output}")
+    # Keep the integrated run's canonical bundle byte-identical to the bundle
+    # embedded in this immutable handoff and later copied into the ZIP.
+    write_json(folder / "report_bundle.json", bundle)
     manifest = {
         "schema_version": 1, "created_utc": utc_now(),
         "mode": "report_handoff" if report_mode else "preparation_handoff",

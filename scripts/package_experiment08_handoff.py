@@ -111,6 +111,9 @@ bundle = RUN / "report_bundle.json"
 report_copy = next((p for p in paths if p.name == "report_bundle.json" and p.parent == RUN), None)
 if report_copy is None or report_copy.read_bytes() != bundle.read_bytes():
     raise SystemExit("The packaged report bundle is not the current run bundle")
+handoff_bundle = REPO / LATEST_PREPARATION / "report_bundle.json"
+if not handoff_bundle.is_file() or handoff_bundle.read_bytes() != bundle.read_bytes():
+    raise SystemExit("The latest Solar handoff bundle differs from the standalone run bundle")
 
 internal = {
     "format": "organic-synthesis-handoff-v1", "project": "OrganicSynthesisFinal",
@@ -135,6 +138,8 @@ with zipfile.ZipFile(ARCHIVE) as zf:
             raise SystemExit(f"ZIP member hash mismatch: {entry['path']}")
     if sha(zf.read("runs/celecoxib-20261214-experiment01-askcos-local/report_bundle.json")) != internal["report_bundle_sha256"]:
         raise SystemExit("ZIP report bundle differs from the external report bundle")
+    if sha(zf.read(f"{LATEST_PREPARATION}/report_bundle.json")) != internal["report_bundle_sha256"]:
+        raise SystemExit("ZIP Solar handoff bundle differs from the report bundle")
     if json.loads(zf.read(INTERNAL).decode("utf-8")) != internal:
         raise SystemExit("Internal ZIP manifest mismatch")
 

@@ -65,6 +65,8 @@ class OpenCodeHandoffTests(unittest.TestCase):
 
     def test_not_run_auto_creates_preparation_prompt_and_report_mode_refuses(self):
         output = self.prepare()
+        self.assertEqual((self.run / "report_bundle.json").read_bytes(),
+                         (output / "report_bundle.json").read_bytes())
         manifest = project.read_json(output / "handoff_manifest.json")
         self.assertEqual(manifest["mode"], "preparation_handoff")
         prompt = (output / "prompt.md").read_text(encoding="utf-8")
