@@ -131,7 +131,7 @@ First read and follow the current repository `skill/synthesis-report/SKILL.md` a
 
 Target `{manifest['target_id']}`, run `{manifest['run_id']}`. Use only evidence and figures linked by the current bundle, manifest paths, and SHA-256 records. Do not rerun experiments or make model/API calls. Separate AI estimates, literature observations, embedded program references, chemical interpretation, failures, and missing values. Never invent numerical results, conditions, citations, or figures. `ready_for_report` is a record-coverage status, not chemical validation.
 
-Save the Solar-authored body to `{relative_folder}/report.md`. Convert that same body with the repository's `scripts/render_report.py`, then run `scripts/report_layout_gate.py` under the current Skill's page and format contract. By default produce both DOCX and PDF from the same DOCX. Do not have a person edit report prose; if wording or factual corrections are needed, update the Skill/evidence and ask Solar Pro 4 to regenerate.
+Save the Solar-authored body to `{relative_folder}/report.md`. Convert that same body with the repository's `scripts/render_report.py`, then run `scripts/report_content_gate.py` with the generated content-review JSON and current report bundle, followed by `scripts/report_layout_gate.py` under the current Skill's page and format contract. The content gate checks the actual report text, source links, numeric review records, and embedded figure assets; a completed checklist alone cannot pass. By default produce both DOCX and PDF from the same DOCX. Do not have a person edit report prose; if wording or factual corrections are needed, update the Skill/evidence and ask Solar Pro 4 to regenerate.
 """
 
     sections = [opening, "## Bound input files and source paths\n",
@@ -205,12 +205,24 @@ def prepare_handoff(run_dir: str | Path, attempt: str, model: str,
     (output / "report_bundle.json").write_bytes(bundle_data)
     write_json(output / "handoff_manifest.json", manifest)
     write_json(output / "author_review.template.json", {
-        "schema_version": 1, "review_status": "pending",
+        "schema_version": 2, "review_status": "pending",
         "session_id": None, "observed_provider_id": None, "observed_model_id": None,
         "model_identity_source": None, "writer_message_ids": [],
         "skill_read_evidence": None, "report_write_evidence": None,
         "authorship_verified": False, "submission_ready": False,
-        "note": "A reviewer must inspect actual OpenCode message/model metadata, Skill reads and report writes. A model self-claim is not evidence. This template is not an attestation.",
+        "content_review": {
+            "report_path": "report.md",
+            "criteria": [
+                {"id": "structure_mechanism", "status": "PENDING", "report_location": None, "body_excerpt": None, "evidence_paths": [], "numeric_check": {"status": "PENDING", "method": None, "notes": None}, "figure_refs": [], "figure_paths": [], "reviewer_notes": None},
+                {"id": "conditions", "status": "PENDING", "report_location": None, "body_excerpt": None, "evidence_paths": [], "numeric_check": {"status": "PENDING", "method": None, "notes": None}, "figure_refs": [], "figure_paths": [], "reviewer_notes": None},
+                {"id": "yields_drfp", "status": "PENDING", "report_location": None, "body_excerpt": None, "evidence_paths": [], "numeric_check": {"status": "PENDING", "method": None, "notes": None}, "figure_refs": [], "figure_paths": [], "reviewer_notes": None},
+                {"id": "mopac", "status": "PENDING", "report_location": None, "body_excerpt": None, "evidence_paths": [], "numeric_check": {"status": "PENDING", "method": None, "notes": None}, "figure_refs": [], "figure_paths": [], "reviewer_notes": None},
+                {"id": "epi_ds_rdkit", "status": "PENDING", "report_location": None, "body_excerpt": None, "evidence_paths": [], "numeric_check": {"status": "PENDING", "method": None, "notes": None}, "figure_refs": [], "figure_paths": [], "reviewer_notes": None},
+                {"id": "synthesis_integration", "status": "PENDING", "report_location": None, "body_excerpt": None, "evidence_paths": [], "numeric_check": {"status": "PENDING", "method": None, "notes": None}, "figure_refs": [], "figure_paths": [], "reviewer_notes": None},
+                {"id": "references_scope", "status": "PENDING", "report_location": None, "body_excerpt": None, "evidence_paths": [], "numeric_check": {"status": "PENDING", "method": None, "notes": None}, "figure_refs": [], "figure_paths": [], "reviewer_notes": None},
+            ],
+        },
+        "note": "A reviewer must inspect actual OpenCode message/model metadata, Skill reads and report writes. A model self-claim is not evidence. The content gate checks report body excerpts and figure assets independently; the checklist alone is not an attestation.",
     })
     return output
 

@@ -159,3 +159,9 @@ LibreOffice PDF 렌더링 게이트는 DOCX의 Word 페이지 수를 인증하�
 6. 참고문헌: DOI 원문 서지, 실제 데이터셋 revision, 확인된 모델 원논문 및 구현 버전. 미확인 인용 금지.
 7. 가독성: 그림과 캡션 일치, 중복 캡션 제거, 표 행 페이지 분할 방지 및 반복 머리글, 긴 경로/해시/로그는 별도 기록으로 이동. 표 최대 6열, 긴 해석은 본문으로 분리. 필수 수치 삭제 금지.
 기존 유효 분석의 재작성 중 누락 방지를 위해 작성 전후 체크리스트 적용. 권장 14–16쪽은 유연하게 적용하고 17–19쪽 허용. 전체 20쪽 및 본문 11pt 절대 기준. FAIL이 남으면 Solar가 같은 세션에서 수정하고 레이아웃 게이트와 내용 검수 반복. 원본 부재로 해결 불가하면 미검증 초안으로 기록. 추가 실험/유료 호출 금지.
+
+## 실행형 2차 내용 검수 게이트
+
+Solar 작성 후 DOCX/Markdown 본문을 실제 검사 JSON과 함께 `python scripts/report_content_gate.py --report <report.md|report.docx> --review <author_review.json> --bundle <report_bundle.json> --output <content_gate.json>`로 검사한다. 작성 요청의 review template을 복사해 필수 criterion별로 실제 본문 heading/location, 본문에 실제 포함된 50자 이상의 excerpt, bundle에 연결된 원본 상대경로, 수치 검산 방법/결과, figure caption/reference 및 사용된 figure path, 검수자 메모를 기록한다. 시작 template의 `PENDING`은 검수 완료가 아니다.
+
+게이트는 actual body text의 criterion 핵심 marker, 위치/excerpt, bundle source path, 숫자 검산 필드 및 figure manifest 해시를 독립 확인한다. DOCX일 경우 figure 원본 해시가 실제 DOCX media에 들어 있는지도 확인한다. Markdown일 경우 해당 그림 경로가 본문에 포함돼야 한다. 단순 review JSON의 `PASS` 표시만으로 실제 본문이 비어 있거나 필수 내용/그림이 빠진 것을 통과시킬 수 없다. `NOT_AVAILABLE`은 본문에 미확보 사실과 구체적 사유가 쓰이고 출처가 연결되어야 하며, 필수 합성 경로/구조 그림 누락을 대체하지 않는다. 게이트는 구조 해석, 논문 주장의 진실성, 기작의 정확성을 자동으로 인증하지 않는다. 그 부분은 원본 대조를 바탕으로 명시적 사람 검토 대상으로 기록한다. 본문에 필수 수치나 해석이 빠졌으면 먼저 Solar가 본문을 수정·재생성하고 게이트를 다시 실행한다.

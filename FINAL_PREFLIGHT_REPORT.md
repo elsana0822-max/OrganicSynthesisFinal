@@ -1,52 +1,49 @@
-# 최종 보고서 작성 전 통합 검증
+﻿# 최종 보고서 작성 전 통합 검증 — 진행 기록
 
 - 검증일: 2026-12-17 (Asia/Seoul)
-- 저장소: `elsana0822-max/OrganicSynthesisFinal`, branch `main`
+- 저장소: `elsana0822-max/OrganicSynthesisFinal`, `main`
+- 시작 기준 commit: `384f7d9a713d63133f2d6b38bdfad27b7dd49d30`
 - 통합 run: `runs/celecoxib-20261214-experiment01-askcos-local/`
-- 대상 및 대표 경로: Celecoxib / `AIz-R01-LITEXP`
-- 최종 보고서 본문 및 Solar Pro 4 호출: 미실행
+- 대상/경로: Celecoxib / `AIz-R01-LITEXP`
+- 새 화학 실험, AI 재추론, Solar Pro 4 호출, 최종 제출 본문: 수행하지 않음
 
-## 원본 근거와 파생 그림
+## 원본 대조 결과
 
-`celecoxib-evidence.md`는 범용 Skill 지침이 아닌 `target_evidence`로 bundle에 분리되어 target ID `celecoxib`에만 포함된다. 다른 target bundle에는 이 근거 문서의 사실이나 수치가 포함되지 않는다. 지침, 대상별 메모, run 원본, 그림 및 figure manifest는 저장소 상대경로와 SHA-256으로 연결된다. 텍스트 해시는 BOM 제거 및 CRLF/LF 정규화 규칙을 쓰며, ZIP은 보관 바이트 해시도 별도로 기록한다.
+- PubChem CID 2662의 저장 구조를 RDKit으로 검증했다. 분자식 `C17H14F3N3O2S`, InChIKey `RZEKVGVHFLEQIL-UHFFFAOYSA-N`가 일치한다. pyrazole은 N1=p-sulfamoylphenyl, C3=CF3, C5=p-tolyl, C4=H이며 sulfonamide가 유지된다.
+- RDKit 그래프에서 `Cl`/`[ClH]`는 중성 HCl, `[Cl-]`는 −1 chloride, `[Cl]`은 중성 radical chlorine atom으로 확인했다. 반응상 역할과 화학량론은 SMILES 문법 판정과 분리했다.
+- ASKCOS 원응답 S01 K 값은 270.7319608659, 269.9738682568, 268.1166935921 K이며 환산값은 −2.418039, −3.176132, −5.033306 °C다. 기존의 `270.00 K` 표기는 원본과 불일치함을 근거 메모에서 정정했다. S01 1순위 methanol 부재, 2순위 포함, 3순위 Cl 부재를 확인했다. S02 세 원온도/환산값도 원본 기준으로 기록했다. Parrot top 3 점수와 필드는 CSV와 일치하며 온도 필드는 없다.
+- Scholtz & Riley 원문에서 서지(*React. Chem. Eng.* 2021, 6, 138–146; DOI `10.1039/D0RE00346H`), Na 1.4 eq를 이용한 S01 in situ NaOEt 생성, S01 100%, S02 90%, batch 전체 20 h/90%를 대조했다. 단계 수율을 임의로 곱하지 않는다. FDA 승인일은 원 승인서 텍스트를 이번 검사에서 읽지 못해 FDA 후속 공식 행정기록의 1998-12-31 및 NDA 20-998 표기를 근거로 남겼다.
+- DRFP 수치는 Experiment05 원본과 회귀 테스트에서 검산했다. 데이터셋 `jablonkagroup/uspto_yield` revision `6dc5f59536eb7fa882bce73f3e3361452a2d2da0`; split별 동일 12,188행/전체 36,564행; 필터 통과 11,955행; 내부 seed-42 split 9,564/2,391. Holdout MAE 19.9857102 %p, RMSE 23.8305928 %p, R² 0.0782459; mean baseline MAE 20.9479256, RMSE 24.8300645, R² −0.0006936. 근사 반응군 95/14, max Tanimoto 0.274/0.386. 적용범위와 약한 성능으로 AI 수율은 계속 null이며 DRFP 성능/domain 그림 두 개를 근거로 연결한다.
+- MOPAC E02와 E03 best의 동일 시도 생성열/HOMO/LUMO/gap/GNORM을 원본 JSON과 대조하고 gap을 `LUMO−HOMO`로 재계산했다. 모든 GNORM이 0.1을 초과한다. S01/S02 반응중심 원자 번호는 시작 SDF와 E03 geometry SDF 원자 순서가 보존된 구조에 한해 atomic charge CSV와 연결했다. 부분수렴 전자구조/전하는 barrier, 수율, 확정 구조의 근거로 쓰지 않는다.
+- EPI WSKOWWIN Celecoxib 4.341 mg/L (25 °C)와 Experiment08 세 물질 MPBPWIN 원본 파일 SHA-256, 자유 염기 hydrazine 입력을 확인했다. Experiment06 Discovery Studio CPK 이미지 3개와 Experiment08 검은 그래픽 뷰포트 실패 기록을 분리했으며 RDKit 분석/그림은 DS 출력으로 보지 않는다.
 
-전체 2단계 반응 경로 그림은 기존 검증된 순방향 reaction SMILES와 `results.json`에서 파생 생성했다. S01의 문헌 확장 단계를 AiZynthFinder 예측으로 표시하지 않고, S02의 AiZynthFinder R01 문헌 일치를 구분했다. 염산염 입력의 `[ClH]` 성분과 S01/S02 반응 구조를 함께 표시한다. 그림은 RDKit 2D 파생물이며 새로운 화학 추론이 아니다.
+## Skill 및 자동 검수 변경
 
-그림: `runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment08/figures/celecoxib_full_two_step_route.png`
+- `SKILL.md` §18에 작성 후 실제 본문 내용 게이트를 연결했다.
+- `report-rules.md`에 일곱 가지 내용 기준의 위치/excerpt/근거/수치/그림 검수 계약과 실행 CLI를 추가했다.
+- 대상별 근거 문서에 조건 원본 정밀값, DRFP 성능·분할, MOPAC 전자구조 및 atom mapping charge, EPI/DS/RDKit 범위와 독립 검산 결과를 추가했다. 실험 원본은 수정하지 않았다.
+- `scripts/report_content_gate.py`는 실제 Markdown/DOCX 본문, 기준별 본문 excerpt, bundle 출처, 수치 검산 입력, figure manifest 및 DOCX 내부 이미지 바이트를 검사한다. 템플릿 상태만 PASS로 바꾸어서는 통과하지 않는다. 화학/학술 판단은 자동 인증하지 않는다고 명시한다.
+- OpenCode handoff prompt와 `author_review.template.json`을 해당 게이트에 맞췄고 테스트에 포함했다.
 
-해시: `cc053693d5365fb777e2bb47adb13ee85839004a34ee0a6f4fc5ff52e50f1fbe`
-
-크기: 3000 × 1740 px, 300 DPI. figure manifest와 최신 report bundle에 포함한다.
-
-## 확인된 결과 범위와 한계
-
-- AiZynthFinder, ASKCOS 및 Parrot 결과는 보존된 실제 원본을 사용한다. AiZynthFinder 예측 경로와 문헌 기반 S01 확장을 구분한다. ASKCOS는 로컬 WSL2 추론 결과이며 학교 서비스 실행으로 잘못 표시하지 않는다.
-- ASKCOS/Parrot 후보는 단계별 원본 점수와 온도를 유지한다. Parrot의 온도는 미제공 값으로 둔다.
-- 신뢰 가능한 적용 범위 및 역표준화 근거가 없는 AI 수율은 S01/S02 모두 `null`이다. 문헌 분리수율 100%, 90%는 별도 문헌값이다.
-- DRFP 별도 내부 holdout 결과는 기록하되, split 중복·반응 유형 적용 범위·약한 절대 성능 때문에 Celecoxib AI 수율로 채택하지 않는다.
-- Experiment02/03 MOPAC의 SCF/정상 종료와 구조 최적화 상태를 구분한다. GNORM≤0.1 기준은 충족하지 않았다. 기존 구조를 완전 최적화로 부르지 않는다.
-- EPI Suite 값은 추정치이며 내부 DB 참고값·독립 실측 문헌값과 구분한다. Hydrazine 계산은 free base이고 문헌 투입물은 hydrochloride다.
-- Experiment06의 Discovery Studio CPK 이미지 3개는 실제 DS 산출물이다. Experiment08 재시도에서는 SDF를 열었으나 Graphics viewport 검은 화면으로 종료되어 새 DS 시각화는 미완료다. RDKit 분석과 혼동하지 않는다.
-- 같은 모델/provider로 OpenCode·Pi·Feynman 비교는 비용과 entitlement를 확인하지 못해 미실행이다.
-- 과거 51/25페이지 실보고서 검증 주장은 원본 보고서와 렌더 로그가 없어 검증 불가로 정정했다. 이번 DOCX smoke test만 실제 측정했다.
-
-## 실행 검증
+## 테스트와 문서 렌더링
 
 - `python -m compileall -q scripts tests`: 통과.
-- `python -m unittest discover -s tests -v`: 76개 통과, 0 실패. Windows Word COM 테스트에서 20쪽 입력은 통과, 21쪽 입력은 DOCX/PDF 출력 없이 차단했다.
-- `python scripts/project.py check`: `preparation_valid`; 이는 파일 준비 검사이며 구조나 화학적 타당성 검증이 아니다.
-- 기존 run의 `python scripts/project.py bundle --run-dir runs/celecoxib-20261214-experiment01-askcos-local`: 성공, `ready_for_report=True`. 이 플래그는 근거 기록 상태를 뜻한다.
-- OpenCode `check`, 버전 관찰 및 handoff 검증은 오프라인으로 수행한다. v16 요청은 모델을 호출하지 않는다.
-- 최종 handoff ZIP을 저장소 밖의 새 경로에 Python 표준 ZIP 도구로 풀고, 그 폴더를 working directory로 하며 `PYTHONPATH`를 비운 상태에서 compileall 및 전체 unittest를 수행했다. 독립 ZIP 환경에서도 76개 통과, 0 실패.
-- 독립 smoke 문서에서 Markdown→DOCX→Word PDF 변환을 실제 수행했다. Word 16.0이 DOCX를 1쪽으로 재페이지화했고 PDF도 1쪽이었다. 한글 본문, Normal 11pt, A4, 사방 20mm, 표 1개, 실제 전체 반응 그림 1개 및 반환 파일 SHA-256을 확인했다. 렌더된 페이지 이미지도 검토했다. LibreOffice는 설치되지 않아 비교하지 않았다.
-- ZIP 패키저는 저장소에 커밋된 파일만 포함하고, secret 패턴, 파일별 바이트 해시, CRC, 내부/외부 manifest 및 ZIP 안팎의 report bundle SHA를 확인한다. 생성된 파일과 원격 일치 커밋은 외부 manifest를 기준으로 한다.
-- smoke 문서는 `C:\OrganicSynthesisWorkspace\verification\report-smoke-20261217\`에 있으며 최종 제출 보고서가 아니다.
-- `scripts/finalize_experiment08.py`는 전체 경로 그림이 manifest에 있는 최신 Experiment08을 덮어쓰지 않도록 보호 거부를 확인했다.
-- 최신 오프라인 작성 자료는 `opencode/final-preflight-prepared-v18/`이며 no-argument 자동 선택이 v18을 검증·선택했다. handoff mode는 `report_handoff`; 준비 시 모델/API 호출은 없었다. OpenCode `v2.5.1`은 이 컴퓨터의 `--version` 명령으로 관찰했다. `upstage/solar-pro4`는 handoff의 요청 메타데이터이지 실제 활성 세션 모델 확인이 아니다.
-- v18의 `report_bundle.json`과 run root의 standalone bundle은 바이트 단위로 동일하며 SHA-256은 `c6a149ed77b2ef8c4544cb356cb645a260b514c4578be8f4741f2024666dc929`이다. Windows CRLF와 Git LF는 저장소 소스 파일에 대한 정규화 해시와 배포 파일의 원시 바이트 해시를 구분한다. 최종 재검산에서 bundle의 47개 근거, 26개 그림, figure manifest, Experiment08 36개 항목을 지정된 해시 정규화 방식으로 대조했다.
+- `python -m unittest discover -s tests -v`: **88 통과, 0 실패**.
+- `python scripts/project.py check`: `preparation_valid` (파일 준비 확인만 의미).
+- 통합 run의 `project.py bundle`: 성공, `ready_for_report=true` (기록 연결 상태만 의미).
+- `opencode_handoff.py check` 및 최신 준비 버전 자동 선택: 오프라인 통과.
+- Word COM Microsoft Word 16.0: 20쪽 fixture 통과 및 PDF export, 21쪽 fixture 21쪽 확인 후 차단(exit 1, PDF 미생성).
+- Markdown→DOCX 실제 smoke test: 한글, 표, 전체 2단계 화학 구조 이미지 삽입. Word 16.0으로 PDF 변환 및 페이지 수 확인. 한글 정상 표시, 본문 Normal 11pt, A4(210×297 mm), 네 변 20 mm, DOCX 내 image 관계 확인. DOCX와 PDF 모두 1쪽이고 PDF/반환 파일 해시가 검증 JSON과 일치했다. DOCX-only/PDF-only/both 세 출력 모드 모두 실험했다.
+- LibreOffice는 실행 파일을 찾지 못해 미사용. Word 검증을 실제 수행했으므로 해당 제한을 별도 기록한다. 제출용 보고서 자체는 아직 없어 그 페이지/내용 검증은 수행하지 않았다. 저장소 `report/`에는 과거 완성 51쪽 보고서가 없다.
 
-## 최종 보고서 판정
+## 준비 버전
 
-근거 연결 및 오프라인 준비 검사는 통과했다. 보고서 작성은 최신 검증 handoff를 선택한 뒤 Solar Pro 4의 실제 작성 세션에서 시작할 수 있다. 해당 세션의 provider/model 설정과 작성자 기록은 아직 관찰되지 않았으며, 실제 생성 보고서의 페이지 수·인용·시각 품질 검수도 아직 수행하지 않았다. 최종 요구는 한국어 DOCX, 본문 11pt, 전체 20쪽 이하이며, `ready_for_report`는 화학적 검증이나 보고서 완성 인증이 아니다.
+- 새 handoff: `final-preflight-prepared-v20` (기존 v18/v19 보존).
+- 최신 selector가 인수 없이 v20을 선택했다. 모델/API 호출은 없었다.
+- `report_bundle.json`과 v20 번들 바이트는 동일: SHA-256 `1bb85aa516913b5849188032f0cb11c1405da4d2969f3698dac40515b4b7058a`, 419,581 bytes. Evidence 47건, 그림 26건, figure manifest 1건.
+- Skill/reference 정규화 해시: SKILL `3f8c149e0d29c1b9cd2f72261b998c0982a4efcde1c8f392ef298b44b7681bfd`; report-rules `0f6b29af4e046b8e15b9500d73963a8aac8ce53ca9cb3e54ad3ebdb01f066cdf`; models `76550a6731de4e3684ddf3645f7d92653411627cb22cf66b3b3e501d7120bfe3`; result-contract `5372193270371c817e6950947d023adfd9cc8aa22c1efaf3285f69d679d80642`; Celecoxib evidence `8c54243d13a9bbf65fbf403e70db0442e54a7aa8be6d8aba59ee4ead595ca137`.
+- Handoff manifest SHA-256 `917fdbf7559906e5982cc8ce1a9e17df6ff1204ba8dbce8ed6d4b0171cfd0932`.
 
-최신 handoff 경로·bundle 해시, ZIP 출처 커밋 및 보관 파일 해시는 최종 인수인계 manifest가 기준이다.
+## 남은 단계
+
+아직 handoff ZIP을 만들고 독립 압축 해제 환경에서 최신 88개 테스트를 실행하지 않았다. 이 검증 후 manifest와 이 문서를 최종 갱신하고 main에 반영한다. 최종 제출 DOCX/PDF 및 실제 Solar Pro 4 작성 환경은 아직 존재하지 않으므로 이를 검증했다고 주장하지 않는다.

@@ -165,3 +165,7 @@ LibreOffice PDF 렌더링 게이트는 DOCX의 Word 페이지 수를 인증하�
 
 ## 17. 2차 검토 반영 및 내용 회귀 방지 (필수)
 작성 전 references/report-rules.md의 '2차 보고서 필수 내용 게이트'와 활성 대상 최신 근거 문서 전체를 읽는다. Celecoxib은 references/celecoxib-evidence.md의 '2차 보고서 검토'를 원본과 대조한다. 이 계약은 과거 요약 지침보다 우선한다. 구조·기작·조건 원본 검산, DRFP 데이터 및 두 기존 그림, MOPAC 실제 전자구조 표와 해석, EPI/DS/RDKit 단계별 논의, 문헌 근거 및 종합 판단을 반드시 반영한다. GNORM이나 실패 사유만 적는 것은 충분하지 않다. 작성 전 계획과 작성 후 실제 본문 검수 기록을 작성한다. 최신 지침 해시 변경 시 §15에 따라 bundle/handoff를 오프라인 갱신하고 검증한다. 본문은 Solar Pro 4만 작성한다. 기존 실험 원본 보존, 새 실험 및 별도 모델 호출 금지.
+
+## 18. 2차 내용 검수 기록과 실행 게이트
+
+보고서 작성 요청 자료의 `author_review.template.json`을 복사하여 작성 후 실제 보고서 검수 파일을 만든다. 일곱 필수 기준 각각에 대해 PASS/FAIL/NOT_AVAILABLE, 본문 heading과 실제 문장 excerpt, 원본 bundle 상대경로, 정량 검산 방법, 그림 번호·caption·근거 그림 경로, 검수자 메모를 채운다. `scripts/report_content_gate.py`는 실제 Markdown/DOCX 본문, 근거 연결 및 이미지 삽입을 확인하므로 체크리스트만 채우는 것으로 통과하지 않는다. 자동 게이트 이후에도 분자 구조·반응 해석·문헌 주장과 모델 적용 판단은 원본을 대조해 검수한다. 필수 내용이 빠졌다면 Solar가 같은 작성 근거로 수정한 뒤 content gate와 레이아웃 게이트를 다시 실행한다. 원본 부재는 사유와 함께 제한으로 서술하되 필수 구조 그림을 생략하는 이유가 될 수 없다.

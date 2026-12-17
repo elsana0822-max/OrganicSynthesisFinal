@@ -67,7 +67,7 @@ for rel in [
     "config/project.json", "config/model_sources.json", "inputs/celecoxib.json",
     "docs/STATUS.md", "docs/COURSE_ALIGNMENT.md", "docs/MODEL_CONNECTIONS.md", "docs/REQUIREMENTS.md",
     "skill/synthesis-report", "scripts/project.py", "scripts/model_io.py", "scripts/render_report.py",
-    "scripts/report_layout_gate.py", "scripts/word_page_gate.ps1",
+    "scripts/report_layout_gate.py", "scripts/report_content_gate.py", "scripts/word_page_gate.ps1",
     "scripts/run_aizynth.py", "scripts/draw_structures.py", "scripts/draw_full_route.py", "scripts/solar_report.py", "scripts/prepare_solar_pro4_request.py", "scripts/opencode_handoff.py", "scripts/finalize_experiment08.py",
     "scripts/package_experiment08_handoff.py", "tests", "report", "templates", "literature",
     "prompts/REPORT_IN_OPEN_CODE.md", "prompts/LAPTOP_PREPARE.md", "school_handoff",
