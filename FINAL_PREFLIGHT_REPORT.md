@@ -52,10 +52,11 @@ The 20-page limit is enforced against actual renderer output. Regression tests u
 - The image-less report above failed the actual DOCX package gate as expected.
 - Microsoft Word COM tests verified exact 20 pages pass, 21 and 32 pages fail; the 20-page PDF page count and output hashes matched the layout verification record.
 - LibreOffice was not installed; Word COM was available and used.
-- Historical archive refreshes and source records are preserved. The final distributable ZIP will be generated only after the source commit is pushed; its independent extraction/test and SHA-256 are recorded in the accompanying external handoff manifest.
+- Historical current generations and source records are preserved. The distributable ZIP is `C:\OrganicSynthesisWorkspace\handoff\OrganicSynthesis_Final_Handoff.zip`; it contains the active current handoff and excludes historical archives, temporary files, and final report bodies. Its ZIP CRC and packaged-file SHA-256 values passed; its source commit and remote `main` matched at packaging.
+- The ZIP was extracted to `C:\OrganicSynthesisWorkspace\handoff\extracted_d8ed8f3` (separate from the repository). There, `compileall`, `project.py check`, `opencode_handoff.py verify-current`, `finalize_report.py verify-current`, and the full regression suite all passed; the suite result was **122/122**.
 
 ## Limits and readiness
 
 Automated gates establish file, source-binding, formatting, figure, and rendering checks. They do not certify chemical meaning, citation quality, or the Solar-authored prose. A human must review those items and visually inspect every page. The actual Solar report has not yet been regenerated, so its content and page count are not claimed as verified.
 
-**READY_FOR_SOLAR — authoring preparation only.** Use the one-sentence request in `prompts/REPORT_IN_OPEN_CODE.md`; the Skill leads the writer through the fixed current materials. The official report remains a draft until the exact Solar-authored output passes content review, actual rendering, human visual review, and the official finalizer.
+**READY_FOR_SOLAR — authoring preparation only.** Use the one-sentence request in `prompts/REPORT_IN_OPEN_CODE.md`; the Skill leads the writer through the fixed current materials. The official report remains a draft until the exact Solar-authored output passes content review, actual rendering, human visual review, and the official finalizer. The matching ZIP manifest records the exact final ZIP digest and packaged-file digests.
