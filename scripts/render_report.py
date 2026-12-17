@@ -3,7 +3,7 @@
 
 Requires python-docx in the selected local report environment. This script
 does not install packages, call a language model or certify a page count.
-Supported blocks: headings, paragraphs, lists, pipe tables and standalone
+Supported blocks: headings, paragraphs, fenced literal text, lists, pipe tables and standalone
 local PNG/JPEG images. Supply --image-root runs/RUN for figures/... links.
 """
 from __future__ import annotations
@@ -97,8 +97,8 @@ def render(markdown: Path, output: Path, image_root: Path | None = None,
     if markdown.stat().st_size > 2 * 1024 * 1024:
         raise ValueError("Report Markdown exceeds 2 MiB")
     source = markdown.read_text(encoding="utf-8-sig")
-    if "```" in source or re.search(r"</?(?:html|table|script|iframe|div)\b", source, re.I):
-        raise ValueError("Unsupported Markdown block; refine the Skill prompt and regenerate without code blocks/HTML")
+    if re.search(r"</?(?:html|table|script|iframe|div)\b", source, re.I):
+        raise ValueError("Unsupported Markdown block; refine the Skill prompt and regenerate without HTML")
     try:
         from docx import Document
         from docx.shared import Cm, Pt
@@ -179,6 +179,22 @@ def render(markdown: Path, output: Path, image_root: Path | None = None,
         if not line:
             index += 1
             continue
+        fence = re.fullmatch(r"(`{3,}|~{3,})[^\n]*", line)
+        if fence:
+            marker = fence.group(1)
+            index += 1
+            literal_lines = []
+            while index < len(lines):
+                if re.fullmatch(re.escape(marker[0]) + "{" + str(len(marker)) + ",}", lines[index].strip()):
+                    break
+                literal_lines.append(lines[index])
+                index += 1
+            if index == len(lines):
+                raise ValueError("Unclosed Markdown code fence")
+            paragraph = document.add_paragraph()
+            paragraph.add_run("\n".join(literal_lines))
+            index += 1
+            continue
         heading = re.match(r"^(#{1,6})\s+(.+)$", line)
         if heading:
             paragraph = document.add_heading(level=min(len(heading.group(1)), 3))
@@ -244,7 +260,7 @@ def render(markdown: Path, output: Path, image_root: Path | None = None,
         index += 1
         while index < len(lines) and lines[index].strip():
             following = lines[index].strip()
-            if re.match(r"^(?:#{1,6}\s|!\[|[-*+]\s|\d+[.)]\s|>\s*)", following):
+            if re.match(r"^(?:#{1,6}\s|!\[|[-*+]\s|\d+[.)]\s|>\s*|`{3,}|~{3,})", following):
                 break
             if "|" in following and index + 1 < len(lines) and is_table_separator(lines[index + 1]):
                 break
