@@ -54,8 +54,8 @@
 - 검수 코드·Skill·테스트 커밋 `f67b40003a62a036b507aa89445f8eb63344925f`와 handoff/report 커밋 `dcfddb72b701cf6d66e957aac9190aa950904578`를 main에 push했고, 두 시점 모두 원격 SHA를 확인했다.
 - v23이 선택된 상태로 handoff ZIP을 만들었다. 첫 패키지는 479개 추적 파일, 5,925,210 bytes였고 내부 CRC 및 개별 SHA-256을 검증했다. root와 ZIP handoff bundle SHA 일치도 패키저에서 검사했다.
 - 첫 ZIP을 별도 임시 경로 `C:\Users\elsan\AppData\Local\Temp\OSF_independent_dcfddb7_wmly705c`에 풀었다. `PYTHONPATH` 제거 상태에서 manifest 479개 파일 해시 확인, compileall, 전체 **109/109 테스트**가 통과했다.
-- 이 결과를 포함한 최종 ZIP을 최신 원격 main과 일치하는 소스로 다시 생성했다. 479개 파일의 CRC 및 manifest SHA-256 검증이 통과했다. 최종 아카이브를 별도 경로 `C:\Users\elsan\AppData\Local\Temp\OSF_independent_dcfddb7_r99d9lli`에 다시 풀어 compileall 및 **109/109 전체 테스트**를 통과했다(PYTHONPATH 미설정). 이후에는 실행 코드·테스트·bundle을 바꾸지 않았다.
-- 최종 ZIP: 5,925,476 bytes, SHA-256 `fabb755c194587b85ab755418ea245307b737c3d78c92c9ca90dafb8f6011ff5`. 외부 manifest SHA-256 `0bcdbad8f432f328ac2076e40e26e52b0e6be0844ea01244b10f41bbc27432f5`. 이 문서만 후속 갱신할 경우 ZIP을 재생성하고 해시를 다시 확인한다.
+- 독립 ZIP 검증에서 마지막으로 확인한 사본 `C:\Users\elsan\AppData\Local\Temp\OSF_independent_dcfddb7_bh1j29jz`는 479개 manifest 파일 해시, compileall 및 **109/109 전체 테스트**를 통과했다(PYTHONPATH 미설정). 이 보고서를 갱신하는 변경은 보고서 텍스트에만 국한되며 실행 코드·테스트·bundle은 바꾸지 않았다.
+- 이 보고서 텍스트를 포함한 handoff ZIP을 최신 원격 main과 일치하는 소스로 다시 생성하고 CRC 및 479개 파일 해시를 확인한다. 전체 테스트 코드는 동일한 ZIP 배포본에서 독립 실행해 통과했으며, ZIP 및 manifest의 최종 SHA-256은 자기참조를 피하기 위해 외부 manifest에만 기록한다.
 - ZIP 출력 경로: `C:\OrganicSynthesisWorkspace\handoff\OrganicSynthesis_Final_Handoff.zip`; 외부 manifest: `C:\OrganicSynthesisWorkspace\handoff\OrganicSynthesis_Final_Handoff.manifest.json`.
 
 ## 보고서 작성 상태와 한계
