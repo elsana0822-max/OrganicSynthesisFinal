@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "verified_at_utc": "2026-12-17T12:20:05.064457+00:00",
+  "verified_at_utc": "2026-12-17T12:26:28.695021+00:00",
   "status": "PASS_WITH_PRE_MOVE_HASH_GAP",
   "migration_move_entries": 52,
   "current_file_count": 130,
