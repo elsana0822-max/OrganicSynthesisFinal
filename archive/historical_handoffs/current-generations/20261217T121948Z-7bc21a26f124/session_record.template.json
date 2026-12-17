@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "session_id": null,
+  "harness": "opencode",
+  "opencode_version": null,
+  "provider_id": "upstage",
+  "model_id": "solar-pro4",
+  "reasoning_level": null,
+  "context_window": null,
+  "output_limit": null,
+  "draft_path": null,
+  "draft_sha256": null,
+  "evidence_files": [
+    {
+      "kind": "session_metadata",
+      "path": null,
+      "sha256": null
+    },
+    {
+      "kind": "skill_read_events",
+      "path": null,
+      "sha256": null
+    },
+    {
+      "kind": "report_write_event",
+      "path": null,
+      "sha256": null
+    }
+  ],
+  "skill_reads": [
+    {
+      "path": "skill/synthesis-report/SKILL.md",
+      "sha256": "e64234b5f7607a0cef3aa6c6c1eca7dc40b3a665d2d647abf2efe7166ea61559"
+    },
+    {
+      "path": "skill/synthesis-report/references/report-rules.md",
+      "sha256": "0f25156a4349082182c7d43f1bd2fc7f0dbec38ee3210cce8bc59d3b6bfd3616"
+    },
+    {
+      "path": "skill/synthesis-report/references/models.md",
+      "sha256": "76550a6731de4e3684ddf3645f7d92653411627cb22cf66b3b3e501d7120bfe3"
+    },
+    {
+      "path": "skill/synthesis-report/references/result-contract.md",
+      "sha256": "5372193270371c817e6950947d023adfd9cc8aa22c1efaf3285f69d679d80642"
+    }
+  ],
+  "report_write_event": null,
+  "note": "Fill from the actual OpenCode session export/log. Do not copy preparation-time values as session facts."
+}

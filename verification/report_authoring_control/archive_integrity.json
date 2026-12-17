@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "verified_at_utc": "2026-12-17T12:15:13.063783+00:00",
+  "verified_at_utc": "2026-12-17T12:20:05.064457+00:00",
   "status": "PASS_WITH_PRE_MOVE_HASH_GAP",
   "migration_move_entries": 52,
   "current_file_count": 130,
-  "pre_post_hash_verified_file_count": 109,
-  "pre_move_leaf_hash_unavailable_count": 21,
+  "pre_post_hash_verified_file_count": 108,
+  "pre_move_leaf_hash_unavailable_count": 22,
   "current_generations": [
     {
       "path": "archive/historical_handoffs/current-generations/20261217T115649Z-afa16b8d2285",
@@ -24,6 +24,11 @@
     },
     {
       "path": "archive/historical_handoffs/current-generations/20261217T121233Z-3a1f5b677fd1",
+      "files_verified": 6,
+      "status": "PASS"
+    },
+    {
+      "path": "archive/historical_handoffs/current-generations/20261217T121948Z-7bc21a26f124",
       "files_verified": 6,
       "status": "PASS"
     }
@@ -688,8 +693,8 @@
       "bytes": 2,
       "sha256": "a80e516bfb196e1c48a9acbe39da8fceb6bc82e0d991b8a990b8f3239c7efaed",
       "pre_move_hash_verified": true,
-      "comparison_baseline": "git_history_blob_match",
-      "matching_git_commit": "8a42c2911ce0e5d634aa26912357f509fde94731",
+      "comparison_baseline": "read_only_clone_matching_sha256",
+      "matching_git_commit": null,
       "move_method": "sha256_match"
     },
     {
@@ -885,12 +890,12 @@
       "path": "archive/historical_handoffs/requests/solar_pro4_request_preflight_v23.md",
       "bytes": 1108,
       "sha256": "888b23cae2e7727fa7988c672441654e81867f184706f827145e74b0f6b18120",
-      "pre_move_hash_verified": true,
-      "comparison_baseline": "git_history_blob_match",
-      "matching_git_commit": "dcfddb72b701cf6d66e957aac9190aa950904578",
-      "move_method": "sha256_match"
+      "pre_move_hash_verified": false,
+      "comparison_baseline": null,
+      "matching_git_commit": null,
+      "move_method": "same_volume_rename; original pre-move leaf-file hash was not captured"
     }
   ],
   "limitation": "A same-volume rename preserves bytes, but leaf request prompts had no captured pre-move hash due to the initial inventory helper treating a file as an empty directory. Their current SHA-256 values are recorded; no before/after hash equality is claimed for those leaves.",
-  "archive_manifest_sha256": "c550cf1768ccdd19640244ce6e8d80b277ed3e780e58248492be218c390f8e85"
+  "archive_manifest_sha256": "60168dfa41d568197d6cd78cb321f31e96caa3c652d384069813ef2b42502b06"
 }
