@@ -133,3 +133,7 @@ Solar Pro 4가 본문을 작성하고 초안 DOCX를 만든 뒤 반드시 저장
 
 ## 최종 제출 형식별 페이지 검증 (우선 적용)
 LibreOffice PDF 렌더링 게이트는 DOCX의 Word 페이지 수를 인증하지 않는다. DOCX 제출 시 동일 최종 파일을 Microsoft Word에서 재페이지화하여 실제 페이지 수를 확인한다. Windows와 Word가 사용 가능하면 `powershell -File scripts/word_page_gate.ps1 -Docx <최종.docx>`를 실행하고 출력 JSON 및 SHA-256을 기록한다. Word가 없으면 Word 검증 미수행으로 명시하고 DOCX 제출 검증 완료를 선언하지 않는다. PDF 제출을 사용자가 선택하면 실제 제출할 PDF 자체를 검증하며 별도 DOCX 페이지 수를 보장하지 않는다. 어느 경우에도 app.xml Pages 또는 추정값으로 대체하지 않는다. 기존 51쪽 문서의 LibreOffice 실측은 51쪽, A4 및 20mm 여백만 보정한 실측은 25쪽이었다. 따라서 서식 보정만으로 충분하다고 가정하지 말고 Solar가 중복과 표 구성을 개선한 뒤 재검증한다.
+
+
+## 최종 통합 출력 계약 — 이전 출력 형식 지침보다 우선
+출력 형식 미지정 시 동일 Solar 본문으로 DOCX와 PDF를 모두 생성한다. 명시적 요청 시 해당 형식을 우선한다. 저장소 루트에서 python scripts/report_layout_gate.py <초안.docx> <새 출력.docx> --format both (또는 docx/pdf)를 실행한다. PDF는 반드시 보정된 동일 DOCX에서 렌더링한다. 독립 Markdown→PDF 변환으로 대체하지 않는다. Windows Word가 있으면 Word 재페이지화 및 PDF export를 우선하며 없으면 LibreOffice를 사용한다. Word 검증 미수행은 DOCX 검증 기록에 명시하되 PDF 검증과 구분한다. 양쪽 렌더러가 사용 가능하면 각각 실제 페이지 수를 확인하고 어느 쪽이든 20쪽 초과 시 수정한다. 14–16쪽은 권장이지 통과 보장이 아니다. 글꼴 대체 여부 및 실제 배치를 확인한다. layout.json의 해시와 반환 파일을 대조하고 육안 및 내용 검증을 별도로 기록한다. 렌더러나 의존성이 없으면 설치를 임의 수행하지 않고 미검증 초안으로 남긴다. 기존 준비 자료의 해시가 달라졌으면 §15에 따라 오프라인 갱신 후 작성한다. 51쪽 보고서의 이전 서식/본문을 최종 템플릿으로 사용하지 않는다.
