@@ -83,8 +83,8 @@ class OpenCodeHandoffTests(unittest.TestCase):
 
     def test_not_run_auto_creates_preparation_prompt_and_report_mode_refuses(self):
         output = self.prepare()
-        self.assertEqual((self.run / "report_bundle.json").read_bytes(),
-                         (output / "report_bundle.json").read_bytes())
+        self.assertFalse((self.run / "report_bundle.json").exists(),
+                         "non-current attempts must not create or replace the canonical bundle")
         manifest = project.read_json(output / "handoff_manifest.json")
         self.assertEqual(manifest["mode"], "preparation_handoff")
         prompt = (output / "prompt.md").read_text(encoding="utf-8")
@@ -220,8 +220,10 @@ class OpenCodeHandoffTests(unittest.TestCase):
     def test_current_selection_ignores_historical_versions(self):
         self.make_ready_failure()
         current = self.make_current()
+        canonical_bundle = (self.run / "report_bundle.json").read_bytes()
         self.prepare("final-preflight-prepared-v2", mode="report")
         self.prepare("final-preflight-prepared-v10", mode="report")
+        self.assertEqual((self.run / "report_bundle.json").read_bytes(), canonical_bundle)
         selected = handoff.select_latest_verified_handoff(self.run, self.root)
         self.assertEqual(selected["path"], current.relative_to(self.root).as_posix())
         self.assertIsNone(selected["version"])

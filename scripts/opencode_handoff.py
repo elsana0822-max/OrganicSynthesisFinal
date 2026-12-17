@@ -178,9 +178,11 @@ def prepare_handoff(run_dir: str | Path, attempt: str, model: str,
     output = contained_path(parent, attempt, "attempt")
     if output.exists():
         raise ValidationError(f"Handoff already exists; use a new attempt: {output}")
-    # Keep the integrated run's canonical bundle byte-identical to the bundle
-    # embedded in this immutable handoff and later copied into the ZIP.
-    write_json(folder / "report_bundle.json", bundle)
+    # Only the fixed active entry point owns the canonical run bundle. Creating
+    # an archival/test attempt must not invalidate current or mutate the
+    # source used by the official selector.
+    if attempt == "current":
+        write_json(folder / "report_bundle.json", bundle)
     manifest = {
         "schema_version": 1, "created_utc": utc_now(),
         "mode": "report_handoff" if report_mode else "preparation_handoff",
