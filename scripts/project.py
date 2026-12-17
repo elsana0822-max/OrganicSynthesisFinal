@@ -550,7 +550,7 @@ def build_bundle(run_dir: str | Path, repo_root: Path = ROOT) -> dict:
     evidence = validate_results(results, target, folder)
     coverage = report_coverage(results, config)
     instructions = []
-    for path in INSTRUCTION_FILES:
+    for path in (*INSTRUCTION_FILES, *(("skill/synthesis-report/references/celecoxib-evidence.md",) if target["target_id"] == "celecoxib" else ())):
         data = read_small(contained_path(repo_root, path, "instruction file"))
         content = canonical_text(data, path)
         instructions.append({"path": path,
