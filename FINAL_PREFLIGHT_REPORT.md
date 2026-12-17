@@ -42,7 +42,8 @@
 - ZIP 패키저는 저장소에 커밋된 파일만 포함하고, secret 패턴, 파일별 바이트 해시, CRC, 내부/외부 manifest 및 ZIP 안팎의 report bundle SHA를 확인한다. 생성된 파일과 원격 일치 커밋은 외부 manifest를 기준으로 한다.
 - smoke 문서는 `C:\OrganicSynthesisWorkspace\verification\report-smoke-20261217\`에 있으며 최종 제출 보고서가 아니다.
 - `scripts/finalize_experiment08.py`는 전체 경로 그림이 manifest에 있는 최신 Experiment08을 덮어쓰지 않도록 보호 거부를 확인했다.
-- 최신 오프라인 작성 자료는 `opencode/final-preflight-prepared-v16/`이며 no-argument 자동 선택이 v16을 검증·선택했다. handoff mode는 `report_handoff`; 준비 시 모델/API 호출은 없었다. OpenCode `v2.5.1`은 이 컴퓨터의 `--version` 명령으로 관찰했다. `upstage/solar-pro4`는 handoff의 요청 메타데이터이지 실제 활성 세션 모델 확인이 아니다.
+- 최신 오프라인 작성 자료는 `opencode/final-preflight-prepared-v17/`이며 no-argument 자동 선택이 v17을 검증·선택했다. handoff mode는 `report_handoff`; 준비 시 모델/API 호출은 없었다. OpenCode `v2.5.1`은 이 컴퓨터의 `--version` 명령으로 관찰했다. `upstage/solar-pro4`는 handoff의 요청 메타데이터이지 실제 활성 세션 모델 확인이 아니다.
+- v17의 `report_bundle.json`과 run root의 standalone bundle은 바이트 단위로 동일하며 SHA-256은 `89975b70b44d25992a4c8066f80d684e13c28daf41451bfbda6ebbfb73855e52`이다. Windows CRLF와 Git LF는 저장소 소스 파일에 대한 정규화 해시와 배포 파일의 원시 바이트 해시를 구분한다.
 
 ## 최종 보고서 판정
 
