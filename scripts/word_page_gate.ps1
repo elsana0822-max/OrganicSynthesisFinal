@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][string]$Docx)
+param([Parameter(Mandatory=$true)][string]$Docx, [string]$Pdf)
 $ErrorActionPreference = 'Stop'
 $path = (Resolve-Path -LiteralPath $Docx).Path
 $before = (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash
@@ -11,6 +11,7 @@ try {
   $doc.Repaginate()
   $pages = $doc.ComputeStatistics(2)
   $version = $word.Version
+  if ($Pdf -and $pages -ge 1 -and $pages -le 20) { $doc.ExportAsFixedFormat($Pdf, 17) }
 } finally {
   if ($null -ne $doc) { $doc.Close(0) }
   if ($null -ne $word) { $word.Quit(0) }
