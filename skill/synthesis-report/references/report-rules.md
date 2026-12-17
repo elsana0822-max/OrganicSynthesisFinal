@@ -73,3 +73,11 @@ python scripts/finalize_report.py approve-render --render-dir report/staging/<se
 Approval rechecks current bundle/Skill, review/session hashes, DOCX/PDF bytes, content gate, required figure IDs and image objects, actual page counts, A4 margins, 11 pt body, and the human review. Only the exact reviewed files are atomically published under `report/final/<release-id>/`. Single-step `finalize`, direct `report/final/` writes, renderer absence, review pending, any missing figure, or any failed check blocks release. An arbitrary external DOCX can be created outside the repository, but it is not an approved submission unless published by this gate.
 
 Automated gates check file/evidence coverage and format; they cannot certify all chemistry, source interpretation, or truth of a human review. Report preparation readiness is not proof that every experiment succeeded or that the final paper is scientifically correct.
+
+
+## 최신 초안 오류 회귀 검수 및 분량 계약
+작성 전 current facts와 대상별 최신 판정표를 대조한다. 숫자·화학종·원자 ID·서지정보는 검증된 원본 필드에서 직접 복사하고 별도 review에 출처와 실제 본문 위치를 기록한다. 원본과 불일치하거나 출처 없는 값은 수정 전 render 금지. 표뿐 아니라 종합 논의/결론의 반복 수치와 방향 해석도 검수한다. 자동 검수가 통과해도 화학적 검토를 생략하지 않는다.
+- 조건표는 짧은 화학종 이름/원본 SMILES와 rank/score/K/°C/amt를 읽기 쉽게 배치하고 긴 역할 설명은 공통 주석으로 분리. 원본 필드를 생략하지 않되 반복 반응물은 공통 행/문장으로 묶는다. 경로표는 실제 전구체와 절단 설명 중심, 긴 매핑 템플릿 반복 금지. 반응 SMILES는 단계별 한 번만 제시하고 모델 입력이 다르면 차이를 명시한다.
+- MOPAC 초기/후속 동일 시도 수치와 GNORM, 전하 표 필수. EPI 5종 단일 표, DRFP 데이터 흐름과 실제 그림 설명, DS 정성적 공간 관찰, RDKit 거리 방향 해석 필수. 종합 논의는 후보별 판단과 상충 근거를 연결하고 결론은 짧게. 불필요한 환경/해시/경로/중복 설명 제거.
+- 그림 번호는 실제 등장 순서와 본문 참조 일치; manifest가 다르면 공식 렌더러/manifest를 수정하고 해시 갱신 후 사용. DS 3개는 가독성을 유지하는 컴팩트 배치 권장. 10개 필수 원본 그림 삭제 금지. 실제 Word/PDF 20쪽 이하, 본문 11pt, 표 행 분할 금지, 반복 헤더, Markdown 기호 노출·잘린 코드·목록 번호 오류 검수.
+- 사용자가 DOCX 변환을 요청해도 일반 Markdown 변환으로 대체하지 않는다. 반드시 공식 render-draft 실행 및 결과 확인. 실패 시 실패 이유와 수정할 항목을 명시하고 Solar가 MD를 수정한 뒤 재렌더링한다. 승인 대기 중이면 공식 staging 렌더만 검토용으로 제공하고 최종본이라고 하지 않는다. 사람 검수 없이 approve-render 금지. 외부 변환본 제공을 완료로 처리 금지.
