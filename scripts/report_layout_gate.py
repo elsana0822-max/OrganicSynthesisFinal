@@ -200,6 +200,9 @@ def main(argv: list[str] | None = None) -> int:
         raise SystemExit(f"UNVERIFIED: draft DOCX not found: {args.draft}")
     if args.output.suffix.lower() != ".docx":
         raise SystemExit("Output must be a .docx base path")
+    repo_root = Path(__file__).resolve().parents[1]
+    if args.output.resolve().is_relative_to((repo_root / "report/final").resolve()):
+        raise SystemExit("Direct writes to report/final are blocked; use scripts/finalize_report.py")
     if args.draft.resolve() == args.output.resolve():
         raise SystemExit("Use a new output path; never overwrite the draft.")
 

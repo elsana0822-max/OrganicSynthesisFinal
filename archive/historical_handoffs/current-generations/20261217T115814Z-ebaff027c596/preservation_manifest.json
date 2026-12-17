@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "files": {
+    "author_review.template.json": {
+      "bytes": 7242,
+      "sha256": "5ee080d883e23c8e49373603a6911a149057aef2874a1a002a0502182ac41026"
+    },
+    "handoff_manifest.json": {
+      "bytes": 19980,
+      "sha256": "ebaff027c596272c351464173abe270f8895ae44e0cabc00a9a692268a538c8c"
+    },
+    "prompt.md": {
+      "bytes": 452818,
+      "sha256": "50b83128d9f46268c28ae28f28d620e6c3ff0afeb012c53338337dcee1009131"
+    },
+    "report_bundle.json": {
+      "bytes": 412932,
+      "sha256": "31550272f5564e248e27d2b56148135f8d2cfbd861ba3a4f156d9cad96f45061"
+    },
+    "runtime_profile.json": {
+      "bytes": 1333,
+      "sha256": "114239452028f2ea095c15112c90c12c05cd254f220a8a466453e71bce7bf811"
+    },
+    "session_record.template.json": {
+      "bytes": 1139,
+      "sha256": "22174b9c58e732043f7d9c38c62ae724bd56f7f5a16b85e092b5f7289877fa1f"
+    }
+  }
+}

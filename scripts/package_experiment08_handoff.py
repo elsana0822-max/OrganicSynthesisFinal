@@ -14,15 +14,13 @@ from opencode_handoff import select_latest_verified_handoff
 REPO = Path(__file__).resolve().parents[1]
 RUN = REPO / "runs" / "celecoxib-20261214-experiment01-askcos-local"
 LATEST_SELECTION = select_latest_verified_handoff(repo_root=REPO)
-LATEST_PREPARATION = LATEST_SELECTION["path"]
-LATEST_REQUEST = (
-    RUN / "opencode" / f"solar_pro4_request_preflight_v{LATEST_SELECTION['version']}.md"
-)
+LATEST_PREPARATION = "runs/celecoxib-20261214-experiment01-askcos-local/opencode/current"
+LATEST_REQUEST = REPO / "prompts/REPORT_IN_OPEN_CODE.md"
 OUTDIR = REPO.parent.parent / "handoff"
 ARCHIVE = OUTDIR / "OrganicSynthesis_Final_Handoff.zip"
 EXTERNAL = OUTDIR / "OrganicSynthesis_Final_Handoff.manifest.json"
 INTERNAL = "HANDOFF_MANIFEST.json"
-SKIP_DIRS = {".git", "__pycache__", ".venv", "venv", "envs", "models", "checkpoints", "datasets", "cache", "cache_dir", "node_modules"}
+SKIP_DIRS = {".git", "__pycache__", ".venv", "venv", "envs", "models", "checkpoints", "datasets", "cache", "cache_dir", "node_modules", "archive", "final", "staging"}
 SKIP_NAMES = {".env", ".env.local", "credentials.json"}
 SKIP_SUFFIXES = {".zip", ".pt", ".pth", ".ckpt", ".pkl", ".pickle", ".onnx", ".safetensors", ".exe", ".dll"}
 SECRET_PATTERNS = [
@@ -64,12 +62,15 @@ paths: set[Path] = set()
 for rel in [
     "README.md", "START_HERE.md", "OPEN_CODE_START.md", "SCHOOL_START.md", "AGENTS.md",
     "FINAL_PREFLIGHT_REPORT.md",
+    "verification/report_authoring_control/incident_v14.json",
     "config/project.json", "config/model_sources.json", "inputs/celecoxib.json",
     "docs/STATUS.md", "docs/COURSE_ALIGNMENT.md", "docs/MODEL_CONNECTIONS.md", "docs/REQUIREMENTS.md",
     "skill/synthesis-report", "scripts/project.py", "scripts/model_io.py", "scripts/render_report.py",
     "scripts/report_layout_gate.py", "scripts/report_content_gate.py", "scripts/report_semantic_checks.py", "scripts/word_page_gate.ps1",
     "scripts/run_aizynth.py", "scripts/draw_structures.py", "scripts/draw_full_route.py", "scripts/solar_report.py", "scripts/prepare_solar_pro4_request.py", "scripts/opencode_handoff.py", "scripts/finalize_experiment08.py",
-    "scripts/package_experiment08_handoff.py", "tests", "report", "templates", "literature",
+    "scripts/package_experiment08_handoff.py", "scripts/current_report_handoff.py",
+    "scripts/archive_historical_handoffs.py", "scripts/verify_historical_handoffs.py",
+    "scripts/finalize_report.py", "tests", "report", "templates", "literature",
     "prompts/REPORT_IN_OPEN_CODE.md", "prompts/LAPTOP_PREPARE.md", "school_handoff",
     "runs/celecoxib-20261214-experiment01-askcos-local/target.json",
     "runs/celecoxib-20261214-experiment01-askcos-local/config.json",
@@ -83,7 +84,7 @@ for rel in [
     "runs/celecoxib-20261214-experiment01-askcos-local/inputs",
     "runs/celecoxib-20261214-experiment01-askcos-local/logs",
     "runs/celecoxib-20261214-experiment01-askcos-local/verification",
-    "runs/celecoxib-20261214-experiment01-askcos-local/opencode/experiment08-prepared",
+    "runs/celecoxib-20261214-experiment01-askcos-local/opencode/current",
     LATEST_REQUEST.relative_to(REPO).as_posix(),
     LATEST_PREPARATION,
 ]:

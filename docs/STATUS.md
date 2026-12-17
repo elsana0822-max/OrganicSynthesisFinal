@@ -8,6 +8,14 @@
 
 최종 Solar Pro 4 보고서: 아직 작성하지 않음.
 
+## 보고서 작성 제어 상태 (2026-12-17)
+
+- 공식 활성 자료는 `runs/celecoxib-20261214-experiment01-askcos-local/opencode/current/` 하나이며, 고정 요청은 `prompts/REPORT_IN_OPEN_CODE.md`다.
+- `python scripts/finalize_report.py verify-current`가 실패하면 과거 handoff로 fallback하지 않는다. 이전 자료는 `archive/historical_handoffs/`에 해시 대조하여 보존했다.
+- 초안은 `report/staging/<session-id>/`에만 둔다. 공식 최종본은 `python scripts/finalize_report.py finalize ...`가 내용·렌더·실페이지·파일 해시 검증을 모두 통과한 경우에만 `report/final/<release-id>/`에 게시한다.
+- 실제 Solar 작성 세션에서 provider/model/reasoning/context/output 설정과 Skill 읽기 기록을 확인한다. 준비용 runtime profile은 미래 세션의 설정 증거가 아니다.
+- 보고서가 아직 작성되지 않았으므로 최종 내용, 실제 제출 페이지 수와 제출 적합성은 미검증이다.
+
 ## 예측 결과
 
 | 작업 | 현재 상태 | 근거 |

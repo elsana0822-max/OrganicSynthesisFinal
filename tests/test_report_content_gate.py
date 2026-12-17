@@ -3,6 +3,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 from docx import Document
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
@@ -223,6 +224,30 @@ class ReportContentGateTests(unittest.TestCase):
         result = gate.run_gate(self.report, self.review, self.bundle, self.root)
         self.assertEqual(result["status"], "FAIL")
         self.assertTrue(any("actual visual inspection" in failure for failure in result["failures"]))
+
+    def test_cli_json_output_is_safe_for_legacy_cp949_windows_console(self):
+        import io
+        from contextlib import redirect_stdout
+
+        class Cp949StrictWriter:
+            def __init__(self):
+                self.data = bytearray()
+            def write(self, text):
+                encoded = text.encode("cp949", errors="strict")
+                self.data.extend(encoded)
+                return len(text)
+            def flush(self):
+                return None
+
+        output = self.root / "cp949-gate.json"
+        writer = Cp949StrictWriter()
+        result = {"schema_version": 1, "status": "FAIL", "note": "— Unicode report gate"}
+        with patch.object(gate, "run_gate", return_value=result), redirect_stdout(writer):
+            code = gate.main(["--report", "unused.docx", "--review", "unused.json",
+                              "--bundle", "unused-bundle.json", "--output", str(output)])
+        self.assertEqual(code, 2)
+        self.assertEqual(json.loads(output.read_text(encoding="utf-8")), result)
+        self.assertIn(b"\\u2014", bytes(writer.data))
 
     def test_unreviewed_semantic_check_cannot_be_marked_complete_by_content_checklist(self):
         review = json.loads(self.review.read_text(encoding="utf-8"))

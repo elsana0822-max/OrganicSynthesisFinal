@@ -87,6 +87,10 @@ def add_inline(paragraph, text: str) -> None:
 def render(markdown: Path, output: Path, image_root: Path | None = None) -> dict:
     if output.suffix.lower() != ".docx":
         raise ValueError("Output must have a .docx extension")
+    repo_root = Path(__file__).resolve().parents[1]
+    final_root = (repo_root / "report/final").resolve()
+    if output.resolve().is_relative_to(final_root):
+        raise ValueError("Direct writes to report/final are blocked; use scripts/finalize_report.py")
     if output.exists() or output.with_suffix(".render.json").exists():
         raise ValueError("Output or render record already exists; select a new filename")
     if markdown.stat().st_size > 2 * 1024 * 1024:
@@ -117,6 +121,7 @@ def render(markdown: Path, output: Path, image_root: Path | None = None) -> dict
     document.styles["Normal"].paragraph_format.space_after = Pt(6)
     document.styles["Normal"].paragraph_format.line_spacing = 1.15
     images = []
+    image_hashes: set[str] = set()
     lines = source.splitlines()
     index = 0
     while index < len(lines):
@@ -133,13 +138,17 @@ def render(markdown: Path, output: Path, image_root: Path | None = None) -> dict
         image = re.fullmatch(r"!\[([^\]]*)\]\(([^)]+)\)", line)
         if image:
             path = resolve_image(image.group(2), markdown, image_root)
+            image_hash = sha256(path)
+            if image_hash in image_hashes:
+                raise ValueError("Duplicate figure bytes are not allowed; use the image once and refer to it in prose")
+            image_hashes.add(image_hash)
             shape = document.add_picture(str(path), width=Cm(16))
             if shape.height > Cm(13):
                 ratio = Cm(13) / shape.height
                 shape.width, shape.height = round(shape.width * ratio), Cm(13)
             if image.group(1):
                 document.add_paragraph(image.group(1), style="Caption")
-            images.append({"path": image.group(2), "sha256": sha256(path)})
+            images.append({"path": image.group(2), "sha256": image_hash})
             index += 1
             continue
         if "![" in line:

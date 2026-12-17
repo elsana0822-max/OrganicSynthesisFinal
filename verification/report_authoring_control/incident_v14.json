@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "incident": "solar_report_v14_unverified_32_pages",
+  "reviewed_at_local_date": "2026-12-17",
+  "confirmed": {
+    "writing_harness": "OpenCode",
+    "opencode_version": "2.5.1",
+    "observed_provider_id": "upstage",
+    "observed_model_id": "solar-pro4",
+    "observed_variant": "medium",
+    "preparation_used": "final-preflight-prepared-v14",
+    "legacy_checkout_used": true,
+    "legacy_checkout_head": "a653d6ca98074983528ea04d508398a5d133a4d6",
+    "legacy_checkout_skill_sha256": null,
+    "target_evidence_file_available_in_legacy_checkout": false,
+    "report_rendered_by": "scripts/render_report.py",
+    "renderer_page_status": "rendered_page_count_unverified",
+    "content_gate_invocation_observed": false,
+    "layout_gate_invocation_observed": false,
+    "word_com_actual_page_count": 32,
+    "returned_docx_sha256": "cef861a36481cad36be42958f58654f2e8aa194cb88a8b193caf8f9f09825a21",
+    "historical_handoff_manifest_bundle_sha256": null
+  },
+  "cause_assessment": {
+    "confirmed_causes": [
+      "The OpenCode session operated from a stale user-profile checkout rather than the canonical workspace repository.",
+      "The session explicitly read the v14 handoff and its bundle/prompt while a newer v23 handoff existed in the canonical checkout.",
+      "The stale checkout did not contain the Celecoxib target-specific evidence reference.",
+      "The report was rendered with the Markdown-to-DOCX renderer, whose own record explicitly marked page count unverified; no content/layout gate call was observed in the available session history.",
+      "No enforced single current path or fail-closed official release command existed, so an unverified DOCX could be returned as final."
+    ],
+    "not_confirmable": [
+      "Whether every embedded instruction in the v14 prompt was read or followed beyond the file-read events visible in the available OpenCode log.",
+      "The report-generation session context window and output limit; these values were not present in the inspected session metadata.",
+      "Whether the final authoring application displayed all instructions exactly as stored, beyond the recorded file accesses."
+    ],
+    "note_on_partial_hashes": "Some historical local-audit hashes were available only as abbreviated prefixes in the investigation notes; they are intentionally omitted here rather than represented as full SHA-256 values.",
+    "word_page_count_method": "Read-only Microsoft Word COM repagination of the returned DOCX; no save or content mutation.",
+    "scope_note": "This record describes the specific historical failure. It is not a chemical-content assessment of that report."
+  }
+}

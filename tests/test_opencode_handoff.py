@@ -34,6 +34,9 @@ class OpenCodeHandoffTests(unittest.TestCase):
             if not path.exists():
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(f"Synthetic instruction for {name}\n", encoding="utf-8")
+        (self.root / "prompts").mkdir(exist_ok=True)
+        self.request = self.root / "prompts/REPORT_IN_OPEN_CODE.md"
+        self.request.write_text("Use only the fixed current handoff.\n", encoding="utf-8")
         self.run = project.init_run("fixture-run", self.root)
 
     def tearDown(self):
@@ -54,6 +57,21 @@ class OpenCodeHandoffTests(unittest.TestCase):
     def prepare(self, name="v1", **kwargs):
         return handoff.prepare_handoff(self.run, name, "fixture-provider/solar-pro-4",
                                        "2.0.21", self.root, **kwargs)
+
+    def make_current(self):
+        output = self.prepare("current", mode="report")
+        request_hash = project.sha256_bytes(self.request.read_bytes())
+        profile = {"request_prompt_sha256": request_hash}
+        project.write_json(output / "runtime_profile.json", profile)
+        project.write_json(output / "session_record.template.json", {"schema_version": 1})
+        manifest_path = output / "handoff_manifest.json"
+        manifest = project.read_json(manifest_path)
+        manifest["request_prompt"] = {"path": "prompts/REPORT_IN_OPEN_CODE.md", "sha256": request_hash}
+        manifest["artifacts"]["runtime_profile.json"] = project.sha256_bytes((output / "runtime_profile.json").read_bytes())
+        manifest["artifacts"]["session_record.template.json"] = project.sha256_bytes((output / "session_record.template.json").read_bytes())
+        manifest["artifacts"]["author_review.template.json"] = project.sha256_bytes((output / "author_review.template.json").read_bytes())
+        project.write_json(manifest_path, manifest)
+        return output
 
     def save_opaque_session_and_report(self, output):
         # Deliberately NOT a real OpenCode export fixture: the collector must not
@@ -199,24 +217,39 @@ class OpenCodeHandoffTests(unittest.TestCase):
         with patch.object(handoff.subprocess, "run", side_effect=subprocess.TimeoutExpired("opencode", 5)):
             self.assertEqual(handoff.probe_version(self.root)["status"], "timed_out")
 
-    def test_latest_selection_validates_candidates_and_needs_no_version_argument(self):
+    def test_current_selection_ignores_historical_versions(self):
         self.make_ready_failure()
-        older = self.prepare("final-preflight-prepared-v2", mode="report")
-        newer = self.prepare("final-preflight-prepared-v10", mode="report")
-        (newer / "prompt.md").write_text("stale prompt\n", encoding="utf-8")
+        current = self.make_current()
+        self.prepare("final-preflight-prepared-v2", mode="report")
+        self.prepare("final-preflight-prepared-v10", mode="report")
         selected = handoff.select_latest_verified_handoff(self.run, self.root)
-        self.assertEqual(selected["path"], older.relative_to(self.root).as_posix())
-        self.assertEqual(selected["version"], 2)
-        self.assertEqual(selected["status"], "selected_latest_verified")
-        self.assertEqual(selected["rejected_newer_candidates"][0]["version"], 10)
+        self.assertEqual(selected["path"], current.relative_to(self.root).as_posix())
+        self.assertIsNone(selected["version"])
+        self.assertEqual(selected["status"], "selected_current_verified")
         self.assertFalse(selected["model_called"])
 
-    def test_latest_selection_default_run_is_a_validated_version_discovery(self):
+    def test_current_selection_missing_or_corrupt_never_falls_back(self):
         self.make_ready_failure()
-        output = self.prepare("final-preflight-prepared-v3", mode="report")
+        self.prepare("final-preflight-prepared-v23", mode="report")
+        with self.assertRaisesRegex(project.ValidationError, "fixed opencode/current.*missing"):
+            handoff.select_latest_verified_handoff(self.run, self.root)
+        output = self.make_current()
         selected = handoff.select_latest_verified_handoff(self.run, self.root)
-        self.assertEqual(selected["path"], output.relative_to(self.root).as_posix())
-        self.assertTrue(selected["instruction_hashes"])
+        self.assertEqual(selected["status"], "selected_current_verified")
+        (output / "prompt.md").write_text("tampered\n", encoding="utf-8")
+        with self.assertRaisesRegex(project.ValidationError, "artifact changed"):
+            handoff.select_latest_verified_handoff(self.run, self.root)
+
+    def test_current_bundle_and_fixed_request_must_match(self):
+        self.make_ready_failure()
+        output = self.make_current()
+        self.request.write_text("updated request\n", encoding="utf-8")
+        with self.assertRaisesRegex(project.ValidationError, "request prompt hash mismatch"):
+            handoff.select_latest_verified_handoff(self.run, self.root)
+        self.request.write_text("Use only the fixed current handoff.\n", encoding="utf-8")
+        (self.run / "report_bundle.json").write_text("{}\n", encoding="utf-8")
+        with self.assertRaisesRegex(project.ValidationError, "Root and current handoff bundles differ"):
+            handoff.select_latest_verified_handoff(self.run, self.root)
 
 
     def test_current_skill_precedes_and_excludes_historical_prompt_overrides(self):
@@ -228,6 +261,14 @@ class OpenCodeHandoffTests(unittest.TestCase):
         prompt = (output / "prompt.md").read_text(encoding="utf-8")
         self.assertIn("current Skill and current report bundle are authoritative", prompt)
         self.assertNotIn("OLD_STALE_OVERRIDE", prompt)
+
+    def test_cli_rejects_numbered_active_handoff_creation(self):
+        result = subprocess.run([sys.executable, str(SCRIPTS / "opencode_handoff.py"),
+                                 "prepare", "--run-dir", str(self.run), "--attempt", "v24",
+                                 "--model", "fixture-provider/solar-pro-4", "--opencode-version", "2.0.21"],
+                                cwd=self.root, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("only attempt 'current'", result.stderr)
 
 
 if __name__ == "__main__":

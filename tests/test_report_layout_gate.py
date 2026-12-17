@@ -96,6 +96,17 @@ class ReportLayoutGateTests(unittest.TestCase):
             render_report.render(source, self.root / "escape.docx", self.root)
 
     @unittest.skipUnless(importlib.util.find_spec("docx"), "python-docx unavailable")
+    def test_markdown_converter_rejects_duplicate_image_bytes_and_final_path(self):
+        image = self.make_png()
+        source = self.root / "duplicate.md"
+        source.write_text("![first](structure.png)\n\n![same bytes](structure.png)\n", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Duplicate figure bytes"):
+            render_report.render(source, self.root / "duplicate.docx", self.root)
+        final_path = ROOT / "report/final/test-must-not-exist.docx"
+        with self.assertRaisesRegex(ValueError, "Direct writes to report/final"):
+            render_report.render(self.root / "unused.md", final_path, self.root)
+
+    @unittest.skipUnless(importlib.util.find_spec("docx"), "python-docx unavailable")
     def test_markdown_converter_rejects_tables_over_six_columns(self):
         source = self.root / "wide.md"
         source.write_text("| A | B | C | D | E | F | G |\n|---|---|---|---|---|---|---|\n| 1 | 2 | 3 | 4 | 5 | 6 | 7 |\n", encoding="utf-8")
@@ -172,6 +183,13 @@ class ReportLayoutGateTests(unittest.TestCase):
         self.assertFalse((self.root / "twenty-one.docx").exists())
         self.assertFalse((self.root / "twenty-one.pdf").exists())
         self.assertFalse((self.root / "twenty-one.layout.json").exists())
+
+        thirty_two = self.run_gate(self.make_docx(32), self.root / "thirty-two.docx", "both")
+        self.assertNotEqual(thirty_two.returncode, 0)
+        self.assertIn("outside 1", thirty_two.stderr + thirty_two.stdout)
+        self.assertFalse((self.root / "thirty-two.docx").exists())
+        self.assertFalse((self.root / "thirty-two.pdf").exists())
+        self.assertFalse((self.root / "thirty-two.layout.json").exists())
 
     @unittest.skipUnless(importlib.util.find_spec("docx") and importlib.util.find_spec("pymupdf"),
                          "python-docx/PyMuPDF unavailable")

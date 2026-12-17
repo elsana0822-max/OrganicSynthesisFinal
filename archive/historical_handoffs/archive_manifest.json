@@ -1,0 +1,2003 @@
+{
+  "schema_version": 1,
+  "purpose": "Immutable historical report handoffs and request prompts",
+  "source_root": "runs/celecoxib-20261214-experiment01-askcos-local/opencode",
+  "moves": [
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/experiment08-ds-retry-prepared",
+      "destination": "archive/historical_handoffs/opencode/experiment08-ds-retry-prepared",
+      "files": [
+        {
+          "relative_path": "author_review.template.json",
+          "bytes": 520,
+          "sha256": "c74400e70ab27299328dee93a3f52ac24cb5587c145fb7ab0e04d5acc8dd6045"
+        },
+        {
+          "relative_path": "handoff_manifest.json",
+          "bytes": 22045,
+          "sha256": "d6e7a26c66ae1baaeae9183d5eabcc19f047d7cbdc7fbba4bfce03d68e32ca07"
+        },
+        {
+          "relative_path": "prompt.md",
+          "bytes": 430706,
+          "sha256": "f36fbac59ea70f79da2431c50ea084468fb353d0313507da2a48f592238e22a7"
+        },
+        {
+          "relative_path": "report_bundle.json",
+          "bytes": 408158,
+          "sha256": "afe32a5909422674c32c514b4dd6b23e2d1e739f82dbd373b32c10186f0c4741"
+        }
+      ],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/opencode/experiment08-ds-retry-prepared/author_review.template.json",
+          "bytes": 520,
+          "sha256": "c74400e70ab27299328dee93a3f52ac24cb5587c145fb7ab0e04d5acc8dd6045",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/experiment08-ds-retry-prepared/handoff_manifest.json",
+          "bytes": 22045,
+          "sha256": "d6e7a26c66ae1baaeae9183d5eabcc19f047d7cbdc7fbba4bfce03d68e32ca07",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/experiment08-ds-retry-prepared/prompt.md",
+          "bytes": 430706,
+          "sha256": "f36fbac59ea70f79da2431c50ea084468fb353d0313507da2a48f592238e22a7",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/experiment08-ds-retry-prepared/report_bundle.json",
+          "bytes": 408158,
+          "sha256": "afe32a5909422674c32c514b4dd6b23e2d1e739f82dbd373b32c10186f0c4741",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "verified_for_all_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/experiment08-ds-retry-prepared-v2",
+      "destination": "archive/historical_handoffs/opencode/experiment08-ds-retry-prepared-v2",
+      "files": [
+        {
+          "relative_path": "author_review.template.json",
+          "bytes": 520,
+          "sha256": "c74400e70ab27299328dee93a3f52ac24cb5587c145fb7ab0e04d5acc8dd6045"
+        },
+        {
+          "relative_path": "handoff_manifest.json",
+          "bytes": 22045,
+          "sha256": "d8248c2632882858e23dd5862fadc4b71247419b6cada0bb672a24e4eda56f68"
+        },
+        {
+          "relative_path": "prompt.md",
+          "bytes": 430709,
+          "sha256": "40162913959cf3074cdd003fbeb2393196b95393651acc85656c4e26f668eecb"
+        },
+        {
+          "relative_path": "report_bundle.json",
+          "bytes": 408158,
+          "sha256": "1e2e6a50773cbd0d9a6fc8dc9d8341359959b28ed4cecb49fd6cc54b2093f1e4"
+        }
+      ],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/opencode/experiment08-ds-retry-prepared-v2/author_review.template.json",
+          "bytes": 520,
+          "sha256": "c74400e70ab27299328dee93a3f52ac24cb5587c145fb7ab0e04d5acc8dd6045",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/experiment08-ds-retry-prepared-v2/handoff_manifest.json",
+          "bytes": 22045,
+          "sha256": "d8248c2632882858e23dd5862fadc4b71247419b6cada0bb672a24e4eda56f68",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/experiment08-ds-retry-prepared-v2/prompt.md",
+          "bytes": 430709,
+          "sha256": "40162913959cf3074cdd003fbeb2393196b95393651acc85656c4e26f668eecb",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/experiment08-ds-retry-prepared-v2/report_bundle.json",
+          "bytes": 408158,
+          "sha256": "1e2e6a50773cbd0d9a6fc8dc9d8341359959b28ed4cecb49fd6cc54b2093f1e4",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "verified_for_all_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/experiment08-ds-retry-prepared-v3",
+      "destination": "archive/historical_handoffs/opencode/experiment08-ds-retry-prepared-v3",
+      "files": [
+        {
+          "relative_path": "author_review.template.json",
+          "bytes": 520,
+          "sha256": "c74400e70ab27299328dee93a3f52ac24cb5587c145fb7ab0e04d5acc8dd6045"
+        },
+        {
+          "relative_path": "handoff_manifest.json",
+          "bytes": 22045,
+          "sha256": "22a16b22921582cfbf9a6016510e20d97fd1dd6f6204236873bc12f9cd82f980"
+        },
+        {
+          "relative_path": "prompt.md",
+          "bytes": 430705,
+          "sha256": "d47167114585a72c47edaa6a87badd6de04ab624e37fe5edda91433fdea89e71"
+        },
+        {
+          "relative_path": "report_bundle.json",
+          "bytes": 408154,
+          "sha256": "b049fbe603e4e8f6085c1f45065284a70ab3878ba4b971b3a887b2a9db305a3e"
+        }
+      ],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/opencode/experiment08-ds-retry-prepared-v3/author_review.template.json",
+          "bytes": 520,
+          "sha256": "c74400e70ab27299328dee93a3f52ac24cb5587c145fb7ab0e04d5acc8dd6045",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/experiment08-ds-retry-prepared-v3/handoff_manifest.json",
+          "bytes": 22045,
+          "sha256": "22a16b22921582cfbf9a6016510e20d97fd1dd6f6204236873bc12f9cd82f980",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/experiment08-ds-retry-prepared-v3/prompt.md",
+          "bytes": 430705,
+          "sha256": "d47167114585a72c47edaa6a87badd6de04ab624e37fe5edda91433fdea89e71",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/experiment08-ds-retry-prepared-v3/report_bundle.json",
+          "bytes": 408154,
+          "sha256": "b049fbe603e4e8f6085c1f45065284a70ab3878ba4b971b3a887b2a9db305a3e",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "verified_for_all_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/experiment08-prepared",
+      "destination": "archive/historical_handoffs/opencode/experiment08-prepared",
+      "files": [
+        {
+          "relative_path": "author_review.template.json",
+          "bytes": 520,
+          "sha256": "c74400e70ab27299328dee93a3f52ac24cb5587c145fb7ab0e04d5acc8dd6045"
+        },
+        {
+          "relative_path": "handoff_manifest.json",
+          "bytes": 21806,
+          "sha256": "a13ea23742b934a8c9f395c6da89ed6b51ed6e85380f59a9d575d768312f2197"
+        },
+        {
+          "relative_path": "prompt.md",
+          "bytes": 422718,
+          "sha256": "c6094ac41511b61af7c5cbe9a57a06bdc21c85027c36a105b952a3a9bf5e7e19"
+        },
+        {
+          "relative_path": "report_bundle.json",
+          "bytes": 400403,
+          "sha256": "d7a49f94656afa99e5ba535ddde1552ed563de5bcfa5e0d0248b1e342e5bd415"
+        }
+      ],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/opencode/experiment08-prepared/author_review.template.json",
+          "bytes": 520,
+          "sha256": "c74400e70ab27299328dee93a3f52ac24cb5587c145fb7ab0e04d5acc8dd6045",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/experiment08-prepared/handoff_manifest.json",
+          "bytes": 21806,
+          "sha256": "a13ea23742b934a8c9f395c6da89ed6b51ed6e85380f59a9d575d768312f2197",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/experiment08-prepared/prompt.md",
+          "bytes": 422718,
+          "sha256": "c6094ac41511b61af7c5cbe9a57a06bdc21c85027c36a105b952a3a9bf5e7e19",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/experiment08-prepared/report_bundle.json",
+          "bytes": 400403,
+          "sha256": "d7a49f94656afa99e5ba535ddde1552ed563de5bcfa5e0d0248b1e342e5bd415",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "verified_for_all_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/final-preflight-3rd-review",
+      "destination": "archive/historical_handoffs/opencode/final-preflight-3rd-review",
+      "files": [
+        {
+          "relative_path": "author_review.template.json",
+          "bytes": 6965,
+          "sha256": "d0f804441d3e3eb1117756b98a2dfe2a8195887cfdde64db718cfa4340d4d955"
+        },
+        {
+          "relative_path": "handoff_manifest.json",
+          "bytes": 19517,
+          "sha256": "14a3dd8fddd7262049a86d7c5cd7752a69987a39bbbbdc368447a451a57735b2"
+        },
+        {
+          "relative_path": "prompt.md",
+          "bytes": 468656,
+          "sha256": "ea93898fa018020628825f03c51bf0bca1d7f11955f609a3707290e9a629c7b7"
+        },
+        {
+          "relative_path": "report_bundle.json",
+          "bytes": 428826,
+          "sha256": "1f83d3191dad0a5d968b16fd14dbdaab81111b3838f8929c57cdbbd876438acf"
+        }
+      ],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-3rd-review/author_review.template.json",
+          "bytes": 6965,
+          "sha256": "d0f804441d3e3eb1117756b98a2dfe2a8195887cfdde64db718cfa4340d4d955",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-3rd-review/handoff_manifest.json",
+          "bytes": 19517,
+          "sha256": "14a3dd8fddd7262049a86d7c5cd7752a69987a39bbbbdc368447a451a57735b2",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-3rd-review/prompt.md",
+          "bytes": 468656,
+          "sha256": "ea93898fa018020628825f03c51bf0bca1d7f11955f609a3707290e9a629c7b7",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-3rd-review/report_bundle.json",
+          "bytes": 428826,
+          "sha256": "1f83d3191dad0a5d968b16fd14dbdaab81111b3838f8929c57cdbbd876438acf",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "verified_for_all_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/final-preflight-prepared-v10",
+      "destination": "archive/historical_handoffs/opencode/final-preflight-prepared-v10",
+      "files": [
+        {
+          "relative_path": "author_review.template.json",
+          "bytes": 520,
+          "sha256": "c74400e70ab27299328dee93a3f52ac24cb5587c145fb7ab0e04d5acc8dd6045"
+        },
+        {
+          "relative_path": "handoff_manifest.json",
+          "bytes": 22045,
+          "sha256": "efc27444418c7afa39036d14f824a6da6766f40981b31968a476eb8872f605df"
+        },
+        {
+          "relative_path": "prompt.md",
+          "bytes": 430071,
+          "sha256": "a9caa17fc4c0e4fae1872a04e98dcdc5c4d3c813a2c709ce69b4191ae017e6e2"
+        },
+        {
+          "relative_path": "report_bundle.json",
+          "bytes": 407481,
+          "sha256": "f6a3847accb5197577d695e83e8b890d6138a14186ec8f2afc549ca926c8ac88"
+        }
+      ],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v10/author_review.template.json",
+          "bytes": 520,
+          "sha256": "c74400e70ab27299328dee93a3f52ac24cb5587c145fb7ab0e04d5acc8dd6045",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v10/handoff_manifest.json",
+          "bytes": 22045,
+          "sha256": "efc27444418c7afa39036d14f824a6da6766f40981b31968a476eb8872f605df",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v10/prompt.md",
+          "bytes": 430071,
+          "sha256": "a9caa17fc4c0e4fae1872a04e98dcdc5c4d3c813a2c709ce69b4191ae017e6e2",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v10/report_bundle.json",
+          "bytes": 407481,
+          "sha256": "f6a3847accb5197577d695e83e8b890d6138a14186ec8f2afc549ca926c8ac88",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "verified_for_all_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/final-preflight-prepared-v11",
+      "destination": "archive/historical_handoffs/opencode/final-preflight-prepared-v11",
+      "files": [
+        {
+          "relative_path": "author_review.template.json",
+          "bytes": 520,
+          "sha256": "c74400e70ab27299328dee93a3f52ac24cb5587c145fb7ab0e04d5acc8dd6045"
+        },
+        {
+          "relative_path": "handoff_manifest.json",
+          "bytes": 22045,
+          "sha256": "3ded583c552b6c80a5cc09f87db07a2aa9fe09944026998a141b31e92d5f257e"
+        },
+        {
+          "relative_path": "prompt.md",
+          "bytes": 430071,
+          "sha256": "df549bd3039f9b5bfa31169373ced8a36eb9adaaf2b6f3965c1c21b8959e8a7d"
+        },
+        {
+          "relative_path": "report_bundle.json",
+          "bytes": 407481,
+          "sha256": "442ad5512e14d85d09ccc6d5f328c1753206551b5f05ba8500784881b0d7c047"
+        }
+      ],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v11/author_review.template.json",
+          "bytes": 520,
+          "sha256": "c74400e70ab27299328dee93a3f52ac24cb5587c145fb7ab0e04d5acc8dd6045",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v11/handoff_manifest.json",
+          "bytes": 22045,
+          "sha256": "3ded583c552b6c80a5cc09f87db07a2aa9fe09944026998a141b31e92d5f257e",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v11/prompt.md",
+          "bytes": 430071,
+          "sha256": "df549bd3039f9b5bfa31169373ced8a36eb9adaaf2b6f3965c1c21b8959e8a7d",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v11/report_bundle.json",
+          "bytes": 407481,
+          "sha256": "442ad5512e14d85d09ccc6d5f328c1753206551b5f05ba8500784881b0d7c047",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "verified_for_all_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/final-preflight-prepared-v12",
+      "destination": "archive/historical_handoffs/opencode/final-preflight-prepared-v12",
+      "files": [
+        {
+          "relative_path": "author_review.template.json",
+          "bytes": 520,
+          "sha256": "c74400e70ab27299328dee93a3f52ac24cb5587c145fb7ab0e04d5acc8dd6045"
+        },
+        {
+          "relative_path": "handoff_manifest.json",
+          "bytes": 22045,
+          "sha256": "c700eb54735738893eaddac558f7ea3793edcd995fecc357597d07d85d354fd9"
+        },
+        {
+          "relative_path": "prompt.md",
+          "bytes": 430517,
+          "sha256": "b8114d37d14bccfa551a46e3a399e84437953c4fec8e9792b8a7bb0d05bb94a9"
+        },
+        {
+          "relative_path": "report_bundle.json",
+          "bytes": 407927,
+          "sha256": "11be25a94a7347d63555c3327e0afa132470b5956ad2578af8e99898552c9faf"
+        }
+      ],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v12/author_review.template.json",
+          "bytes": 520,
+          "sha256": "c74400e70ab27299328dee93a3f52ac24cb5587c145fb7ab0e04d5acc8dd6045",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v12/handoff_manifest.json",
+          "bytes": 22045,
+          "sha256": "c700eb54735738893eaddac558f7ea3793edcd995fecc357597d07d85d354fd9",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v12/prompt.md",
+          "bytes": 430517,
+          "sha256": "b8114d37d14bccfa551a46e3a399e84437953c4fec8e9792b8a7bb0d05bb94a9",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v12/report_bundle.json",
+          "bytes": 407927,
+          "sha256": "11be25a94a7347d63555c3327e0afa132470b5956ad2578af8e99898552c9faf",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "verified_for_all_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/final-preflight-prepared-v13",
+      "destination": "archive/historical_handoffs/opencode/final-preflight-prepared-v13",
+      "files": [
+        {
+          "relative_path": "author_review.template.json",
+          "bytes": 520,
+          "sha256": "c74400e70ab27299328dee93a3f52ac24cb5587c145fb7ab0e04d5acc8dd6045"
+        },
+        {
+          "relative_path": "handoff_manifest.json",
+          "bytes": 24016,
+          "sha256": "dfa8612e3c05d1ee3ca1f351fb3138c492a54044727f785853ef56daa9abcfe1"
+        },
+        {
+          "relative_path": "prompt.md",
+          "bytes": 437893,
+          "sha256": "9da075f3f91a9375d6c69bcc8b4cfb90b2bc5785803abccf8c8a419d40dee433"
+        },
+        {
+          "relative_path": "report_bundle.json",
+          "bytes": 413843,
+          "sha256": "026b0529fda6131573a398da78d7d934ed3dbf394bec99150f14b5a88495da1f"
+        },
+        {
+          "relative_path": "runtime_profile.json",
+          "bytes": 2214,
+          "sha256": "326fd20146a62582a56bbe21dbde2e3e648606e936523828941d651eecdd0456"
+        }
+      ],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v13/author_review.template.json",
+          "bytes": 520,
+          "sha256": "c74400e70ab27299328dee93a3f52ac24cb5587c145fb7ab0e04d5acc8dd6045",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v13/handoff_manifest.json",
+          "bytes": 24016,
+          "sha256": "dfa8612e3c05d1ee3ca1f351fb3138c492a54044727f785853ef56daa9abcfe1",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v13/prompt.md",
+          "bytes": 437893,
+          "sha256": "9da075f3f91a9375d6c69bcc8b4cfb90b2bc5785803abccf8c8a419d40dee433",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v13/report_bundle.json",
+          "bytes": 413843,
+          "sha256": "026b0529fda6131573a398da78d7d934ed3dbf394bec99150f14b5a88495da1f",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v13/runtime_profile.json",
+          "bytes": 2214,
+          "sha256": "326fd20146a62582a56bbe21dbde2e3e648606e936523828941d651eecdd0456",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "verified_for_all_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/final-preflight-prepared-v14",
+      "destination": "archive/historical_handoffs/opencode/final-preflight-prepared-v14",
+      "files": [
+        {
+          "relative_path": "author_review.template.json",
+          "bytes": 520,
+          "sha256": "c74400e70ab27299328dee93a3f52ac24cb5587c145fb7ab0e04d5acc8dd6045"
+        },
+        {
+          "relative_path": "handoff_manifest.json",
+          "bytes": 22151,
+          "sha256": "ef30bf3959d3129f1a792fe5d1a4913fb8734d5bf76772a2bfb37fe6925ee009"
+        },
+        {
+          "relative_path": "prompt.md",
+          "bytes": 438609,
+          "sha256": "d03873c737261d0611d88d320c83e4cf95d5acb26e9725a8a488299f6ae7449a"
+        },
+        {
+          "relative_path": "report_bundle.json",
+          "bytes": 416044,
+          "sha256": "fcb333fdd8d34fbb76da35b980feb663ceadfb909602f531a58a66b274104baf"
+        },
+        {
+          "relative_path": "runtime_profile.json",
+          "bytes": 2282,
+          "sha256": "eb5267a2d5e76169dcd8505fae2ac6c0aa88f3869d6516f584cd574ab73e2f1a"
+        }
+      ],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v14/author_review.template.json",
+          "bytes": 520,
+          "sha256": "c74400e70ab27299328dee93a3f52ac24cb5587c145fb7ab0e04d5acc8dd6045",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v14/handoff_manifest.json",
+          "bytes": 22151,
+          "sha256": "ef30bf3959d3129f1a792fe5d1a4913fb8734d5bf76772a2bfb37fe6925ee009",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v14/prompt.md",
+          "bytes": 438609,
+          "sha256": "d03873c737261d0611d88d320c83e4cf95d5acb26e9725a8a488299f6ae7449a",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v14/report_bundle.json",
+          "bytes": 416044,
+          "sha256": "fcb333fdd8d34fbb76da35b980feb663ceadfb909602f531a58a66b274104baf",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v14/runtime_profile.json",
+          "bytes": 2282,
+          "sha256": "eb5267a2d5e76169dcd8505fae2ac6c0aa88f3869d6516f584cd574ab73e2f1a",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "verified_for_all_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/final-preflight-prepared-v15",
+      "destination": "archive/historical_handoffs/opencode/final-preflight-prepared-v15",
+      "files": [
+        {
+          "relative_path": "author_review.template.json",
+          "bytes": 520,
+          "sha256": "c74400e70ab27299328dee93a3f52ac24cb5587c145fb7ab0e04d5acc8dd6045"
+        },
+        {
+          "relative_path": "handoff_manifest.json",
+          "bytes": 22151,
+          "sha256": "eb544843edf3718459e7b590f67b97f1d1616535ff4c855855bd9e03e880f5dc"
+        },
+        {
+          "relative_path": "prompt.md",
+          "bytes": 451049,
+          "sha256": "318a2b6dfb735c15e92e99b63c400dc01b6284d1b180e39b4f73fee5580cfc24"
+        },
+        {
+          "relative_path": "report_bundle.json",
+          "bytes": 429878,
+          "sha256": "4bf441ec2be29474dff0dbcd7265f0602bd05329fa9bb65b5c771248b133f21e"
+        },
+        {
+          "relative_path": "runtime_profile.json",
+          "bytes": 5187,
+          "sha256": "67a78d6a601e35d9a91961d64d641e9058e28292a516a17560faf60d30edf67e"
+        }
+      ],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v15/author_review.template.json",
+          "bytes": 520,
+          "sha256": "c74400e70ab27299328dee93a3f52ac24cb5587c145fb7ab0e04d5acc8dd6045",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v15/handoff_manifest.json",
+          "bytes": 22151,
+          "sha256": "eb544843edf3718459e7b590f67b97f1d1616535ff4c855855bd9e03e880f5dc",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v15/prompt.md",
+          "bytes": 451049,
+          "sha256": "318a2b6dfb735c15e92e99b63c400dc01b6284d1b180e39b4f73fee5580cfc24",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v15/report_bundle.json",
+          "bytes": 429878,
+          "sha256": "4bf441ec2be29474dff0dbcd7265f0602bd05329fa9bb65b5c771248b133f21e",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v15/runtime_profile.json",
+          "bytes": 5187,
+          "sha256": "67a78d6a601e35d9a91961d64d641e9058e28292a516a17560faf60d30edf67e",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "verified_for_all_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/final-preflight-prepared-v16",
+      "destination": "archive/historical_handoffs/opencode/final-preflight-prepared-v16",
+      "files": [
+        {
+          "relative_path": "author_review.template.json",
+          "bytes": 520,
+          "sha256": "c74400e70ab27299328dee93a3f52ac24cb5587c145fb7ab0e04d5acc8dd6045"
+        },
+        {
+          "relative_path": "handoff_manifest.json",
+          "bytes": 19515,
+          "sha256": "0a1d63529fa50c97559a89c0a100713d1fdc8d2e76ef2c41c8d82ea4f855e472"
+        },
+        {
+          "relative_path": "prompt.md",
+          "bytes": 427035,
+          "sha256": "7b321ba26246d86aad8c99d25cbace57a30fa43e390c0ef1fd6647a2879c443a"
+        },
+        {
+          "relative_path": "report_bundle.json",
+          "bytes": 400987,
+          "sha256": "4ae827156a9980f1b2aff118bb203dfa15315ba6f8531eeb9713fab1bae13de6"
+        }
+      ],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v16/author_review.template.json",
+          "bytes": 520,
+          "sha256": "c74400e70ab27299328dee93a3f52ac24cb5587c145fb7ab0e04d5acc8dd6045",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v16/handoff_manifest.json",
+          "bytes": 19515,
+          "sha256": "0a1d63529fa50c97559a89c0a100713d1fdc8d2e76ef2c41c8d82ea4f855e472",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v16/prompt.md",
+          "bytes": 427035,
+          "sha256": "7b321ba26246d86aad8c99d25cbace57a30fa43e390c0ef1fd6647a2879c443a",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v16/report_bundle.json",
+          "bytes": 400987,
+          "sha256": "4ae827156a9980f1b2aff118bb203dfa15315ba6f8531eeb9713fab1bae13de6",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "verified_for_all_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/final-preflight-prepared-v17",
+      "destination": "archive/historical_handoffs/opencode/final-preflight-prepared-v17",
+      "files": [
+        {
+          "relative_path": "author_review.template.json",
+          "bytes": 520,
+          "sha256": "c74400e70ab27299328dee93a3f52ac24cb5587c145fb7ab0e04d5acc8dd6045"
+        },
+        {
+          "relative_path": "handoff_manifest.json",
+          "bytes": 19515,
+          "sha256": "d4d801cb4d033e0255ae1cf6685eeb1dd0d2bfcbd1b65b38d7701cb1ce5a710f"
+        },
+        {
+          "relative_path": "prompt.md",
+          "bytes": 427035,
+          "sha256": "73f01b5bbc0406b9f93c79b8e9f1b363d13762ee0d461c52a4072c755f262dbc"
+        },
+        {
+          "relative_path": "report_bundle.json",
+          "bytes": 402848,
+          "sha256": "89975b70b44d25992a4c8066f80d684e13c28daf41451bfbda6ebbfb73855e52"
+        }
+      ],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v17/author_review.template.json",
+          "bytes": 520,
+          "sha256": "c74400e70ab27299328dee93a3f52ac24cb5587c145fb7ab0e04d5acc8dd6045",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v17/handoff_manifest.json",
+          "bytes": 19515,
+          "sha256": "d4d801cb4d033e0255ae1cf6685eeb1dd0d2bfcbd1b65b38d7701cb1ce5a710f",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v17/prompt.md",
+          "bytes": 427035,
+          "sha256": "73f01b5bbc0406b9f93c79b8e9f1b363d13762ee0d461c52a4072c755f262dbc",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v17/report_bundle.json",
+          "bytes": 402848,
+          "sha256": "89975b70b44d25992a4c8066f80d684e13c28daf41451bfbda6ebbfb73855e52",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "verified_for_all_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/final-preflight-prepared-v18",
+      "destination": "archive/historical_handoffs/opencode/final-preflight-prepared-v18",
+      "files": [
+        {
+          "relative_path": "author_review.template.json",
+          "bytes": 520,
+          "sha256": "c74400e70ab27299328dee93a3f52ac24cb5587c145fb7ab0e04d5acc8dd6045"
+        },
+        {
+          "relative_path": "handoff_manifest.json",
+          "bytes": 19515,
+          "sha256": "0b6e99a15d01fb36e38136c732da6772a856b495a27a902e8896fade09c6152e"
+        },
+        {
+          "relative_path": "prompt.md",
+          "bytes": 427035,
+          "sha256": "751d29455b9f6d9baae96780288ca44b9ee8cf8b7fc2182c87dddc356f64feb1"
+        },
+        {
+          "relative_path": "report_bundle.json",
+          "bytes": 402848,
+          "sha256": "c6a149ed77b2ef8c4544cb356cb645a260b514c4578be8f4741f2024666dc929"
+        }
+      ],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v18/author_review.template.json",
+          "bytes": 520,
+          "sha256": "c74400e70ab27299328dee93a3f52ac24cb5587c145fb7ab0e04d5acc8dd6045",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v18/handoff_manifest.json",
+          "bytes": 19515,
+          "sha256": "0b6e99a15d01fb36e38136c732da6772a856b495a27a902e8896fade09c6152e",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v18/prompt.md",
+          "bytes": 427035,
+          "sha256": "751d29455b9f6d9baae96780288ca44b9ee8cf8b7fc2182c87dddc356f64feb1",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v18/report_bundle.json",
+          "bytes": 402848,
+          "sha256": "c6a149ed77b2ef8c4544cb356cb645a260b514c4578be8f4741f2024666dc929",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "verified_for_all_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/final-preflight-prepared-v19",
+      "destination": "archive/historical_handoffs/opencode/final-preflight-prepared-v19",
+      "files": [
+        {
+          "relative_path": "author_review.template.json",
+          "bytes": 3424,
+          "sha256": "812551324ed986d429b223d494ee3b67d319a58c8d3c753e14d05cad0aed89b3"
+        },
+        {
+          "relative_path": "handoff_manifest.json",
+          "bytes": 19517,
+          "sha256": "7d549c6556e3f7b29de6e00876af1235e011363b186e1d1b72bd07a87b024e8d"
+        },
+        {
+          "relative_path": "prompt.md",
+          "bytes": 454688,
+          "sha256": "28e670b15bab4d56c23e32b61ca7fc353dd845f3cc3c87f6d71ef6e82a17a091"
+        },
+        {
+          "relative_path": "report_bundle.json",
+          "bytes": 419581,
+          "sha256": "10dc29d87867404b3784a449cea6d59400d4fc69f5359038e0880ebc603cda57"
+        }
+      ],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v19/author_review.template.json",
+          "bytes": 3424,
+          "sha256": "812551324ed986d429b223d494ee3b67d319a58c8d3c753e14d05cad0aed89b3",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v19/handoff_manifest.json",
+          "bytes": 19517,
+          "sha256": "7d549c6556e3f7b29de6e00876af1235e011363b186e1d1b72bd07a87b024e8d",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v19/prompt.md",
+          "bytes": 454688,
+          "sha256": "28e670b15bab4d56c23e32b61ca7fc353dd845f3cc3c87f6d71ef6e82a17a091",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v19/report_bundle.json",
+          "bytes": 419581,
+          "sha256": "10dc29d87867404b3784a449cea6d59400d4fc69f5359038e0880ebc603cda57",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "verified_for_all_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/final-preflight-prepared-v20",
+      "destination": "archive/historical_handoffs/opencode/final-preflight-prepared-v20",
+      "files": [
+        {
+          "relative_path": "author_review.template.json",
+          "bytes": 3424,
+          "sha256": "812551324ed986d429b223d494ee3b67d319a58c8d3c753e14d05cad0aed89b3"
+        },
+        {
+          "relative_path": "handoff_manifest.json",
+          "bytes": 19517,
+          "sha256": "917fdbf7559906e5982cc8ce1a9e17df6ff1204ba8dbce8ed6d4b0171cfd0932"
+        },
+        {
+          "relative_path": "prompt.md",
+          "bytes": 454688,
+          "sha256": "6c152eaa7756eb249447b9b4c136659da8c9a59b952fd5f9cbea8d6e087d3f61"
+        },
+        {
+          "relative_path": "report_bundle.json",
+          "bytes": 419581,
+          "sha256": "1bb85aa516913b5849188032f0cb11c1405da4d2969f3698dac40515b4b7058a"
+        }
+      ],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v20/author_review.template.json",
+          "bytes": 3424,
+          "sha256": "812551324ed986d429b223d494ee3b67d319a58c8d3c753e14d05cad0aed89b3",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v20/handoff_manifest.json",
+          "bytes": 19517,
+          "sha256": "917fdbf7559906e5982cc8ce1a9e17df6ff1204ba8dbce8ed6d4b0171cfd0932",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v20/prompt.md",
+          "bytes": 454688,
+          "sha256": "6c152eaa7756eb249447b9b4c136659da8c9a59b952fd5f9cbea8d6e087d3f61",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v20/report_bundle.json",
+          "bytes": 419581,
+          "sha256": "1bb85aa516913b5849188032f0cb11c1405da4d2969f3698dac40515b4b7058a",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "verified_for_all_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/final-preflight-prepared-v21",
+      "destination": "archive/historical_handoffs/opencode/final-preflight-prepared-v21",
+      "files": [
+        {
+          "relative_path": "author_review.template.json",
+          "bytes": 6965,
+          "sha256": "d0f804441d3e3eb1117756b98a2dfe2a8195887cfdde64db718cfa4340d4d955"
+        },
+        {
+          "relative_path": "handoff_manifest.json",
+          "bytes": 19517,
+          "sha256": "b38681d4b44cf292682290621166a9ceeb154e88a2fa7f3950a4fa92231ab352"
+        },
+        {
+          "relative_path": "prompt.md",
+          "bytes": 468654,
+          "sha256": "4ed6a8703457dd55438541b851b56ef2bf388ae9e80238a7bff15daf8f614b06"
+        },
+        {
+          "relative_path": "report_bundle.json",
+          "bytes": 428822,
+          "sha256": "75c08181f0c76b335c4a78531627293d0923ccd984a0bca85a1912167b825340"
+        }
+      ],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v21/author_review.template.json",
+          "bytes": 6965,
+          "sha256": "d0f804441d3e3eb1117756b98a2dfe2a8195887cfdde64db718cfa4340d4d955",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v21/handoff_manifest.json",
+          "bytes": 19517,
+          "sha256": "b38681d4b44cf292682290621166a9ceeb154e88a2fa7f3950a4fa92231ab352",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v21/prompt.md",
+          "bytes": 468654,
+          "sha256": "4ed6a8703457dd55438541b851b56ef2bf388ae9e80238a7bff15daf8f614b06",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v21/report_bundle.json",
+          "bytes": 428822,
+          "sha256": "75c08181f0c76b335c4a78531627293d0923ccd984a0bca85a1912167b825340",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "verified_for_all_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/final-preflight-prepared-v22",
+      "destination": "archive/historical_handoffs/opencode/final-preflight-prepared-v22",
+      "files": [
+        {
+          "relative_path": "author_review.template.json",
+          "bytes": 6965,
+          "sha256": "d0f804441d3e3eb1117756b98a2dfe2a8195887cfdde64db718cfa4340d4d955"
+        },
+        {
+          "relative_path": "handoff_manifest.json",
+          "bytes": 19517,
+          "sha256": "61b794d0930ea085300815ccb74d7009d435c3c12bbc67eb146a5df22feb90d8"
+        },
+        {
+          "relative_path": "prompt.md",
+          "bytes": 468658,
+          "sha256": "cb40a1cdc1f7916bf11247e1d4609f99cd0625ed248e4c2531a02abf89a21bfb"
+        },
+        {
+          "relative_path": "report_bundle.json",
+          "bytes": 428826,
+          "sha256": "450d7d0751d8b76934af1485ff60fd257957740c04a9ca943268c6c3402e2631"
+        }
+      ],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v22/author_review.template.json",
+          "bytes": 6965,
+          "sha256": "d0f804441d3e3eb1117756b98a2dfe2a8195887cfdde64db718cfa4340d4d955",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v22/handoff_manifest.json",
+          "bytes": 19517,
+          "sha256": "61b794d0930ea085300815ccb74d7009d435c3c12bbc67eb146a5df22feb90d8",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v22/prompt.md",
+          "bytes": 468658,
+          "sha256": "cb40a1cdc1f7916bf11247e1d4609f99cd0625ed248e4c2531a02abf89a21bfb",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v22/report_bundle.json",
+          "bytes": 428826,
+          "sha256": "450d7d0751d8b76934af1485ff60fd257957740c04a9ca943268c6c3402e2631",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "verified_for_all_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/final-preflight-prepared-v23",
+      "destination": "archive/historical_handoffs/opencode/final-preflight-prepared-v23",
+      "files": [
+        {
+          "relative_path": "author_review.template.json",
+          "bytes": 6965,
+          "sha256": "d0f804441d3e3eb1117756b98a2dfe2a8195887cfdde64db718cfa4340d4d955"
+        },
+        {
+          "relative_path": "handoff_manifest.json",
+          "bytes": 19517,
+          "sha256": "a36d929b356c4a3f52a2693c50bae4e235104bb570a75de7b227946e28b5f810"
+        },
+        {
+          "relative_path": "prompt.md",
+          "bytes": 468658,
+          "sha256": "72a6414a0e71c1f1792015eda73db1adcf1c7ee43f1c79889b17fb901c7fac6a"
+        },
+        {
+          "relative_path": "report_bundle.json",
+          "bytes": 428826,
+          "sha256": "bd97ae9bc3e662879ea6887aae641f64e98b247229d1aed74ed090cde0c46322"
+        }
+      ],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v23/author_review.template.json",
+          "bytes": 6965,
+          "sha256": "d0f804441d3e3eb1117756b98a2dfe2a8195887cfdde64db718cfa4340d4d955",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v23/handoff_manifest.json",
+          "bytes": 19517,
+          "sha256": "a36d929b356c4a3f52a2693c50bae4e235104bb570a75de7b227946e28b5f810",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v23/prompt.md",
+          "bytes": 468658,
+          "sha256": "72a6414a0e71c1f1792015eda73db1adcf1c7ee43f1c79889b17fb901c7fac6a",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v23/report_bundle.json",
+          "bytes": 428826,
+          "sha256": "bd97ae9bc3e662879ea6887aae641f64e98b247229d1aed74ed090cde0c46322",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "verified_for_all_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/final-preflight-prepared-v4",
+      "destination": "archive/historical_handoffs/opencode/final-preflight-prepared-v4",
+      "files": [
+        {
+          "relative_path": "author_review.template.json",
+          "bytes": 520,
+          "sha256": "c74400e70ab27299328dee93a3f52ac24cb5587c145fb7ab0e04d5acc8dd6045"
+        },
+        {
+          "relative_path": "handoff_manifest.json",
+          "bytes": 22045,
+          "sha256": "4d28bfe6d64345b89023af2ce444bcfb39425741c57abc25179bc096766c4e84"
+        },
+        {
+          "relative_path": "prompt.md",
+          "bytes": 431800,
+          "sha256": "0be7087660bf43c421a0fb23d6ca1bcbc34d2885f63c550ff2cee19f23f8ccda"
+        },
+        {
+          "relative_path": "report_bundle.json",
+          "bytes": 409267,
+          "sha256": "08486b741508679c1fd2714c7ed6f4da2dd860fbf52656e67981d7959ee931ba"
+        }
+      ],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v4/author_review.template.json",
+          "bytes": 520,
+          "sha256": "c74400e70ab27299328dee93a3f52ac24cb5587c145fb7ab0e04d5acc8dd6045",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v4/handoff_manifest.json",
+          "bytes": 22045,
+          "sha256": "4d28bfe6d64345b89023af2ce444bcfb39425741c57abc25179bc096766c4e84",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v4/prompt.md",
+          "bytes": 431800,
+          "sha256": "0be7087660bf43c421a0fb23d6ca1bcbc34d2885f63c550ff2cee19f23f8ccda",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v4/report_bundle.json",
+          "bytes": 409267,
+          "sha256": "08486b741508679c1fd2714c7ed6f4da2dd860fbf52656e67981d7959ee931ba",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "verified_for_all_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/final-preflight-prepared-v5",
+      "destination": "archive/historical_handoffs/opencode/final-preflight-prepared-v5",
+      "files": [
+        {
+          "relative_path": "author_review.template.json",
+          "bytes": 520,
+          "sha256": "c74400e70ab27299328dee93a3f52ac24cb5587c145fb7ab0e04d5acc8dd6045"
+        },
+        {
+          "relative_path": "handoff_manifest.json",
+          "bytes": 22045,
+          "sha256": "d24ee7eba959a9c4461ea6027696378f3d1eb2ad8c3cab0d866fab643fb72f61"
+        },
+        {
+          "relative_path": "prompt.md",
+          "bytes": 427209,
+          "sha256": "36216907014ef7e4f00e6005c5310a6cd619a20155f826a42815bb1891dc0737"
+        },
+        {
+          "relative_path": "report_bundle.json",
+          "bytes": 404567,
+          "sha256": "6a93b76170a0eb1019a88a39675a7a64ba618fc5773a39527bc1afda7ead6ce0"
+        }
+      ],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v5/author_review.template.json",
+          "bytes": 520,
+          "sha256": "c74400e70ab27299328dee93a3f52ac24cb5587c145fb7ab0e04d5acc8dd6045",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v5/handoff_manifest.json",
+          "bytes": 22045,
+          "sha256": "d24ee7eba959a9c4461ea6027696378f3d1eb2ad8c3cab0d866fab643fb72f61",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v5/prompt.md",
+          "bytes": 427209,
+          "sha256": "36216907014ef7e4f00e6005c5310a6cd619a20155f826a42815bb1891dc0737",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v5/report_bundle.json",
+          "bytes": 404567,
+          "sha256": "6a93b76170a0eb1019a88a39675a7a64ba618fc5773a39527bc1afda7ead6ce0",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "verified_for_all_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/final-preflight-prepared-v6",
+      "destination": "archive/historical_handoffs/opencode/final-preflight-prepared-v6",
+      "files": [
+        {
+          "relative_path": "author_review.template.json",
+          "bytes": 520,
+          "sha256": "c74400e70ab27299328dee93a3f52ac24cb5587c145fb7ab0e04d5acc8dd6045"
+        },
+        {
+          "relative_path": "handoff_manifest.json",
+          "bytes": 22045,
+          "sha256": "489f13cec51345dcc14d9d14a95e78e2dc65bcf99cc84bfe525471edfc74738a"
+        },
+        {
+          "relative_path": "prompt.md",
+          "bytes": 427211,
+          "sha256": "9769907caa34e320683cc8b131fdd0a2986f7fd2f1d1827a417bf3b71e7487fc"
+        },
+        {
+          "relative_path": "report_bundle.json",
+          "bytes": 404570,
+          "sha256": "a960a9b060d11765573666ac996ea07b62ee4eca01d6888f0d1d7488c6b2b6b0"
+        }
+      ],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v6/author_review.template.json",
+          "bytes": 520,
+          "sha256": "c74400e70ab27299328dee93a3f52ac24cb5587c145fb7ab0e04d5acc8dd6045",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v6/handoff_manifest.json",
+          "bytes": 22045,
+          "sha256": "489f13cec51345dcc14d9d14a95e78e2dc65bcf99cc84bfe525471edfc74738a",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v6/prompt.md",
+          "bytes": 427211,
+          "sha256": "9769907caa34e320683cc8b131fdd0a2986f7fd2f1d1827a417bf3b71e7487fc",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v6/report_bundle.json",
+          "bytes": 404570,
+          "sha256": "a960a9b060d11765573666ac996ea07b62ee4eca01d6888f0d1d7488c6b2b6b0",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "verified_for_all_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/final-preflight-prepared-v7",
+      "destination": "archive/historical_handoffs/opencode/final-preflight-prepared-v7",
+      "files": [
+        {
+          "relative_path": "author_review.template.json",
+          "bytes": 520,
+          "sha256": "c74400e70ab27299328dee93a3f52ac24cb5587c145fb7ab0e04d5acc8dd6045"
+        },
+        {
+          "relative_path": "handoff_manifest.json",
+          "bytes": 22045,
+          "sha256": "33557c2fc60fac9652014d3a741bf61aa5a56b284ca6deac53dea37c0c560f69"
+        },
+        {
+          "relative_path": "prompt.md",
+          "bytes": 429292,
+          "sha256": "e1be3a587272a0b8bfcf6710634db715b65b07f20a404c0f162564282e6bee05"
+        },
+        {
+          "relative_path": "report_bundle.json",
+          "bytes": 406651,
+          "sha256": "0f0ead42dfe2f52a4370c5b93bf4878c8c42e906eca0f1b3facf50bc88d69716"
+        }
+      ],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v7/author_review.template.json",
+          "bytes": 520,
+          "sha256": "c74400e70ab27299328dee93a3f52ac24cb5587c145fb7ab0e04d5acc8dd6045",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v7/handoff_manifest.json",
+          "bytes": 22045,
+          "sha256": "33557c2fc60fac9652014d3a741bf61aa5a56b284ca6deac53dea37c0c560f69",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v7/prompt.md",
+          "bytes": 429292,
+          "sha256": "e1be3a587272a0b8bfcf6710634db715b65b07f20a404c0f162564282e6bee05",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v7/report_bundle.json",
+          "bytes": 406651,
+          "sha256": "0f0ead42dfe2f52a4370c5b93bf4878c8c42e906eca0f1b3facf50bc88d69716",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "verified_for_all_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/final-preflight-prepared-v8",
+      "destination": "archive/historical_handoffs/opencode/final-preflight-prepared-v8",
+      "files": [
+        {
+          "relative_path": "author_review.template.json",
+          "bytes": 520,
+          "sha256": "c74400e70ab27299328dee93a3f52ac24cb5587c145fb7ab0e04d5acc8dd6045"
+        },
+        {
+          "relative_path": "handoff_manifest.json",
+          "bytes": 22045,
+          "sha256": "1cb4302b74d04f6f11b4cd2db3672c1703e8db22a23305ebc0cb7d012d945349"
+        },
+        {
+          "relative_path": "prompt.md",
+          "bytes": 429303,
+          "sha256": "387cff16ebe7339ec75415e30f7a672597d752c2f6e49ec90c0091bd0607ab03"
+        },
+        {
+          "relative_path": "report_bundle.json",
+          "bytes": 406662,
+          "sha256": "a8ba3071d891e7029ce5dc9ef569c46569fa8a1c9c71563474c620180cf4b5c9"
+        }
+      ],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v8/author_review.template.json",
+          "bytes": 520,
+          "sha256": "c74400e70ab27299328dee93a3f52ac24cb5587c145fb7ab0e04d5acc8dd6045",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v8/handoff_manifest.json",
+          "bytes": 22045,
+          "sha256": "1cb4302b74d04f6f11b4cd2db3672c1703e8db22a23305ebc0cb7d012d945349",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v8/prompt.md",
+          "bytes": 429303,
+          "sha256": "387cff16ebe7339ec75415e30f7a672597d752c2f6e49ec90c0091bd0607ab03",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v8/report_bundle.json",
+          "bytes": 406662,
+          "sha256": "a8ba3071d891e7029ce5dc9ef569c46569fa8a1c9c71563474c620180cf4b5c9",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "verified_for_all_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/final-preflight-prepared-v9",
+      "destination": "archive/historical_handoffs/opencode/final-preflight-prepared-v9",
+      "files": [
+        {
+          "relative_path": "author_review.template.json",
+          "bytes": 520,
+          "sha256": "c74400e70ab27299328dee93a3f52ac24cb5587c145fb7ab0e04d5acc8dd6045"
+        },
+        {
+          "relative_path": "handoff_manifest.json",
+          "bytes": 22045,
+          "sha256": "a4793997e8c79e2a327b3d0cbf98c8f824fbea3cc8dbb99c4077c85b44032b8d"
+        },
+        {
+          "relative_path": "prompt.md",
+          "bytes": 430070,
+          "sha256": "86841c3adc30cfe20ab07ffe7e46d3f3738ed2930ed3a6969739cfd0a8d132c6"
+        },
+        {
+          "relative_path": "report_bundle.json",
+          "bytes": 407481,
+          "sha256": "baf6e63f9bc43c5f2b1de7f57d8033e7b8ac9614a35d83edb5a4a589d0df2ad4"
+        }
+      ],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v9/author_review.template.json",
+          "bytes": 520,
+          "sha256": "c74400e70ab27299328dee93a3f52ac24cb5587c145fb7ab0e04d5acc8dd6045",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v9/handoff_manifest.json",
+          "bytes": 22045,
+          "sha256": "a4793997e8c79e2a327b3d0cbf98c8f824fbea3cc8dbb99c4077c85b44032b8d",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v9/prompt.md",
+          "bytes": 430070,
+          "sha256": "86841c3adc30cfe20ab07ffe7e46d3f3738ed2930ed3a6969739cfd0a8d132c6",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        },
+        {
+          "path": "archive/historical_handoffs/opencode/final-preflight-prepared-v9/report_bundle.json",
+          "bytes": 407481,
+          "sha256": "baf6e63f9bc43c5f2b1de7f57d8033e7b8ac9614a35d83edb5a4a589d0df2ad4",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "verified_for_all_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/solar_pro4_request.md",
+      "destination": "archive/historical_handoffs/requests/solar_pro4_request.md",
+      "files": [],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/requests/solar_pro4_request.md",
+          "bytes": 2802,
+          "sha256": "7050c4b03a2e49cd942248f1471cf964c1ef7f1260aa6caa43df5a9d1f9c01ea",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": "read_only_clone_matching_sha256",
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "verified_for_all_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/solar_pro4_request_experiment06_final_pending.md",
+      "destination": "archive/historical_handoffs/requests/solar_pro4_request_experiment06_final_pending.md",
+      "files": [],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/requests/solar_pro4_request_experiment06_final_pending.md",
+          "bytes": 3323,
+          "sha256": "8450bb38e844abae9b8d483ceebb40150b66748881509ed0763d0f8b01affe9d",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": "read_only_clone_matching_sha256",
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "verified_for_all_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/solar_pro4_request_experiment06_followup_pending.md",
+      "destination": "archive/historical_handoffs/requests/solar_pro4_request_experiment06_followup_pending.md",
+      "files": [],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/requests/solar_pro4_request_experiment06_followup_pending.md",
+          "bytes": 3323,
+          "sha256": "8450bb38e844abae9b8d483ceebb40150b66748881509ed0763d0f8b01affe9d",
+          "pre_move_hash_verified": false,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "pre_move_hash_unavailable_for_some_leaf_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/solar_pro4_request_experiment06_followup_pending_v2.md",
+      "destination": "archive/historical_handoffs/requests/solar_pro4_request_experiment06_followup_pending_v2.md",
+      "files": [],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/requests/solar_pro4_request_experiment06_followup_pending_v2.md",
+          "bytes": 3323,
+          "sha256": "8450bb38e844abae9b8d483ceebb40150b66748881509ed0763d0f8b01affe9d",
+          "pre_move_hash_verified": false,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "pre_move_hash_unavailable_for_some_leaf_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/solar_pro4_request_experiment06_pending.md",
+      "destination": "archive/historical_handoffs/requests/solar_pro4_request_experiment06_pending.md",
+      "files": [],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/requests/solar_pro4_request_experiment06_pending.md",
+          "bytes": 2,
+          "sha256": "a80e516bfb196e1c48a9acbe39da8fceb6bc82e0d991b8a990b8f3239c7efaed",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": "git_history_blob_match",
+          "matching_git_commit": "8a42c2911ce0e5d634aa26912357f509fde94731"
+        }
+      ],
+      "pre_move_hash_status": "verified_for_all_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/solar_pro4_request_experiment07_pending.md",
+      "destination": "archive/historical_handoffs/requests/solar_pro4_request_experiment07_pending.md",
+      "files": [],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/requests/solar_pro4_request_experiment07_pending.md",
+          "bytes": 3378,
+          "sha256": "b09204735162e6c37b61d84d32d7717bfc8030192ce6ee1780f4ba0339ce76cb",
+          "pre_move_hash_verified": false,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "pre_move_hash_unavailable_for_some_leaf_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/solar_pro4_request_experiment07_pending_v2.md",
+      "destination": "archive/historical_handoffs/requests/solar_pro4_request_experiment07_pending_v2.md",
+      "files": [],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/requests/solar_pro4_request_experiment07_pending_v2.md",
+          "bytes": 3714,
+          "sha256": "d4cf28d66457d9484cc8b4b58fec5727020dcc7ed99424342807559786d56125",
+          "pre_move_hash_verified": false,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "pre_move_hash_unavailable_for_some_leaf_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/solar_pro4_request_experiment07_pending_v3.md",
+      "destination": "archive/historical_handoffs/requests/solar_pro4_request_experiment07_pending_v3.md",
+      "files": [],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/requests/solar_pro4_request_experiment07_pending_v3.md",
+          "bytes": 3714,
+          "sha256": "d4cf28d66457d9484cc8b4b58fec5727020dcc7ed99424342807559786d56125",
+          "pre_move_hash_verified": false,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "pre_move_hash_unavailable_for_some_leaf_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/solar_pro4_request_experiment07_pending_v4.md",
+      "destination": "archive/historical_handoffs/requests/solar_pro4_request_experiment07_pending_v4.md",
+      "files": [],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/requests/solar_pro4_request_experiment07_pending_v4.md",
+          "bytes": 3714,
+          "sha256": "d4cf28d66457d9484cc8b4b58fec5727020dcc7ed99424342807559786d56125",
+          "pre_move_hash_verified": false,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "pre_move_hash_unavailable_for_some_leaf_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/solar_pro4_request_experiment07_pending_v5.md",
+      "destination": "archive/historical_handoffs/requests/solar_pro4_request_experiment07_pending_v5.md",
+      "files": [],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/requests/solar_pro4_request_experiment07_pending_v5.md",
+          "bytes": 3714,
+          "sha256": "d4cf28d66457d9484cc8b4b58fec5727020dcc7ed99424342807559786d56125",
+          "pre_move_hash_verified": false,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "pre_move_hash_unavailable_for_some_leaf_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/solar_pro4_request_experiment07_pending_v6.md",
+      "destination": "archive/historical_handoffs/requests/solar_pro4_request_experiment07_pending_v6.md",
+      "files": [],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/requests/solar_pro4_request_experiment07_pending_v6.md",
+          "bytes": 3714,
+          "sha256": "d4cf28d66457d9484cc8b4b58fec5727020dcc7ed99424342807559786d56125",
+          "pre_move_hash_verified": false,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "pre_move_hash_unavailable_for_some_leaf_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/solar_pro4_request_experiment07_pending_v7.md",
+      "destination": "archive/historical_handoffs/requests/solar_pro4_request_experiment07_pending_v7.md",
+      "files": [],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/requests/solar_pro4_request_experiment07_pending_v7.md",
+          "bytes": 3714,
+          "sha256": "d4cf28d66457d9484cc8b4b58fec5727020dcc7ed99424342807559786d56125",
+          "pre_move_hash_verified": false,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "pre_move_hash_unavailable_for_some_leaf_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/solar_pro4_request_experiment07_pending_v8.md",
+      "destination": "archive/historical_handoffs/requests/solar_pro4_request_experiment07_pending_v8.md",
+      "files": [],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/requests/solar_pro4_request_experiment07_pending_v8.md",
+          "bytes": 3714,
+          "sha256": "d4cf28d66457d9484cc8b4b58fec5727020dcc7ed99424342807559786d56125",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": "read_only_clone_matching_sha256",
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "verified_for_all_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/solar_pro4_request_pending.md",
+      "destination": "archive/historical_handoffs/requests/solar_pro4_request_pending.md",
+      "files": [],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/requests/solar_pro4_request_pending.md",
+          "bytes": 2398,
+          "sha256": "ac926a5c8e512f4aabf6d2b1e417582123825809acd42820f69fd01986d747c7",
+          "pre_move_hash_verified": false,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "pre_move_hash_unavailable_for_some_leaf_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/solar_pro4_request_pending_v2.md",
+      "destination": "archive/historical_handoffs/requests/solar_pro4_request_pending_v2.md",
+      "files": [],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/requests/solar_pro4_request_pending_v2.md",
+          "bytes": 2398,
+          "sha256": "ac926a5c8e512f4aabf6d2b1e417582123825809acd42820f69fd01986d747c7",
+          "pre_move_hash_verified": false,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "pre_move_hash_unavailable_for_some_leaf_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/solar_pro4_request_pending_v3.md",
+      "destination": "archive/historical_handoffs/requests/solar_pro4_request_pending_v3.md",
+      "files": [],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/requests/solar_pro4_request_pending_v3.md",
+          "bytes": 2474,
+          "sha256": "c21e0026775a368bf459483960a8848ac75ef2c408884a60441f239021b53583",
+          "pre_move_hash_verified": false,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "pre_move_hash_unavailable_for_some_leaf_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/solar_pro4_request_preflight_20261215.md",
+      "destination": "archive/historical_handoffs/requests/solar_pro4_request_preflight_20261215.md",
+      "files": [],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/requests/solar_pro4_request_preflight_20261215.md",
+          "bytes": 3323,
+          "sha256": "8450bb38e844abae9b8d483ceebb40150b66748881509ed0763d0f8b01affe9d",
+          "pre_move_hash_verified": false,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "pre_move_hash_unavailable_for_some_leaf_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/solar_pro4_request_preflight_20261215_final.md",
+      "destination": "archive/historical_handoffs/requests/solar_pro4_request_preflight_20261215_final.md",
+      "files": [],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/requests/solar_pro4_request_preflight_20261215_final.md",
+          "bytes": 3323,
+          "sha256": "8450bb38e844abae9b8d483ceebb40150b66748881509ed0763d0f8b01affe9d",
+          "pre_move_hash_verified": false,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "pre_move_hash_unavailable_for_some_leaf_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/solar_pro4_request_preflight_20261215_final2.md",
+      "destination": "archive/historical_handoffs/requests/solar_pro4_request_preflight_20261215_final2.md",
+      "files": [],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/requests/solar_pro4_request_preflight_20261215_final2.md",
+          "bytes": 3323,
+          "sha256": "1864e49ec387b9ac978962bda2acf671096e101cb4fc20b8d84bf3e1be471f64",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": "read_only_clone_matching_sha256",
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "verified_for_all_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/solar_pro4_request_preflight_v15.md",
+      "destination": "archive/historical_handoffs/requests/solar_pro4_request_preflight_v15.md",
+      "files": [],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/requests/solar_pro4_request_preflight_v15.md",
+          "bytes": 1011,
+          "sha256": "9beff0d12d8bb3bf75e70a16501572851f3172c824426e8895ef45850a9a92b0",
+          "pre_move_hash_verified": false,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "pre_move_hash_unavailable_for_some_leaf_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/solar_pro4_request_preflight_v16.md",
+      "destination": "archive/historical_handoffs/requests/solar_pro4_request_preflight_v16.md",
+      "files": [],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/requests/solar_pro4_request_preflight_v16.md",
+          "bytes": 1011,
+          "sha256": "131fa2e33beaea2135ddb6396bba3d0ce867c65bd96ac5f4a103a31078deaf7d",
+          "pre_move_hash_verified": false,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "pre_move_hash_unavailable_for_some_leaf_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/solar_pro4_request_preflight_v17.md",
+      "destination": "archive/historical_handoffs/requests/solar_pro4_request_preflight_v17.md",
+      "files": [],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/requests/solar_pro4_request_preflight_v17.md",
+          "bytes": 1011,
+          "sha256": "a81206dcbde0e8f614da8bf63459ee4b7916fc87c256ded977253668a2de29bf",
+          "pre_move_hash_verified": false,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "pre_move_hash_unavailable_for_some_leaf_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/solar_pro4_request_preflight_v18.md",
+      "destination": "archive/historical_handoffs/requests/solar_pro4_request_preflight_v18.md",
+      "files": [],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/requests/solar_pro4_request_preflight_v18.md",
+          "bytes": 1011,
+          "sha256": "d277310204d795edb6187bdbe96dc40473a0f57284de682e58081fd29995e3c9",
+          "pre_move_hash_verified": false,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "pre_move_hash_unavailable_for_some_leaf_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/solar_pro4_request_preflight_v19.md",
+      "destination": "archive/historical_handoffs/requests/solar_pro4_request_preflight_v19.md",
+      "files": [],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/requests/solar_pro4_request_preflight_v19.md",
+          "bytes": 1011,
+          "sha256": "44623a1d82da4223074ef186e1f2f325d82efc42d14b0c58f8a9a858ab13ffdf",
+          "pre_move_hash_verified": false,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "pre_move_hash_unavailable_for_some_leaf_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/solar_pro4_request_preflight_v20.md",
+      "destination": "archive/historical_handoffs/requests/solar_pro4_request_preflight_v20.md",
+      "files": [],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/requests/solar_pro4_request_preflight_v20.md",
+          "bytes": 1011,
+          "sha256": "f4c8470e67657a90c92d6c000ef8a8b135a53367b815201e3235d9ffefb85562",
+          "pre_move_hash_verified": false,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "pre_move_hash_unavailable_for_some_leaf_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/solar_pro4_request_preflight_v22.md",
+      "destination": "archive/historical_handoffs/requests/solar_pro4_request_preflight_v22.md",
+      "files": [],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/requests/solar_pro4_request_preflight_v22.md",
+          "bytes": 1011,
+          "sha256": "0ebb1631983469b0966f4c8edc51014fae0a2ed273856f3c524d305b80e31dae",
+          "pre_move_hash_verified": false,
+          "comparison_baseline": null,
+          "matching_git_commit": null
+        }
+      ],
+      "pre_move_hash_status": "pre_move_hash_unavailable_for_some_leaf_files"
+    },
+    {
+      "source": "runs/celecoxib-20261214-experiment01-askcos-local/opencode/solar_pro4_request_preflight_v23.md",
+      "destination": "archive/historical_handoffs/requests/solar_pro4_request_preflight_v23.md",
+      "files": [],
+      "post_move_inventory": [
+        {
+          "path": "archive/historical_handoffs/requests/solar_pro4_request_preflight_v23.md",
+          "bytes": 1108,
+          "sha256": "888b23cae2e7727fa7988c672441654e81867f184706f827145e74b0f6b18120",
+          "pre_move_hash_verified": true,
+          "comparison_baseline": "git_history_blob_match",
+          "matching_git_commit": "dcfddb72b701cf6d66e957aac9190aa950904578"
+        }
+      ],
+      "pre_move_hash_status": "verified_for_all_files"
+    }
+  ]
+}

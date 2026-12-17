@@ -130,9 +130,9 @@ Write the Korean organic-synthesis course report from the latest verified eviden
 
 First read and follow the current repository `skill/synthesis-report/SKILL.md` and every referenced document. The current Skill and current report bundle are authoritative. Historical prompts, old handoff text, and statuses captured during earlier experiments are history only; they cannot override the current Skill or bundle. If the bundle is stale or a hash check fails, stop writing and use the Skill's offline refresh procedure.
 
-Target `{manifest['target_id']}`, run `{manifest['run_id']}`. Use only evidence and figures linked by the current bundle, manifest paths, and SHA-256 records. Do not rerun experiments or make model/API calls. Separate AI estimates, literature observations, embedded program references, chemical interpretation, failures, and missing values. Never invent numerical results, conditions, citations, or figures. `ready_for_report` is a record-coverage status, not chemical validation.
+Target `{manifest['target_id']}`, run `{manifest['run_id']}`. This is the sole active handoff at `runs/{manifest['run_id']}/opencode/current/`; do not search for or open any historical handoff or report. First verify the fixed request prompt, this handoff manifest, the root report bundle, and all bound source hashes. Any missing file or mismatch means stop with no fallback. Use only current-bundle evidence and figures. Do not rerun experiments or make model/API calls. Separate AI estimates, literature observations, embedded program references, chemical interpretation, failures, and missing values. Never invent numerical results, conditions, citations, or figures. `ready_for_report` is record coverage, not chemical validation.
 
-Save the Solar-authored body to `{relative_folder}/report.md`. Convert that same body with the repository's `scripts/render_report.py`, then run `scripts/report_content_gate.py` with the generated schema-v3 content-review JSON and current report bundle, followed by `scripts/report_layout_gate.py` under the current Skill's page and format contract. For Celecoxib, complete all 11 semantic-review items: use correct S02 atom-pair rows, bind properties and indices to their actual molecules/experiments, keep RF and XGBoost separate, and manually inspect figure axes/legend/captions and chemical interpretations against originals. The gate checks report rows, facts, paths, hashes, and the recorded manual-review fields; a completed checklist alone cannot pass and automated checks do not certify chemistry. By default produce both DOCX and PDF from the same DOCX. Do not have a person edit report prose; if wording or factual corrections are needed, update the Skill/evidence and ask Solar Pro 4 to regenerate.
+Save the Solar-authored Markdown and a completed review record only under `report/staging/<session-id>/`. Use `scripts/finalize_report.py` as the sole official release path; it independently verifies current handoff, content review, actual Word/LibreOffice rendering, page count, format, and output hashes. Never write to `report/final/` directly. Any failed, missing, or unverified gate blocks release; do not fallback. For Celecoxib, retain all chemical semantic checks, correct molecule/step/atom mapping, distinct model outputs, and manual figure/mechanism review. Automated gates do not certify chemistry. The finalizer produces requested formats from one DOCX body, with both DOCX and PDF as default. If a correction is needed, regenerate the draft from the current Skill/evidence; do not manually edit report prose.
 """
 
     sections = [opening, "## Bound input files and source paths\n",
@@ -208,10 +208,15 @@ def prepare_handoff(run_dir: str | Path, attempt: str, model: str,
     semantic_ids = REQUIRED_SEMANTIC_CHECKS
     write_json(output / "author_review.template.json", {
         "schema_version": 3, "review_status": "pending",
+        "draft_path": "report/staging/<session-id>/report.md", "draft_sha256": None,
         "session_id": None, "observed_provider_id": None, "observed_model_id": None,
         "model_identity_source": None, "writer_message_ids": [],
         "skill_read_evidence": None, "report_write_evidence": None,
         "authorship_verified": False, "submission_ready": False,
+        "visual_review": {"status": "PENDING", "all_pages_inspected": False,
+                          "reviewer_id": None, "method": None,
+                          "clipping_checked": False, "captions_checked": False,
+                          "notes": None},
         "content_review": {
             "report_path": "report.md",
             "criteria": [
@@ -277,44 +282,38 @@ def check_handoff(handoff_dir: str | Path, repo_root: Path = ROOT) -> tuple[Path
 
 def select_latest_verified_handoff(run_dir: str | Path = DEFAULT_RUN,
                                    repo_root: Path = ROOT) -> dict:
-    """Find the highest numbered current, hash-valid report preparation.
-
-    Version numbers are only an ordering hint: every candidate is checked
-    against the current bundle, instructions, source evidence, figures, and
-    its immutable artifacts before it can be selected.
-    """
+    """Select only the fixed active current handoff; never scan/fallback."""
     repo_root = repo_root.resolve()
     folder = resolve_run(run_dir, repo_root)
-    parent = contained_path(folder, "opencode", "OpenCode output")
-    candidates = []
-    for path in parent.glob("final-preflight-prepared-v*"):
-        match = re.fullmatch(r"final-preflight-prepared-v(\d+)", path.name)
-        if path.is_dir() and match:
-            candidates.append((int(match.group(1)), path))
-    candidates.sort(key=lambda item: item[0], reverse=True)
-    rejected = []
-    for version, path in candidates:
-        try:
-            output, _, manifest = check_handoff(path, repo_root)
-        except (ValidationError, OSError, UnicodeError, KeyError, TypeError, ValueError) as exc:
-            rejected.append({"version": version, "path": path.relative_to(repo_root).as_posix(),
-                             "status": "rejected", "reason": str(exc)})
-            continue
-        return {
-            "status": "selected_latest_verified",
-            "version": version,
-            "path": output.relative_to(repo_root).as_posix(),
-            "mode": manifest["mode"],
-            "manifest_sha256": sha256_bytes(read_small(output / "handoff_manifest.json")),
-            "bundle_sha256": manifest["artifacts"]["report_bundle.json"],
-            "instruction_hashes": [
-                {"path": item["path"], "sha256": item["sha256"]}
-                for item in read_json(output / "report_bundle.json")["instructions"]
-            ],
-            "rejected_newer_candidates": rejected,
-            "model_called": False,
-        }
-    raise ValidationError("No numbered final-preflight preparation passed current source and instruction checks")
+    output = contained_path(folder, "opencode/current", "current report handoff")
+    if not output.is_dir():
+        raise ValidationError("The fixed opencode/current handoff is missing; fallback is disabled")
+    output, _, manifest = check_handoff(output, repo_root)
+    if output.name != "current" or manifest.get("mode") != "report_handoff":
+        raise ValidationError("The fixed current handoff is not a verified report handoff")
+    request = repo_root / "prompts/REPORT_IN_OPEN_CODE.md"
+    request_record = manifest.get("request_prompt", {})
+    if request_record.get("path") != "prompts/REPORT_IN_OPEN_CODE.md" or not request.is_file():
+        raise ValidationError("Fixed report request prompt is missing or not bound")
+    if sha256_bytes(read_small(request)) != request_record.get("sha256"):
+        raise ValidationError("Fixed report request prompt hash mismatch; fallback is disabled")
+    profile = read_json(output / "runtime_profile.json")
+    if profile.get("request_prompt_sha256") != request_record["sha256"]:
+        raise ValidationError("Runtime profile is not bound to the fixed request prompt")
+    root_bundle = read_small(folder / "report_bundle.json", MAX_HANDOFF_BYTES)
+    active_bundle = read_small(output / "report_bundle.json", MAX_HANDOFF_BYTES)
+    if root_bundle != active_bundle:
+        raise ValidationError("Root and current handoff bundles differ")
+    return {
+        "status": "selected_current_verified", "version": None,
+        "path": output.relative_to(repo_root).as_posix(), "mode": manifest["mode"],
+        "manifest_sha256": sha256_bytes(read_small(output / "handoff_manifest.json")),
+        "bundle_sha256": manifest["artifacts"]["report_bundle.json"],
+        "request_prompt_sha256": request_record["sha256"],
+        "instruction_hashes": [{"path": item["path"], "sha256": item["sha256"]}
+                                for item in read_json(output / "report_bundle.json")["instructions"]],
+        "model_called": False,
+    }
 
 
 def collect_record(handoff_dir: str | Path, session_export: str | Path,
@@ -363,7 +362,7 @@ def main(argv=None) -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("check", help="Offline preparation file checks")
     commands.add_parser("version", help="Run installed opencode --version only (5s limit)")
-    select = commands.add_parser("select-latest", help="Select the newest current, hash-verified report preparation; no model call")
+    select = commands.add_parser("verify-current", help="Verify only fixed current; never scan or fall back")
     select.add_argument("--run-dir", default=DEFAULT_RUN,
                         help=f"Integrated run (default: {DEFAULT_RUN})")
     prepare = commands.add_parser("prepare", help="Create immutable report handoff; no model call")
@@ -382,9 +381,11 @@ def main(argv=None) -> int:
             result = probe_version()
         elif args.command == "check":
             result = check_project()
-        elif args.command == "select-latest":
+        elif args.command == "verify-current":
             result = select_latest_verified_handoff(args.run_dir)
         elif args.command == "prepare":
+            if args.attempt != "current":
+                raise ValidationError("Official report preparation uses only attempt 'current'; use current_report_handoff.py")
             output = prepare_handoff(args.run_dir, args.attempt, args.model, args.opencode_version,
                                      mode=args.mode)
             result = {"status": "handoff_prepared", "directory": output.relative_to(ROOT).as_posix(),

@@ -198,7 +198,9 @@ def main(argv: list[str] | None = None) -> int:
         result = run_gate(Path(args.report), Path(args.review), Path(args.bundle), args.repo_root)
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        print(json.dumps(result, ensure_ascii=False, indent=2))
+        # Keep CLI output valid on Windows consoles that still use CP949;
+        # the file written above remains UTF-8 with native Unicode text.
+        print(json.dumps(result, ensure_ascii=True, indent=2))
         return 0 if result["status"] == "PASS" else 2
     except (GateError, OSError, json.JSONDecodeError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
