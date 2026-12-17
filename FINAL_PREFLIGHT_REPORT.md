@@ -96,4 +96,10 @@ The image-less DOCX remains available as `C:\Users\elsan\Downloads\Celecoxib_Syn
 - Current `report_facts.md`: `6ea92e2b50641a579da8d444241e4a802e00e0a2d4ea896da6f122c94d843297`.
 - Fixed request prompt SHA-256 is unchanged: `2b8ca421fa73d6a1248a779daffbf2835c0bf632c1c2c46d33a0a365750aff0a`.
 
-Handoff packaging and independent ZIP tests are performed only after the source changes are committed and pushed, because the packager intentionally includes committed tracked files only. This preflight does not claim those later steps have passed yet.
+### ZIP package and independent extraction test
+
+The committed source at `4a3d46f4052affb311002c39d34502028688de57` was pushed to GitHub main before packaging. The packaging script confirmed local HEAD == remote main, wrote a 6,911,134-byte ZIP with 503 tracked payload files plus its internal manifest, and verified ZIP CRC and per-entry hashes. ZIP SHA-256: `0e05551546bd44a643cb7dc952f40e3ddff5bf8ce37813413cb937a8b413922c`. External manifest SHA-256: `a4c7132d902e85b179b3ca349ac7289993467eeae3bf860a6221c185a935951a`. Root and current report bundle in the ZIP both match SHA-256 `fcb78f23ed6eb60f4826ec957efcad5538a7fa07d8c7054ea6443dffa665e8a5`.
+
+The first independent run exposed machine resource exhaustion rather than a package defect: 302 windowless Word `/Automation -Embedding` processes were present, free RAM was about 0.9 GiB, the route-figure test raised `MemoryError`, and two Word COM tests raised `COMException`. I terminated only those headless Word automation servers, preserved the single visible interactive Word window, and free RAM rose to about 4 GiB. The three affected tests then passed; a fresh full independent run passed **129/129 tests** in 41.1 seconds, including the Word 20-page pass and 21/32-page blocks. Independent `compileall`, `project.py check`, current handoff verification, and finalizer `verify-current` also passed. No generated report was included in the ZIP.
+
+This ZIP was built from commit `4a3d46f`; this report update will be committed and the final ZIP/manifest regenerated from that resulting main revision before handoff.
