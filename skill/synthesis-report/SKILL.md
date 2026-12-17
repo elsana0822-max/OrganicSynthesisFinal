@@ -5,6 +5,10 @@ description: 대상 물질의 합성 경로, 단계별 반응 조건, 수율 적
 
 # AI 합성 경로 분석 및 보고서 준비 Skill
 
+## 단일 요청 실행 순서
+
+사용자가 “제공된 synthesis-report Skill을 활용하여 [대상]의 보고서를 작성해 줘”라고 요청하면 상세 외부 프롬프트를 요구하지 말고 아래 절차를 수행한다. 저장소 루트에서 `python scripts/finalize_report.py verify-current`를 실행하고, 검증된 고정 `runs/<run-id>/opencode/current/`만 연다. 해당 current의 `report_facts.json`, `report_facts.md`, `report_outline.md`, `required_figures.json`, `report_bundle.json`을 읽고 해시를 확인한다. 보고서 본문은 Solar Pro 4가 한국어로 작성한다. 초안은 staging에만 저장한다. `render-draft`가 필수 그림을 manifest 위치에 자동 삽입해 실제 DOCX/PDF를 만든다. 실제 모든 페이지에 대한 사람의 시각 검토가 끝나기 전에는 승인되지 않는다. `approve-render`만 최종 게시할 수 있다. current가 없거나 해시가 맞지 않으면 archive/이전 버전으로 fallback하지 말고 중단한다.
+
 ## 1. 목표와 우선순위
 
 요청 대상 분자의 구조와 실행 근거를 확인하고, 역합성·반응 조건·수율 모델의 실제 출력을 문헌과 비교해 합성 가능성을 검토한다. 출력은 재현 가능한 근거 bundle과 Solar Pro 4가 작성할 한국어 학술 보고서이다. 제출 DOCX는 본문 11pt, 전체 20쪽 이하이다.
@@ -104,7 +108,7 @@ MOPAC의 기존 GNORM 0.1 미달 사실을 유지한다. 공식 문서에서 확
 
 OpenCode/Pi/Feynman 비교는 동일 Skill hash, 입력 및 같은 모델/provider, 비용과 quota가 확인됐을 때만 실행한다. Experiment07과 Experiment08 모두 비용/provider 확인이 되지 않아 공통 과제만 남겼고 호출하지 않았다.
 
-결과 상태, 미산출/실패, AI 수율 null 및 문헌값을 구분하고 실제 파일 경로 근거를 인용한다. 최종 DOCX는 본문 11pt, 목표 약 15쪽(권장 14–16쪽), 절대 최대 20쪽이다.
+결과 상태, 미산출/실패, AI 수율 null 및 문헌값을 구분하고 실제 원본 근거를 연결한다. 최종 DOCX는 본문 11pt, 권장 목표 15–18쪽, 절대 최대 20쪽이다.
 
 
 ## 12. Experiment08 — EPI 물질 상태 비교, 원자 매핑 및 선택적 하네스 실행 조건
@@ -130,24 +134,29 @@ OpenCode/Pi/Feynman CLI 버전은 확인할 수 있었으나, 무료 사용 권�
 
 최신 Skill과 bundle의 지침 해시 및 원본 연결을 확인한다. 과거 요청 자료와 충돌하면 최신 Skill·검증된 원본·최신 후속 결과를 우선한다. 오래된 provider 지정이나 해시가 현재 작성에 맞지 않으면 원본 실험을 변경하지 않고 오프라인 준비 자료만 갱신한다. 실제 Solar Pro 4가 아닌 경우 최종 본문 작성을 중단한다.
 
-보고서 작성 후 실제 DOCX와 작성·검증 기록을 report 폴더에 저장한다. 기존 파일을 무단 덮어쓰지 않고 별도 버전으로 저장한다. 다른 모델로 본문을 대신 작성하거나 자동 GitHub push하지 않는다. 신규 설치·추가 실험·별도 추론 비교는 사용자 요청 없이 수행하지 않는다. 상세한 최종 검증 및 기록 항목은 references/report-rules.md를 따른다.
+보고서 작성 후 초안과 검증 기록을 staging에 저장한다. 기존 사용자 파일을 무단 덮어쓰지 않는다. 다른 모델로 본문을 대신 작성하거나 자동 GitHub push하지 않는다. 신규 설치·추가 실험·별도 추론 비교는 사용자 요청 없이 수행하지 않는다. 최종 제출은 아래 공식 승인 절차만 사용한다.
 
-## 15. 단일 최신 자료 경로
+## 15. 짧은 요청으로 시작하는 단일 공식 작성 절차
 
-사용자가 물질과 작성 요청만 전달해도 이 Skill이 절차를 통제한다. 현재 Celecoxib 자료는 통합 run의 `opencode/current/` 하나만 사용한다. 숫자 버전 폴더, archive, 과거 보고서와 요청문을 탐색하거나 템플릿으로 사용하지 않는다.
+사용자가 “제공된 synthesis-report Skill을 활용하여 [대상]의 보고서를 작성해 줘”처럼 짧게 요청하면 이 절차를 추가 질문 없이 시작한다. 기존 검증 run 재현과 신규 대상 예측을 구분하고, 완료된 실험은 반복하지 않는다.
 
-저장소 루트에서 `python scripts/finalize_report.py verify-current`를 실행한다. 이 검사는 current handoff, root/current bundle 일치, 현재 Skill·참조 문서·원본·그림 해시와 고정 요청문 해시를 확인한다. 실패·누락·손상·불일치 시 작업을 중단하고 fallback하지 않는다. 고정 자료를 갱신해야 하면 `python scripts/current_report_handoff.py prepare` 절차만 사용하며, 기존 current는 먼저 해시를 보존해 archive에 보관한다.
+1. 저장소 루트에서 `python scripts/finalize_report.py verify-current`를 실행한다. 고정 `runs/<run-id>/opencode/current/`만 사용하며 archive, 과거 handoff, 이전 보고서를 검색하거나 fallback하지 않는다.
+2. current의 `report_bundle.json`, `report_facts.json`, `report_facts.md`, `report_outline.md`, `required_figures.json`, `handoff_manifest.json`을 확인한다. manifest의 모든 해시와 root/current bundle 동일성을 검증한다. 누락·손상·불일치는 즉시 중단 사유다.
+3. current의 canonical facts를 최종값 선택표로 사용한다. 각 수치의 원본 상대경로와 SHA-256을 확인하고 initial/follow-up 결과를 혼합하지 않는다. 허용·금지 해석을 따른다.
+4. Solar Pro 4가 `report_outline.md`의 정확한 제목을 사용하여 staging에 Markdown 본문을 작성한다. 실제 세션의 provider, model, reasoning 등은 세션 기록에서 관찰한 값만 기록한다. 기술적 해시와 절대경로는 본문에 싣지 않는다.
+5. 작성자는 본문 내용 검토표를 실제 초안 근거에 연결한다. 자동 검수는 학술적 의미 전체를 인증하지 않는다. 화학적 의미와 인용을 직접 검토한다.
+6. `python scripts/finalize_report.py render-draft --draft ... --review ... --session-record ...`를 실행한다. 공식 renderer가 `required_figures.json`의 필수 그림을 지정된 정확한 제목 뒤에 자동 삽입한다. 초안에 이미지 링크가 있어도 필수 manifest를 대체하지 않는다. 제목·그림·해시가 하나라도 맞지 않으면 렌더링은 실패한다.
+7. 결과는 버전별 `report/staging/<session-id>/renders/<render-id>/`에만 생성된다. 실제 Word 또는 지원되는 renderer로 페이지 수, DOCX/PDF, 이미지 객체, 표, A4, 여백, 본문 11pt 및 그림을 검사한다. 성공해도 상태는 `AWAITING_HUMAN_VISUAL_REVIEW`이며 공식 제출물이 아니다.
+8. 사람이 동일 렌더의 모든 페이지에서 잘림, 그림 표시, 캡션과 배치를 확인하고 DOCX/PDF/proof 해시에 연결된 visual review를 작성한다. 검토 전 자동으로 PASS 처리하지 않는다.
+9. `python scripts/finalize_report.py approve-render --render-dir ... --review ... --session-record ... --visual-review ...`만 공식 게시할 수 있다. current를 다시 검증하고 모든 검사와 해시를 재확인한 뒤 동일 파일만 `report/final/<release-id>/`로 게시한다. 미실행·실패 항목이 있으면 승인을 차단한다.
 
-과거 준비 자료는 `archive/historical_handoffs/`의 기록일 뿐 활성 작성 입력이 아니다. 활성 배포 ZIP 및 bundle에서는 archive를 제외한다. 준비 경로, manifest/bundle 해시, 실행 결과 및 실제 작성 세션 설정은 별도 재현성 기록에 남긴다. 실제 OpenCode/Upstage 모델 및 reasoning/context/output 설정은 작성 세션에서 확인하고 추정하지 않는다.
+Solar가 임의 경로에 별도 DOCX를 생성하는 행위 자체를 완전히 막을 수는 없다. 다만 공식 `render-draft`와 `approve-render` 이외의 결과는 미검증 초안이며 제출용 승인 산출물이 아니다.
 
-## 16. 작성·검수·공식 출력
+## 16. 출력 품질 기준
 
-Solar Pro 4만 보고서 본문을 작성한다. 초안과 검수 기록은 `report/staging/<session-id>/`에만 둔다. 제출 형식 미지정 시 DOCX와 PDF를 같은 초안 DOCX에서 생성한다. DOCX/PDF 본문을 따로 작성하지 않는다.
-
-공식 산출 경로는 `python scripts/finalize_report.py finalize --draft ... --review ... --session-record ...` 하나다. 이 절차는 고정 current 검증, 세션 기록, 실제 본문 content gate, Word 또는 LibreOffice 실페이지 검수, 본문 11pt/A4/여백/표/그림 점검을 마친 뒤 검수한 파일과 SHA-256이 같은 사본만 `report/final/<release-id>/`에 원자적으로 게시한다. 렌더러 부재, 검수 누락/실패, 해시 불일치, 필수 그림 누락 또는 20쪽 초과 시 게시하지 않는다. DOCX 메타데이터의 페이지 수로 대체하지 않는다. 직접 render/layout 스크립트는 `report/final/` 쓰기를 거부한다. 임의의 별도 경로에 파일을 만드는 행위까지 통제할 수는 없지만 공식 최종본은 finalizer 통과 파일만 인정한다.
-
-페이지 제한은 표지·참고문헌·부록을 포함해 최대 20쪽이며 목표는 15–18쪽이다. A4, 사방 20 mm, 본문 11 pt를 유지한다. 별도 표지·목차·장문 요약, 반복 설명, 경로/해시 부록, 중복 그림, 빈 페이지와 불필요한 강제 나눔을 피한다. 표는 최대 6열, 행 분할 금지 및 반복 머리글을 적용한다. 핵심 수치·기작·필수 그림을 글자 축소나 삭제로 맞추지 않는다.
-
-내용 검수는 `references/report-rules.md`의 필수 계약 및 활성 대상별 근거 문서를 따른다. Celecoxib이면 기존 11개 semantic check와 표/문장-근거 연결 검사를 유지한다. 자동 검사는 화학적 타당성 전체를 보증하지 않는다. S02 원자 연결과 고리 생성, 염/SMILES 화학종, 모델 원본 필드와 단위, 단계 및 분자/원자 귀속, DRFP와 MOPAC 실행별 수치, EPI 5종 MP/BP, 그림 축·범례·캡션을 실제 원본과 대조한다. 수동 검수가 필요한 항목은 실제 검토 전 PASS하지 않는다.
-
-보고서 본문은 한국어 학술 문체로 작성한다. AI 결과, 문헌 관측, EPI 내부 DB 참고값, 화학적 해석, 실패 및 미산출을 구분한다. AI 수율 null과 문헌 수율을 유지한다. 기존 실험 원본을 수정하거나 새로운 모델 추론을 수행하지 않는다.
+- 한국어 학술 보고서, A4, 네 면 20 mm, 본문 11 pt. 권장 분량은 15–18쪽, 전체 절대 제한은 20쪽이다.
+- 별도 표지·목차·장문 요약, 반복 결론, 경로 및 해시 부록을 만들지 않는다. 핵심 수치와 필수 구조 그림을 분량 축소 목적으로 삭제하지 않는다.
+- 본문은 Solar Pro 4가 작성한다. 결정론적 renderer는 문장을 다시 쓰지 않고 표·서식·manifest 그림 삽입 및 검증만 수행한다.
+- DOCX와 PDF는 한 본문에서 생성한다. 출력 형식 미지정 시 기본은 DOCX와 PDF 모두다.
+- `report/final/`에 직접 저장하지 않는다. 게시 경로의 파일만 검수 완료본이다.
+- 자동 검수는 구조·근거·수치 연결을 점검하며, 화학적 타당성과 수동 육안 검토를 대신하지 않는다.

@@ -1,0 +1,11 @@
+{
+  "report_path": "C:\\Users\\elsan\\Downloads\\Celecoxib_Synthesis_Report.docx",
+  "checked_without_modification": true,
+  "report_sha256": "d66a5b74353d0d8bd22650a56f1c5bb38de7fc5ff96470cc41820a466442139c",
+  "report_bytes": 52906,
+  "status": "BLOCKED_AS_EXPECTED",
+  "gate_error": "DOCX has no embedded figure objects",
+  "python_docx_inline_shapes": 0,
+  "paragraph_count": 149,
+  "table_count": 13
+}

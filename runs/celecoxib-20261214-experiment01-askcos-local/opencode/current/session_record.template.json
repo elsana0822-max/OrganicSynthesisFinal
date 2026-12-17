@@ -3,8 +3,8 @@
   "session_id": null,
   "harness": "opencode",
   "opencode_version": null,
-  "provider_id": "upstage",
-  "model_id": "solar-pro4",
+  "provider_id": null,
+  "model_id": null,
   "reasoning_level": null,
   "context_window": null,
   "output_limit": null,
@@ -30,11 +30,11 @@
   "skill_reads": [
     {
       "path": "skill/synthesis-report/SKILL.md",
-      "sha256": "e64234b5f7607a0cef3aa6c6c1eca7dc40b3a665d2d647abf2efe7166ea61559"
+      "sha256": "d8b263780ffe5f0a8694c49d7e68ed51b74298f10da1a02fc1cbcb58e343ea21"
     },
     {
       "path": "skill/synthesis-report/references/report-rules.md",
-      "sha256": "0f25156a4349082182c7d43f1bd2fc7f0dbec38ee3210cce8bc59d3b6bfd3616"
+      "sha256": "56cdca929d16fdc05d4586cb9d01eaee0c775ff38fd29669ba8d92d19bc19d59"
     },
     {
       "path": "skill/synthesis-report/references/models.md",

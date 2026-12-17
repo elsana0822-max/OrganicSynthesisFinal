@@ -13,9 +13,11 @@ import json
 import os
 import re
 import shutil
+import secrets
 import subprocess
 import sys
 import tempfile
+from datetime import datetime, timezone
 from pathlib import Path
 
 from current_report_handoff import select_latest_verified_handoff
@@ -119,6 +121,38 @@ def validate_review(review_path: Path, draft: Path, session_id: str,
     return review
 
 
+def validate_draft_review(review_path: Path, draft: Path, session_id: str,
+                          session_record: dict) -> dict:
+    """Validate author/content review before rendering; visual review stays pending."""
+    if not review_path.is_file() or review_path.parent.resolve() != draft.parent.resolve():
+        raise ValidationError("review.json must be next to the staged draft")
+    review = json.loads(review_path.read_text(encoding="utf-8-sig"))
+    if review.get("schema_version") != 3 or review.get("review_status") != "PASS":
+        raise ValidationError("A completed content review (schema v3) is required before rendering")
+    if review.get("authorship_verified") is not True or review.get("session_id") != session_id:
+        raise ValidationError("Actual Solar authorship/session review is not verified")
+    if review.get("observed_provider_id") != session_record["provider_id"] or review.get("observed_model_id") != session_record["model_id"]:
+        raise ValidationError("Review model/provider differs from the bound session record")
+    if review.get("draft_path") != draft.relative_to(ROOT).as_posix() or review.get("draft_sha256") != sha(draft.read_bytes()):
+        raise ValidationError("Content review does not bind the current draft bytes")
+    if review.get("submission_ready") is True:
+        raise ValidationError("Do not mark a report submission-ready before rendered human visual review")
+    visual = review.get("visual_review", {})
+    if visual.get("status") == "PASS" or visual.get("all_pages_inspected") is True:
+        raise ValidationError("Visual review cannot pass before the render-draft phase")
+    selected = select_latest_verified_handoff(repo_root=ROOT)
+    current = ROOT / selected["path"]
+    expected_materials = {name: sha((current / name).read_bytes()) for name in
+                          ("report_facts.json", "report_facts.md", "report_outline.md", "required_figures.json")}
+    if review.get("current_authoring_materials") != expected_materials:
+        raise ValidationError("Review is not bound to the current canonical report facts/figures")
+    expected_ids = {item["id"] for item in read_json(current / "required_figures.json")["figures"]}
+    figure_rows = review.get("required_figure_review")
+    if not isinstance(figure_rows, list) or {x.get("id") for x in figure_rows if isinstance(x, dict)} != expected_ids:
+        raise ValidationError("Content review must enumerate every current required figure ID")
+    return review
+
+
 def run_content_gate(docx: Path, review: Path, bundle: Path, output: Path) -> dict:
     proc = subprocess.run([sys.executable, str(ROOT / "scripts/report_content_gate.py"),
                            "--report", str(docx), "--review", str(review),
@@ -150,7 +184,7 @@ def run_layout_gate(docx: Path, outbase: Path, file_format: str) -> dict:
     return result
 
 
-def verify_docx_package(path: Path) -> dict:
+def verify_docx_package(path: Path, required_figures_path: Path | None = None) -> dict:
     from docx import Document
     from docx.shared import Mm
     from docx.oxml.ns import qn
@@ -163,7 +197,7 @@ def verify_docx_package(path: Path) -> dict:
                 raise ValidationError("Released DOCX margins are not 20 mm")
     paragraphs = list(document.paragraphs) + [p for t in document.tables for row in t.rows for cell in row.cells for p in cell.paragraphs]
     if not document.inline_shapes:
-        raise ValidationError("Released DOCX has no embedded chemical structure figure")
+        raise ValidationError("DOCX has no embedded figure objects")
     for paragraph in paragraphs:
         for run in paragraph.runs:
             if run.font.size is not None and abs(run.font.size.pt - 11) > 0.01:
@@ -181,14 +215,62 @@ def verify_docx_package(path: Path) -> dict:
     with zipfile.ZipFile(path) as zf:
         media = [zf.read(name) for name in zf.namelist() if name.startswith("word/media/")]
     if len(media) != len({sha(item) for item in media}):
-        raise ValidationError("Released DOCX contains byte-identical duplicate media")
+        raise ValidationError("DOCX contains byte-identical duplicate media")
+    figures_checked = []
+    if required_figures_path is not None:
+        manifest = json.loads(required_figures_path.read_text(encoding="utf-8-sig"))
+        expected = {item["id"]: item for item in manifest.get("figures", [])}
+        observed = {}
+        for shape in document.inline_shapes:
+            docpr = shape._inline.docPr
+            descr = docpr.get("descr", "")
+            title = docpr.get("title", "")
+            figure_id = title if title in expected else None
+            if not figure_id:
+                match = re.search(r"report-figure:([A-Za-z0-9_-]+)", descr)
+                figure_id = match.group(1) if match else None
+            if figure_id:
+                observed.setdefault(figure_id, []).append(shape)
+        for figure_id, item in expected.items():
+            shapes = observed.get(figure_id, [])
+            if len(shapes) != 1:
+                raise ValidationError(f"Required figure {figure_id} must be embedded exactly once; found {len(shapes)}")
+            shape = shapes[0]
+            descr = shape._inline.docPr.get("descr", "")
+            blip = shape._inline.graphic.graphicData.pic.blipFill.blip
+            rel_id = blip.embed
+            blob = document.part.related_parts[rel_id].blob
+            if sha(blob) != item["sha256"]:
+                raise ValidationError(f"Embedded media does not match required figure asset: {figure_id}")
+            if item["caption"] not in "\n".join(p.text for p in document.paragraphs):
+                raise ValidationError(f"Required figure caption is absent from DOCX body: {figure_id}")
+            if f"source-sha256:{item['sha256']}" not in descr:
+                raise ValidationError(f"DOCX figure source metadata mismatch: {figure_id}")
+            figures_checked.append(figure_id)
+        unexpected = set(observed) - set(expected)
+        if unexpected:
+            raise ValidationError("DOCX contains unmanifested report-figure IDs: " + ", ".join(sorted(unexpected)))
     return {"sections": len(document.sections), "tables": len(document.tables),
-            "embedded_images": len(document.inline_shapes), "a4_margin_11pt_checked": True}
+            "embedded_images": len(document.inline_shapes), "required_figures_checked": figures_checked,
+            "a4_margin_11pt_checked": True}
 
 
-def finalize(draft: Path, review_path: Path, session_record_path: Path,
-             file_format: str = "both", run_layout=run_layout_gate,
-             run_content=run_content_gate) -> dict:
+def verify_rendered_pdf_figures(path: Path, required_count: int) -> dict:
+    """Verify required DOCX artwork survived actual PDF rendering as image XObjects."""
+    try:
+        import pymupdf
+    except ImportError as exc:
+        raise ValidationError("PyMuPDF is required to verify rendered PDF image objects") from exc
+    with pymupdf.open(path) as pdf:
+        xrefs = {image[0] for page in pdf for image in page.get_images(full=True)}
+        if len(xrefs) < required_count:
+            raise ValidationError(f"Rendered PDF shows only {len(xrefs)} image objects; expected at least {required_count}")
+        return {"rendered_pdf_image_xrefs": len(xrefs), "required_count": required_count,
+                "rendered_image_objects_verified": True}
+
+
+def render_draft(draft: Path, review_path: Path, session_record_path: Path,
+                 run_layout=run_layout_gate, run_content=run_content_gate) -> dict:
     draft, review_path, session_record_path = (p.resolve() for p in (draft, review_path, session_record_path))
     session_id = session_id_for(draft)
     if not draft.read_text(encoding="utf-8-sig").strip():
@@ -200,20 +282,25 @@ def finalize(draft: Path, review_path: Path, session_record_path: Path,
     bundle_path = current / "report_bundle.json"
     bundle = read_json(bundle_path)
     session_record = validate_session_record(session_record_path, draft, session_id, bundle)
-    validate_review(review_path, draft, session_id, session_record)
-
+    review = validate_draft_review(review_path, draft, session_id, session_record)
     session_dir = draft.parent
-    generated_docx = session_dir / "solar-authored.docx"
-    render(draft, generated_docx, RUN)
-    normalized_base = session_dir / "verified-output.docx"
-    # Always create and inspect the same normalized DOCX/PDF pair. The caller
-    # may publish one format, but no requested format gets a weaker check.
+    current_figures = current / "required_figures.json"
+    if not current_figures.is_file():
+        raise ValidationError("Current required figure manifest is missing; no fallback is allowed")
+    render_root = session_dir / "renders"
+    render_root.mkdir(exist_ok=True)
+    render_id = f"{sha(draft.read_bytes())[:12]}-{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}-{secrets.token_hex(3)}"
+    render_dir = render_root / render_id
+    render_dir.mkdir()
+    generated_docx = render_dir / "solar-authored.docx"
+    render(draft, generated_docx, current, current_figures)
+    normalized_base = render_dir / "verified-output.docx"
     layout = run_layout(generated_docx, normalized_base, "both")
     if layout.get("status") != "layout_gate_pass_visual_review_required":
         raise ValidationError("Layout gate status is not PASS")
     pages = layout.get("rendered_pages")
     if not isinstance(pages, int) or not 1 <= pages <= 20:
-        raise ValidationError("Actual rendered pages are missing or exceed 20")
+        raise ValidationError("Actual rendered pages are missing or exceeds 20-page limit")
     if any(not isinstance(row.get("pages"), int) or not 1 <= row["pages"] <= 20
            for row in layout.get("renderer_checks", [])):
         raise ValidationError("A renderer reports page count outside 1–20")
@@ -223,17 +310,108 @@ def finalize(draft: Path, review_path: Path, session_record_path: Path,
         raise ValidationError("Both verified DOCX and PDF must exist before official review")
     if sha(normalized_docx.read_bytes()) != layout.get("docx_sha256") or sha(generated_pdf.read_bytes()) != layout.get("pdf_sha256"):
         raise ValidationError("Layout gate output hashes do not match the rendered files")
-    docx_checks = verify_docx_package(normalized_docx)
+    docx_checks = verify_docx_package(normalized_docx, current_figures)
+    pdf_figure_checks = verify_rendered_pdf_figures(generated_pdf,
+        len(read_json(current_figures).get("figures", [])))
     content_subject = normalized_docx
-    content_result_path = session_dir / "content_gate.json"
+    content_result_path = render_dir / "content_gate.json"
     content = run_content(content_subject, review_path, bundle_path, content_result_path)
     if content.get("status") != "PASS" or content.get("report_sha256") != sha(normalized_docx.read_bytes()):
-        raise ValidationError("Content gate does not PASS on the exact normalized DOCX")
-    docx_bytes = normalized_docx.read_bytes() if file_format in {"both", "docx"} else None
-    pdf_bytes = generated_pdf.read_bytes() if file_format in {"both", "pdf"} else None
-    layout_record = session_dir / "layout_gate.json"
+        raise ValidationError("Content gate failed on the exact normalized DOCX")
+    proof = {
+        "schema_version": 1, "status": "AWAITING_HUMAN_VISUAL_REVIEW",
+        "session_id": session_id, "render_id": render_id,
+        "draft_path": draft.relative_to(ROOT).as_posix(), "draft_sha256": sha(draft.read_bytes()),
+        "docx_path": normalized_docx.relative_to(ROOT).as_posix(), "docx_sha256": sha(normalized_docx.read_bytes()),
+        "pdf_path": generated_pdf.relative_to(ROOT).as_posix(), "pdf_sha256": sha(generated_pdf.read_bytes()),
+        "bundle_sha256": selected["bundle_sha256"], "handoff_manifest_sha256": selected["manifest_sha256"],
+        "review_sha256": sha(review_path.read_bytes()), "session_record_sha256": sha(session_record_path.read_bytes()),
+        "content_gate_path": content_result_path.relative_to(ROOT).as_posix(),
+        "content_gate_sha256": sha(content_result_path.read_bytes()),
+        "layout": layout, "docx_package_checks": docx_checks,
+        "pdf_figure_checks": pdf_figure_checks,
+        "visual_review_template": "visual_review.template.json",
+        "note": "This is a staged render, not an approved final. A human must inspect the exact DOCX/PDF and fill a hash-bound visual review.",
+    }
+    proof_path = render_dir / "render_proof.json"
+    proof_path.write_text(json.dumps(proof, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (render_dir / "visual_review.template.json").write_text(json.dumps({
+        "schema_version": 1, "status": "PENDING", "reviewer_id": None,
+        "all_pages_inspected": False, "clipping_checked": False,
+        "captions_and_figure_content_checked": False,
+        "render_proof_sha256": sha(proof_path.read_bytes()),
+        "docx_sha256": proof["docx_sha256"], "pdf_sha256": proof["pdf_sha256"],
+        "pages": layout["rendered_pages"], "notes": None,
+    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return {"status": proof["status"], "render_dir": render_dir.relative_to(ROOT).as_posix(),
+            "docx_sha256": proof["docx_sha256"], "pdf_sha256": proof["pdf_sha256"],
+            "pages": layout["rendered_pages"], "embedded_images": docx_checks["embedded_images"],
+            "human_visual_review_required": True}
+
+
+def approve_render(render_dir: Path, review_path: Path, session_record_path: Path,
+                   visual_review_path: Path, run_content=run_content_gate) -> dict:
+    render_dir, review_path, session_record_path, visual_review_path = (
+        p.resolve() for p in (render_dir, review_path, session_record_path, visual_review_path))
+    if not within(render_dir, STAGING) or render_dir.name == "renders":
+        raise ValidationError("Render directory must be a specific staging/renders/<render-id> directory")
+    proof_path = render_dir / "render_proof.json"
+    if not proof_path.is_file():
+        raise ValidationError("Render proof is missing")
+    proof = json.loads(proof_path.read_text(encoding="utf-8-sig"))
+    if proof.get("status") != "AWAITING_HUMAN_VISUAL_REVIEW":
+        raise ValidationError("Render proof is not awaiting review")
+    if proof.get("render_id") != render_dir.name:
+        raise ValidationError("Render directory name does not match its proof")
+    draft = (ROOT / proof["draft_path"]).resolve()
+    session_id = session_id_for(draft)
+    if render_dir.parent.parent.resolve() != draft.parent.resolve():
+        raise ValidationError("Render directory belongs to another staging session")
+    selected = select_latest_verified_handoff(repo_root=ROOT)
+    if selected["bundle_sha256"] != proof.get("bundle_sha256") or selected["manifest_sha256"] != proof.get("handoff_manifest_sha256"):
+        raise ValidationError("Current Skill/bundle changed after render; rerender from current sources")
+    current = ROOT / selected["path"]
+    bundle_path = current / "report_bundle.json"
+    handoff_manifest_path = current / "handoff_manifest.json"
+    bundle = read_json(bundle_path)
+    record = validate_session_record(session_record_path, draft, session_id, bundle)
+    review = validate_draft_review(review_path, draft, session_id, record)
+    if sha(review_path.read_bytes()) != proof.get("review_sha256"):
+        raise ValidationError("Content review changed after the rendered content gate; rerender and review again")
+    visual = json.loads(visual_review_path.read_text(encoding="utf-8-sig"))
+    if visual.get("schema_version") != 1 or visual.get("status") != "PASS":
+        raise ValidationError("Human visual review has not passed")
+    if visual.get("all_pages_inspected") is not True or visual.get("clipping_checked") is not True or visual.get("captions_and_figure_content_checked") is not True:
+        raise ValidationError("Human visual review must cover every page, clipping, captions, and figure content")
+    if visual.get("reviewer_id") is None or not str(visual["reviewer_id"]).strip():
+        raise ValidationError("Reviewer identity is required")
+    if visual.get("render_proof_sha256") != sha(proof_path.read_bytes()):
+        raise ValidationError("Visual review is not bound to this render proof")
+    docx_path, pdf_path = ROOT / proof["docx_path"], ROOT / proof["pdf_path"]
+    if not docx_path.is_file() or not pdf_path.is_file():
+        raise ValidationError("Rendered DOCX/PDF is missing")
+    if sha(docx_path.read_bytes()) != proof["docx_sha256"] or sha(pdf_path.read_bytes()) != proof["pdf_sha256"]:
+        raise ValidationError("Rendered output changed after review")
+    if visual.get("docx_sha256") != proof["docx_sha256"] or visual.get("pdf_sha256") != proof["pdf_sha256"]:
+        raise ValidationError("Visual review hashes do not match rendered outputs")
+    layout = proof["layout"]
+    pages = layout.get("rendered_pages")
+    if not isinstance(pages, int) or pages < 1 or pages > 20:
+        raise ValidationError("Actual rendered page count is not within the 20-page limit")
+    if visual.get("pages") != pages:
+        raise ValidationError("Visual review page count differs from the actual rendered page count")
+    if any(not isinstance(x.get("pages"), int) or x["pages"] > 20 for x in layout.get("renderer_checks", [])):
+        raise ValidationError("At least one active renderer exceeds 20 pages")
+    figure_manifest = current / "required_figures.json"
+    package_checks = verify_docx_package(docx_path, figure_manifest)
+    pdf_figure_checks = verify_rendered_pdf_figures(pdf_path, len(read_json(figure_manifest).get("figures", [])))
+    content_result_path = render_dir / "content_gate_approved.json"
+    content = run_content(docx_path, review_path, bundle_path, content_result_path)
+    if content.get("status") != "PASS" or content.get("report_sha256") != sha(docx_path.read_bytes()):
+        raise ValidationError("Final content gate failed on the exact reviewed DOCX")
+    layout_record = render_dir / "layout_gate.json"
     layout_record.write_text(json.dumps(layout, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    release_hash = hashlib.sha256((sha(docx_bytes or b"") + sha(pdf_bytes or b"") + selected["bundle_sha256"]).encode()).hexdigest()[:16]
+    release_hash = hashlib.sha256((proof["docx_sha256"] + proof["pdf_sha256"] + selected["bundle_sha256"]).encode()).hexdigest()[:16]
     FINAL.mkdir(parents=True, exist_ok=True)
     release = FINAL / release_hash
     if release.exists():
@@ -241,16 +419,13 @@ def finalize(draft: Path, review_path: Path, session_record_path: Path,
     temp_release = Path(tempfile.mkdtemp(prefix=f".publish-{release_hash}-", dir=FINAL))
     try:
         published = {}
-        if docx_bytes is not None:
-            target = temp_release / "celecoxib_report.docx"
-            target.write_bytes(docx_bytes)
-            published[target.name] = sha(docx_bytes)
-        if pdf_bytes is not None:
-            target = temp_release / "celecoxib_report.pdf"
-            target.write_bytes(pdf_bytes)
-            published[target.name] = sha(pdf_bytes)
+        for source, name in ((docx_path, "celecoxib_report.docx"), (pdf_path, "celecoxib_report.pdf")):
+            shutil.copy2(source, temp_release / name)
+            published[name] = sha((temp_release / name).read_bytes())
         # Only concise verification records and provenance accompany the final file.
         shutil.copy2(content_result_path, temp_release / "content_gate.json")
+        shutil.copy2(proof_path, temp_release / "render_proof.json")
+        shutil.copy2(visual_review_path, temp_release / "visual_review.json")
         shutil.copy2(layout_record, temp_release / "layout_gate.json")
         manifest = {
             "schema_version": 1, "status": "OFFICIAL_RELEASE_APPROVED",
@@ -261,12 +436,14 @@ def finalize(draft: Path, review_path: Path, session_record_path: Path,
             "request_prompt_sha256": selected["request_prompt_sha256"],
             "draft_sha256": sha(draft.read_bytes()),
             "review_sha256": sha(review_path.read_bytes()),
+            "visual_review_sha256": sha(visual_review_path.read_bytes()),
             "session_record_sha256": sha(session_record_path.read_bytes()),
             "content_gate_sha256": sha(content_result_path.read_bytes()),
             "layout_gate_sha256": sha(layout_record.read_bytes()),
             "actual_rendered_pages": layout["rendered_pages"],
             "renderer_checks": layout["renderer_checks"],
-            "docx_package_checks": docx_checks,
+            "docx_package_checks": package_checks,
+            "pdf_figure_checks": pdf_figure_checks,
             "published_files": published,
             "authorship_status": "session evidence recorded; underlying harness export remains subject to source inspection",
             "model_called_by_finalizer": False,
@@ -286,10 +463,23 @@ def finalize(draft: Path, review_path: Path, session_record_path: Path,
             "bundle_sha256": selected["bundle_sha256"]}
 
 
+def finalize(*args, **kwargs) -> dict:
+    raise ValidationError("Single-phase finalize is disabled. Use render-draft, inspect the exact render, then approve-render.")
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("verify-current", help="Verify only current handoff; no fallback")
+    draft_cmd = sub.add_parser("render-draft", help="Render a reviewed Solar draft to versioned staging; never publishes")
+    draft_cmd.add_argument("--draft", type=Path, required=True)
+    draft_cmd.add_argument("--review", type=Path, required=True)
+    draft_cmd.add_argument("--session-record", type=Path, required=True)
+    approve_cmd = sub.add_parser("approve-render", help="Publish only a hash-bound render after human page review")
+    approve_cmd.add_argument("--render-dir", type=Path, required=True)
+    approve_cmd.add_argument("--review", type=Path, required=True)
+    approve_cmd.add_argument("--session-record", type=Path, required=True)
+    approve_cmd.add_argument("--visual-review", type=Path, required=True)
     cmd = sub.add_parser("finalize", help="Release a verified Solar-authored staging draft")
     cmd.add_argument("--draft", type=Path, required=True)
     cmd.add_argument("--review", type=Path, required=True)
@@ -297,8 +487,14 @@ def main(argv=None) -> int:
     cmd.add_argument("--format", choices=("both", "docx", "pdf"), default="both")
     args = parser.parse_args(argv)
     try:
-        result = select_latest_verified_handoff() if args.command == "verify-current" else finalize(
-            args.draft, args.review, args.session_record, args.format)
+        if args.command == "verify-current":
+            result = select_latest_verified_handoff()
+        elif args.command == "render-draft":
+            result = render_draft(args.draft, args.review, args.session_record)
+        elif args.command == "approve-render":
+            result = approve_render(args.render_dir, args.review, args.session_record, args.visual_review)
+        else:
+            result = finalize(args.draft, args.review, args.session_record, args.format)
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0
     except (ValidationError, OSError, UnicodeError, KeyError, TypeError, ValueError,

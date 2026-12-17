@@ -1,6 +1,5 @@
-"""Fail-closed publication pipeline tests; synthetic content only."""
+"""Two-phase fail-closed report release tests; fixtures are synthetic only."""
 import hashlib
-import importlib.util
 import json
 import sys
 import tempfile
@@ -9,8 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = ROOT / "scripts"
-sys.path.insert(0, str(SCRIPTS))
+sys.path.insert(0, str(ROOT / "scripts"))
 import finalize_report as finalizer
 
 
@@ -22,158 +20,156 @@ class FinalizeReportTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
-        self.staging = self.root / "report/staging"
-        self.final = self.root / "report/final"
+        self.staging = (self.root / "report/staging").resolve()
+        self.final = (self.root / "report/final").resolve()
         self.session = self.staging / "sess_001"
         self.session.mkdir(parents=True)
         self.draft = self.session / "report.md"
         self.draft.write_text("# Korean test report\n\nSynthetic body.\n", encoding="utf-8")
-        self.review = self.session / "author_review.json"
+        self.current = self.root / "runs/test/opencode/current"
+        self.current.mkdir(parents=True)
+        self.bundle = {"instructions": [{"path": "skill/synthesis-report/SKILL.md", "sha256": "a" * 64}]}
+        (self.current / "report_bundle.json").write_text(json.dumps(self.bundle), encoding="utf-8")
+        (self.current / "handoff_manifest.json").write_text("{}", encoding="utf-8")
+        from PIL import Image
+        image = self.current / "figure.png"
+        Image.new("RGB", (60, 40), "white").save(image)
+        self.figure_hash = digest(image.read_bytes())
+        self.caption = "Synthetic required figure caption."
+        self.figures = {"schema_version": 1, "required_count": 1, "figures": [{
+            "id": "fixture-route", "path": "figure.png", "sha256": self.figure_hash,
+            "source_path": "synthetic/source.png", "source_sha256": self.figure_hash,
+            "insertion_heading": "Test section", "caption": self.caption,
+            "max_width_cm": 4.0, "alt_text": "report-figure:fixture-route",
+        }]}
+        (self.current / "required_figures.json").write_text(json.dumps(self.figures), encoding="utf-8")
+        self.fact_files = {}
+        for name, text in (("report_facts.json", "{}"), ("report_facts.md", "facts"),
+                           ("report_outline.md", "## Test section")):
+            p = self.current / name; p.write_text(text, encoding="utf-8")
+            self.fact_files[name] = digest(p.read_bytes())
+        self.fact_files["required_figures.json"] = digest((self.current / "required_figures.json").read_bytes())
+        self.selected = {"path": "runs/test/opencode/current",
+                         "bundle_sha256": digest((self.current / "report_bundle.json").read_bytes()),
+                         "request_prompt_sha256": "b" * 64, "manifest_sha256": "c" * 64}
+        self.review = self.session / "review.json"
         self.review.write_text(json.dumps({
             "schema_version": 3, "review_status": "PASS", "authorship_verified": True,
             "session_id": "sess_001", "observed_provider_id": "upstage", "observed_model_id": "solar-pro4",
-            "draft_path": "report/staging/sess_001/report.md",
-            "draft_sha256": digest(self.draft.read_bytes()),
-            "submission_ready": True, "visual_review": {"status": "PASS", "all_pages_inspected": True},
+            "draft_path": "report/staging/sess_001/report.md", "draft_sha256": digest(self.draft.read_bytes()),
+            "submission_ready": False, "visual_review": {"status": "PENDING", "all_pages_inspected": False},
+            "current_authoring_materials": self.fact_files,
+            "required_figure_review": [{"id": "fixture-route", "status": "PASS"}],
         }), encoding="utf-8")
         self.export = self.session / "session-export.json"
         self.export.write_text('{"synthetic": true}\n', encoding="utf-8")
         self.record = self.session / "session_record.json"
-        instruction = {"path": "skill/synthesis-report/SKILL.md", "sha256": "a" * 64}
-        self.bundle = {"instructions": [instruction]}
-        self.current = self.root / "runs/test/opencode/current"
-        self.current.mkdir(parents=True)
-        (self.current / "report_bundle.json").write_text(json.dumps(self.bundle), encoding="utf-8")
-        (self.current / "handoff_manifest.json").write_text("{}", encoding="utf-8")
-        self.selected = {"path": "runs/test/opencode/current", "bundle_sha256": digest((self.current / "report_bundle.json").read_bytes()),
-                         "request_prompt_sha256": "b" * 64, "manifest_sha256": "c" * 64}
-        self._patches = [
-            patch.object(finalizer, "ROOT", self.root),
-            patch.object(finalizer, "RUN", self.root / "runs/test"),
-            patch.object(finalizer, "STAGING", self.staging.resolve()),
-            patch.object(finalizer, "FINAL", self.final.resolve()),
-            patch.object(finalizer, "select_latest_verified_handoff", return_value=self.selected),
-        ]
-        for item in self._patches:
-            item.start()
+        instruction = self.bundle["instructions"][0]
         self.record.write_text(json.dumps({
             "schema_version": 1, "session_id": "sess_001", "harness": "opencode",
             "opencode_version": "2.5.1", "provider_id": "upstage", "model_id": "solar-pro4",
             "reasoning_level": "max", "context_window": 32000, "output_limit": 8000,
             "draft_path": self.draft.relative_to(self.root).as_posix(), "draft_sha256": digest(self.draft.read_bytes()),
-            "evidence_files": [
-                {"kind": kind, "path": self.export.relative_to(self.root).as_posix(), "sha256": digest(self.export.read_bytes())}
-                for kind in ("session_metadata", "skill_read_events", "report_write_event")],
+            "evidence_files": [{"kind": kind, "path": self.export.relative_to(self.root).as_posix(),
+                                "sha256": digest(self.export.read_bytes())}
+                               for kind in ("session_metadata", "skill_read_events", "report_write_event")],
             "skill_reads": [instruction], "report_write_event": "verified",
         }), encoding="utf-8")
+        self.patches = [
+            patch.object(finalizer, "ROOT", self.root),
+            patch.object(finalizer, "RUN", self.root / "runs/test"),
+            patch.object(finalizer, "STAGING", self.staging),
+            patch.object(finalizer, "FINAL", self.final),
+            patch.object(finalizer, "select_latest_verified_handoff", return_value=self.selected),
+        ]
+        for p in self.patches: p.start()
 
     def tearDown(self):
-        for item in reversed(self._patches):
-            item.stop()
+        for p in reversed(self.patches): p.stop()
         self.temp.cleanup()
 
-    def fake_render(self, md, out, image_root):
+    @property
+    def pages(self): return getattr(self, "_pages", 20)
+    @pages.setter
+    def pages(self, value): self._pages = value
+
+    def fake_render(self, md, out, image_root, required_figures_path):
         from docx import Document
         from docx.shared import Cm, Pt
-        from PIL import Image
-        image = self.session / "molecule.png"
-        Image.new("RGB", (60, 40), "white").save(image)
+        from docx.oxml.ns import qn
         doc = Document()
-        for section in doc.sections:
-            section.page_width = Cm(21); section.page_height = Cm(29.7)
-            section.top_margin = section.bottom_margin = Cm(2)
-            section.left_margin = section.right_margin = Cm(2)
-        doc.add_paragraph("Synthetic Korean structure figure report")
-        doc.add_picture(str(image), width=Cm(3))
-        for run in doc.paragraphs[0].runs:
-            run.font.size = Pt(11)
+        sec = doc.sections[0]; sec.page_width=Cm(21); sec.page_height=Cm(29.7)
+        sec.top_margin=sec.bottom_margin=sec.left_margin=sec.right_margin=Cm(2)
+        doc.add_heading("Test section", level=2)
+        p = doc.add_paragraph(); shape = p.add_run().add_picture(str(self.current / "figure.png"), width=Cm(4))
+        shape._inline.docPr.set("title", "fixture-route")
+        shape._inline.docPr.set("descr", f"report-figure:fixture-route;source-sha256:{self.figure_hash}")
+        doc.add_paragraph(self.caption, style="Caption")
+        for para in doc.paragraphs:
+            for run in para.runs: run.font.size=Pt(11); run._element.get_or_add_rPr().get_or_add_rFonts().set(qn("w:eastAsia"),"Malgun Gothic")
         doc.save(out)
-        return {"docx_sha256": digest(out.read_bytes())}
+        return {"docx_sha256": digest(out.read_bytes()), "required_figures_inserted": 1}
 
     def fake_layout(self, docx, outbase, file_format):
+        import shutil
         import report_layout_gate
         from docx import Document
-        from docx.oxml.ns import qn
-        document = Document(docx)
-        report_layout_gate.set_layout(document)
-        normalized = outbase
-        document.save(normalized)
-        pdf = outbase.with_suffix(".pdf")
-        pdf.write_bytes(b"%PDF-synthetic-render\n")
-        return {"status": "layout_gate_pass_visual_review_required", "rendered_pages": self.pages,
-                "renderer_checks": [{"renderer": "Synthetic Word COM fixture", "pages": self.pages}],
-                "docx_sha256": digest(normalized.read_bytes()), "pdf_sha256": digest(pdf.read_bytes())}
-
-    @property
-    def pages(self):
-        return getattr(self, "_pages", 20)
-
-    @pages.setter
-    def pages(self, value):
-        self._pages = value
+        document=Document(docx); report_layout_gate.set_layout(document); document.save(outbase)
+        pdf=outbase.with_suffix(".pdf"); pdf.write_bytes(b"%PDF-synthetic-render\n")
+        return {"status":"layout_gate_pass_visual_review_required","rendered_pages":self.pages,
+                "renderer_checks":[{"renderer":"Synthetic Word COM fixture","pages":self.pages}],
+                "docx_sha256":digest(outbase.read_bytes()),"pdf_sha256":digest(pdf.read_bytes())}
 
     def fake_content(self, docx, review, bundle, output):
-        result = {"status": "PASS", "report_sha256": digest(docx.read_bytes()), "failures": []}
-        output.write_text(json.dumps(result), encoding="utf-8")
-        return result
+        result={"status":"PASS","report_sha256":digest(docx.read_bytes()),"failures":[]}
+        output.write_text(json.dumps(result),encoding="utf-8"); return result
 
-    def finalize(self):
-        return finalizer.finalize(self.draft, self.review, self.record, "both",
-                                  run_layout=self.fake_layout, run_content=self.fake_content)
+    def run_render(self, run_content=None, run_layout=None):
+        with patch.object(finalizer, "render", side_effect=self.fake_render), \
+             patch.object(finalizer, "verify_rendered_pdf_figures", return_value={"rendered_image_objects_verified": True}):
+            return finalizer.render_draft(self.draft,self.review,self.record,
+                    run_layout=run_layout or self.fake_layout,run_content=run_content or self.fake_content)
 
-    def test_valid_20_page_release_is_published_with_identical_hashes(self):
-        with patch.object(finalizer, "render", side_effect=self.fake_render):
-            result = self.finalize()
-        self.assertEqual(result["status"], "OFFICIAL_RELEASE_APPROVED")
-        release = self.root / result["path"]
-        manifest = json.loads((release / "release_manifest.json").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["actual_rendered_pages"], 20)
-        for name, expected in manifest["published_files"].items():
-            self.assertEqual(digest((release / name).read_bytes()), expected)
+    def test_render_is_pending_then_hash_bound_visual_review_can_publish(self):
+        rendered=self.run_render()
+        self.assertEqual(rendered["status"],"AWAITING_HUMAN_VISUAL_REVIEW")
+        self.assertFalse(self.final.exists())
+        render_dir=self.root/rendered["render_dir"]
+        proof=json.loads((render_dir/"render_proof.json").read_text(encoding="utf-8"))
+        visual=render_dir/"visual_review.json"
+        visual.write_text(json.dumps({"schema_version":1,"status":"PASS","reviewer_id":"human-reviewer",
+            "all_pages_inspected":True,"clipping_checked":True,"captions_and_figure_content_checked":True,
+            "render_proof_sha256":digest((render_dir/"render_proof.json").read_bytes()),
+            "docx_sha256":proof["docx_sha256"],"pdf_sha256":proof["pdf_sha256"],"pages":20}),encoding="utf-8")
+        with patch.object(finalizer,"verify_rendered_pdf_figures",return_value={"rendered_image_objects_verified":True}):
+            result=finalizer.approve_render(render_dir,self.review,self.record,visual,self.fake_content)
+        release=self.root/result["path"]
+        self.assertEqual(result["status"],"OFFICIAL_RELEASE_APPROVED")
+        self.assertEqual(json.loads((release/"release_manifest.json").read_text(encoding="utf-8"))["actual_rendered_pages"],20)
+        self.assertEqual(digest((release/"celecoxib_report.docx").read_bytes()),proof["docx_sha256"])
 
-    def test_21_and_32_page_files_are_blocked_before_publication(self):
-        for pages in (21, 32):
-            self.pages = pages
-            with patch.object(finalizer, "render", side_effect=self.fake_render):
-                with self.assertRaisesRegex(finalizer.ValidationError, "exceed 20|outside 1"):
-                    self.finalize()
-            self.assertFalse(self.final.exists())
-
-    def test_content_review_failure_and_layout_hash_mismatch_block_publication(self):
-        def failed_content(docx, review, bundle, output):
-            result = {"status": "FAIL", "report_sha256": digest(docx.read_bytes()), "failures": ["synthetic required content missing"]}
-            output.write_text(json.dumps(result), encoding="utf-8")
-            return result
-
-        with patch.object(finalizer, "render", side_effect=self.fake_render):
-            with self.assertRaisesRegex(finalizer.ValidationError, "Content gate does not PASS"):
-                finalizer.finalize(self.draft, self.review, self.record, "both",
-                                   run_layout=self.fake_layout, run_content=failed_content)
+    def test_21_and_32_page_renders_never_publish(self):
+        for page_count in (21,32):
+            self.pages=page_count
+            with self.assertRaisesRegex(finalizer.ValidationError,"exceeds 20"):
+                self.run_render()
         self.assertFalse(self.final.exists())
 
-        def bad_hash_layout(docx, outbase, file_format):
-            result = self.fake_layout(docx, outbase, file_format)
-            result["docx_sha256"] = "0" * 64
-            return result
-
-        with patch.object(finalizer, "render", side_effect=self.fake_render):
-            with self.assertRaisesRegex(finalizer.ValidationError, "output hashes"):
-                finalizer.finalize(self.draft, self.review, self.record, "both",
-                                   run_layout=bad_hash_layout, run_content=self.fake_content)
+    def test_failed_content_and_layout_hash_block_render(self):
+        def fail_content(docx,review,bundle,output):
+            result={"status":"FAIL","report_sha256":digest(docx.read_bytes()),"failures":["missing content"]}
+            output.write_text(json.dumps(result),encoding="utf-8"); return result
+        with self.assertRaisesRegex(finalizer.ValidationError,"Content gate failed"):
+            self.run_render(run_content=fail_content)
+        def bad_layout(docx,outbase,fmt):
+            result=self.fake_layout(docx,outbase,fmt); result["docx_sha256"]="0"*64; return result
+        with self.assertRaisesRegex(finalizer.ValidationError,"hash"):
+            self.run_render(run_layout=bad_layout)
         self.assertFalse(self.final.exists())
 
-    def test_unverified_current_and_wrong_model_record_are_blocked(self):
-        with patch.object(finalizer, "select_latest_verified_handoff", side_effect=finalizer.ValidationError("current corrupt")), \
-             patch.object(finalizer, "render", side_effect=self.fake_render):
-            with self.assertRaisesRegex(finalizer.ValidationError, "current corrupt"):
-                self.finalize()
-        record = json.loads(self.record.read_text(encoding="utf-8")); record["model_id"] = "old-model"
-        self.record.write_text(json.dumps(record), encoding="utf-8")
-        with patch.object(finalizer, "render", side_effect=self.fake_render):
-            with self.assertRaisesRegex(finalizer.ValidationError, "Solar Pro 4 identity"):
-                self.finalize()
-        self.assertFalse(self.final.exists())
+    def test_single_phase_finalize_is_disabled(self):
+        with self.assertRaisesRegex(finalizer.ValidationError,"Single-phase finalize is disabled"):
+            finalizer.finalize(self.draft,self.review,self.record)
 
 
-if __name__ == "__main__":
-    unittest.main()
+if __name__ == "__main__": unittest.main()

@@ -1,0 +1,481 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-12-17T13:52:37+00:00",
+  "mode": "report_handoff",
+  "run_id": "celecoxib-20261214-experiment01-askcos-local",
+  "target_id": "celecoxib",
+  "source_commit": "14bf4989b7f9afba91a7c44f2f4c816213c62f98",
+  "requested_model": "upstage/solar-pro4",
+  "opencode_version": "opencode v2.6.1",
+  "version_source": "user_supplied_command_output",
+  "source_files": [
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment02/condition_candidates_comparison.csv",
+      "sha256": "93c5e3136c8d3f7cf18ae299992c2578ab70c003364e1fc6a284b175cf7998c3",
+      "bytes": 3844
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment02/mopac/parsed/mopac_results.json",
+      "sha256": "ce5b6547a20e77d666c4872492d89fabf3951a28684b15bae63230bf80b2f956",
+      "bytes": 12590
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment02/structure_validation.json",
+      "sha256": "352070de13a04a5f7dbbf786ee5d7c1a89be0994483666537c9dcc0bf952113d",
+      "bytes": 487
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment02/yield_model_assessment.json",
+      "sha256": "0b69f1e6100b670d8a61380205834955518e5050ab6cea1441e37564ca081571",
+      "bytes": 2633
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment05/EXPERIMENT05_REPORT.md",
+      "sha256": "d2a73f362dcdbda494e6ab6f68c6c9b75617f69b540e8af70ae083e2b2ace00f",
+      "bytes": 5582
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment05/software_security_review.json",
+      "sha256": "fb4c2e92cb4ce27903f28f7980a1b1fa63e049d3f8f3b1474813d4aff9752951",
+      "bytes": 2661
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment06/epi_suite/celecoxib_epiw_summary_transcription.txt",
+      "sha256": "da2de934fb33597a29792385950cb0f0ae756f0c2e2b514a2fb6a1e2c66b555f",
+      "bytes": 1477
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment06/epi_suite/wskowwin_original_output_copy.txt",
+      "sha256": "eef6e726f45e3a0b9d0bfaa92812a23329b817fd538bc65699ef2afcec1cc24d",
+      "bytes": 866
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment06/EXPERIMENT06_REPORT.md",
+      "sha256": "e7818576cee45d7c99d3849eee68c72cb4763cf746b8bd8bc84e665b628d5ccb",
+      "bytes": 9743
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment06/experiment06_results.json",
+      "sha256": "33bd676e602e89e9d085d040d363e067a076c667c18b36db07cf5871b7064c18",
+      "bytes": 14621
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment07/accessibility/approach_accessibility_by_conformer.csv",
+      "sha256": "b419b1cc86929db5668af7d4fa6f2787764ce00f9ac3b4443b6eaab74f71dbf2",
+      "bytes": 29083
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment07/accessibility/approach_accessibility_summary.csv",
+      "sha256": "536fa3ca3cfcbe367a99025cb2bf01bef3258e7323056da1a102c519cd54d0e7",
+      "bytes": 6314
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment07/accessibility/atom_mapping_and_method.json",
+      "sha256": "2ea08fea5db14771fcdf5f43250cfb6081b2165b4714ef96c27c82c1859bce81",
+      "bytes": 5081
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment07/accessibility/execution_result.json",
+      "sha256": "b8816cc7ec1a8b2237eb496dc95420dd1af542fdf4df0b52b3e2ce9fc3dd6769",
+      "bytes": 829
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment07/epi_temperature_property_comparison.csv",
+      "sha256": "113a7e02b1c2364d84eca10f5567f1450f9265af19516031275bb82050bf5c59",
+      "bytes": 4427
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment07/experiment07_manifest.json",
+      "sha256": "b85063726f4726c60b00e138b4e3f5a1cbbb188d65ef13bbf26126736556d7ba",
+      "bytes": 13358
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment07/EXPERIMENT07_REPORT.md",
+      "sha256": "18061c3c72fc19457a45f38b159a33f406944df4c89047d1b74deaa4bc425fac",
+      "bytes": 6383
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment07/experiment07_results.json",
+      "sha256": "3daa11e9d4e97354100807b838a1eacff6231f6cd84940df1ea9a501ed46ce99",
+      "bytes": 4076
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment07/harnesses/common_task.md",
+      "sha256": "c9db1efbcb587c03607bb813ba7c7d00a094aabf4b5850c5dfcd960fdd7571c0",
+      "bytes": 439
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment07/harnesses/evaluation_rubric.csv",
+      "sha256": "2a65b5e42be88059185805905a6e584f9929f71fe4aa58c432b2c2d4e63edf8d",
+      "bytes": 327
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment07/model_status.csv",
+      "sha256": "db938cf4568d6e00d46dd0b86af0b4bf5837536778b43417f17d5c6b2d011ed5",
+      "bytes": 634
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment07/mopac_review/existing_reactant_mopac_values.json",
+      "sha256": "c618cc48a088e92e0ecd7b6cf39fd1e16cd8119876c992334d9eee078e612e8b",
+      "bytes": 4045
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment07/raw/episuite/episuite_experiment07_results.json",
+      "sha256": "c73f1eedc7fb28b205b629d0c3793dbe5068f495f4dbb07006729d681a069671",
+      "bytes": 2251
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment07/raw/episuite/mpbp_4_methylacetophenone_output.txt",
+      "sha256": "38ddad9024036f897f5af269c50f331468b6014f7e3cce3d2255ffdd917271d9",
+      "bytes": 2619
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment07/raw/identity/substrate_identities.json",
+      "sha256": "a849b50ff6a20727e64075817eb3b0d557f710b1d6481716342603c75556eaa6",
+      "bytes": 1491
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment08/EXPERIMENT08_REPORT.md",
+      "sha256": "3464159546a13ff09ada60ca07b278c67dc9cc1937f1adc6d2e762c82ee90245",
+      "bytes": 9368
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment08/experiment08_results.json",
+      "sha256": "17f3c55c4592cee1be3c63453682ca1f0c03f8462be1f45b55874e5c0679e88e",
+      "bytes": 16469
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment08/figure_manifest.json",
+      "sha256": "c069a3b3eca91d8323a2dfb53198587d4d0d3f82f145afa12d0dea781a28a8de",
+      "bytes": 1334
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/config.json",
+      "sha256": "a375a95e4ba8a7123d584ae55308d9db7e14d3ed74280ed2cd061aa8c7b19f3e",
+      "bytes": 2441
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/manifest.json",
+      "sha256": "2c0afe3e894085bfc06850584e5ccc53470e1617c465a7f3bd4807f6f177bd02",
+      "bytes": 7267
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/raw/aizynthfinder/execution.json",
+      "sha256": "16857c820ec83df93b39e0230a932d1791e1ab99a0a0e2f3f8f2579176841a90",
+      "bytes": 1209
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/raw/aizynthfinder/route_reactions.json",
+      "sha256": "0852fb03da1028d1d931ee98a7ccfcb8f35f832af5eada592a0be1f895bc6df8",
+      "bytes": 14855
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/raw/askcos_local/preexisting_limitations/AIZ-R01-S01/limitation.json",
+      "sha256": "d27a8cfce279cc56ce9bb680defbe21e77428bd3cfe6ef9b8ca8157d36744766",
+      "bytes": 420
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/raw/conditions/askcos_context_recommender/AIz-R01-LITEXP/AIZ-R01-S01/provenance.json",
+      "sha256": "169b0a0143b6051bff8ed6bf08c1b1ec376550b9d2434717e3caa5270500e853",
+      "bytes": 6986
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/raw/conditions/askcos_context_recommender/AIz-R01-LITEXP/AIZ-R01-S01/response.json",
+      "sha256": "add12d44008a54b940383a4884aba4aeb080432a5e7d18176a7ab8c71d0a401f",
+      "bytes": 1097
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/raw/conditions/askcos_context_recommender/AIz-R01-LITEXP/AIZ-R01-S02/provenance.json",
+      "sha256": "7b56084338e75a32b925ee86fb4e8543ee540fb60aa3bba2d890658881530d4f",
+      "bytes": 7030
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/raw/conditions/askcos_context_recommender/AIz-R01-LITEXP/AIZ-R01-S02/response.json",
+      "sha256": "6e755a450cf119ed7f8d99501e0af9d41936d8ccedb8666510b75ac8918d2f83",
+      "bytes": 1098
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/raw/conditions/parrot/AIz-R01-LITEXP/AIZ-R01-S01/response.csv",
+      "sha256": "cccb15644267a934f91a928086066b21b92f4477804b5ddf5989ababe3c1818f",
+      "bytes": 754
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/raw/conditions/parrot/AIz-R01-LITEXP/AIZ-R01-S02/response.csv",
+      "sha256": "5ca933898ed86f944ec456a54470132e6c5656663ba880e95db67ad702d69437",
+      "bytes": 595
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/raw/drfp/experiment01.json",
+      "sha256": "038bd4f6e623ea696ee5b7fc05aa4c89eafd21e9a166a03db5c88f01020f8db0",
+      "bytes": 1279
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/raw/literature/a05b8787bf0bb1b744287434083ffb92a5e9345a87fb6237ed528726c8949d20.json",
+      "sha256": "a05b8787bf0bb1b744287434083ffb92a5e9345a87fb6237ed528726c8949d20",
+      "bytes": 6688
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/raw/parrot/AIZ-R01-S01.summary.json",
+      "sha256": "a518e4b020cace5fa83c05d9c8c6f95e7ca8d3fad39e78f5f73010a5991096ae",
+      "bytes": 788
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/raw/synthex_auto_20261214-144703/manifest.json",
+      "sha256": "206032996203691debb5482a3752e800b5c35d45af3bce657c8e5b0f5d6b265b",
+      "bytes": 11067
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/raw/synthex_auto_20261214-144703/reviewed_routes.json",
+      "sha256": "6c28b152cd4d3f933459f2dba82e608ae22b220c0883b8a1c0014833f50963dc",
+      "bytes": 2566
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/raw/yields/drfp_regressor/AIz-R01-LITEXP/AIZ-R01-S01/review.json",
+      "sha256": "868368b98ba3e06fccce631d189b0f7a73e9863df38f10a1a706446669703b3e",
+      "bytes": 1272
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/raw/yields/drfp_regressor/AIz-R01-LITEXP/AIZ-R01-S02/review.json",
+      "sha256": "870e83900952aa26ba11766842a2d9b4ab5b1f0a30561d3682cd1f077b258e0d",
+      "bytes": 1319
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/raw/yields/rxn_yields/AIz-R01-LITEXP/AIZ-R01-S01/review.json",
+      "sha256": "14b74e28048229144a1e477f60080b91ff3f7656d28495e216351f2e27371609",
+      "bytes": 1467
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/raw/yields/rxn_yields/AIz-R01-LITEXP/AIZ-R01-S02/review.json",
+      "sha256": "326a547c5ba93d7592d1bc14ed0cf451fe4558f560966ae9e7b99054806c78d3",
+      "bytes": 1514
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/raw/yields/yieldbert_uspto_milligram_exploratory.json",
+      "sha256": "f9b80b8b9c52a476817e4d41abcb5529fb873156cfd2bba5b231dda9e1769a3f",
+      "bytes": 2570
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/results.json",
+      "sha256": "0cd664cad9947d96efb4e2ff764c0e213c14d85ee2bc257c19f5e799666ed456",
+      "bytes": 41330
+    },
+    {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/target.json",
+      "sha256": "23d667b64ec3599494a38cd3337c3142d226c00f2f22fd6d44fe690f3d65a879",
+      "bytes": 1154
+    },
+    {
+      "path": "skill/synthesis-report/references/celecoxib-evidence.md",
+      "sha256": "560dafddec2fbb5463bfd29758c3cb7be430592618fb17c2ae1a779d9af7aaea",
+      "bytes": 22104
+    },
+    {
+      "path": "skill/synthesis-report/references/models.md",
+      "sha256": "b76195c2c3ed9ea9bc926ff797b0864a84de099f08d5f4d7fc8e4f33628846c2",
+      "bytes": 7578
+    },
+    {
+      "path": "skill/synthesis-report/references/report-rules.md",
+      "sha256": "4ce23575b8b271615c272165d625ddbd895d5e6a0ee5cb5b77381ef209205cb8",
+      "bytes": 29009
+    },
+    {
+      "path": "skill/synthesis-report/references/result-contract.md",
+      "sha256": "ef52f3ae905b8f24ca0aae5c28fe70ea542af3d9b409eef2135cb9ecfafeb193",
+      "bytes": 9581
+    },
+    {
+      "path": "skill/synthesis-report/SKILL.md",
+      "sha256": "c4cff537f133cd6479cf81b924c5608a1530b3d855aef1a80ac90f840d18b223",
+      "bytes": 22581
+    }
+  ],
+  "figures": [
+    {
+      "path": "analysis/experiment03/figures/celecoxib_2d_structure.png",
+      "sha256": "01c227a75fd25f24390b98881de1a0ebb822786a34c6d771b8af4c8b3dd4ac97",
+      "bytes": 60945
+    },
+    {
+      "path": "analysis/experiment03/figures/celecoxib_mopac_experiment03_best_arc_3d.png",
+      "sha256": "ee0c4ef4e73c849edb90a9ce0fb945d265c82753ea7ce699237f3100484113de",
+      "bytes": 76662
+    },
+    {
+      "path": "analysis/experiment03/figures/condition_candidates_comparison_table.png",
+      "sha256": "9d7249a873584bbdb97cc58f04eaa4c8b51fc9103c2fe0ff2b0664d5003f7b65",
+      "bytes": 95229
+    },
+    {
+      "path": "analysis/experiment03/figures/model_and_analysis_status.png",
+      "sha256": "80187e0b44cb0c687fd5120da101ec8e52ae5d70e3ef833b26a16a53a8418d36",
+      "bytes": 117671
+    },
+    {
+      "path": "analysis/experiment03/figures/mopac_experiment03_best_descriptors_and_gnorm.png",
+      "sha256": "850c5091d184f78b02df1a476af011b1fbd1b57ce315009ffcb3df093ffa2df1",
+      "bytes": 136726
+    },
+    {
+      "path": "analysis/experiment03/figures/representative_two_step_route.png",
+      "sha256": "20560a4dc45a80916b25b8a89b88e2bf3c4c7d47799a01b2a2080ba09b72966b",
+      "bytes": 164356
+    },
+    {
+      "path": "analysis/experiment03/figures/yield_evidence_status.png",
+      "sha256": "c0a9556aed67446ad2444a3cf19c771ea809f094f5bffe9042d9c63619479cfd",
+      "bytes": 51389
+    },
+    {
+      "path": "analysis/experiment05/drfp_domain_support.png",
+      "sha256": "c1e8eab7b8973d16d7fdb0ae1d80b7d6c2631f4f15c48f6cc330257ba663f767",
+      "bytes": 45673
+    },
+    {
+      "path": "analysis/experiment05/drfp_holdout_vs_baseline.png",
+      "sha256": "0838fc6458a9b2386c1d2bceb06e52c574c7550f4a596c571f4eeb1d8aa943ac",
+      "bytes": 34302
+    },
+    {
+      "path": "analysis/experiment06/figures/discovery_studio_2025_client_view_fit.png",
+      "sha256": "2f062456c067352d047d81236faaffa89fa04f3c7473290e2c6449b098ea674e",
+      "bytes": 8591
+    },
+    {
+      "path": "analysis/experiment06/figures/discovery_studio_2025_cpk_view_evidence.png",
+      "sha256": "6ea6155ddf13d65bd7fa180e8656867221bb7a05c054b604e1cdcbbc893015e8",
+      "bytes": 85664
+    },
+    {
+      "path": "analysis/experiment06/figures/discovery_studio_celecoxib_figure.png",
+      "sha256": "bf08c464f9291a09f6d5dc0431e80835c6a86da369111ebabbf169178dadb8cb",
+      "bytes": 115841
+    },
+    {
+      "path": "analysis/experiment06/figures/discovery_studio_celecoxib_viewport.png",
+      "sha256": "151524b731c23c49fdaaac6293b33135de515ceacf39afff8c9b683875d84cdd",
+      "bytes": 325976
+    },
+    {
+      "path": "analysis/experiment06/figures/discovery_studio_diketone_intermediate_fit.png",
+      "sha256": "9cfa9d9fe51b50d6474630e414fba47ad247413ba81a9069fd9ac18b5fb77557",
+      "bytes": 68461
+    },
+    {
+      "path": "analysis/experiment06/figures/discovery_studio_intermediate_s01_viewport.png",
+      "sha256": "b93ac96e9da4177c900c8ed2c7dec583bbf4a75e1376da031ddd5bca33baa98d",
+      "bytes": 49623
+    },
+    {
+      "path": "analysis/experiment06/figures/discovery_studio_sulfamidophenylhydrazine_figure.png",
+      "sha256": "53c36d5260e9bc02d191429fe4b0a3e86096643b9415d2e9de190129a19b0f47",
+      "bytes": 71549
+    },
+    {
+      "path": "analysis/experiment06/figures/discovery_studio_sulfamidophenylhydrazine_fit.png",
+      "sha256": "07c11822babfb48e02d5e2fa154bce71892a3eabad53660c51d3a9f11b8a2a20",
+      "bytes": 256526
+    },
+    {
+      "path": "analysis/experiment06/figures/ds_intermediate_fit.png",
+      "sha256": "96da85b01897e016811e3e1e27ca26d75f767e07ec67afcc9db4f53e0e8c2ab2",
+      "bytes": 270985
+    },
+    {
+      "path": "analysis/experiment07/figures/4-methylacetophenone_atom_indices.png",
+      "sha256": "9e568cef6bb44e87253eec63266d1e21035c9754514669b437b582cf80e3d838",
+      "bytes": 33687
+    },
+    {
+      "path": "analysis/experiment07/figures/4-sulfamidophenylhydrazine_atom_indices.png",
+      "sha256": "f28dd401b42b9675ec707cc02e70bd36d66bffc8f3fba27135495d4f271f4054",
+      "bytes": 44296
+    },
+    {
+      "path": "analysis/experiment07/figures/approach_accessibility_summary.png",
+      "sha256": "a6fdc8fd2ea610eee52814f5bebfe697f397b12baee08df54fc19ea851137a18",
+      "bytes": 113398
+    },
+    {
+      "path": "analysis/experiment07/figures/diketone_atom_indices.png",
+      "sha256": "258233535642012953928b2c9c27a3b5f2264f6086b3fe4b30d93ab875bcf5bb",
+      "bytes": 46854
+    },
+    {
+      "path": "analysis/experiment07/figures/epi_s01_temperature_mp_comparison.png",
+      "sha256": "efadba97070c7313b89041ee6f9c3d406fccbe69ec9da25527a2471a7bf92ab4",
+      "bytes": 43466
+    },
+    {
+      "path": "analysis/experiment07/figures/ethyl_trifluoroacetate_atom_indices.png",
+      "sha256": "fb04b314f306642d7343a816f606047ae8b8b33e58ba0a357070efde2da9954b",
+      "bytes": 36405
+    },
+    {
+      "path": "analysis/experiment07/figures/reaction_center_approach_vectors_3d.png",
+      "sha256": "3502d6d3b506cc0a777da65031d72dfba8a643390e46b02d5ac287fb5b0c9cb3",
+      "bytes": 348436
+    },
+    {
+      "path": "analysis/experiment08/figures/askcos_temperature_epi_mp_comparison.png",
+      "sha256": "2e749a5adc5980746adc67327c4d5df7c5a04d16158ef76b3be107db4587a342",
+      "bytes": 108591
+    },
+    {
+      "path": "analysis/experiment08/figures/celecoxib_full_two_step_route.png",
+      "sha256": "cc053693d5365fb777e2bb47adb13ee85839004a34ee0a6f4fc5ff52e50f1fbe",
+      "bytes": 252437
+    },
+    {
+      "path": "analysis/experiment08/figures/epi_s01_temperature.png",
+      "sha256": "e3c2e3b5499f9dcd786d1de9abc25656cc063c4d00af6b04587811df98bd3e2e",
+      "bytes": 80287
+    },
+    {
+      "path": "analysis/experiment08/figures/epi_s02_temperature.png",
+      "sha256": "62f0dae2ead667ff1afa1734fc7400de636fb364126a1f4d388b15d45153c5ad",
+      "bytes": 82120
+    },
+    {
+      "path": "analysis/experiment08/figures/reaction_center_atom_mapping.png",
+      "sha256": "83234215ed3b646ad3014049053529aa584f88723d58efa45354bba9b584ba55",
+      "bytes": 81018
+    }
+  ],
+  "model_called": false,
+  "authorship_verified": false,
+  "submission_ready": false,
+  "authoring_materials": {
+    "facts": "17b26db47ee22a3ea17fa570cff31bdcfb23f05eda7ac66e52e1ac0401d516fa",
+    "facts_md": "5e1026c8cdc05679f6ba29779307c54b9615c442fda67eb13f6e5f3c9e99fb79",
+    "figures": "38eff5f2981077d3d53c7783cd3270b79157d11878e449a4e768d011bdbae8f8",
+    "outline": "e7a6cc2ebe9ad47851ba6db0bbdc9d9af4841cac91bc54604abd30195f1b1f37",
+    "figure_count": 10,
+    "source_count": 16
+  },
+  "artifacts": {
+    "prompt.md": "613423da116d8d99d195955a27f6129a255bae3e0d8e1fdd7126945a977f094a",
+    "report_bundle.json": "c1fff1588a9a1be474ff7417c7d4277538018104fb3d0905da20800c5be4b811",
+    "report_facts.json": "17b26db47ee22a3ea17fa570cff31bdcfb23f05eda7ac66e52e1ac0401d516fa",
+    "report_facts.md": "5e1026c8cdc05679f6ba29779307c54b9615c442fda67eb13f6e5f3c9e99fb79",
+    "required_figures.json": "38eff5f2981077d3d53c7783cd3270b79157d11878e449a4e768d011bdbae8f8",
+    "report_outline.md": "e7a6cc2ebe9ad47851ba6db0bbdc9d9af4841cac91bc54604abd30195f1b1f37",
+    "figures/drfp_domain.png": "c1e8eab7b8973d16d7fdb0ae1d80b7d6c2631f4f15c48f6cc330257ba663f767",
+    "figures/drfp_performance.png": "0838fc6458a9b2386c1d2bceb06e52c574c7550f4a596c571f4eeb1d8aa943ac",
+    "figures/ds_celecoxib.png": "bf08c464f9291a09f6d5dc0431e80835c6a86da369111ebabbf169178dadb8cb",
+    "figures/ds_diketone.png": "9cfa9d9fe51b50d6474630e414fba47ad247413ba81a9069fd9ac18b5fb77557",
+    "figures/ds_hydrazine.png": "53c36d5260e9bc02d191429fe4b0a3e86096643b9415d2e9de190129a19b0f47",
+    "figures/epi_s01_temperature.png": "e3c2e3b5499f9dcd786d1de9abc25656cc063c4d00af6b04587811df98bd3e2e",
+    "figures/epi_s02_temperature.png": "62f0dae2ead667ff1afa1734fc7400de636fb364126a1f4d388b15d45153c5ad",
+    "figures/rdkit_access_vectors.png": "3502d6d3b506cc0a777da65031d72dfba8a643390e46b02d5ac287fb5b0c9cb3",
+    "figures/rdkit_atom_map.png": "83234215ed3b646ad3014049053529aa584f88723d58efa45354bba9b584ba55",
+    "figures/route_full.png": "cc053693d5365fb777e2bb47adb13ee85839004a34ee0a6f4fc5ff52e50f1fbe",
+    "runtime_profile.json": "2105fa9e3e715b3850defdd5391c9597784209e497c4a712bd9b2ed66d7bbf6a",
+    "session_record.template.json": "47b13a8e8fe3d1204e19324f1e64277c2602092b6ced8e05b83150720c50889f",
+    "author_review.template.json": "f15a6a48eb91e51491aa18c38f977c95adcbc5b36243689c86a9e633a1a2e808"
+  },
+  "request_prompt": {
+    "path": "prompts/REPORT_IN_OPEN_CODE.md",
+    "sha256": "c35cf796082995fdac1e9a4d5abd906840c93ad1a96cf01689a81affce91514e"
+  }
+}

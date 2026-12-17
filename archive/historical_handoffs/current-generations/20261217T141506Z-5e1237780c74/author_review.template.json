@@ -1,0 +1,347 @@
+{
+  "schema_version": 3,
+  "review_status": "pending",
+  "draft_path": "report/staging/<session-id>/report.md",
+  "draft_sha256": null,
+  "session_id": null,
+  "observed_provider_id": null,
+  "observed_model_id": null,
+  "model_identity_source": null,
+  "writer_message_ids": [],
+  "skill_read_evidence": null,
+  "report_write_evidence": null,
+  "authorship_verified": false,
+  "submission_ready": false,
+  "visual_review": {
+    "status": "PENDING",
+    "all_pages_inspected": false,
+    "reviewer_id": null,
+    "method": null,
+    "clipping_checked": false,
+    "captions_checked": false,
+    "notes": null
+  },
+  "content_review": {
+    "report_path": "report.md",
+    "criteria": [
+      {
+        "id": "structure_mechanism",
+        "status": "PENDING",
+        "report_location": null,
+        "body_excerpt": null,
+        "evidence_paths": [],
+        "numeric_check": {
+          "status": "PENDING",
+          "method": null,
+          "notes": null
+        },
+        "figure_refs": [],
+        "figure_paths": [],
+        "reviewer_notes": null
+      },
+      {
+        "id": "conditions",
+        "status": "PENDING",
+        "report_location": null,
+        "body_excerpt": null,
+        "evidence_paths": [],
+        "numeric_check": {
+          "status": "PENDING",
+          "method": null,
+          "notes": null
+        },
+        "figure_refs": [],
+        "figure_paths": [],
+        "reviewer_notes": null
+      },
+      {
+        "id": "yields_drfp",
+        "status": "PENDING",
+        "report_location": null,
+        "body_excerpt": null,
+        "evidence_paths": [],
+        "numeric_check": {
+          "status": "PENDING",
+          "method": null,
+          "notes": null
+        },
+        "figure_refs": [],
+        "figure_paths": [],
+        "reviewer_notes": null
+      },
+      {
+        "id": "mopac",
+        "status": "PENDING",
+        "report_location": null,
+        "body_excerpt": null,
+        "evidence_paths": [],
+        "numeric_check": {
+          "status": "PENDING",
+          "method": null,
+          "notes": null
+        },
+        "figure_refs": [],
+        "figure_paths": [],
+        "reviewer_notes": null
+      },
+      {
+        "id": "epi_ds_rdkit",
+        "status": "PENDING",
+        "report_location": null,
+        "body_excerpt": null,
+        "evidence_paths": [],
+        "numeric_check": {
+          "status": "PENDING",
+          "method": null,
+          "notes": null
+        },
+        "figure_refs": [],
+        "figure_paths": [],
+        "reviewer_notes": null
+      },
+      {
+        "id": "synthesis_integration",
+        "status": "PENDING",
+        "report_location": null,
+        "body_excerpt": null,
+        "evidence_paths": [],
+        "numeric_check": {
+          "status": "PENDING",
+          "method": null,
+          "notes": null
+        },
+        "figure_refs": [],
+        "figure_paths": [],
+        "reviewer_notes": null
+      },
+      {
+        "id": "references_scope",
+        "status": "PENDING",
+        "report_location": null,
+        "body_excerpt": null,
+        "evidence_paths": [],
+        "numeric_check": {
+          "status": "PENDING",
+          "method": null,
+          "notes": null
+        },
+        "figure_refs": [],
+        "figure_paths": [],
+        "reviewer_notes": null
+      }
+    ]
+  },
+  "semantic_review": {
+    "schema_version": 1,
+    "target_id": "celecoxib",
+    "checks": [
+      {
+        "id": "s02_connectivity",
+        "status": "PENDING",
+        "manually_verified": false,
+        "reviewer_id": null,
+        "review_method": null,
+        "report_excerpt": null,
+        "evidence_paths": [],
+        "reviewer_notes": null
+      },
+      {
+        "id": "s02_mechanism",
+        "status": "PENDING",
+        "manually_verified": false,
+        "reviewer_id": null,
+        "review_method": null,
+        "report_excerpt": null,
+        "evidence_paths": [],
+        "reviewer_notes": null
+      },
+      {
+        "id": "s01_accessibility_scope",
+        "status": "PENDING",
+        "manually_verified": false,
+        "reviewer_id": null,
+        "review_method": null,
+        "report_excerpt": null,
+        "evidence_paths": [],
+        "reviewer_notes": null
+      },
+      {
+        "id": "atom_index_convention",
+        "status": "PENDING",
+        "manually_verified": false,
+        "reviewer_id": null,
+        "review_method": null,
+        "report_excerpt": null,
+        "evidence_paths": [],
+        "reviewer_notes": null
+      },
+      {
+        "id": "physical_state_vs_temperature",
+        "status": "PENDING",
+        "manually_verified": false,
+        "reviewer_id": null,
+        "review_method": null,
+        "report_excerpt": null,
+        "evidence_paths": [],
+        "reviewer_notes": null
+      },
+      {
+        "id": "askcos_amount_semantics",
+        "status": "PENDING",
+        "manually_verified": false,
+        "reviewer_id": null,
+        "review_method": null,
+        "report_excerpt": null,
+        "evidence_paths": [],
+        "reviewer_notes": null
+      },
+      {
+        "id": "epi_five_species_mp_bp",
+        "status": "PENDING",
+        "manually_verified": false,
+        "reviewer_id": null,
+        "review_method": null,
+        "report_excerpt": null,
+        "evidence_paths": [],
+        "reviewer_notes": null
+      },
+      {
+        "id": "drfp_model_and_rf_settings",
+        "status": "PENDING",
+        "manually_verified": false,
+        "reviewer_id": null,
+        "review_method": null,
+        "report_excerpt": null,
+        "evidence_paths": [],
+        "reviewer_notes": null
+      },
+      {
+        "id": "mopac_attempt_binding",
+        "status": "PENDING",
+        "manually_verified": false,
+        "reviewer_id": null,
+        "review_method": null,
+        "report_excerpt": null,
+        "evidence_paths": [],
+        "reviewer_notes": null
+      },
+      {
+        "id": "figure_axis_caption_review",
+        "status": "PENDING",
+        "manually_verified": false,
+        "reviewer_id": null,
+        "review_method": null,
+        "report_excerpt": null,
+        "evidence_paths": [],
+        "reviewer_notes": null,
+        "visual_inspection": {
+          "reviewer_id": null,
+          "figure_path": null,
+          "caption_excerpt": null,
+          "axes_checked": false,
+          "legend_checked": false,
+          "caption_checked": false
+        }
+      },
+      {
+        "id": "stage_integrated_discussion",
+        "status": "PENDING",
+        "manually_verified": false,
+        "reviewer_id": null,
+        "review_method": null,
+        "report_excerpt": null,
+        "evidence_paths": [],
+        "reviewer_notes": null
+      }
+    ]
+  },
+  "note": "A reviewer must inspect actual OpenCode message/model metadata, Skill reads and report writes. A model self-claim is not evidence. The content gate cross-checks row-local chemistry/evidence relationships and actual report excerpts; manual mechanism and figure-semantic review remain required.",
+  "current_authoring_materials": {
+    "report_facts.json": "a1fe6e2324665a9159c7fe59215f0b077a0e96d9cbe63ea6777888114c68687e",
+    "report_facts.md": "5e1026c8cdc05679f6ba29779307c54b9615c442fda67eb13f6e5f3c9e99fb79",
+    "report_outline.md": "e7a6cc2ebe9ad47851ba6db0bbdc9d9af4841cac91bc54604abd30195f1b1f37",
+    "required_figures.json": "38eff5f2981077d3d53c7783cd3270b79157d11878e449a4e768d011bdbae8f8"
+  },
+  "required_figure_review": [
+    {
+      "id": "route_full",
+      "status": "PENDING",
+      "report_heading": "합성 경로와 반응 메커니즘",
+      "caption": "그림 1. 문헌 근거로 확장한 S01 Claisen 축합과 S02 pyrazole 고리화의 전체 구조 경로. AI 탐색 단계와 문헌 확장 단계를 구분한다.",
+      "source_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment08/figures/celecoxib_full_two_step_route.png",
+      "source_sha256": "cc053693d5365fb777e2bb47adb13ee85839004a34ee0a6f4fc5ff52e50f1fbe"
+    },
+    {
+      "id": "drfp_performance",
+      "status": "PENDING",
+      "report_heading": "수율 모델 성능과 적용 범위",
+      "caption": "그림 2. Experiment05 DRFP Random Forest와 학습 평균 baseline의 내부 holdout 성능 비교.",
+      "source_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment05/drfp_holdout_vs_baseline.png",
+      "source_sha256": "0838fc6458a9b2386c1d2bceb06e52c574c7550f4a596c571f4eeb1d8aa943ac"
+    },
+    {
+      "id": "drfp_domain",
+      "status": "PENDING",
+      "report_heading": "수율 모델 성능과 적용 범위",
+      "caption": "그림 3. Claisen 및 pyrazole 후보 반응의 데이터 지원 범위와 유사도 분석.",
+      "source_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment05/drfp_domain_support.png",
+      "source_sha256": "c1e8eab7b8973d16d7fdb0ae1d80b7d6c2631f4f15c48f6cc330257ba663f767"
+    },
+    {
+      "id": "epi_s01_temperature",
+      "status": "PENDING",
+      "report_heading": "S01 조건 및 물성 검토",
+      "caption": "그림 4. S01 ASKCOS 및 문헌 반응 온도와 EPI Suite 순물질 MP/BP 추정치 비교.",
+      "source_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment08/figures/epi_s01_temperature.png",
+      "source_sha256": "e3c2e3b5499f9dcd786d1de9abc25656cc063c4d00af6b04587811df98bd3e2e"
+    },
+    {
+      "id": "epi_s02_temperature",
+      "status": "PENDING",
+      "report_heading": "S02 조건 및 물성 검토",
+      "caption": "그림 5. S02 ASKCOS 및 문헌 반응 온도와 EPI Suite 순물질 MP/BP 추정치 비교.",
+      "source_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment08/figures/epi_s02_temperature.png",
+      "source_sha256": "62f0dae2ead667ff1afa1734fc7400de636fb364126a1f4d388b15d45153c5ad"
+    },
+    {
+      "id": "ds_celecoxib",
+      "status": "PENDING",
+      "report_heading": "구조 시각화와 반응 중심 접근성",
+      "caption": "그림 6. Discovery Studio에서 확보한 Celecoxib 구조 시각화.",
+      "source_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment06/figures/discovery_studio_celecoxib_figure.png",
+      "source_sha256": "bf08c464f9291a09f6d5dc0431e80835c6a86da369111ebabbf169178dadb8cb"
+    },
+    {
+      "id": "ds_diketone",
+      "status": "PENDING",
+      "report_heading": "구조 시각화와 반응 중심 접근성",
+      "caption": "그림 7. Discovery Studio에서 확보한 β-diketone 중간체 구조 시각화.",
+      "source_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment06/figures/discovery_studio_diketone_intermediate_fit.png",
+      "source_sha256": "9cfa9d9fe51b50d6474630e414fba47ad247413ba81a9069fd9ac18b5fb77557"
+    },
+    {
+      "id": "ds_hydrazine",
+      "status": "PENDING",
+      "report_heading": "구조 시각화와 반응 중심 접근성",
+      "caption": "그림 8. Discovery Studio에서 확보한 sulfamidophenylhydrazine 구조 시각화; 염형 해석은 입력 SDF 기록을 따른다.",
+      "source_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment06/figures/discovery_studio_sulfamidophenylhydrazine_figure.png",
+      "source_sha256": "53c36d5260e9bc02d191429fe4b0a3e86096643b9415d2e9de190129a19b0f47"
+    },
+    {
+      "id": "rdkit_atom_map",
+      "status": "PENDING",
+      "report_heading": "구조 시각화와 반응 중심 접근성",
+      "caption": "그림 9. RDKit 기반 반응 중심 및 atom-index 매핑; 원자 인덱스는 0-based.",
+      "source_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment08/figures/reaction_center_atom_mapping.png",
+      "source_sha256": "83234215ed3b646ad3014049053529aa584f88723d58efa45354bba9b584ba55"
+    },
+    {
+      "id": "rdkit_access_vectors",
+      "status": "PENDING",
+      "report_heading": "구조 시각화와 반응 중심 접근성",
+      "caption": "그림 10. RDKit conformer 기반 반응 중심 접근 방향의 기하학적 시각화; 수율이나 선택성의 직접 계산은 아니다.",
+      "source_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment07/figures/reaction_center_approach_vectors_3d.png",
+      "source_sha256": "3502d6d3b506cc0a777da65031d72dfba8a643390e46b02d5ac287fb5b0c9cb3"
+    }
+  ]
+}

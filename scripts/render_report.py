@@ -84,7 +84,8 @@ def add_inline(paragraph, text: str) -> None:
             paragraph.add_run(token)
 
 
-def render(markdown: Path, output: Path, image_root: Path | None = None) -> dict:
+def render(markdown: Path, output: Path, image_root: Path | None = None,
+           required_figures_path: Path | None = None) -> dict:
     if output.suffix.lower() != ".docx":
         raise ValueError("Output must have a .docx extension")
     repo_root = Path(__file__).resolve().parents[1]
@@ -101,12 +102,29 @@ def render(markdown: Path, output: Path, image_root: Path | None = None) -> dict
     try:
         from docx import Document
         from docx.shared import Cm, Pt
+        from docx.oxml import OxmlElement
         from docx.oxml.ns import qn
     except ImportError as exc:
         raise ValueError("python-docx is not installed in the selected report environment.") from exc
 
     markdown = markdown.resolve()
     image_root = (image_root or markdown.parent).resolve()
+    required_figures = []
+    if required_figures_path is not None:
+        required_path = required_figures_path.resolve()
+        data = json.loads(required_path.read_text(encoding="utf-8-sig"))
+        if data.get("schema_version") != 1 or not isinstance(data.get("figures"), list):
+            raise ValueError("Required figure manifest has an unsupported schema")
+        required_figures = data["figures"]
+        ids = [item.get("id") for item in required_figures]
+        if not ids or len(ids) != len(set(ids)):
+            raise ValueError("Required figure IDs must be nonempty and unique")
+        for item in required_figures:
+            asset = resolve_image(item.get("path", ""), markdown, image_root)
+            if sha256(asset) != item.get("sha256"):
+                raise ValueError(f"Required figure hash mismatch: {item.get('id')}")
+            if not item.get("insertion_heading") or not item.get("caption") or not item.get("alt_text"):
+                raise ValueError(f"Required figure metadata is incomplete: {item.get('id')}")
     document = Document()
     section = document.sections[0]
     section.page_width, section.page_height = Cm(21), Cm(29.7)
@@ -122,6 +140,38 @@ def render(markdown: Path, output: Path, image_root: Path | None = None) -> dict
     document.styles["Normal"].paragraph_format.line_spacing = 1.15
     images = []
     image_hashes: set[str] = set()
+    inserted_required: set[str] = set()
+
+    def insert_required(anchor_paragraph, heading_text: str) -> None:
+        matches = [item for item in required_figures
+                   if item["insertion_heading"] == heading_text]
+        cursor = anchor_paragraph
+        for item in matches:
+            path = resolve_image(item["path"], markdown, image_root)
+            image_hash = sha256(path)
+            if image_hash in image_hashes:
+                raise ValueError(f"Duplicate image content in required figure manifest: {item['id']}")
+            image_hashes.add(image_hash)
+            figure_paragraph = document.add_paragraph()
+            run = figure_paragraph.add_run()
+            shape = run.add_picture(str(path), width=Cm(float(item["max_width_cm"])))
+            max_height = Cm(13)
+            if shape.height > max_height:
+                ratio = max_height / shape.height
+                shape.width, shape.height = round(shape.width * ratio), max_height
+            shape._inline.docPr.set("descr", f"{item['alt_text']};source-sha256:{item['sha256']}")
+            shape._inline.docPr.set("title", item["id"])
+            cursor._p.addnext(figure_paragraph._p)
+            cursor = figure_paragraph
+            caption = document.add_paragraph(style="Caption")
+            caption.add_run(item["caption"])
+            cursor._p.addnext(caption._p)
+            cursor = caption
+            images.append({"id": item["id"], "path": item["path"], "sha256": image_hash,
+                           "caption": item["caption"], "insertion_heading": heading_text,
+                           "source_path": item.get("source_path"),
+                           "source_sha256": item.get("source_sha256")})
+            inserted_required.add(item["id"])
     lines = source.splitlines()
     index = 0
     while index < len(lines):
@@ -133,6 +183,7 @@ def render(markdown: Path, output: Path, image_root: Path | None = None) -> dict
         if heading:
             paragraph = document.add_heading(level=min(len(heading.group(1)), 3))
             add_inline(paragraph, heading.group(2))
+            insert_required(paragraph, heading.group(2))
             index += 1
             continue
         image = re.fullmatch(r"!\[([^\]]*)\]\(([^)]+)\)", line)
@@ -161,6 +212,10 @@ def render(markdown: Path, output: Path, image_root: Path | None = None) -> dict
                 raise ValueError("Split wide table into compact tables (maximum six columns)")
             table = document.add_table(rows=1, cols=len(headers))
             table.style = "Table Grid"
+            header_pr = table.rows[0]._tr.get_or_add_trPr()
+            header_pr.append(OxmlElement("w:tblHeader"))
+            header_pr[-1].set(qn("w:val"), "true")
+            header_pr.append(OxmlElement("w:cantSplit"))
             for cell, text in zip(table.rows[0].cells, headers):
                 add_inline(cell.paragraphs[0], text)
             index += 2
@@ -169,6 +224,7 @@ def render(markdown: Path, output: Path, image_root: Path | None = None) -> dict
                 if len(cells) != len(headers):
                     raise ValueError("Table row column count differs from header")
                 row = table.add_row()
+                row._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
                 for cell, text in zip(row.cells, cells):
                     add_inline(cell.paragraphs[0], text)
                 index += 1
@@ -196,6 +252,10 @@ def render(markdown: Path, output: Path, image_root: Path | None = None) -> dict
             index += 1
         add_inline(document.add_paragraph(), " ".join(paragraph_lines))
 
+    missing = {item["id"] for item in required_figures} - inserted_required
+    if missing:
+        raise ValueError("Required figure insertion anchors are missing from Markdown: " + ", ".join(sorted(missing)))
+
     # Set direct run properties as well as styles so Markdown emphasis, links,
     # table cells, headings, and captions all retain the required 11 pt size.
     for paragraph in list(document.paragraphs) + [p for table in document.tables for row in table.rows for cell in row.cells for p in cell.paragraphs]:
@@ -221,7 +281,9 @@ def render(markdown: Path, output: Path, image_root: Path | None = None) -> dict
         "docx_file": output.name, "docx_sha256": sha256(output), "images": images,
         "prose_rewritten": False, "writer_identity_verified_by_renderer": False,
         "page_count_verified": False, "submission_ready": False,
-        "next_action": "Convert DOCX to PDF with an available document tool; inspect every page and confirm the course page limit.",
+        "required_figure_ids": sorted(inserted_required),
+        "required_figures_inserted": len(inserted_required),
+        "next_action": "Run the official finalizer render-draft phase, then visually inspect the exact rendered DOCX/PDF before approval.",
     }
     output.with_suffix(".render.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return metadata
@@ -232,9 +294,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--markdown", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--image-root", type=Path, help="Resolve image paths under this run directory; default: Markdown's directory")
+    parser.add_argument("--required-figures", type=Path, help="Hash-bound manifest; all figures are automatically inserted at exact headings")
     args = parser.parse_args(argv)
     try:
-        metadata = render(args.markdown, args.output, args.image_root)
+        metadata = render(args.markdown, args.output, args.image_root, args.required_figures)
         print(f"DOCX saved: {args.output}; {len(metadata['images'])} images. PDF page count still needs checking.")
         return 0
     except (OSError, ValueError) as exc:

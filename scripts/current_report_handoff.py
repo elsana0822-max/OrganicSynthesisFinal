@@ -90,7 +90,7 @@ def prepare_current(model: str = "upstage/solar-pro4") -> dict:
         json.dumps(profile, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (output / "session_record.template.json").write_text(json.dumps({
         "schema_version": 1, "session_id": None, "harness": "opencode",
-        "opencode_version": None, "provider_id": "upstage", "model_id": "solar-pro4",
+        "opencode_version": None, "provider_id": None, "model_id": None,
         "reasoning_level": None, "context_window": None, "output_limit": None,
         "draft_path": None, "draft_sha256": None,
         "evidence_files": [
@@ -103,15 +103,29 @@ def prepare_current(model: str = "upstage/solar-pro4") -> dict:
         "report_write_event": None,
         "note": "Fill from the actual OpenCode session export/log. Do not copy preparation-time values as session facts.",
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    review_path = output / "author_review.template.json"
+    review = read_json(review_path)
+    review["current_authoring_materials"] = {
+        name: digest(output / name) for name in
+        ("report_facts.json", "report_facts.md", "report_outline.md", "required_figures.json")
+    }
+    review["required_figure_review"] = [
+        {"id": item["id"], "status": "PENDING", "report_heading": item["insertion_heading"],
+         "caption": item["caption"], "source_path": item["source_path"],
+         "source_sha256": item["source_sha256"]}
+        for item in read_json(output / "required_figures.json")["figures"]
+    ]
+    review_path.write_text(json.dumps(review, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     manifest["request_prompt"] = {"path": "prompts/REPORT_IN_OPEN_CODE.md", "sha256": digest(REQUEST)}
     manifest["artifacts"]["runtime_profile.json"] = digest(output / "runtime_profile.json")
     manifest["artifacts"]["session_record.template.json"] = digest(output / "session_record.template.json")
-    manifest["artifacts"]["author_review.template.json"] = digest(output / "author_review.template.json")
+    manifest["artifacts"]["author_review.template.json"] = digest(review_path)
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     selected = select_latest_verified_handoff(DEFAULT_RUN, ROOT)
     return {"status": selected["status"], "path": selected["path"],
             "manifest_sha256": digest(manifest_path), "bundle_sha256": digest(output / "report_bundle.json"),
             "request_prompt_sha256": digest(REQUEST),
+            "authoring_materials": manifest.get("authoring_materials"),
             "archived_previous_current": str(archived.relative_to(ROOT).as_posix()) if archived else None,
             "model_called": False}
 

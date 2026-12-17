@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "purpose": "Record preparation-time environment only; it is not evidence about a future writing session.",
+  "opencode_version_observed": "opencode v2.6.1",
+  "requested_model_reference": "upstage/solar-pro4",
+  "provider_id_observed_for_future_session": null,
+  "model_id_observed_for_future_session": null,
+  "reasoning_setting_observed_for_future_session": null,
+  "context_window_observed_for_future_session": null,
+  "output_limit_observed_for_future_session": null,
+  "future_session_values_status": "unverified_until_actual_report_session",
+  "request_prompt_path": "prompts/REPORT_IN_OPEN_CODE.md",
+  "request_prompt_sha256": "c35cf796082995fdac1e9a4d5abd906840c93ad1a96cf01689a81affce91514e",
+  "skill_hashes": {
+    "skill/synthesis-report/SKILL.md": "c4cff537f133cd6479cf81b924c5608a1530b3d855aef1a80ac90f840d18b223",
+    "skill/synthesis-report/references/report-rules.md": "4ce23575b8b271615c272165d625ddbd895d5e6a0ee5cb5b77381ef209205cb8",
+    "skill/synthesis-report/references/models.md": "76550a6731de4e3684ddf3645f7d92653411627cb22cf66b3b3e501d7120bfe3",
+    "skill/synthesis-report/references/result-contract.md": "5372193270371c817e6950947d023adfd9cc8aa22c1efaf3285f69d679d80642"
+  },
+  "created_utc": "2026-12-17T13:52:38.148197+00:00",
+  "model_called": false
+}

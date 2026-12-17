@@ -1,0 +1,3524 @@
+{
+  "schema_version": 1,
+  "target_id": "celecoxib",
+  "integrated_run_id": "celecoxib-20261214-experiment01-askcos-local",
+  "source_records": {
+    "integrated_results": {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/results.json",
+      "sha256": "0cd664cad9947d96efb4e2ff764c0e213c14d85ee2bc257c19f5e799666ed456",
+      "bytes": 41330
+    },
+    "integrated_manifest": {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/manifest.json",
+      "sha256": "2c0afe3e894085bfc06850584e5ccc53470e1617c465a7f3bd4807f6f177bd02",
+      "bytes": 7267
+    },
+    "route_manifest": {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment08/figure_manifest.json",
+      "sha256": "c069a3b3eca91d8323a2dfb53198587d4d0d3f82f145afa12d0dea781a28a8de",
+      "bytes": 1334
+    },
+    "conditions": {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/results.json",
+      "sha256": "0cd664cad9947d96efb4e2ff764c0e213c14d85ee2bc257c19f5e799666ed456",
+      "bytes": 41330
+    },
+    "yieldbert_raw": {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/raw/yields/yieldbert_uspto_milligram_exploratory.json",
+      "sha256": "f9b80b8b9c52a476817e4d41abcb5529fb873156cfd2bba5b231dda9e1769a3f",
+      "bytes": 2570
+    },
+    "drfp_metrics": {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment05/drfp_rf_metrics.json",
+      "sha256": "79147366438b67fe6f1bcc108f0c07ad8748f150956f60eab97b48de6d82ddca",
+      "bytes": 1766
+    },
+    "drfp_domain": {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment05/drfp_domain_summary.json",
+      "sha256": "3bf57c52a98856c41736f23a580dee79e8ee8c8982834da39606df8cc378bee8",
+      "bytes": 1030
+    },
+    "drfp_audit": {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment05/uspto_yield_audit.json",
+      "sha256": "868158f6d116ca2c3db0e5ecb543d6c7e85af543d6bba08db31846e6cc6f93ed",
+      "bytes": 5722
+    },
+    "mopac_initial": {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment02/mopac/parsed/mopac_results.json",
+      "sha256": "ce5b6547a20e77d666c4872492d89fabf3951a28684b15bae63230bf80b2f956",
+      "bytes": 12590
+    },
+    "mopac_followup": {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment03/mopac_best_results.json",
+      "sha256": "82170d1a0634904519734775646cd66ae5d5ea2a38914125a6d737061943763f",
+      "bytes": 67996
+    },
+    "epi": {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment08/epi_properties.json",
+      "sha256": "63b39915c269c95da57a4ecdd1dbc5ba366ea68ca5e40f5122acf6ef03983440",
+      "bytes": 5935
+    },
+    "epi_temperature": {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment08/epi_temperature_comparison.csv",
+      "sha256": "ea1bdd60ba3bfdabc5beab1edb896fed2cf24173899824a1456720935ecca5cc",
+      "bytes": 4663
+    },
+    "accessibility": {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment07/accessibility/approach_accessibility_summary.csv",
+      "sha256": "536fa3ca3cfcbe367a99025cb2bf01bef3258e7323056da1a102c519cd54d0e7",
+      "bytes": 6314
+    },
+    "atom_mapping": {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment07/accessibility/atom_mapping_and_method.json",
+      "sha256": "2ea08fea5db14771fcdf5f43250cfb6081b2165b4714ef96c27c82c1859bce81",
+      "bytes": 5081
+    },
+    "experiment06": {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment06/experiment06_results.json",
+      "sha256": "33bd676e602e89e9d085d040d363e067a076c667c18b36db07cf5871b7064c18",
+      "bytes": 14621
+    },
+    "experiment08": {
+      "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment08/experiment08_results.json",
+      "sha256": "17f3c55c4592cee1be3c63453682ca1f0c03f8462be1f45b55874e5c0679e88e",
+      "bytes": 16469
+    }
+  },
+  "route": {
+    "selected_route_id": "AIz-R01-LITEXP",
+    "selection_reason": "AiZynthFinder R01 directly matches the published pyrazole cyclocondensation; one stock diketone precursor is expanded as a separately labelled literature Claisen step. This hybrid route is not an entirely AI-predicted route.",
+    "reaction_steps": [
+      {
+        "step_id": "AIZ-R01-S01",
+        "reaction_smiles": "CC(=O)c1ccc(C)cc1.CCOC(=O)C(F)(F)F>>Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1",
+        "reactants": [
+          "CC(=O)c1ccc(C)cc1",
+          "CCOC(=O)C(F)(F)F"
+        ],
+        "product_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1",
+        "source_type": "literature_expansion_not_ai_prediction",
+        "literature_source": "SR2021",
+        "literature_conditions": {
+          "base": "sodium ethoxide in situ from sodium",
+          "equiv": 1.4,
+          "solvent": "absolute ethanol",
+          "temperature_c": 25,
+          "duration_h": 3,
+          "reactant_equiv": {
+            "4-methylacetophenone": 1.0,
+            "ethyl trifluoroacetate": 1.1
+          }
+        },
+        "literature_yield": {
+          "value_percent": 100,
+          "type": "isolated",
+          "not_ai_prediction": true
+        }
+      },
+      {
+        "step_id": "AIZ-R01-S02",
+        "reaction_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1.[ClH]>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+        "reactants": [
+          "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1",
+          "NNc1ccc(S(N)(=O)=O)cc1",
+          "[ClH]"
+        ],
+        "product_smiles": "Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+        "source_type": "AiZynthFinder_R01_literature_matched",
+        "literature_source": "SR2021",
+        "literature_conditions": {
+          "reactant_salt": "4-sulfamidophenylhydrazine hydrochloride",
+          "reactant_equiv": {
+            "diketone": 1.1,
+            "hydrazine_hydrochloride": 1.0
+          },
+          "solvent": "absolute ethanol",
+          "temperature_c": 80,
+          "duration_h": 17,
+          "concentration_m": 0.08,
+          "base": "not specified"
+        },
+        "literature_yield": {
+          "value_percent": 90,
+          "type": "isolated",
+          "not_ai_prediction": true
+        }
+      }
+    ],
+    "all_route_candidates": [
+      {
+        "route_id": "AIz-R01-LITEXP",
+        "model_id": "aizynthfinder",
+        "status": "partial",
+        "selection_reason": "R01 directly matches a literature-supported pyrazole cyclocondensation; its stock diketone leaf was expanded with a separately labelled literature Claisen step. R02 is the same diketone tautomer; R03 compresses several transformations; R04/R05 lack baseline condition validation.",
+        "raw_path": "raw/aizynthfinder/route_reactions.json",
+        "steps": [
+          {
+            "step_id": "AIZ-R01-S01",
+            "reaction_smiles": "CC(=O)c1ccc(C)cc1.CCOC(=O)C(F)(F)F>>Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1",
+            "reactants": [
+              "CC(=O)c1ccc(C)cc1",
+              "CCOC(=O)C(F)(F)F"
+            ],
+            "product_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1",
+            "source_type": "literature_expansion_not_ai_prediction",
+            "literature_source": "SR2021",
+            "literature_conditions": {
+              "base": "sodium ethoxide in situ from sodium",
+              "equiv": 1.4,
+              "solvent": "absolute ethanol",
+              "temperature_c": 25,
+              "duration_h": 3,
+              "reactant_equiv": {
+                "4-methylacetophenone": 1.0,
+                "ethyl trifluoroacetate": 1.1
+              }
+            },
+            "literature_yield": {
+              "value_percent": 100,
+              "type": "isolated",
+              "not_ai_prediction": true
+            }
+          },
+          {
+            "step_id": "AIZ-R01-S02",
+            "reaction_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1.[ClH]>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+            "reactants": [
+              "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1",
+              "NNc1ccc(S(N)(=O)=O)cc1",
+              "[ClH]"
+            ],
+            "product_smiles": "Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+            "source_type": "AiZynthFinder_R01_literature_matched",
+            "literature_source": "SR2021",
+            "literature_conditions": {
+              "reactant_salt": "4-sulfamidophenylhydrazine hydrochloride",
+              "reactant_equiv": {
+                "diketone": 1.1,
+                "hydrazine_hydrochloride": 1.0
+              },
+              "solvent": "absolute ethanol",
+              "temperature_c": 80,
+              "duration_h": 17,
+              "concentration_m": 0.08,
+              "base": "not specified"
+            },
+            "literature_yield": {
+              "value_percent": 90,
+              "type": "isolated",
+              "not_ai_prediction": true
+            }
+          }
+        ]
+      }
+    ],
+    "literature_records": [
+      {
+        "source_id": "SR2021",
+        "evidence_type": "literature",
+        "target_id": "celecoxib",
+        "literature_route_id": "LIT-SR2021-BATCH",
+        "doi": "10.1039/D0RE00346H",
+        "url": "https://pubs.rsc.org/en/content/articlehtml/2021/re/d0re00346h",
+        "scope": "두 주요 반응 단계. 4-sulfamidophenylhydrazine hydrochloride는 투입물로 취급하며 그 전구체 제조는 이 경로의 수율에 합산하지 않는다.",
+        "step_ids": [
+          "LIT-SR2021-BATCH-S1",
+          "LIT-SR2021-BATCH-S2"
+        ],
+        "raw_path": "raw/literature/a05b8787bf0bb1b744287434083ffb92a5e9345a87fb6237ed528726c8949d20.json",
+        "sha256": "a05b8787bf0bb1b744287434083ffb92a5e9345a87fb6237ed528726c8949d20",
+        "ai_inference_executed": false,
+        "ai_step_mapping": [],
+        "mapping_note": "No automatic equivalence to AI route steps; compare structures and conditions after inference."
+      }
+    ],
+    "route_manifest": {
+      "schema_version": 1,
+      "figure_id": "celecoxib_full_two_step_route",
+      "route_id": "AIz-R01-LITEXP",
+      "source_results": "runs/celecoxib-20261214-experiment01-askcos-local/results.json",
+      "source_results_sha256": "0cd664cad9947d96efb4e2ff764c0e213c14d85ee2bc257c19f5e799666ed456",
+      "source_steps": [
+        {
+          "step_id": "AIZ-R01-S01",
+          "source_type": "literature_expansion_not_ai_prediction",
+          "reaction_smiles": "CC(=O)c1ccc(C)cc1.CCOC(=O)C(F)(F)F>>Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1"
+        },
+        {
+          "step_id": "AIZ-R01-S02",
+          "source_type": "AiZynthFinder_R01_literature_matched",
+          "reaction_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1.[ClH]>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1"
+        }
+      ],
+      "script": "scripts/draw_full_route.py",
+      "script_sha256": "c7ae9403e5f07dff7766daadf5b49d05ca09e5da05d49c683ef99835b03713c2",
+      "figure": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment08/figures/celecoxib_full_two_step_route.png",
+      "figure_sha256": "cc053693d5365fb777e2bb47adb13ee85839004a34ee0a6f4fc5ff52e50f1fbe",
+      "pixels": {
+        "width": 3000,
+        "height": 1740
+      },
+      "dpi": 300,
+      "target_inchikey": "RZEKVGVHFLEQIL-UHFFFAOYSA-N",
+      "figure_type": "RDKit 2D reaction scheme; derived from saved route SMILES"
+    },
+    "ai_vs_literature": "S02 is linked to the AiZynthFinder pyrazole-forming disconnection; S01 is a literature-supported Claisen expansion, not an independent AiZynthFinder prediction.",
+    "synth_ex": [
+      {
+        "stage": "routes",
+        "model_id": "synthex",
+        "status": "failed_execution",
+        "reason": "Analyst exhausted three response attempts without required <reaction_conditions> section. Reviewed route also contained unsupported generic sulfonamide cleavage and bare-H N-arylation fragments; do not adopt as a chemical route.",
+        "raw_path": "raw/synthex_auto_20261214-144703/manifest.json"
+      },
+      {
+        "stage": "routes",
+        "model_id": "synthex",
+        "status": "partial",
+        "reason": "ReactionJSON-valid exocyclic remove_group operations were not sufficient to represent chemically complete transformations: no aryl leaving group/coupling handle for N-arylation and generic C-S cleavage. Critic's satisfactory verdict was a false positive against these chemical constraints; retain raw route, reject as experimental plan.",
+        "raw_path": "raw/synthex_auto_20261214-144703/reviewed_routes.json"
+      },
+      {
+        "route_id": "AIz-R01-LITEXP",
+        "step_id": "AIZ-R01-S01",
+        "model_id": "rxn_yields",
+        "status": "blocked",
+        "reason": "USPTO patent-yield regression split by gram/milligram product mass; broad/noisy corpus with no documented per-checkpoint reaction-family/substrate scope for these reactions. Trial CPU outputs are stored only as standardized raw values in raw/yields/yieldbert_uspto_milligram_exploratory.json; the label mean/std for conversion to percent are absent.",
+        "raw_path": "raw/yields/rxn_yields/AIz-R01-LITEXP/AIZ-R01-S01/review.json",
+        "stage": "yields",
+        "created_by": "model_io_v1"
+      },
+      {
+        "route_id": "AIz-R01-LITEXP",
+        "step_id": "AIZ-R01-S01",
+        "model_id": "drfp_regressor",
+        "status": "not_applicable",
+        "reason": "The only existing DRFP XGBoost regressor is trained for Buchwald-Hartwig HTE C-N coupling. Claisen acylation and pyrazole cyclocondensation are outside that explicitly specialized reaction family. DRFP fingerprints were generated, but no yield was predicted or adopted.",
+        "raw_path": "raw/yields/drfp_regressor/AIz-R01-LITEXP/AIZ-R01-S01/review.json",
+        "stage": "yields",
+        "created_by": "model_io_v1"
+      },
+      {
+        "route_id": "AIz-R01-LITEXP",
+        "step_id": "AIZ-R01-S02",
+        "model_id": "rxn_yields",
+        "status": "blocked",
+        "reason": "USPTO patent-yield regression split by gram/milligram product mass; broad/noisy corpus with no documented per-checkpoint reaction-family/substrate scope for these reactions. Trial CPU outputs are stored only as standardized raw values in raw/yields/yieldbert_uspto_milligram_exploratory.json; the label mean/std for conversion to percent are absent.",
+        "raw_path": "raw/yields/rxn_yields/AIz-R01-LITEXP/AIZ-R01-S02/review.json",
+        "stage": "yields",
+        "created_by": "model_io_v1"
+      },
+      {
+        "route_id": "AIz-R01-LITEXP",
+        "step_id": "AIZ-R01-S02",
+        "model_id": "drfp_regressor",
+        "status": "not_applicable",
+        "reason": "The only existing DRFP XGBoost regressor is trained for Buchwald-Hartwig HTE C-N coupling. Claisen acylation and pyrazole cyclocondensation are outside that explicitly specialized reaction family. DRFP fingerprints were generated, but no yield was predicted or adopted.",
+        "raw_path": "raw/yields/drfp_regressor/AIz-R01-LITEXP/AIZ-R01-S02/review.json",
+        "stage": "yields",
+        "created_by": "model_io_v1"
+      }
+    ]
+  },
+  "conditions": [
+    {
+      "route_id": "AIz-R01-LITEXP",
+      "step_id": "AIZ-R01-S01",
+      "model_id": "parrot",
+      "status": "ok",
+      "candidates": [
+        {
+          "rank": 1,
+          "catalyst": null,
+          "solvents": [
+            "CCOCC"
+          ],
+          "reagents": [
+            "Cl",
+            "C[O-].[Na+]"
+          ],
+          "temperature_original": null,
+          "temperature_unit": null,
+          "temperature_scope": null,
+          "time_original": null,
+          "time_unit": null,
+          "score": -2.2676,
+          "score_name": "scores",
+          "raw_row": 2
+        },
+        {
+          "rank": 2,
+          "catalyst": null,
+          "solvents": [
+            "COC(C)(C)C"
+          ],
+          "reagents": [
+            "Cl",
+            "C[O-].[Na+]"
+          ],
+          "temperature_original": null,
+          "temperature_unit": null,
+          "temperature_scope": null,
+          "time_original": null,
+          "time_unit": null,
+          "score": -2.5014,
+          "score_name": "scores",
+          "raw_row": 3
+        },
+        {
+          "rank": 3,
+          "catalyst": null,
+          "solvents": [
+            "C1CCOC1"
+          ],
+          "reagents": [
+            "[H-].[Na+]"
+          ],
+          "temperature_original": null,
+          "temperature_unit": null,
+          "temperature_scope": null,
+          "time_original": null,
+          "time_unit": null,
+          "score": -2.9515,
+          "score_name": "scores",
+          "raw_row": 4
+        }
+      ],
+      "response_format": "parrot-csv",
+      "normalization_notes": {
+        "canonical_reaction_smiles": "CC(=O)c1ccc(C)cc1.CCOC(=O)C(F)(F)F>>Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1",
+        "raw_candidate_count": 15,
+        "temperature_note": "No unit is encoded in CSV. USPTO config has use_temperature=false. Do not infer a unit or fill other rows."
+      },
+      "score_note": "Original model score; not a yield or calibrated experimental success probability.",
+      "raw_path": "raw/conditions/parrot/AIz-R01-LITEXP/AIZ-R01-S01/response.csv"
+    },
+    {
+      "route_id": "AIz-R01-LITEXP",
+      "step_id": "AIZ-R01-S02",
+      "model_id": "parrot",
+      "status": "ok",
+      "candidates": [
+        {
+          "rank": 1,
+          "catalyst": null,
+          "solvents": [
+            "CCO"
+          ],
+          "reagents": [],
+          "temperature_original": null,
+          "temperature_unit": null,
+          "temperature_scope": null,
+          "time_original": null,
+          "time_unit": null,
+          "score": -1.2558,
+          "score_name": "scores",
+          "raw_row": 2
+        },
+        {
+          "rank": 2,
+          "catalyst": null,
+          "solvents": [
+            "CCO"
+          ],
+          "reagents": [
+            "Cl"
+          ],
+          "temperature_original": null,
+          "temperature_unit": null,
+          "temperature_scope": null,
+          "time_original": null,
+          "time_unit": null,
+          "score": -2.1196,
+          "score_name": "scores",
+          "raw_row": 3
+        },
+        {
+          "rank": 3,
+          "catalyst": null,
+          "solvents": [
+            "CO"
+          ],
+          "reagents": [],
+          "temperature_original": null,
+          "temperature_unit": null,
+          "temperature_scope": null,
+          "time_original": null,
+          "time_unit": null,
+          "score": -2.5905,
+          "score_name": "scores",
+          "raw_row": 4
+        }
+      ],
+      "response_format": "parrot-csv",
+      "normalization_notes": {
+        "canonical_reaction_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.Cl.NNc1ccc(S(N)(=O)=O)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+        "raw_candidate_count": 15,
+        "temperature_note": "No unit is encoded in CSV. USPTO config has use_temperature=false. Do not infer a unit or fill other rows."
+      },
+      "score_note": "Original model score; not a yield or calibrated experimental success probability.",
+      "raw_path": "raw/conditions/parrot/AIz-R01-LITEXP/AIZ-R01-S02/response.csv"
+    },
+    {
+      "route_id": "AIz-R01-LITEXP",
+      "step_id": "AIZ-R01-S01",
+      "model_id": "askcos_context_recommender",
+      "status": "ok",
+      "candidates": [
+        {
+          "rank": 1,
+          "agents": [
+            {
+              "smi_or_name": "CC(=O)c1ccc(C)cc1",
+              "role": "REACTANT",
+              "amt": 1.0,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "CCOC(=O)C(F)(F)F",
+              "role": "REACTANT",
+              "amt": 1.2264198064804077,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "Cl",
+              "role": "UNKNOWN",
+              "amt": 1.8364770412445068,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "COC(C)(C)C",
+              "role": "UNKNOWN",
+              "amt": 14.041703224182129,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "CO[Na]",
+              "role": "UNKNOWN",
+              "amt": 1.3506088256835938,
+              "amt_unit": null
+            }
+          ],
+          "catalyst": [],
+          "solvents": [],
+          "reagents": [],
+          "unassigned_agents": [
+            "Cl",
+            "COC(C)(C)C",
+            "CO[Na]"
+          ],
+          "temperature_original": 270.73196086585517,
+          "temperature_unit": "K",
+          "time_original": null,
+          "time_unit": null,
+          "score": 0.03480020978320285,
+          "score_name": "score",
+          "raw_index": 0
+        },
+        {
+          "rank": 2,
+          "agents": [
+            {
+              "smi_or_name": "CC(=O)c1ccc(C)cc1",
+              "role": "REACTANT",
+              "amt": 1.0,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "CCOC(=O)C(F)(F)F",
+              "role": "REACTANT",
+              "amt": 1.215440034866333,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "CO",
+              "role": "UNKNOWN",
+              "amt": 12.066587448120117,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "Cl",
+              "role": "UNKNOWN",
+              "amt": 1.2866345643997192,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "COC(C)(C)C",
+              "role": "UNKNOWN",
+              "amt": 16.897350311279297,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "CO[Na]",
+              "role": "UNKNOWN",
+              "amt": 1.4082540273666382,
+              "amt_unit": null
+            }
+          ],
+          "catalyst": [],
+          "solvents": [],
+          "reagents": [],
+          "unassigned_agents": [
+            "CO",
+            "Cl",
+            "COC(C)(C)C",
+            "CO[Na]"
+          ],
+          "temperature_original": 269.9738682568073,
+          "temperature_unit": "K",
+          "time_original": null,
+          "time_unit": null,
+          "score": 0.030121426603923297,
+          "score_name": "score",
+          "raw_index": 1
+        },
+        {
+          "rank": 3,
+          "agents": [
+            {
+              "smi_or_name": "CC(=O)c1ccc(C)cc1",
+              "role": "REACTANT",
+              "amt": 1.0,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "CCOC(=O)C(F)(F)F",
+              "role": "REACTANT",
+              "amt": 1.2283375263214111,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "COC(C)(C)C",
+              "role": "UNKNOWN",
+              "amt": 15.605910301208496,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "CO[Na]",
+              "role": "UNKNOWN",
+              "amt": 1.556790828704834,
+              "amt_unit": null
+            }
+          ],
+          "catalyst": [],
+          "solvents": [],
+          "reagents": [],
+          "unassigned_agents": [
+            "COC(C)(C)C",
+            "CO[Na]"
+          ],
+          "temperature_original": 268.1166935920715,
+          "temperature_unit": "K",
+          "time_original": null,
+          "time_unit": null,
+          "score": 0.014232483170678153,
+          "score_name": "score",
+          "raw_index": 2
+        }
+      ],
+      "response_format": "askcos-v2-condition",
+      "normalization_notes": {
+        "raw_candidate_count": 3,
+        "temperature_note": "Verified v2 implementation returns kelvin; no Celsius conversion applied.",
+        "agent_note": "Omitted roles remain UNKNOWN. amt is retained without an invented unit."
+      },
+      "score_note": "Original model score; not a yield or calibrated experimental success probability.",
+      "raw_path": "raw/conditions/askcos_context_recommender/AIz-R01-LITEXP/AIZ-R01-S01/response.json"
+    },
+    {
+      "route_id": "AIz-R01-LITEXP",
+      "step_id": "AIZ-R01-S02",
+      "model_id": "askcos_context_recommender",
+      "status": "ok",
+      "candidates": [
+        {
+          "rank": 1,
+          "agents": [
+            {
+              "smi_or_name": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1",
+              "role": "REACTANT",
+              "amt": 1.0,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "NNc1ccc(S(N)(=O)=O)cc1",
+              "role": "REACTANT",
+              "amt": 1.0,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "[ClH]",
+              "role": "REACTANT",
+              "amt": 1.1013513803482056,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "CCO",
+              "role": "UNKNOWN",
+              "amt": 35.12232208251953,
+              "amt_unit": null
+            }
+          ],
+          "catalyst": [],
+          "solvents": [],
+          "reagents": [],
+          "unassigned_agents": [
+            "CCO"
+          ],
+          "temperature_original": 301.81007832884785,
+          "temperature_unit": "K",
+          "time_original": null,
+          "time_unit": null,
+          "score": 0.28865941850984633,
+          "score_name": "score",
+          "raw_index": 0
+        },
+        {
+          "rank": 2,
+          "agents": [
+            {
+              "smi_or_name": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1",
+              "role": "REACTANT",
+              "amt": 1.0,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "NNc1ccc(S(N)(=O)=O)cc1",
+              "role": "REACTANT",
+              "amt": 1.0,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "[ClH]",
+              "role": "REACTANT",
+              "amt": 1.1154550313949585,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "CCO",
+              "role": "UNKNOWN",
+              "amt": 26.834928512573242,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "CCOC(C)=O",
+              "role": "UNKNOWN",
+              "amt": 101.86901092529297,
+              "amt_unit": null
+            }
+          ],
+          "catalyst": [],
+          "solvents": [],
+          "reagents": [],
+          "unassigned_agents": [
+            "CCO",
+            "CCOC(C)=O"
+          ],
+          "temperature_original": 299.1054120361805,
+          "temperature_unit": "K",
+          "time_original": null,
+          "time_unit": null,
+          "score": 0.03330038195842342,
+          "score_name": "score",
+          "raw_index": 1
+        },
+        {
+          "rank": 3,
+          "agents": [
+            {
+              "smi_or_name": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1",
+              "role": "REACTANT",
+              "amt": 1.0,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "NNc1ccc(S(N)(=O)=O)cc1",
+              "role": "REACTANT",
+              "amt": 1.0,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "[ClH]",
+              "role": "REACTANT",
+              "amt": 1.0871354341506958,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "CCO",
+              "role": "UNKNOWN",
+              "amt": 28.606857299804688,
+              "amt_unit": null
+            },
+            {
+              "smi_or_name": "O",
+              "role": "UNKNOWN",
+              "amt": 231.06057739257812,
+              "amt_unit": null
+            }
+          ],
+          "catalyst": [],
+          "solvents": [],
+          "reagents": [],
+          "unassigned_agents": [
+            "CCO",
+            "O"
+          ],
+          "temperature_original": 298.6392867565155,
+          "temperature_unit": "K",
+          "time_original": null,
+          "time_unit": null,
+          "score": 0.03227580546155031,
+          "score_name": "score",
+          "raw_index": 2
+        }
+      ],
+      "response_format": "askcos-v2-condition",
+      "normalization_notes": {
+        "raw_candidate_count": 3,
+        "temperature_note": "Verified v2 implementation returns kelvin; no Celsius conversion applied.",
+        "agent_note": "Omitted roles remain UNKNOWN. amt is retained without an invented unit."
+      },
+      "score_note": "Original model score; not a yield or calibrated experimental success probability.",
+      "raw_path": "raw/conditions/askcos_context_recommender/AIz-R01-LITEXP/AIZ-R01-S02/response.json"
+    }
+  ],
+  "yields": [
+    {
+      "route_id": "AIz-R01-LITEXP",
+      "step_id": "AIZ-R01-S01",
+      "model_id": "rxn_yields",
+      "status": "blocked",
+      "value_percent": null,
+      "applicability": "unknown",
+      "applicable_as_yield_prediction": false,
+      "reason": "USPTO patent-yield regression split by gram/milligram product mass; broad/noisy corpus with no documented per-checkpoint reaction-family/substrate scope for these reactions. Trial CPU outputs are stored only as standardized raw values in raw/yields/yieldbert_uspto_milligram_exploratory.json; the label mean/std for conversion to percent are absent.",
+      "raw_path": "raw/yields/rxn_yields/AIz-R01-LITEXP/AIZ-R01-S01/review.json"
+    },
+    {
+      "route_id": "AIz-R01-LITEXP",
+      "step_id": "AIZ-R01-S01",
+      "model_id": "drfp_regressor",
+      "status": "not_applicable",
+      "value_percent": null,
+      "applicability": "out_of_domain",
+      "applicable_as_yield_prediction": false,
+      "reason": "The only existing DRFP XGBoost regressor is trained for Buchwald-Hartwig HTE C-N coupling. Claisen acylation and pyrazole cyclocondensation are outside that explicitly specialized reaction family. DRFP fingerprints were generated, but no yield was predicted or adopted.",
+      "raw_path": "raw/yields/drfp_regressor/AIz-R01-LITEXP/AIZ-R01-S01/review.json"
+    },
+    {
+      "route_id": "AIz-R01-LITEXP",
+      "step_id": "AIZ-R01-S02",
+      "model_id": "rxn_yields",
+      "status": "blocked",
+      "value_percent": null,
+      "applicability": "unknown",
+      "applicable_as_yield_prediction": false,
+      "reason": "USPTO patent-yield regression split by gram/milligram product mass; broad/noisy corpus with no documented per-checkpoint reaction-family/substrate scope for these reactions. Trial CPU outputs are stored only as standardized raw values in raw/yields/yieldbert_uspto_milligram_exploratory.json; the label mean/std for conversion to percent are absent.",
+      "raw_path": "raw/yields/rxn_yields/AIz-R01-LITEXP/AIZ-R01-S02/review.json"
+    },
+    {
+      "route_id": "AIz-R01-LITEXP",
+      "step_id": "AIZ-R01-S02",
+      "model_id": "drfp_regressor",
+      "status": "not_applicable",
+      "value_percent": null,
+      "applicability": "out_of_domain",
+      "applicable_as_yield_prediction": false,
+      "reason": "The only existing DRFP XGBoost regressor is trained for Buchwald-Hartwig HTE C-N coupling. Claisen acylation and pyrazole cyclocondensation are outside that explicitly specialized reaction family. DRFP fingerprints were generated, but no yield was predicted or adopted.",
+      "raw_path": "raw/yields/drfp_regressor/AIz-R01-LITEXP/AIZ-R01-S02/review.json"
+    }
+  ],
+  "yieldbert": {
+    "raw_outputs": [
+      {
+        "route_id": "AIz-R01-LITEXP",
+        "step_id": "AIZ-R01-S01",
+        "model": "Yield-BERT USPTO milligram random split",
+        "reaction_smiles": "CC(=O)c1ccc(C)cc1.CCOC(=O)C(F)(F)F>>Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1",
+        "normalized_output": 0.00802888534963131,
+        "output_scale": "standardized regression value; no percent conversion",
+        "elapsed_seconds": 0.398,
+        "started_utc": "2026-12-14T06:16:19+00:00",
+        "finished_utc": "2026-12-14T06:16:19+00:00",
+        "device": "CPU",
+        "accepted_yield_percent": null,
+        "applicability": "unknown",
+        "reason": "USPTO patent yield data is noisy and split by gram/milligram product mass. The route reaction family/substrate domain is not documented for this checkpoint; actual experiment scale is unspecified; matching checkpoint training mean/std for reverse standardization is absent. Preserve raw output only; no percent yield is claimed.",
+        "checkpoint_reference": "checkpoint-30204-epoch-2"
+      },
+      {
+        "route_id": "AIz-R01-LITEXP",
+        "step_id": "AIZ-R01-S02",
+        "model": "Yield-BERT USPTO milligram random split",
+        "reaction_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+        "normalized_output": 0.006726166699081659,
+        "output_scale": "standardized regression value; no percent conversion",
+        "elapsed_seconds": 0.39,
+        "started_utc": "2026-12-14T06:16:19+00:00",
+        "finished_utc": "2026-12-14T06:16:20+00:00",
+        "device": "CPU",
+        "accepted_yield_percent": null,
+        "applicability": "unknown",
+        "reason": "USPTO patent yield data is noisy and split by gram/milligram product mass. The route reaction family/substrate domain is not documented for this checkpoint; actual experiment scale is unspecified; matching checkpoint training mean/std for reverse standardization is absent. Preserve raw output only; no percent yield is claimed.",
+        "checkpoint_reference": "checkpoint-30204-epoch-2"
+      }
+    ],
+    "accepted_yield_percent": {
+      "AIZ-R01-S01": null,
+      "AIZ-R01-S02": null
+    },
+    "interpretation": "Raw standardized outputs are not percentages; matching scaler/training split required to invert; no AI yield is accepted."
+  },
+  "drfp_experiment05": {
+    "metrics": {
+      "format": "experiment05-drfp-rf-evaluation-v1",
+      "model": "scikit-learn RandomForestRegressor",
+      "settings": {
+        "n_estimators": 120,
+        "max_depth": 20,
+        "min_samples_leaf": 3,
+        "max_features": "sqrt",
+        "n_jobs": 2,
+        "random_state": 42
+      },
+      "fingerprint": "DRFP 2048-bit, default min_radius=0 radius=3 rings=true",
+      "dataset": "train split only; canonical reaction dedup; label 0-100% inclusive",
+      "rows": {
+        "train": 9564,
+        "test": 2391
+      },
+      "seed": 42,
+      "test": {
+        "MAE_percentage_points": 19.985710208757766,
+        "RMSE_percentage_points": 23.830592820675115,
+        "R2": 0.0782459018197108
+      },
+      "baseline_train_mean": 65.47728729248047,
+      "baseline_test": {
+        "MAE_percentage_points": 20.947925567626953,
+        "RMSE_percentage_points": 24.830064528554644,
+        "R2": -0.0006935596466064453
+      },
+      "fit_predict_seconds": 5.79,
+      "peak_working_set_mib": null,
+      "accepted_target_yield": {
+        "S01": null,
+        "S02": null
+      },
+      "target_rejection_reasons": [
+        "official train/validation/test inputs and labels are identical, so official split metrics leak; replaced with seeded internal holdout only",
+        "candidate Claisen screen has 95 unique train rows; pyrazole cyclocondensation has 14, insufficient for target-specific validation",
+        "DRFP nearest-neighbor max Tanimoto is low for S01 and only moderate for S02; no route-specific calibration",
+        "generic patent-derived model is exploratory and does not support adopting reaction-specific yields"
+      ],
+      "memory_note": "Peak working set was not instrumented; sampled working set during CPU fingerprint generation was 61.6–82.6 MiB. Fingerprint matrix is 23.35 MiB as uint8; measured figure is not a peak guarantee."
+    },
+    "domain_summary": {
+      "format": "experiment05-drfp-domain-v1",
+      "features": "DRFP 2048 folded bits, default min_radius=0 radius=3 rings=true",
+      "train_pool_rows": 11955,
+      "matrix_shape": [
+        11955,
+        2048
+      ],
+      "fingerprint_generation_seconds": 286.95,
+      "target_domain": {
+        "S01": {
+          "top10_drfp_tanimoto": [
+            0.274194,
+            0.253521,
+            0.242424,
+            0.236111,
+            0.231707,
+            0.207317,
+            0.205479,
+            0.198198,
+            0.192982,
+            0.1875
+          ],
+          "max_similarity": 0.27419354838709675,
+          "mean_top5_similarity": 0.24759146915123686,
+          "train_count": 11955
+        },
+        "S02": {
+          "top10_drfp_tanimoto": [
+            0.386207,
+            0.37234,
+            0.299145,
+            0.256637,
+            0.25,
+            0.245902,
+            0.234375,
+            0.233871,
+            0.229508,
+            0.21374
+          ],
+          "max_similarity": 0.38620689655172413,
+          "mean_top5_similarity": 0.3128659578741062,
+          "train_count": 11955
+        }
+      }
+    },
+    "dataset_audit": {
+      "format": "experiment05-uspto-yield-audit-v1",
+      "source_dataset": "jablonkagroup/uspto_yield raw_data",
+      "revision": "6dc5f59536eb7fa882bce73f3e3361452a2d2da0",
+      "rows": 36564,
+      "rows_by_split": {
+        "train": 12188,
+        "validation": 12188,
+        "test": 12188
+      },
+      "schemas": {
+        "train": {
+          "educts": "object",
+          "products": "object",
+          "canonical_rxn_smiles": "object",
+          "masked_rxn_smiles": "object",
+          "missing_component": "object",
+          "rxn_smiles": "object",
+          "TextMinedYield": "float64",
+          "CalculatedYield": "float64",
+          "WithinTolerance": "bool",
+          "MeanYield": "float64",
+          "split": "object",
+          "yield": "float64",
+          "educt_string": "object",
+          "product_string": "object",
+          "RXNSMILES": "object",
+          "__index_level_0__": "int64"
+        },
+        "validation": {
+          "educts": "object",
+          "products": "object",
+          "canonical_rxn_smiles": "object",
+          "masked_rxn_smiles": "object",
+          "missing_component": "object",
+          "rxn_smiles": "object",
+          "TextMinedYield": "float64",
+          "CalculatedYield": "float64",
+          "WithinTolerance": "bool",
+          "MeanYield": "float64",
+          "split": "object",
+          "yield": "float64",
+          "educt_string": "object",
+          "product_string": "object",
+          "RXNSMILES": "object",
+          "__index_level_0__": "int64"
+        },
+        "test": {
+          "educts": "object",
+          "products": "object",
+          "canonical_rxn_smiles": "object",
+          "masked_rxn_smiles": "object",
+          "missing_component": "object",
+          "rxn_smiles": "object",
+          "TextMinedYield": "float64",
+          "CalculatedYield": "float64",
+          "WithinTolerance": "bool",
+          "MeanYield": "float64",
+          "split": "object",
+          "yield": "float64",
+          "educt_string": "object",
+          "product_string": "object",
+          "RXNSMILES": "object",
+          "__index_level_0__": "int64"
+        }
+      },
+      "reaction_parse": {
+        "valid_rows": 36564,
+        "invalid_rows": 0,
+        "valid_rate": 1.0
+      },
+      "labels": {
+        "yield": {
+          "missing": 0,
+          "min": 0.1,
+          "max": 180.9,
+          "mean": 66.32532326878898,
+          "outside_0_100": 699,
+          "equal_to_yield": 36564
+        },
+        "CalculatedYield": {
+          "missing": 0,
+          "min": 0.1,
+          "max": 180.8,
+          "mean": 66.38822612405644,
+          "outside_0_100": 882,
+          "equal_to_yield": 4464
+        },
+        "TextMinedYield": {
+          "missing": 0,
+          "min": 0.1,
+          "max": 181.0,
+          "mean": 66.26242041352148,
+          "outside_0_100": 108,
+          "equal_to_yield": 4464
+        },
+        "MeanYield": {
+          "missing": 0,
+          "min": 0.1,
+          "max": 180.9,
+          "mean": 66.32532326878898,
+          "outside_0_100": 699,
+          "equal_to_yield": 36564
+        },
+        "yield_semantics": {
+          "mean_yield_matches_arithmetic_mean_count": 36564,
+          "within_tolerance_true_count": 36564,
+          "within_tolerance_false_count": 0,
+          "interpretation": "yield and MeanYield are arithmetic means of CalculatedYield and TextMinedYield in checked records; values are percentage points (sampled source-generated instruction text says X%); noisy patent extraction, not experimental ground truth; values can exceed 100 and should be audited/filtered."
+        }
+      },
+      "canonical_reaction_duplicates": {
+        "train": {
+          "valid_reaction_rows": 12188,
+          "unique_canonical_reactions": 12188,
+          "duplicate_rows_within_split": 0
+        },
+        "validation": {
+          "valid_reaction_rows": 12188,
+          "unique_canonical_reactions": 12188,
+          "duplicate_rows_within_split": 0
+        },
+        "test": {
+          "valid_reaction_rows": 12188,
+          "unique_canonical_reactions": 12188,
+          "duplicate_rows_within_split": 0
+        }
+      },
+      "cross_split_overlap_unique_reactions": {
+        "train": 12188,
+        "validation": 12188,
+        "test": 12188
+      },
+      "class_screens": {
+        "claisen": {
+          "train": 95,
+          "train_prefilter_candidates": 1254,
+          "validation": 95,
+          "validation_prefilter_candidates": 1254,
+          "test": 95,
+          "test_prefilter_candidates": 1254,
+          "total": 285,
+          "definition": "SMARTS-based coarse screen with string prefilter of reactant and product structures; not expert reaction-class annotation."
+        },
+        "pyrazole_cyclocondensation": {
+          "train": 14,
+          "train_prefilter_candidates": 67,
+          "validation": 14,
+          "validation_prefilter_candidates": 67,
+          "test": 14,
+          "test_prefilter_candidates": 67,
+          "total": 42,
+          "definition": "SMARTS-based coarse screen with string prefilter of reactant and product structures; not expert reaction-class annotation."
+        }
+      },
+      "model_candidate": {
+        "rows_bounded_yield_0_100_and_rdkit_valid": 35865,
+        "yield_filter": "[0,100] percent inclusive; preserve raw source elsewhere; exploratory training only",
+        "csv_path": "external local workspace only; raw-derived CSV not included in GitHub or handoff archive",
+        "csv_rows": 35865
+      },
+      "target_reactions": {
+        "S01": "CC(=O)c1ccc(C)cc1.CCOC(=O)C(F)(F)F>>Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1",
+        "S02": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1.[ClH]>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1"
+      },
+      "target_domain_note": "Exact reactants and products not expected to appear; assess DRFP nearest-neighbor similarities and coarse reaction-class counts before inference.",
+      "license_note": "Dataset card states CC0 but parent ChemPile-LIFT card states CC BY-NC-SA 4.0; local academic noncommercial analysis only, no raw data or weights to GitHub; attribution/provenance retained.",
+      "elapsed_seconds": 61.25
+    },
+    "accepted_target_yield_percent": {
+      "AIZ-R01-S01": null,
+      "AIZ-R01-S02": null
+    },
+    "interpretation": "Exploratory internal holdout evaluation after official split duplication; sparse target-family rows and weak metrics do not support route-specific predictions."
+  },
+  "mopac": {
+    "initial_experiment02": [
+      {
+        "structure_id": "celecoxib",
+        "formula": "C17H14F3N3O2S",
+        "canonical_smiles": "Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+        "heat_of_formation_kcal_mol": -173.31626,
+        "homo_eV": -9.477,
+        "lumo_eV": -1.319,
+        "homo_lumo_gap_eV": 8.158000000000001,
+        "gradient_norm_kcal_mol_A": 6.35967,
+        "gradient_norm_per_atom_kcal_mol_A": 1.00555,
+        "gnorm_target": 0.1,
+        "gnorm_target_met": false,
+        "scf_converged": true,
+        "job_ended_normally": true,
+        "optimization_termination_note": "Herbert's test reported satisfied",
+        "mopac_version": "23.2.6",
+        "hamiltonian": "PM6",
+        "mopac_wall_clock_seconds": 32.172,
+        "process_elapsed_seconds": 32.766,
+        "process_exit_code": 0,
+        "solvent_model": "COSMO",
+        "dielectric_eps": 78.4
+      },
+      {
+        "structure_id": "4-methylacetophenone",
+        "formula": "C9H10O",
+        "canonical_smiles": "CC(=O)c1ccc(C)cc1",
+        "heat_of_formation_kcal_mol": -37.40077,
+        "homo_eV": -9.81,
+        "lumo_eV": -0.72,
+        "homo_lumo_gap_eV": 9.09,
+        "gradient_norm_kcal_mol_A": 0.30596,
+        "gradient_norm_per_atom_kcal_mol_A": 0.06841,
+        "gnorm_target": 0.1,
+        "gnorm_target_met": false,
+        "scf_converged": true,
+        "job_ended_normally": true,
+        "optimization_termination_note": null,
+        "mopac_version": "23.2.6",
+        "hamiltonian": "PM6",
+        "mopac_wall_clock_seconds": 2.273,
+        "process_elapsed_seconds": 3.446,
+        "process_exit_code": 0,
+        "solvent_model": "COSMO",
+        "dielectric_eps": 78.4
+      },
+      {
+        "structure_id": "ethyl trifluoroacetate",
+        "formula": "C4H5F3O2",
+        "canonical_smiles": "CCOC(=O)C(F)(F)F",
+        "heat_of_formation_kcal_mol": -250.89123,
+        "homo_eV": -11.948,
+        "lumo_eV": -0.61,
+        "homo_lumo_gap_eV": 11.338000000000001,
+        "gradient_norm_kcal_mol_A": 0.88204,
+        "gradient_norm_per_atom_kcal_mol_A": 0.23574,
+        "gnorm_target": 0.1,
+        "gnorm_target_met": false,
+        "scf_converged": true,
+        "job_ended_normally": true,
+        "optimization_termination_note": null,
+        "mopac_version": "23.2.6",
+        "hamiltonian": "PM6",
+        "mopac_wall_clock_seconds": 1.563,
+        "process_elapsed_seconds": 2.454,
+        "process_exit_code": 0,
+        "solvent_model": "COSMO",
+        "dielectric_eps": 78.4
+      },
+      {
+        "structure_id": "4,4,4-trifluoro-1-(4-methylphenyl)butane-1,3-dione",
+        "formula": "C11H9F3O2",
+        "canonical_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1",
+        "heat_of_formation_kcal_mol": -220.72638,
+        "homo_eV": -9.945,
+        "lumo_eV": -1.157,
+        "homo_lumo_gap_eV": 8.788,
+        "gradient_norm_kcal_mol_A": 1.26959,
+        "gradient_norm_per_atom_kcal_mol_A": 0.25392,
+        "gnorm_target": 0.1,
+        "gnorm_target_met": false,
+        "scf_converged": true,
+        "job_ended_normally": true,
+        "optimization_termination_note": null,
+        "mopac_version": "23.2.6",
+        "hamiltonian": "PM6",
+        "mopac_wall_clock_seconds": 2.305,
+        "process_elapsed_seconds": 3.489,
+        "process_exit_code": 0,
+        "solvent_model": "COSMO",
+        "dielectric_eps": 78.4
+      },
+      {
+        "structure_id": "4-sulfamidophenylhydrazine",
+        "formula": "C6H9N3O2S",
+        "canonical_smiles": "NNc1ccc(S(N)(=O)=O)cc1",
+        "heat_of_formation_kcal_mol": -60.33245,
+        "homo_eV": -8.858,
+        "lumo_eV": -0.546,
+        "homo_lumo_gap_eV": 8.312000000000001,
+        "gradient_norm_kcal_mol_A": 9.28653,
+        "gradient_norm_per_atom_kcal_mol_A": 2.02649,
+        "gnorm_target": 0.1,
+        "gnorm_target_met": false,
+        "scf_converged": true,
+        "job_ended_normally": true,
+        "optimization_termination_note": null,
+        "mopac_version": "23.2.6",
+        "hamiltonian": "PM6",
+        "mopac_wall_clock_seconds": 0.82,
+        "process_elapsed_seconds": 1.397,
+        "process_exit_code": 0,
+        "solvent_model": "COSMO",
+        "dielectric_eps": 78.4
+      },
+      {
+        "structure_id": "hydrogen chloride",
+        "formula": "HCl",
+        "canonical_smiles": "Cl",
+        "heat_of_formation_kcal_mol": -36.23526,
+        "homo_eV": -11.744,
+        "lumo_eV": 2.561,
+        "homo_lumo_gap_eV": 14.305,
+        "gradient_norm_kcal_mol_A": 1.80826,
+        "gradient_norm_per_atom_kcal_mol_A": 1.27863,
+        "gnorm_target": 0.1,
+        "gnorm_target_met": false,
+        "scf_converged": true,
+        "job_ended_normally": true,
+        "optimization_termination_note": null,
+        "mopac_version": "23.2.6",
+        "hamiltonian": "PM6",
+        "mopac_wall_clock_seconds": 0.508,
+        "process_elapsed_seconds": 1.478,
+        "process_exit_code": 0,
+        "solvent_model": "COSMO",
+        "dielectric_eps": 78.4
+      }
+    ],
+    "followup_experiment03": [
+      {
+        "structure_id": "celecoxib",
+        "formula": "C17H14F3N3O2S",
+        "attempts": [
+          {
+            "heat_of_formation_kcal_mol": -173.32407,
+            "homo_eV": -9.478,
+            "lumo_eV": -1.319,
+            "homo_lumo_gap_eV": 8.159,
+            "gradient_norm_kcal_mol_A": 4.7924,
+            "gradient_norm_per_atom_kcal_mol_A": 0.75774,
+            "gnorm_target": 0.1,
+            "gnorm_target_met": false,
+            "scf_converged": true,
+            "job_ended_normally": true,
+            "max_geometry_cycle": 17,
+            "charges": [
+              {
+                "atom_index_1based": 1,
+                "element": "C",
+                "net_charge_e": -0.534444
+              },
+              {
+                "atom_index_1based": 2,
+                "element": "C",
+                "net_charge_e": 0.170881
+              },
+              {
+                "atom_index_1based": 3,
+                "element": "C",
+                "net_charge_e": -0.259469
+              },
+              {
+                "atom_index_1based": 4,
+                "element": "C",
+                "net_charge_e": -0.075433
+              },
+              {
+                "atom_index_1based": 5,
+                "element": "C",
+                "net_charge_e": -0.106168
+              },
+              {
+                "atom_index_1based": 6,
+                "element": "C",
+                "net_charge_e": 0.07409
+              },
+              {
+                "atom_index_1based": 7,
+                "element": "C",
+                "net_charge_e": -0.238654
+              },
+              {
+                "atom_index_1based": 8,
+                "element": "C",
+                "net_charge_e": -0.11577
+              },
+              {
+                "atom_index_1based": 9,
+                "element": "C",
+                "net_charge_e": 0.546781
+              },
+              {
+                "atom_index_1based": 10,
+                "element": "F",
+                "net_charge_e": -0.186894
+              },
+              {
+                "atom_index_1based": 11,
+                "element": "F",
+                "net_charge_e": -0.187898
+              },
+              {
+                "atom_index_1based": 12,
+                "element": "F",
+                "net_charge_e": -0.181584
+              },
+              {
+                "atom_index_1based": 13,
+                "element": "N",
+                "net_charge_e": -0.221322
+              },
+              {
+                "atom_index_1based": 14,
+                "element": "N",
+                "net_charge_e": -0.004123
+              },
+              {
+                "atom_index_1based": 15,
+                "element": "C",
+                "net_charge_e": 0.245876
+              },
+              {
+                "atom_index_1based": 16,
+                "element": "C",
+                "net_charge_e": -0.274856
+              },
+              {
+                "atom_index_1based": 17,
+                "element": "C",
+                "net_charge_e": 0.086625
+              },
+              {
+                "atom_index_1based": 18,
+                "element": "C",
+                "net_charge_e": -0.634693
+              },
+              {
+                "atom_index_1based": 19,
+                "element": "S",
+                "net_charge_e": 2.584223
+              },
+              {
+                "atom_index_1based": 20,
+                "element": "N",
+                "net_charge_e": -0.920367
+              },
+              {
+                "atom_index_1based": 21,
+                "element": "O",
+                "net_charge_e": -1.026843
+              },
+              {
+                "atom_index_1based": 22,
+                "element": "O",
+                "net_charge_e": -1.026797
+              },
+              {
+                "atom_index_1based": 23,
+                "element": "C",
+                "net_charge_e": 0.090675
+              },
+              {
+                "atom_index_1based": 24,
+                "element": "C",
+                "net_charge_e": -0.28582
+              },
+              {
+                "atom_index_1based": 25,
+                "element": "C",
+                "net_charge_e": -0.080919
+              },
+              {
+                "atom_index_1based": 26,
+                "element": "C",
+                "net_charge_e": -0.25598
+              },
+              {
+                "atom_index_1based": 27,
+                "element": "H",
+                "net_charge_e": 0.181277
+              },
+              {
+                "atom_index_1based": 28,
+                "element": "H",
+                "net_charge_e": 0.181235
+              },
+              {
+                "atom_index_1based": 29,
+                "element": "H",
+                "net_charge_e": 0.187171
+              },
+              {
+                "atom_index_1based": 30,
+                "element": "H",
+                "net_charge_e": 0.175417
+              },
+              {
+                "atom_index_1based": 31,
+                "element": "H",
+                "net_charge_e": 0.165231
+              },
+              {
+                "atom_index_1based": 32,
+                "element": "H",
+                "net_charge_e": 0.211032
+              },
+              {
+                "atom_index_1based": 33,
+                "element": "H",
+                "net_charge_e": 0.207478
+              },
+              {
+                "atom_index_1based": 34,
+                "element": "H",
+                "net_charge_e": 0.176303
+              },
+              {
+                "atom_index_1based": 35,
+                "element": "H",
+                "net_charge_e": 0.304209
+              },
+              {
+                "atom_index_1based": 36,
+                "element": "H",
+                "net_charge_e": 0.306837
+              },
+              {
+                "atom_index_1based": 37,
+                "element": "H",
+                "net_charge_e": 0.176801
+              },
+              {
+                "atom_index_1based": 38,
+                "element": "H",
+                "net_charge_e": 0.205938
+              },
+              {
+                "atom_index_1based": 39,
+                "element": "H",
+                "net_charge_e": 0.16335
+              },
+              {
+                "atom_index_1based": 40,
+                "element": "H",
+                "net_charge_e": 0.176602
+              }
+            ]
+          },
+          {
+            "heat_of_formation_kcal_mol": -173.2166,
+            "homo_eV": -9.488,
+            "lumo_eV": -1.318,
+            "homo_lumo_gap_eV": 8.17,
+            "gradient_norm_kcal_mol_A": 0.59832,
+            "gradient_norm_per_atom_kcal_mol_A": 0.0946,
+            "gnorm_target": 0.1,
+            "gnorm_target_met": false,
+            "scf_converged": true,
+            "job_ended_normally": true,
+            "max_geometry_cycle": 55,
+            "charges": [
+              {
+                "atom_index_1based": 1,
+                "element": "C",
+                "net_charge_e": -0.534524
+              },
+              {
+                "atom_index_1based": 2,
+                "element": "C",
+                "net_charge_e": 0.170852
+              },
+              {
+                "atom_index_1based": 3,
+                "element": "C",
+                "net_charge_e": -0.25934
+              },
+              {
+                "atom_index_1based": 4,
+                "element": "C",
+                "net_charge_e": -0.075778
+              },
+              {
+                "atom_index_1based": 5,
+                "element": "C",
+                "net_charge_e": -0.105353
+              },
+              {
+                "atom_index_1based": 6,
+                "element": "C",
+                "net_charge_e": 0.07502
+              },
+              {
+                "atom_index_1based": 7,
+                "element": "C",
+                "net_charge_e": -0.23913
+              },
+              {
+                "atom_index_1based": 8,
+                "element": "C",
+                "net_charge_e": -0.1157
+              },
+              {
+                "atom_index_1based": 9,
+                "element": "C",
+                "net_charge_e": 0.546782
+              },
+              {
+                "atom_index_1based": 10,
+                "element": "F",
+                "net_charge_e": -0.186834
+              },
+              {
+                "atom_index_1based": 11,
+                "element": "F",
+                "net_charge_e": -0.187812
+              },
+              {
+                "atom_index_1based": 12,
+                "element": "F",
+                "net_charge_e": -0.181777
+              },
+              {
+                "atom_index_1based": 13,
+                "element": "N",
+                "net_charge_e": -0.221444
+              },
+              {
+                "atom_index_1based": 14,
+                "element": "N",
+                "net_charge_e": -0.005197
+              },
+              {
+                "atom_index_1based": 15,
+                "element": "C",
+                "net_charge_e": 0.247246
+              },
+              {
+                "atom_index_1based": 16,
+                "element": "C",
+                "net_charge_e": -0.275914
+              },
+              {
+                "atom_index_1based": 17,
+                "element": "C",
+                "net_charge_e": 0.088543
+              },
+              {
+                "atom_index_1based": 18,
+                "element": "C",
+                "net_charge_e": -0.63695
+              },
+              {
+                "atom_index_1based": 19,
+                "element": "S",
+                "net_charge_e": 2.583575
+              },
+              {
+                "atom_index_1based": 20,
+                "element": "N",
+                "net_charge_e": -0.919761
+              },
+              {
+                "atom_index_1based": 21,
+                "element": "O",
+                "net_charge_e": -1.02737
+              },
+              {
+                "atom_index_1based": 22,
+                "element": "O",
+                "net_charge_e": -1.025259
+              },
+              {
+                "atom_index_1based": 23,
+                "element": "C",
+                "net_charge_e": 0.091914
+              },
+              {
+                "atom_index_1based": 24,
+                "element": "C",
+                "net_charge_e": -0.286521
+              },
+              {
+                "atom_index_1based": 25,
+                "element": "C",
+                "net_charge_e": -0.081204
+              },
+              {
+                "atom_index_1based": 26,
+                "element": "C",
+                "net_charge_e": -0.255836
+              },
+              {
+                "atom_index_1based": 27,
+                "element": "H",
+                "net_charge_e": 0.181301
+              },
+              {
+                "atom_index_1based": 28,
+                "element": "H",
+                "net_charge_e": 0.181136
+              },
+              {
+                "atom_index_1based": 29,
+                "element": "H",
+                "net_charge_e": 0.187027
+              },
+              {
+                "atom_index_1based": 30,
+                "element": "H",
+                "net_charge_e": 0.175456
+              },
+              {
+                "atom_index_1based": 31,
+                "element": "H",
+                "net_charge_e": 0.16528
+              },
+              {
+                "atom_index_1based": 32,
+                "element": "H",
+                "net_charge_e": 0.210958
+              },
+              {
+                "atom_index_1based": 33,
+                "element": "H",
+                "net_charge_e": 0.207554
+              },
+              {
+                "atom_index_1based": 34,
+                "element": "H",
+                "net_charge_e": 0.176641
+              },
+              {
+                "atom_index_1based": 35,
+                "element": "H",
+                "net_charge_e": 0.303257
+              },
+              {
+                "atom_index_1based": 36,
+                "element": "H",
+                "net_charge_e": 0.306161
+              },
+              {
+                "atom_index_1based": 37,
+                "element": "H",
+                "net_charge_e": 0.177057
+              },
+              {
+                "atom_index_1based": 38,
+                "element": "H",
+                "net_charge_e": 0.206061
+              },
+              {
+                "atom_index_1based": 39,
+                "element": "H",
+                "net_charge_e": 0.163411
+              },
+              {
+                "atom_index_1based": 40,
+                "element": "H",
+                "net_charge_e": 0.176471
+              }
+            ]
+          }
+        ],
+        "selected_attempt_index": null
+      },
+      {
+        "structure_id": "4-methylacetophenone",
+        "formula": "C9H10O",
+        "attempts": [
+          {
+            "heat_of_formation_kcal_mol": -37.40077,
+            "homo_eV": -9.81,
+            "lumo_eV": -0.72,
+            "homo_lumo_gap_eV": 9.09,
+            "gradient_norm_kcal_mol_A": 0.30596,
+            "gradient_norm_per_atom_kcal_mol_A": 0.06841,
+            "gnorm_target": 0.1,
+            "gnorm_target_met": false,
+            "scf_converged": true,
+            "job_ended_normally": true,
+            "max_geometry_cycle": 68,
+            "charges": [
+              {
+                "atom_index_1based": 1,
+                "element": "C",
+                "net_charge_e": -0.659719
+              },
+              {
+                "atom_index_1based": 2,
+                "element": "C",
+                "net_charge_e": 0.659558
+              },
+              {
+                "atom_index_1based": 3,
+                "element": "O",
+                "net_charge_e": -0.639649
+              },
+              {
+                "atom_index_1based": 4,
+                "element": "C",
+                "net_charge_e": -0.318029
+              },
+              {
+                "atom_index_1based": 5,
+                "element": "C",
+                "net_charge_e": 0.012736
+              },
+              {
+                "atom_index_1based": 6,
+                "element": "C",
+                "net_charge_e": -0.316297
+              },
+              {
+                "atom_index_1based": 7,
+                "element": "C",
+                "net_charge_e": 0.23298
+              },
+              {
+                "atom_index_1based": 8,
+                "element": "C",
+                "net_charge_e": -0.548215
+              },
+              {
+                "atom_index_1based": 9,
+                "element": "C",
+                "net_charge_e": -0.314872
+              },
+              {
+                "atom_index_1based": 10,
+                "element": "C",
+                "net_charge_e": 0.008854
+              },
+              {
+                "atom_index_1based": 11,
+                "element": "H",
+                "net_charge_e": 0.216354
+              },
+              {
+                "atom_index_1based": 12,
+                "element": "H",
+                "net_charge_e": 0.217127
+              },
+              {
+                "atom_index_1based": 13,
+                "element": "H",
+                "net_charge_e": 0.206584
+              },
+              {
+                "atom_index_1based": 14,
+                "element": "H",
+                "net_charge_e": 0.159859
+              },
+              {
+                "atom_index_1based": 15,
+                "element": "H",
+                "net_charge_e": 0.180648
+              },
+              {
+                "atom_index_1based": 16,
+                "element": "H",
+                "net_charge_e": 0.185759
+              },
+              {
+                "atom_index_1based": 17,
+                "element": "H",
+                "net_charge_e": 0.184701
+              },
+              {
+                "atom_index_1based": 18,
+                "element": "H",
+                "net_charge_e": 0.192423
+              },
+              {
+                "atom_index_1based": 19,
+                "element": "H",
+                "net_charge_e": 0.180514
+              },
+              {
+                "atom_index_1based": 20,
+                "element": "H",
+                "net_charge_e": 0.158683
+              }
+            ]
+          },
+          {
+            "heat_of_formation_kcal_mol": -37.407,
+            "homo_eV": -9.81,
+            "lumo_eV": -0.72,
+            "homo_lumo_gap_eV": 9.09,
+            "gradient_norm_kcal_mol_A": 0.57893,
+            "gradient_norm_per_atom_kcal_mol_A": 0.12945,
+            "gnorm_target": 0.1,
+            "gnorm_target_met": false,
+            "scf_converged": true,
+            "job_ended_normally": true,
+            "max_geometry_cycle": 45,
+            "charges": [
+              {
+                "atom_index_1based": 1,
+                "element": "C",
+                "net_charge_e": -0.659824
+              },
+              {
+                "atom_index_1based": 2,
+                "element": "C",
+                "net_charge_e": 0.659639
+              },
+              {
+                "atom_index_1based": 3,
+                "element": "O",
+                "net_charge_e": -0.639639
+              },
+              {
+                "atom_index_1based": 4,
+                "element": "C",
+                "net_charge_e": -0.318003
+              },
+              {
+                "atom_index_1based": 5,
+                "element": "C",
+                "net_charge_e": 0.012688
+              },
+              {
+                "atom_index_1based": 6,
+                "element": "C",
+                "net_charge_e": -0.316231
+              },
+              {
+                "atom_index_1based": 7,
+                "element": "C",
+                "net_charge_e": 0.233
+              },
+              {
+                "atom_index_1based": 8,
+                "element": "C",
+                "net_charge_e": -0.548175
+              },
+              {
+                "atom_index_1based": 9,
+                "element": "C",
+                "net_charge_e": -0.314957
+              },
+              {
+                "atom_index_1based": 10,
+                "element": "C",
+                "net_charge_e": 0.008766
+              },
+              {
+                "atom_index_1based": 11,
+                "element": "H",
+                "net_charge_e": 0.216246
+              },
+              {
+                "atom_index_1based": 12,
+                "element": "H",
+                "net_charge_e": 0.217298
+              },
+              {
+                "atom_index_1based": 13,
+                "element": "H",
+                "net_charge_e": 0.206646
+              },
+              {
+                "atom_index_1based": 14,
+                "element": "H",
+                "net_charge_e": 0.159797
+              },
+              {
+                "atom_index_1based": 15,
+                "element": "H",
+                "net_charge_e": 0.180629
+              },
+              {
+                "atom_index_1based": 16,
+                "element": "H",
+                "net_charge_e": 0.185797
+              },
+              {
+                "atom_index_1based": 17,
+                "element": "H",
+                "net_charge_e": 0.184703
+              },
+              {
+                "atom_index_1based": 18,
+                "element": "H",
+                "net_charge_e": 0.192419
+              },
+              {
+                "atom_index_1based": 19,
+                "element": "H",
+                "net_charge_e": 0.180525
+              },
+              {
+                "atom_index_1based": 20,
+                "element": "H",
+                "net_charge_e": 0.158676
+              }
+            ]
+          },
+          {
+            "heat_of_formation_kcal_mol": -37.32308,
+            "homo_eV": -9.808,
+            "lumo_eV": -0.717,
+            "homo_lumo_gap_eV": 9.091,
+            "gradient_norm_kcal_mol_A": 0.24989,
+            "gradient_norm_per_atom_kcal_mol_A": 0.05588,
+            "gnorm_target": 0.1,
+            "gnorm_target_met": false,
+            "scf_converged": true,
+            "job_ended_normally": true,
+            "max_geometry_cycle": 24,
+            "charges": [
+              {
+                "atom_index_1based": 1,
+                "element": "C",
+                "net_charge_e": -0.659809
+              },
+              {
+                "atom_index_1based": 2,
+                "element": "C",
+                "net_charge_e": 0.658777
+              },
+              {
+                "atom_index_1based": 3,
+                "element": "O",
+                "net_charge_e": -0.638059
+              },
+              {
+                "atom_index_1based": 4,
+                "element": "C",
+                "net_charge_e": -0.317729
+              },
+              {
+                "atom_index_1based": 5,
+                "element": "C",
+                "net_charge_e": 0.012431
+              },
+              {
+                "atom_index_1based": 6,
+                "element": "C",
+                "net_charge_e": -0.316256
+              },
+              {
+                "atom_index_1based": 7,
+                "element": "C",
+                "net_charge_e": 0.232706
+              },
+              {
+                "atom_index_1based": 8,
+                "element": "C",
+                "net_charge_e": -0.548083
+              },
+              {
+                "atom_index_1based": 9,
+                "element": "C",
+                "net_charge_e": -0.31472
+              },
+              {
+                "atom_index_1based": 10,
+                "element": "C",
+                "net_charge_e": 0.00851
+              },
+              {
+                "atom_index_1based": 11,
+                "element": "H",
+                "net_charge_e": 0.216105
+              },
+              {
+                "atom_index_1based": 12,
+                "element": "H",
+                "net_charge_e": 0.217182
+              },
+              {
+                "atom_index_1based": 13,
+                "element": "H",
+                "net_charge_e": 0.206486
+              },
+              {
+                "atom_index_1based": 14,
+                "element": "H",
+                "net_charge_e": 0.160119
+              },
+              {
+                "atom_index_1based": 15,
+                "element": "H",
+                "net_charge_e": 0.180584
+              },
+              {
+                "atom_index_1based": 16,
+                "element": "H",
+                "net_charge_e": 0.185721
+              },
+              {
+                "atom_index_1based": 17,
+                "element": "H",
+                "net_charge_e": 0.184627
+              },
+              {
+                "atom_index_1based": 18,
+                "element": "H",
+                "net_charge_e": 0.192315
+              },
+              {
+                "atom_index_1based": 19,
+                "element": "H",
+                "net_charge_e": 0.180453
+              },
+              {
+                "atom_index_1based": 20,
+                "element": "H",
+                "net_charge_e": 0.158638
+              }
+            ]
+          }
+        ],
+        "selected_attempt_index": null
+      },
+      {
+        "structure_id": "ethyl trifluoroacetate",
+        "formula": "C4H5F3O2",
+        "attempts": [
+          {
+            "heat_of_formation_kcal_mol": -250.89123,
+            "homo_eV": -11.948,
+            "lumo_eV": -0.61,
+            "homo_lumo_gap_eV": 11.338,
+            "gradient_norm_kcal_mol_A": 0.88204,
+            "gradient_norm_per_atom_kcal_mol_A": 0.23574,
+            "gnorm_target": 0.1,
+            "gnorm_target_met": false,
+            "scf_converged": true,
+            "job_ended_normally": true,
+            "max_geometry_cycle": 47,
+            "charges": [
+              {
+                "atom_index_1based": 1,
+                "element": "C",
+                "net_charge_e": -0.542517
+              },
+              {
+                "atom_index_1based": 2,
+                "element": "C",
+                "net_charge_e": 0.060015
+              },
+              {
+                "atom_index_1based": 3,
+                "element": "O",
+                "net_charge_e": -0.417329
+              },
+              {
+                "atom_index_1based": 4,
+                "element": "C",
+                "net_charge_e": 0.587135
+              },
+              {
+                "atom_index_1based": 5,
+                "element": "O",
+                "net_charge_e": -0.491103
+              },
+              {
+                "atom_index_1based": 6,
+                "element": "C",
+                "net_charge_e": 0.372349
+              },
+              {
+                "atom_index_1based": 7,
+                "element": "F",
+                "net_charge_e": -0.147563
+              },
+              {
+                "atom_index_1based": 8,
+                "element": "F",
+                "net_charge_e": -0.146089
+              },
+              {
+                "atom_index_1based": 9,
+                "element": "F",
+                "net_charge_e": -0.14859
+              },
+              {
+                "atom_index_1based": 10,
+                "element": "H",
+                "net_charge_e": 0.183969
+              },
+              {
+                "atom_index_1based": 11,
+                "element": "H",
+                "net_charge_e": 0.191211
+              },
+              {
+                "atom_index_1based": 12,
+                "element": "H",
+                "net_charge_e": 0.181675
+              },
+              {
+                "atom_index_1based": 13,
+                "element": "H",
+                "net_charge_e": 0.166136
+              },
+              {
+                "atom_index_1based": 14,
+                "element": "H",
+                "net_charge_e": 0.1507
+              }
+            ]
+          },
+          {
+            "heat_of_formation_kcal_mol": -250.89355,
+            "homo_eV": -11.947,
+            "lumo_eV": -0.61,
+            "homo_lumo_gap_eV": 11.337,
+            "gradient_norm_kcal_mol_A": 0.41486,
+            "gradient_norm_per_atom_kcal_mol_A": 0.11088,
+            "gnorm_target": 0.1,
+            "gnorm_target_met": false,
+            "scf_converged": true,
+            "job_ended_normally": true,
+            "max_geometry_cycle": 13,
+            "charges": [
+              {
+                "atom_index_1based": 1,
+                "element": "C",
+                "net_charge_e": -0.542701
+              },
+              {
+                "atom_index_1based": 2,
+                "element": "C",
+                "net_charge_e": 0.060111
+              },
+              {
+                "atom_index_1based": 3,
+                "element": "O",
+                "net_charge_e": -0.41741
+              },
+              {
+                "atom_index_1based": 4,
+                "element": "C",
+                "net_charge_e": 0.587136
+              },
+              {
+                "atom_index_1based": 5,
+                "element": "O",
+                "net_charge_e": -0.491116
+              },
+              {
+                "atom_index_1based": 6,
+                "element": "C",
+                "net_charge_e": 0.372409
+              },
+              {
+                "atom_index_1based": 7,
+                "element": "F",
+                "net_charge_e": -0.147416
+              },
+              {
+                "atom_index_1based": 8,
+                "element": "F",
+                "net_charge_e": -0.14618
+              },
+              {
+                "atom_index_1based": 9,
+                "element": "F",
+                "net_charge_e": -0.148629
+              },
+              {
+                "atom_index_1based": 10,
+                "element": "H",
+                "net_charge_e": 0.183974
+              },
+              {
+                "atom_index_1based": 11,
+                "element": "H",
+                "net_charge_e": 0.191307
+              },
+              {
+                "atom_index_1based": 12,
+                "element": "H",
+                "net_charge_e": 0.181661
+              },
+              {
+                "atom_index_1based": 13,
+                "element": "H",
+                "net_charge_e": 0.166154
+              },
+              {
+                "atom_index_1based": 14,
+                "element": "H",
+                "net_charge_e": 0.150702
+              }
+            ]
+          },
+          {
+            "heat_of_formation_kcal_mol": -250.87145,
+            "homo_eV": -11.939,
+            "lumo_eV": -0.608,
+            "homo_lumo_gap_eV": 11.331,
+            "gradient_norm_kcal_mol_A": 1.14022,
+            "gradient_norm_per_atom_kcal_mol_A": 0.30474,
+            "gnorm_target": 0.1,
+            "gnorm_target_met": false,
+            "scf_converged": true,
+            "job_ended_normally": true,
+            "max_geometry_cycle": 23,
+            "charges": [
+              {
+                "atom_index_1based": 1,
+                "element": "C",
+                "net_charge_e": -0.543172
+              },
+              {
+                "atom_index_1based": 2,
+                "element": "C",
+                "net_charge_e": 0.060169
+              },
+              {
+                "atom_index_1based": 3,
+                "element": "O",
+                "net_charge_e": -0.415781
+              },
+              {
+                "atom_index_1based": 4,
+                "element": "C",
+                "net_charge_e": 0.587124
+              },
+              {
+                "atom_index_1based": 5,
+                "element": "O",
+                "net_charge_e": -0.492553
+              },
+              {
+                "atom_index_1based": 6,
+                "element": "C",
+                "net_charge_e": 0.372359
+              },
+              {
+                "atom_index_1based": 7,
+                "element": "F",
+                "net_charge_e": -0.147188
+              },
+              {
+                "atom_index_1based": 8,
+                "element": "F",
+                "net_charge_e": -0.146317
+              },
+              {
+                "atom_index_1based": 9,
+                "element": "F",
+                "net_charge_e": -0.149014
+              },
+              {
+                "atom_index_1based": 10,
+                "element": "H",
+                "net_charge_e": 0.183949
+              },
+              {
+                "atom_index_1based": 11,
+                "element": "H",
+                "net_charge_e": 0.191468
+              },
+              {
+                "atom_index_1based": 12,
+                "element": "H",
+                "net_charge_e": 0.181861
+              },
+              {
+                "atom_index_1based": 13,
+                "element": "H",
+                "net_charge_e": 0.16624
+              },
+              {
+                "atom_index_1based": 14,
+                "element": "H",
+                "net_charge_e": 0.150854
+              }
+            ]
+          }
+        ],
+        "selected_attempt_index": null
+      },
+      {
+        "structure_id": "4,4,4-trifluoro-1-(4-methylphenyl)butane-1,3-dione",
+        "formula": "C11H9F3O2",
+        "attempts": [
+          {
+            "heat_of_formation_kcal_mol": -220.72638,
+            "homo_eV": -9.945,
+            "lumo_eV": -1.157,
+            "homo_lumo_gap_eV": 8.788,
+            "gradient_norm_kcal_mol_A": 1.26959,
+            "gradient_norm_per_atom_kcal_mol_A": 0.25392,
+            "gnorm_target": 0.1,
+            "gnorm_target_met": false,
+            "scf_converged": true,
+            "job_ended_normally": true,
+            "max_geometry_cycle": 46,
+            "charges": [
+              {
+                "atom_index_1based": 1,
+                "element": "C",
+                "net_charge_e": -0.551747
+              },
+              {
+                "atom_index_1based": 2,
+                "element": "C",
+                "net_charge_e": 0.24962
+              },
+              {
+                "atom_index_1based": 3,
+                "element": "C",
+                "net_charge_e": -0.318766
+              },
+              {
+                "atom_index_1based": 4,
+                "element": "C",
+                "net_charge_e": 0.030495
+              },
+              {
+                "atom_index_1based": 5,
+                "element": "C",
+                "net_charge_e": -0.328118
+              },
+              {
+                "atom_index_1based": 6,
+                "element": "C",
+                "net_charge_e": 0.646661
+              },
+              {
+                "atom_index_1based": 7,
+                "element": "O",
+                "net_charge_e": -0.562001
+              },
+              {
+                "atom_index_1based": 8,
+                "element": "C",
+                "net_charge_e": -0.633472
+              },
+              {
+                "atom_index_1based": 9,
+                "element": "C",
+                "net_charge_e": 0.557753
+              },
+              {
+                "atom_index_1based": 10,
+                "element": "O",
+                "net_charge_e": -0.414868
+              },
+              {
+                "atom_index_1based": 11,
+                "element": "C",
+                "net_charge_e": 0.332331
+              },
+              {
+                "atom_index_1based": 12,
+                "element": "F",
+                "net_charge_e": -0.16773
+              },
+              {
+                "atom_index_1based": 13,
+                "element": "F",
+                "net_charge_e": -0.159625
+              },
+              {
+                "atom_index_1based": 14,
+                "element": "F",
+                "net_charge_e": -0.164274
+              },
+              {
+                "atom_index_1based": 15,
+                "element": "C",
+                "net_charge_e": 0.015521
+              },
+              {
+                "atom_index_1based": 16,
+                "element": "C",
+                "net_charge_e": -0.312472
+              },
+              {
+                "atom_index_1based": 17,
+                "element": "H",
+                "net_charge_e": 0.187694
+              },
+              {
+                "atom_index_1based": 18,
+                "element": "H",
+                "net_charge_e": 0.187564
+              },
+              {
+                "atom_index_1based": 19,
+                "element": "H",
+                "net_charge_e": 0.195845
+              },
+              {
+                "atom_index_1based": 20,
+                "element": "H",
+                "net_charge_e": 0.184933
+              },
+              {
+                "atom_index_1based": 21,
+                "element": "H",
+                "net_charge_e": 0.163434
+              },
+              {
+                "atom_index_1based": 22,
+                "element": "H",
+                "net_charge_e": 0.256758
+              },
+              {
+                "atom_index_1based": 23,
+                "element": "H",
+                "net_charge_e": 0.263138
+              },
+              {
+                "atom_index_1based": 24,
+                "element": "H",
+                "net_charge_e": 0.155991
+              },
+              {
+                "atom_index_1based": 25,
+                "element": "H",
+                "net_charge_e": 0.185337
+              }
+            ]
+          },
+          {
+            "heat_of_formation_kcal_mol": -220.73339,
+            "homo_eV": -9.947,
+            "lumo_eV": -1.156,
+            "homo_lumo_gap_eV": 8.791,
+            "gradient_norm_kcal_mol_A": 1.95051,
+            "gradient_norm_per_atom_kcal_mol_A": 0.3901,
+            "gnorm_target": 0.1,
+            "gnorm_target_met": false,
+            "scf_converged": true,
+            "job_ended_normally": true,
+            "max_geometry_cycle": 4,
+            "charges": [
+              {
+                "atom_index_1based": 1,
+                "element": "C",
+                "net_charge_e": -0.551928
+              },
+              {
+                "atom_index_1based": 2,
+                "element": "C",
+                "net_charge_e": 0.250035
+              },
+              {
+                "atom_index_1based": 3,
+                "element": "C",
+                "net_charge_e": -0.318804
+              },
+              {
+                "atom_index_1based": 4,
+                "element": "C",
+                "net_charge_e": 0.030621
+              },
+              {
+                "atom_index_1based": 5,
+                "element": "C",
+                "net_charge_e": -0.328506
+              },
+              {
+                "atom_index_1based": 6,
+                "element": "C",
+                "net_charge_e": 0.646763
+              },
+              {
+                "atom_index_1based": 7,
+                "element": "O",
+                "net_charge_e": -0.562318
+              },
+              {
+                "atom_index_1based": 8,
+                "element": "C",
+                "net_charge_e": -0.633727
+              },
+              {
+                "atom_index_1based": 9,
+                "element": "C",
+                "net_charge_e": 0.557963
+              },
+              {
+                "atom_index_1based": 10,
+                "element": "O",
+                "net_charge_e": -0.414767
+              },
+              {
+                "atom_index_1based": 11,
+                "element": "C",
+                "net_charge_e": 0.332309
+              },
+              {
+                "atom_index_1based": 12,
+                "element": "F",
+                "net_charge_e": -0.167802
+              },
+              {
+                "atom_index_1based": 13,
+                "element": "F",
+                "net_charge_e": -0.159629
+              },
+              {
+                "atom_index_1based": 14,
+                "element": "F",
+                "net_charge_e": -0.164314
+              },
+              {
+                "atom_index_1based": 15,
+                "element": "C",
+                "net_charge_e": 0.015955
+              },
+              {
+                "atom_index_1based": 16,
+                "element": "C",
+                "net_charge_e": -0.313111
+              },
+              {
+                "atom_index_1based": 17,
+                "element": "H",
+                "net_charge_e": 0.187714
+              },
+              {
+                "atom_index_1based": 18,
+                "element": "H",
+                "net_charge_e": 0.187621
+              },
+              {
+                "atom_index_1based": 19,
+                "element": "H",
+                "net_charge_e": 0.195919
+              },
+              {
+                "atom_index_1based": 20,
+                "element": "H",
+                "net_charge_e": 0.184937
+              },
+              {
+                "atom_index_1based": 21,
+                "element": "H",
+                "net_charge_e": 0.163557
+              },
+              {
+                "atom_index_1based": 22,
+                "element": "H",
+                "net_charge_e": 0.256814
+              },
+              {
+                "atom_index_1based": 23,
+                "element": "H",
+                "net_charge_e": 0.262983
+              },
+              {
+                "atom_index_1based": 24,
+                "element": "H",
+                "net_charge_e": 0.156078
+              },
+              {
+                "atom_index_1based": 25,
+                "element": "H",
+                "net_charge_e": 0.185637
+              }
+            ]
+          },
+          {
+            "heat_of_formation_kcal_mol": -221.68246,
+            "homo_eV": -9.953,
+            "lumo_eV": -1.133,
+            "homo_lumo_gap_eV": 8.82,
+            "gradient_norm_kcal_mol_A": 0.50798,
+            "gradient_norm_per_atom_kcal_mol_A": 0.1016,
+            "gnorm_target": 0.1,
+            "gnorm_target_met": false,
+            "scf_converged": true,
+            "job_ended_normally": true,
+            "max_geometry_cycle": 132,
+            "charges": [
+              {
+                "atom_index_1based": 1,
+                "element": "C",
+                "net_charge_e": -0.550707
+              },
+              {
+                "atom_index_1based": 2,
+                "element": "C",
+                "net_charge_e": 0.241651
+              },
+              {
+                "atom_index_1based": 3,
+                "element": "C",
+                "net_charge_e": -0.311255
+              },
+              {
+                "atom_index_1based": 4,
+                "element": "C",
+                "net_charge_e": 0.023005
+              },
+              {
+                "atom_index_1based": 5,
+                "element": "C",
+                "net_charge_e": -0.332568
+              },
+              {
+                "atom_index_1based": 6,
+                "element": "C",
+                "net_charge_e": 0.652541
+              },
+              {
+                "atom_index_1based": 7,
+                "element": "O",
+                "net_charge_e": -0.559425
+              },
+              {
+                "atom_index_1based": 8,
+                "element": "C",
+                "net_charge_e": -0.638172
+              },
+              {
+                "atom_index_1based": 9,
+                "element": "C",
+                "net_charge_e": 0.560169
+              },
+              {
+                "atom_index_1based": 10,
+                "element": "O",
+                "net_charge_e": -0.412216
+              },
+              {
+                "atom_index_1based": 11,
+                "element": "C",
+                "net_charge_e": 0.325812
+              },
+              {
+                "atom_index_1based": 12,
+                "element": "F",
+                "net_charge_e": -0.164878
+              },
+              {
+                "atom_index_1based": 13,
+                "element": "F",
+                "net_charge_e": -0.158334
+              },
+              {
+                "atom_index_1based": 14,
+                "element": "F",
+                "net_charge_e": -0.166635
+              },
+              {
+                "atom_index_1based": 15,
+                "element": "C",
+                "net_charge_e": 0.003064
+              },
+              {
+                "atom_index_1based": 16,
+                "element": "C",
+                "net_charge_e": -0.303388
+              },
+              {
+                "atom_index_1based": 17,
+                "element": "H",
+                "net_charge_e": 0.193019
+              },
+              {
+                "atom_index_1based": 18,
+                "element": "H",
+                "net_charge_e": 0.184281
+              },
+              {
+                "atom_index_1based": 19,
+                "element": "H",
+                "net_charge_e": 0.192687
+              },
+              {
+                "atom_index_1based": 20,
+                "element": "H",
+                "net_charge_e": 0.185292
+              },
+              {
+                "atom_index_1based": 21,
+                "element": "H",
+                "net_charge_e": 0.163255
+              },
+              {
+                "atom_index_1based": 22,
+                "element": "H",
+                "net_charge_e": 0.26879
+              },
+              {
+                "atom_index_1based": 23,
+                "element": "H",
+                "net_charge_e": 0.260593
+              },
+              {
+                "atom_index_1based": 24,
+                "element": "H",
+                "net_charge_e": 0.159381
+              },
+              {
+                "atom_index_1based": 25,
+                "element": "H",
+                "net_charge_e": 0.184039
+              }
+            ]
+          }
+        ],
+        "selected_attempt_index": null
+      },
+      {
+        "structure_id": "4-sulfamidophenylhydrazine",
+        "formula": "C6H9N3O2S",
+        "attempts": [
+          {
+            "heat_of_formation_kcal_mol": -60.33245,
+            "homo_eV": -8.858,
+            "lumo_eV": -0.546,
+            "homo_lumo_gap_eV": 8.312,
+            "gradient_norm_kcal_mol_A": 9.28653,
+            "gradient_norm_per_atom_kcal_mol_A": 2.02649,
+            "gnorm_target": 0.1,
+            "gnorm_target_met": false,
+            "scf_converged": true,
+            "job_ended_normally": true,
+            "max_geometry_cycle": 10,
+            "charges": [
+              {
+                "atom_index_1based": 1,
+                "element": "N",
+                "net_charge_e": -0.432766
+              },
+              {
+                "atom_index_1based": 2,
+                "element": "N",
+                "net_charge_e": -0.328477
+              },
+              {
+                "atom_index_1based": 3,
+                "element": "C",
+                "net_charge_e": 0.336071
+              },
+              {
+                "atom_index_1based": 4,
+                "element": "C",
+                "net_charge_e": -0.408169
+              },
+              {
+                "atom_index_1based": 5,
+                "element": "C",
+                "net_charge_e": 0.150047
+              },
+              {
+                "atom_index_1based": 6,
+                "element": "C",
+                "net_charge_e": -0.746826
+              },
+              {
+                "atom_index_1based": 7,
+                "element": "S",
+                "net_charge_e": 2.593988
+              },
+              {
+                "atom_index_1based": 8,
+                "element": "N",
+                "net_charge_e": -0.923634
+              },
+              {
+                "atom_index_1based": 9,
+                "element": "O",
+                "net_charge_e": -1.045475
+              },
+              {
+                "atom_index_1based": 10,
+                "element": "O",
+                "net_charge_e": -1.040549
+              },
+              {
+                "atom_index_1based": 11,
+                "element": "C",
+                "net_charge_e": 0.153748
+              },
+              {
+                "atom_index_1based": 12,
+                "element": "C",
+                "net_charge_e": -0.401631
+              },
+              {
+                "atom_index_1based": 13,
+                "element": "H",
+                "net_charge_e": 0.250772
+              },
+              {
+                "atom_index_1based": 14,
+                "element": "H",
+                "net_charge_e": 0.245723
+              },
+              {
+                "atom_index_1based": 15,
+                "element": "H",
+                "net_charge_e": 0.295862
+              },
+              {
+                "atom_index_1based": 16,
+                "element": "H",
+                "net_charge_e": 0.195487
+              },
+              {
+                "atom_index_1based": 17,
+                "element": "H",
+                "net_charge_e": 0.15789
+              },
+              {
+                "atom_index_1based": 18,
+                "element": "H",
+                "net_charge_e": 0.297505
+              },
+              {
+                "atom_index_1based": 19,
+                "element": "H",
+                "net_charge_e": 0.29698
+              },
+              {
+                "atom_index_1based": 20,
+                "element": "H",
+                "net_charge_e": 0.156996
+              },
+              {
+                "atom_index_1based": 21,
+                "element": "H",
+                "net_charge_e": 0.196458
+              }
+            ]
+          },
+          {
+            "heat_of_formation_kcal_mol": -60.44086,
+            "homo_eV": -8.847,
+            "lumo_eV": -0.542,
+            "homo_lumo_gap_eV": 8.305,
+            "gradient_norm_kcal_mol_A": 6.83051,
+            "gradient_norm_per_atom_kcal_mol_A": 1.49054,
+            "gnorm_target": 0.1,
+            "gnorm_target_met": false,
+            "scf_converged": true,
+            "job_ended_normally": true,
+            "max_geometry_cycle": 14,
+            "charges": [
+              {
+                "atom_index_1based": 1,
+                "element": "N",
+                "net_charge_e": -0.432346
+              },
+              {
+                "atom_index_1based": 2,
+                "element": "N",
+                "net_charge_e": -0.329146
+              },
+              {
+                "atom_index_1based": 3,
+                "element": "C",
+                "net_charge_e": 0.337851
+              },
+              {
+                "atom_index_1based": 4,
+                "element": "C",
+                "net_charge_e": -0.409717
+              },
+              {
+                "atom_index_1based": 5,
+                "element": "C",
+                "net_charge_e": 0.151521
+              },
+              {
+                "atom_index_1based": 6,
+                "element": "C",
+                "net_charge_e": -0.749393
+              },
+              {
+                "atom_index_1based": 7,
+                "element": "S",
+                "net_charge_e": 2.594676
+              },
+              {
+                "atom_index_1based": 8,
+                "element": "N",
+                "net_charge_e": -0.922758
+              },
+              {
+                "atom_index_1based": 9,
+                "element": "O",
+                "net_charge_e": -1.046859
+              },
+              {
+                "atom_index_1based": 10,
+                "element": "O",
+                "net_charge_e": -1.041089
+              },
+              {
+                "atom_index_1based": 11,
+                "element": "C",
+                "net_charge_e": 0.155197
+              },
+              {
+                "atom_index_1based": 12,
+                "element": "C",
+                "net_charge_e": -0.403762
+              },
+              {
+                "atom_index_1based": 13,
+                "element": "H",
+                "net_charge_e": 0.250946
+              },
+              {
+                "atom_index_1based": 14,
+                "element": "H",
+                "net_charge_e": 0.245885
+              },
+              {
+                "atom_index_1based": 15,
+                "element": "H",
+                "net_charge_e": 0.297858
+              },
+              {
+                "atom_index_1based": 16,
+                "element": "H",
+                "net_charge_e": 0.195332
+              },
+              {
+                "atom_index_1based": 17,
+                "element": "H",
+                "net_charge_e": 0.157526
+              },
+              {
+                "atom_index_1based": 18,
+                "element": "H",
+                "net_charge_e": 0.298318
+              },
+              {
+                "atom_index_1based": 19,
+                "element": "H",
+                "net_charge_e": 0.296817
+              },
+              {
+                "atom_index_1based": 20,
+                "element": "H",
+                "net_charge_e": 0.15672
+              },
+              {
+                "atom_index_1based": 21,
+                "element": "H",
+                "net_charge_e": 0.196423
+              }
+            ]
+          },
+          {
+            "heat_of_formation_kcal_mol": -60.622,
+            "homo_eV": -8.839,
+            "lumo_eV": -0.583,
+            "homo_lumo_gap_eV": 8.256,
+            "gradient_norm_kcal_mol_A": 1.34845,
+            "gradient_norm_per_atom_kcal_mol_A": 0.29426,
+            "gnorm_target": 0.1,
+            "gnorm_target_met": false,
+            "scf_converged": true,
+            "job_ended_normally": true,
+            "max_geometry_cycle": 73,
+            "charges": [
+              {
+                "atom_index_1based": 1,
+                "element": "N",
+                "net_charge_e": -0.430976
+              },
+              {
+                "atom_index_1based": 2,
+                "element": "N",
+                "net_charge_e": -0.324624
+              },
+              {
+                "atom_index_1based": 3,
+                "element": "C",
+                "net_charge_e": 0.33162
+              },
+              {
+                "atom_index_1based": 4,
+                "element": "C",
+                "net_charge_e": -0.41253
+              },
+              {
+                "atom_index_1based": 5,
+                "element": "C",
+                "net_charge_e": 0.156627
+              },
+              {
+                "atom_index_1based": 6,
+                "element": "C",
+                "net_charge_e": -0.749675
+              },
+              {
+                "atom_index_1based": 7,
+                "element": "S",
+                "net_charge_e": 2.595096
+              },
+              {
+                "atom_index_1based": 8,
+                "element": "N",
+                "net_charge_e": -0.921259
+              },
+              {
+                "atom_index_1based": 9,
+                "element": "O",
+                "net_charge_e": -1.045252
+              },
+              {
+                "atom_index_1based": 10,
+                "element": "O",
+                "net_charge_e": -1.043998
+              },
+              {
+                "atom_index_1based": 11,
+                "element": "C",
+                "net_charge_e": 0.15757
+              },
+              {
+                "atom_index_1based": 12,
+                "element": "C",
+                "net_charge_e": -0.406956
+              },
+              {
+                "atom_index_1based": 13,
+                "element": "H",
+                "net_charge_e": 0.251446
+              },
+              {
+                "atom_index_1based": 14,
+                "element": "H",
+                "net_charge_e": 0.24578
+              },
+              {
+                "atom_index_1based": 15,
+                "element": "H",
+                "net_charge_e": 0.294486
+              },
+              {
+                "atom_index_1based": 16,
+                "element": "H",
+                "net_charge_e": 0.196816
+              },
+              {
+                "atom_index_1based": 17,
+                "element": "H",
+                "net_charge_e": 0.157738
+              },
+              {
+                "atom_index_1based": 18,
+                "element": "H",
+                "net_charge_e": 0.298847
+              },
+              {
+                "atom_index_1based": 19,
+                "element": "H",
+                "net_charge_e": 0.297644
+              },
+              {
+                "atom_index_1based": 20,
+                "element": "H",
+                "net_charge_e": 0.157493
+              },
+              {
+                "atom_index_1based": 21,
+                "element": "H",
+                "net_charge_e": 0.194106
+              }
+            ]
+          }
+        ],
+        "selected_attempt_index": null
+      },
+      {
+        "structure_id": "hydrogen chloride",
+        "formula": "HCl",
+        "attempts": [
+          {
+            "heat_of_formation_kcal_mol": -36.23526,
+            "homo_eV": -11.744,
+            "lumo_eV": 2.561,
+            "homo_lumo_gap_eV": 14.305,
+            "gradient_norm_kcal_mol_A": 1.80826,
+            "gradient_norm_per_atom_kcal_mol_A": 1.27863,
+            "gnorm_target": 0.1,
+            "gnorm_target_met": false,
+            "scf_converged": true,
+            "job_ended_normally": true,
+            "max_geometry_cycle": 27,
+            "charges": [
+              {
+                "atom_index_1based": 1,
+                "element": "Cl",
+                "net_charge_e": -0.307685
+              },
+              {
+                "atom_index_1based": 2,
+                "element": "H",
+                "net_charge_e": 0.307685
+              }
+            ]
+          },
+          {
+            "heat_of_formation_kcal_mol": -36.24879,
+            "homo_eV": -11.744,
+            "lumo_eV": 2.562,
+            "homo_lumo_gap_eV": 14.306,
+            "gradient_norm_kcal_mol_A": 2.15326,
+            "gradient_norm_per_atom_kcal_mol_A": 1.52258,
+            "gnorm_target": 0.1,
+            "gnorm_target_met": false,
+            "scf_converged": true,
+            "job_ended_normally": true,
+            "max_geometry_cycle": 131,
+            "charges": [
+              {
+                "atom_index_1based": 1,
+                "element": "Cl",
+                "net_charge_e": -0.308226
+              },
+              {
+                "atom_index_1based": 2,
+                "element": "H",
+                "net_charge_e": 0.308226
+              }
+            ]
+          }
+        ],
+        "selected_attempt_index": null
+      }
+    ],
+    "interpretation": "Keep runs separate; report best follow-up result alongside initial result. All six best structures remain above requested GNORM 0.1; no full geometry convergence claim. HCl was not retried. Descriptors are not yield/barrier evidence."
+  },
+  "epi_suite": {
+    "source": "EPI Suite local GUI output, observed EPI v4.10; MPBPWIN v1.43; EPI-derived values are estimates, not measurements; database reference fields are separate.",
+    "compounds": [
+      {
+        "name": "Ethyl trifluoroacetate",
+        "cas": "383-63-1",
+        "input_smiles": "CCOC(=O)C(F)(F)F",
+        "formula": "C4H5F3O2",
+        "suite_version_observed": "EPI v4.10",
+        "module": "MPBPWIN v1.43",
+        "predicted_mp_c": -85.17,
+        "mp_method": "Mean or Weighted MP",
+        "predicted_bp_c": 60.16,
+        "bp_method": "Adapted Stein & Brown method",
+        "predicted_vapor_pressure_mm_hg_25c": 189.0,
+        "vapor_pressure_method": "Mean VP of Antoine & Grain methods",
+        "wskowwin_water_solubility_mg_l_25c": 8063.0,
+        "water_solubility_source": "WSKOWWIN v1.42 in EPI summary; estimate",
+        "fragment_water_solubility_estimate_mg_l": 3922.5,
+        "epi_internal_database_mp_c": null,
+        "epi_internal_database_bp_c": 61,
+        "raw_summary": "analysis/experiment08/raw/episuite/experiment08_ethyl_trifluoroacetate_epi_summary.txt",
+        "raw_summary_sha256": "8b1b3eae6e5b4bee7e9ec4c56cd3bd33d546f0380f60215f1c9d1fe2fec4db4e",
+        "raw_summary_file_modified_local": "2026-12-16T01:40:26+09:00",
+        "screenshot": "analysis/experiment08/raw/episuite/experiment08_epi_results_screen.png",
+        "screenshot_status": "EPI results pane captured",
+        "raw_summary_sha256_lf_normalized": "24cd93ae9c591d193754720cf1a9a9f5933299cb93fa1f9978dfe8829240e851"
+      },
+      {
+        "name": "4,4,4-trifluoro-1-(4-methylphenyl)butane-1,3-dione",
+        "cas": "720-94-5",
+        "input_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1",
+        "formula": "C11H9F3O2",
+        "suite_version_observed": "EPI v4.10",
+        "module": "MPBPWIN v1.43",
+        "predicted_mp_c": 56.47,
+        "mp_method": "Mean or Weighted MP",
+        "predicted_bp_c": 268.17,
+        "bp_method": "Adapted Stein & Brown method",
+        "predicted_vapor_pressure_mm_hg_25c": 0.00532,
+        "vapor_pressure_method": "Modified Grain method",
+        "wskowwin_water_solubility_mg_l_25c": 1388.0,
+        "water_solubility_source": "WSKOWWIN v1.42 in EPI summary; estimate",
+        "fragment_water_solubility_estimate_mg_l": 726.19,
+        "epi_internal_database_mp_c": null,
+        "epi_internal_database_bp_c": null,
+        "raw_summary": "analysis/experiment08/raw/episuite/experiment08_diketone_epi_summary.txt",
+        "raw_summary_sha256": "10fe0e103a2a6a92a617e4b5fb65ed1ab43226fee91770529eff0f56f8792349",
+        "raw_summary_file_modified_local": "2026-12-16T01:49:32+09:00",
+        "screenshot": null,
+        "screenshot_status": "No molecule-specific results-pane screenshot retained; copied complete raw text is primary evidence.",
+        "raw_summary_sha256_lf_normalized": "95fd3dae82d51fcee4204e4b7ed47321a0bbc521046d32244dbb93f7481b6cd9"
+      },
+      {
+        "name": "4-sulfamidophenylhydrazine free base",
+        "cas": "4392-54-5",
+        "input_smiles": "NNc1ccc(S(N)(=O)=O)cc1",
+        "formula": "C6H9N3O2S",
+        "suite_version_observed": "EPI v4.10",
+        "module": "MPBPWIN v1.43",
+        "predicted_mp_c": 131.93,
+        "mp_method": "Mean or Weighted MP",
+        "predicted_bp_c": 351.92,
+        "bp_method": "Adapted Stein & Brown method",
+        "predicted_vapor_pressure_mm_hg_25c": 1.01e-05,
+        "vapor_pressure_method": "Modified Grain method",
+        "wskowwin_water_solubility_mg_l_25c": 258800.0,
+        "water_solubility_source": "WSKOWWIN v1.42 in EPI summary; estimate",
+        "fragment_water_solubility_estimate_mg_l": 1000000.0,
+        "epi_internal_database_mp_c": null,
+        "epi_internal_database_bp_c": null,
+        "raw_summary": "analysis/experiment08/raw/episuite/experiment08_sulfamidophenylhydrazine_freebase_epi_summary.txt",
+        "raw_summary_sha256": "53352abc06f43af79adf35cb0b810d6bec609707f37f30e3986db15d41fb8607",
+        "raw_summary_file_modified_local": "2026-12-16T01:55:20+09:00",
+        "screenshot": "analysis/experiment08/raw/episuite/experiment08_sulfamidophenylhydrazine_freebase_epi_screen.png",
+        "screenshot_status": "EPI results pane captured",
+        "raw_summary_sha256_lf_normalized": "5f18278b37a42aab0e343f4836963cd69a5779c5ff623090ffb495bc4c9681e8"
+      },
+      {
+        "name": "4-methylacetophenone",
+        "cas": "122-00-9",
+        "input_smiles": "CC(=O)C1=CC=C(C)C=C1",
+        "formula": "C9 H10 O1",
+        "suite_version_observed": "EPI v4.10",
+        "module": "MPBPWIN v1.43",
+        "predicted_mp_c": 7.85,
+        "mp_method": "mean of Joback and Gold/Ogle estimates",
+        "predicted_bp_c": 209.72,
+        "bp_method": "Adapted Stein and Brown Method",
+        "epi_internal_database_mp_c": 28.0,
+        "epi_internal_database_bp_c": 226.0,
+        "raw_summary": "analysis/experiment07/raw/episuite/mpbp_4_methylacetophenone_output.txt",
+        "raw_summary_sha256": "38ddad9024036f897f5af269c50f331468b6014f7e3cce3d2255ffdd917271d9",
+        "raw_summary_sha256_lf_normalized": "6d25513b849f1cf9881876709a8ad9fe3d8c5dcff2033e8b4bb5479e417c98b9"
+      },
+      {
+        "name": "Celecoxib",
+        "cas": "169590-42-5",
+        "input_smiles": "CC1=CC=C(C=C1)C2=CC(=NN2C3=CC=C(C=C3)S(=O)(=O)N)C(F)(F)F",
+        "formula": "C17H14F3N3O2S",
+        "suite_version_observed": "EPI v4.10",
+        "module": "MPBPWIN v1.43",
+        "predicted_mp_c": 212.62,
+        "mp_method": "MPBPWIN v1.43; mean of weighted MP",
+        "predicted_bp_c": 500.04,
+        "bp_method": "MPBPWIN v1.43; adapted Stein & Brown",
+        "epi_internal_database_mp_c": 158,
+        "raw_summary": "analysis/experiment06/epi_suite/celecoxib_epiw_summary_transcription.txt",
+        "raw_summary_sha256": "da2de934fb33597a29792385950cb0f0ae756f0c2e2b514a2fb6a1e2c66b555f",
+        "reused_from": "Experiment06; not rerun",
+        "raw_summary_sha256_lf_normalized": "8159533d939184daf1f651452ee0cf584e21c64a7e3e78c551fededfa66a7255"
+      }
+    ]
+  },
+  "temperature_comparison": "celecoxib-20261214-experiment01-askcos-local/analysis/experiment08/epi_temperature_comparison.csv",
+  "rdkit_accessibility": {
+    "method": {
+      "source_sdf": "school_handoff\\structures\\celecoxib_route_structures_3d.sdf",
+      "source_sdf_sha256": "2ca1432a07ec18660c9328efc5a743b8e20e07beb84ae952a007a4dc0fa2de0d",
+      "rdkit_version": "2026.09.3",
+      "ETKDG": "ETKDGv3",
+      "seed": 20261216,
+      "requested_conformers": 40,
+      "selected_rule": "up to 12 lowest-energy MMFF conformers within 5 kcal/mol of minimum after minimization",
+      "MMFF": "MMFF94s? RDKit MMFF force field default MMFF94",
+      "approach": "carbonyl: two Bürgi–Dunitz-plane vectors at 107 degrees to C=O; alpha-C/hydrazine N: approximate outward direction from bonded-atom vectors",
+      "distance_grid_A": [
+        1.5,
+        2.0,
+        2.5,
+        3.0,
+        4.0
+      ],
+      "heavy_atom_count_radius_A": 2.0,
+      "excluded": "reactive atom and its directly bonded atoms; intramolecular heavy atoms only",
+      "molecule_atom_maps": [
+        {
+          "name": "4-methylacetophenone",
+          "sdf_record": 2,
+          "atom_count_heavy": 10,
+          "canonical_smiles": "CC(=O)c1ccc(C)cc1",
+          "formula": "C9H10O",
+          "target_atoms": [
+            {
+              "index": 0,
+              "element": "C",
+              "neighbors": [
+                {
+                  "index": 1,
+                  "element": "C",
+                  "bond": "SINGLE"
+                }
+              ]
+            }
+          ],
+          "candidate_conformers": 1,
+          "selected_conformers": 1,
+          "relative_energy_window_kcal_mol": 5.0,
+          "selected_energy_range_kcal_mol": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "ethyl_trifluoroacetate",
+          "sdf_record": 3,
+          "atom_count_heavy": 9,
+          "canonical_smiles": "CCOC(=O)C(F)(F)F",
+          "formula": "C4H5F3O2",
+          "target_atoms": [
+            {
+              "index": 3,
+              "element": "C",
+              "neighbors": [
+                {
+                  "index": 2,
+                  "element": "O",
+                  "bond": "SINGLE"
+                },
+                {
+                  "index": 4,
+                  "element": "O",
+                  "bond": "DOUBLE"
+                },
+                {
+                  "index": 5,
+                  "element": "C",
+                  "bond": "SINGLE"
+                }
+              ]
+            }
+          ],
+          "candidate_conformers": 3,
+          "selected_conformers": 3,
+          "relative_energy_window_kcal_mol": 5.0,
+          "selected_energy_range_kcal_mol": [
+            0.0,
+            0.45120118224373584
+          ]
+        },
+        {
+          "name": "diketone",
+          "sdf_record": 4,
+          "atom_count_heavy": 16,
+          "canonical_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1",
+          "formula": "C11H9F3O2",
+          "target_atoms": [
+            {
+              "index": 5,
+              "element": "C",
+              "neighbors": [
+                {
+                  "index": 4,
+                  "element": "C",
+                  "bond": "SINGLE"
+                },
+                {
+                  "index": 6,
+                  "element": "O",
+                  "bond": "DOUBLE"
+                },
+                {
+                  "index": 7,
+                  "element": "C",
+                  "bond": "SINGLE"
+                }
+              ]
+            },
+            {
+              "index": 8,
+              "element": "C",
+              "neighbors": [
+                {
+                  "index": 7,
+                  "element": "C",
+                  "bond": "SINGLE"
+                },
+                {
+                  "index": 9,
+                  "element": "O",
+                  "bond": "DOUBLE"
+                },
+                {
+                  "index": 10,
+                  "element": "C",
+                  "bond": "SINGLE"
+                }
+              ]
+            }
+          ],
+          "candidate_conformers": 10,
+          "selected_conformers": 10,
+          "relative_energy_window_kcal_mol": 5.0,
+          "selected_energy_range_kcal_mol": [
+            0.0,
+            1.6268769292269099
+          ]
+        },
+        {
+          "name": "4-sulfamidophenylhydrazine",
+          "sdf_record": 5,
+          "atom_count_heavy": 12,
+          "canonical_smiles": "NNc1ccc(S(N)(=O)=O)cc1",
+          "formula": "C6H9N3O2S",
+          "target_atoms": [
+            {
+              "index": 0,
+              "element": "N",
+              "neighbors": [
+                {
+                  "index": 1,
+                  "element": "N",
+                  "bond": "SINGLE"
+                }
+              ]
+            },
+            {
+              "index": 1,
+              "element": "N",
+              "neighbors": [
+                {
+                  "index": 0,
+                  "element": "N",
+                  "bond": "SINGLE"
+                },
+                {
+                  "index": 2,
+                  "element": "C",
+                  "bond": "SINGLE"
+                }
+              ]
+            }
+          ],
+          "candidate_conformers": 3,
+          "selected_conformers": 3,
+          "relative_energy_window_kcal_mol": 5.0,
+          "selected_energy_range_kcal_mol": [
+            0.0,
+            3.2009452690053415
+          ]
+        }
+      ],
+      "limitations": [
+        "isolated molecules rather than encounter complexes",
+        "not solvent-aware or reaction trajectory analysis",
+        "N lone pair orientation approximated geometrically",
+        "no prediction of kinetics, yield, or regioselectivity"
+      ]
+    },
+    "summary_csv": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment07/accessibility/approach_accessibility_summary.csv",
+    "interpretation": "Intramolecular conformer geometry descriptors only; not intermolecular docking, reaction rate, regioselectivity, or yield. RDKit indices are zero-based; MOPAC charge indices are one-based."
+  },
+  "discovery_studio": {
+    "status": "Experiment06 CPK/structure visualization evidence only; Experiment08 later viewport black-render failure remains a separate failed attempt.",
+    "not_claimed": [
+      "reaction-center calculation",
+      "transition state",
+      "energy",
+      "quantitative accessibility"
+    ]
+  },
+  "harnesses": {
+    "same_model_comparison": "not performed; no comparable no-cost/common-provider permission confirmed"
+  },
+  "interpretation_contract": {
+    "allowed": [
+      "distinguish model output, literature observation, program database value, and chemical interpretation",
+      "cite linked source IDs and source paths"
+    ],
+    "forbidden": [
+      "convert Yield-BERT normalized output to percent without matching scaler",
+      "replace null AI yields with literature yield",
+      "treat EPI estimate as measurement",
+      "call GNORM>0.1 fully optimized",
+      "infer liquid reaction mixture from pure-substance MP/BP alone",
+      "treat ASKCOS amt as experimental equivalents",
+      "infer Parrot temperature",
+      "mix initial and follow-up MOPAC values"
+    ]
+  }
+}

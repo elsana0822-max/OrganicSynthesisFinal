@@ -551,7 +551,13 @@ def report_artifacts(run_dir: Path) -> tuple[list[dict], list[dict]]:
     for path in sorted(run_dir.rglob("*")):
         if not path.is_file() or path.suffix.lower() not in FIGURE_SUFFIXES:
             continue
-        if "figures" not in {part.lower() for part in path.relative_to(run_dir).parts[:-1]}:
+        relative_parts = path.relative_to(run_dir).parts
+        if relative_parts[:2] == ("opencode", "current"):
+            continue
+        is_analysis_figure = "figures" in {part.lower() for part in relative_parts[:-1]}
+        is_experiment05_drfp = (relative_parts[-2:] and relative_parts[-2] == "experiment05"
+                                and path.name.startswith("drfp_") and path.suffix.lower() == ".png")
+        if not (is_analysis_figure or is_experiment05_drfp):
             continue
         data = read_small(path, MAX_FIGURE_BYTES)
         figures.append({"path": path.relative_to(run_dir).as_posix(),

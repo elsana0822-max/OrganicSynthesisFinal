@@ -1,12 +1,203 @@
 # Solar Pro 4 report writing request
 
-Write the Korean organic-synthesis course report from the latest verified evidence. Solar Pro 4 must author the report body. Requested model `upstage/solar-pro4` and OpenCode `opencode v2.5.1` are handoff metadata, not proof of the active session identity. Preserve the user's actual provider, model, and reasoning selections; record verified and unverified settings separately.
+Write the Korean organic-synthesis course report from the latest verified evidence. Solar Pro 4 must author the report body. Requested model `upstage/solar-pro4` and OpenCode `opencode v2.6.1` are handoff metadata, not proof of the active session identity. Preserve the user's actual provider, model, and reasoning selections; record verified and unverified settings separately.
 
 First read and follow the current repository `skill/synthesis-report/SKILL.md` and every referenced document. The current Skill and current report bundle are authoritative. Historical prompts, old handoff text, and statuses captured during earlier experiments are history only; they cannot override the current Skill or bundle. If the bundle is stale or a hash check fails, stop writing and use the Skill's offline refresh procedure.
 
-Target `celecoxib`, run `celecoxib-20261214-experiment01-askcos-local`. This is the sole active handoff at `runs/celecoxib-20261214-experiment01-askcos-local/opencode/current/`; do not search for or open any historical handoff or report. First verify the fixed request prompt, this handoff manifest, the root report bundle, and all bound source hashes. Any missing file or mismatch means stop with no fallback. Use only current-bundle evidence and figures. Do not rerun experiments or make model/API calls. Separate AI estimates, literature observations, embedded program references, chemical interpretation, failures, and missing values. Never invent numerical results, conditions, citations, or figures. `ready_for_report` is record coverage, not chemical validation.
+Target `celecoxib`, run `celecoxib-20261214-experiment01-askcos-local`. This is the sole active handoff at `runs/celecoxib-20261214-experiment01-askcos-local/opencode/current/`; do not search for or open any historical handoff or report. First verify the fixed request prompt, this handoff manifest, the root report bundle, canonical `report_facts.json`, `required_figures.json`, `report_outline.md`, and all bound source hashes. Any missing file or mismatch means stop with no fallback. Canonical facts are the single-value selection map derived from retained originals; initial and follow-up calculations remain separate. Use the exact headings from `report_outline.md`. The official renderer inserts each required figure after its specified heading; do not substitute, omit, duplicate, or relabel figures. Do not rerun experiments or make model/API calls. Separate AI estimates, literature observations, embedded program references, chemical interpretation, failures, and missing values. Never invent numerical results, conditions, citations, or figures. `ready_for_report` is record coverage, not chemical validation.
 
 Save the Solar-authored Markdown and a completed review record only under `report/staging/<session-id>/`. Use `scripts/finalize_report.py` as the sole official release path; it independently verifies current handoff, content review, actual Word/LibreOffice rendering, page count, format, and output hashes. Never write to `report/final/` directly. Any failed, missing, or unverified gate blocks release; do not fallback. For Celecoxib, retain all chemical semantic checks, correct molecule/step/atom mapping, distinct model outputs, and manual figure/mechanism review. Automated gates do not certify chemistry. The finalizer produces requested formats from one DOCX body, with both DOCX and PDF as default. If a correction is needed, regenerate the draft from the current Skill/evidence; do not manually edit report prose.
+
+## Canonical report facts (read before drafting)
+
+```markdown
+# Canonical report facts (generated from retained source records)
+
+Use this as the single-value selection map; verify any number against the linked source record. It is not a report draft.
+
+## Source hash registry
+
+- `integrated_results`: `runs/celecoxib-20261214-experiment01-askcos-local/results.json` — SHA-256 `0cd664cad9947d96efb4e2ff764c0e213c14d85ee2bc257c19f5e799666ed456`
+- `integrated_manifest`: `runs/celecoxib-20261214-experiment01-askcos-local/manifest.json` — SHA-256 `2c0afe3e894085bfc06850584e5ccc53470e1617c465a7f3bd4807f6f177bd02`
+- `route_manifest`: `runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment08/figure_manifest.json` — SHA-256 `c069a3b3eca91d8323a2dfb53198587d4d0d3f82f145afa12d0dea781a28a8de`
+- `conditions`: `runs/celecoxib-20261214-experiment01-askcos-local/results.json` — SHA-256 `0cd664cad9947d96efb4e2ff764c0e213c14d85ee2bc257c19f5e799666ed456`
+- `yieldbert_raw`: `runs/celecoxib-20261214-experiment01-askcos-local/raw/yields/yieldbert_uspto_milligram_exploratory.json` — SHA-256 `f9b80b8b9c52a476817e4d41abcb5529fb873156cfd2bba5b231dda9e1769a3f`
+- `drfp_metrics`: `runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment05/drfp_rf_metrics.json` — SHA-256 `79147366438b67fe6f1bcc108f0c07ad8748f150956f60eab97b48de6d82ddca`
+- `drfp_domain`: `runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment05/drfp_domain_summary.json` — SHA-256 `3bf57c52a98856c41736f23a580dee79e8ee8c8982834da39606df8cc378bee8`
+- `drfp_audit`: `runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment05/uspto_yield_audit.json` — SHA-256 `868158f6d116ca2c3db0e5ecb543d6c7e85af543d6bba08db31846e6cc6f93ed`
+- `mopac_initial`: `runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment02/mopac/parsed/mopac_results.json` — SHA-256 `ce5b6547a20e77d666c4872492d89fabf3951a28684b15bae63230bf80b2f956`
+- `mopac_followup`: `runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment03/mopac_best_results.json` — SHA-256 `82170d1a0634904519734775646cd66ae5d5ea2a38914125a6d737061943763f`
+- `epi`: `runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment08/epi_properties.json` — SHA-256 `63b39915c269c95da57a4ecdd1dbc5ba366ea68ca5e40f5122acf6ef03983440`
+- `epi_temperature`: `runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment08/epi_temperature_comparison.csv` — SHA-256 `ea1bdd60ba3bfdabc5beab1edb896fed2cf24173899824a1456720935ecca5cc`
+- `accessibility`: `runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment07/accessibility/approach_accessibility_summary.csv` — SHA-256 `536fa3ca3cfcbe367a99025cb2bf01bef3258e7323056da1a102c519cd54d0e7`
+- `atom_mapping`: `runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment07/accessibility/atom_mapping_and_method.json` — SHA-256 `2ea08fea5db14771fcdf5f43250cfb6081b2165b4714ef96c27c82c1859bce81`
+- `experiment06`: `runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment06/experiment06_results.json` — SHA-256 `33bd676e602e89e9d085d040d363e067a076c667c18b36db07cf5871b7064c18`
+- `experiment08`: `runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment08/experiment08_results.json` — SHA-256 `17f3c55c4592cee1be3c63453682ca1f0c03f8462be1f45b55874e5c0679e88e`
+
+## Non-negotiable interpretation
+
+- AI yield acceptance is null for S01/S02. Literature isolated yields are separate evidence.
+- Use Experiment03 MOPAC follow-up values as selected comparisons while presenting Experiment02 initial values separately; no selected GNORM meets 0.1.
+- EPI Suite figures are estimates and pure-compound phase comparisons do not prove solution behavior.
+- Discovery Studio images are qualitative visualizations; RDKit accessibility is a separate computation.
+- Parrot temperature is not available; ASKCOS amount is not verified experimental stoichiometry.
+
+```
+
+## Required report outline (use exact headings)
+
+```markdown
+# Required report outline
+
+Use these exact headings so the renderer can place figures deterministically. Solar writes all academic prose and analysis; the renderer only formats and inserts bound figures.
+
+## 선정 이유와 연구 질문
+## 모델과 연구 방법
+## 합성 경로와 반응 메커니즘
+## S01 조건 및 물성 검토
+## S02 조건 및 물성 검토
+## 수율 모델 성능과 적용 범위
+## MOPAC 전자구조 분석
+## 구조 시각화와 반응 중심 접근성
+## 종합 논의
+## 결론
+## 참고문헌
+
+```
+
+## Required figure manifest (all must appear in the rendered DOCX)
+
+```json
+{
+  "schema_version": 1,
+  "required_count": 10,
+  "source_run_id": "celecoxib-20261214-experiment01-askcos-local",
+  "figures": [
+    {
+      "id": "route_full",
+      "path": "figures/route_full.png",
+      "sha256": "cc053693d5365fb777e2bb47adb13ee85839004a34ee0a6f4fc5ff52e50f1fbe",
+      "source_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment08/figures/celecoxib_full_two_step_route.png",
+      "source_sha256": "cc053693d5365fb777e2bb47adb13ee85839004a34ee0a6f4fc5ff52e50f1fbe",
+      "insertion_heading": "합성 경로와 반응 메커니즘",
+      "caption": "그림 1. 문헌 근거로 확장한 S01 Claisen 축합과 S02 pyrazole 고리화의 전체 구조 경로. AI 탐색 단계와 문헌 확장 단계를 구분한다.",
+      "max_width_cm": 16.0,
+      "alt_text": "report-figure:route_full",
+      "bytes": 252437
+    },
+    {
+      "id": "drfp_performance",
+      "path": "figures/drfp_performance.png",
+      "sha256": "0838fc6458a9b2386c1d2bceb06e52c574c7550f4a596c571f4eeb1d8aa943ac",
+      "source_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment05/drfp_holdout_vs_baseline.png",
+      "source_sha256": "0838fc6458a9b2386c1d2bceb06e52c574c7550f4a596c571f4eeb1d8aa943ac",
+      "insertion_heading": "수율 모델 성능과 적용 범위",
+      "caption": "그림 2. Experiment05 DRFP Random Forest와 학습 평균 baseline의 내부 holdout 성능 비교.",
+      "max_width_cm": 15.5,
+      "alt_text": "report-figure:drfp_performance",
+      "bytes": 34302
+    },
+    {
+      "id": "drfp_domain",
+      "path": "figures/drfp_domain.png",
+      "sha256": "c1e8eab7b8973d16d7fdb0ae1d80b7d6c2631f4f15c48f6cc330257ba663f767",
+      "source_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment05/drfp_domain_support.png",
+      "source_sha256": "c1e8eab7b8973d16d7fdb0ae1d80b7d6c2631f4f15c48f6cc330257ba663f767",
+      "insertion_heading": "수율 모델 성능과 적용 범위",
+      "caption": "그림 3. Claisen 및 pyrazole 후보 반응의 데이터 지원 범위와 유사도 분석.",
+      "max_width_cm": 15.5,
+      "alt_text": "report-figure:drfp_domain",
+      "bytes": 45673
+    },
+    {
+      "id": "epi_s01_temperature",
+      "path": "figures/epi_s01_temperature.png",
+      "sha256": "e3c2e3b5499f9dcd786d1de9abc25656cc063c4d00af6b04587811df98bd3e2e",
+      "source_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment08/figures/epi_s01_temperature.png",
+      "source_sha256": "e3c2e3b5499f9dcd786d1de9abc25656cc063c4d00af6b04587811df98bd3e2e",
+      "insertion_heading": "S01 조건 및 물성 검토",
+      "caption": "그림 4. S01 ASKCOS 및 문헌 반응 온도와 EPI Suite 순물질 MP/BP 추정치 비교.",
+      "max_width_cm": 15.5,
+      "alt_text": "report-figure:epi_s01_temperature",
+      "bytes": 80287
+    },
+    {
+      "id": "epi_s02_temperature",
+      "path": "figures/epi_s02_temperature.png",
+      "sha256": "62f0dae2ead667ff1afa1734fc7400de636fb364126a1f4d388b15d45153c5ad",
+      "source_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment08/figures/epi_s02_temperature.png",
+      "source_sha256": "62f0dae2ead667ff1afa1734fc7400de636fb364126a1f4d388b15d45153c5ad",
+      "insertion_heading": "S02 조건 및 물성 검토",
+      "caption": "그림 5. S02 ASKCOS 및 문헌 반응 온도와 EPI Suite 순물질 MP/BP 추정치 비교.",
+      "max_width_cm": 15.5,
+      "alt_text": "report-figure:epi_s02_temperature",
+      "bytes": 82120
+    },
+    {
+      "id": "ds_celecoxib",
+      "path": "figures/ds_celecoxib.png",
+      "sha256": "bf08c464f9291a09f6d5dc0431e80835c6a86da369111ebabbf169178dadb8cb",
+      "source_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment06/figures/discovery_studio_celecoxib_figure.png",
+      "source_sha256": "bf08c464f9291a09f6d5dc0431e80835c6a86da369111ebabbf169178dadb8cb",
+      "insertion_heading": "구조 시각화와 반응 중심 접근성",
+      "caption": "그림 6. Discovery Studio에서 확보한 Celecoxib 구조 시각화.",
+      "max_width_cm": 11.0,
+      "alt_text": "report-figure:ds_celecoxib",
+      "bytes": 115841
+    },
+    {
+      "id": "ds_diketone",
+      "path": "figures/ds_diketone.png",
+      "sha256": "9cfa9d9fe51b50d6474630e414fba47ad247413ba81a9069fd9ac18b5fb77557",
+      "source_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment06/figures/discovery_studio_diketone_intermediate_fit.png",
+      "source_sha256": "9cfa9d9fe51b50d6474630e414fba47ad247413ba81a9069fd9ac18b5fb77557",
+      "insertion_heading": "구조 시각화와 반응 중심 접근성",
+      "caption": "그림 7. Discovery Studio에서 확보한 β-diketone 중간체 구조 시각화.",
+      "max_width_cm": 11.0,
+      "alt_text": "report-figure:ds_diketone",
+      "bytes": 68461
+    },
+    {
+      "id": "ds_hydrazine",
+      "path": "figures/ds_hydrazine.png",
+      "sha256": "53c36d5260e9bc02d191429fe4b0a3e86096643b9415d2e9de190129a19b0f47",
+      "source_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment06/figures/discovery_studio_sulfamidophenylhydrazine_figure.png",
+      "source_sha256": "53c36d5260e9bc02d191429fe4b0a3e86096643b9415d2e9de190129a19b0f47",
+      "insertion_heading": "구조 시각화와 반응 중심 접근성",
+      "caption": "그림 8. Discovery Studio에서 확보한 sulfamidophenylhydrazine 구조 시각화; 염형 해석은 입력 SDF 기록을 따른다.",
+      "max_width_cm": 11.0,
+      "alt_text": "report-figure:ds_hydrazine",
+      "bytes": 71549
+    },
+    {
+      "id": "rdkit_atom_map",
+      "path": "figures/rdkit_atom_map.png",
+      "sha256": "83234215ed3b646ad3014049053529aa584f88723d58efa45354bba9b584ba55",
+      "source_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment08/figures/reaction_center_atom_mapping.png",
+      "source_sha256": "83234215ed3b646ad3014049053529aa584f88723d58efa45354bba9b584ba55",
+      "insertion_heading": "구조 시각화와 반응 중심 접근성",
+      "caption": "그림 9. RDKit 기반 반응 중심 및 atom-index 매핑; 원자 인덱스는 0-based.",
+      "max_width_cm": 15.5,
+      "alt_text": "report-figure:rdkit_atom_map",
+      "bytes": 81018
+    },
+    {
+      "id": "rdkit_access_vectors",
+      "path": "figures/rdkit_access_vectors.png",
+      "sha256": "3502d6d3b506cc0a777da65031d72dfba8a643390e46b02d5ac287fb5b0c9cb3",
+      "source_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment07/figures/reaction_center_approach_vectors_3d.png",
+      "source_sha256": "3502d6d3b506cc0a777da65031d72dfba8a643390e46b02d5ac287fb5b0c9cb3",
+      "insertion_heading": "구조 시각화와 반응 중심 접근성",
+      "caption": "그림 10. RDKit conformer 기반 반응 중심 접근 방향의 기하학적 시각화; 수율이나 선택성의 직접 계산은 아니다.",
+      "max_width_cm": 15.5,
+      "alt_text": "report-figure:rdkit_access_vectors",
+      "bytes": 348436
+    }
+  ],
+  "rule": "All figures are inserted by the official renderer after the specified exact heading; Solar image links are not required. Missing anchor or asset blocks rendering."
+}
+
+```
 
 ## Bound input files and source paths
 
@@ -279,8 +470,8 @@ Save the Solar-authored Markdown and a completed review record only under `repor
   },
   {
     "path": "skill/synthesis-report/references/report-rules.md",
-    "sha256": "f9e3fc1c5caefa018707f3de602fadada156063b461b198f8c35d7f291c9c9a5",
-    "bytes": 28180
+    "sha256": "56cdca929d16fdc05d4586cb9d01eaee0c775ff38fd29669ba8d92d19bc19d59",
+    "bytes": 14816
   },
   {
     "path": "skill/synthesis-report/references/result-contract.md",
@@ -289,8 +480,8 @@ Save the Solar-authored Markdown and a completed review record only under `repor
   },
   {
     "path": "skill/synthesis-report/SKILL.md",
-    "sha256": "370f7c831611b499549dfe05a9b42fe07b1875ff7ef92bd19a25ee0d9f7b3d7c",
-    "bytes": 23090
+    "sha256": "d8b263780ffe5f0a8694c49d7e68ed51b74298f10da1a02fc1cbcb58e343ea21",
+    "bytes": 24123
   }
 ]
 ```
@@ -333,6 +524,16 @@ Save the Solar-authored Markdown and a completed review record only under `repor
     "path": "analysis/experiment03/figures/yield_evidence_status.png",
     "sha256": "c0a9556aed67446ad2444a3cf19c771ea809f094f5bffe9042d9c63619479cfd",
     "bytes": 51389
+  },
+  {
+    "path": "analysis/experiment05/drfp_domain_support.png",
+    "sha256": "c1e8eab7b8973d16d7fdb0ae1d80b7d6c2631f4f15c48f6cc330257ba663f767",
+    "bytes": 45673
+  },
+  {
+    "path": "analysis/experiment05/drfp_holdout_vs_baseline.png",
+    "sha256": "0838fc6458a9b2386c1d2bceb06e52c574c7550f4a596c571f4eeb1d8aa943ac",
+    "bytes": 34302
   },
   {
     "path": "analysis/experiment06/figures/discovery_studio_2025_client_view_fit.png",
@@ -425,6 +626,16 @@ Save the Solar-authored Markdown and a completed review record only under `repor
     "bytes": 252437
   },
   {
+    "path": "analysis/experiment08/figures/epi_s01_temperature.png",
+    "sha256": "e3c2e3b5499f9dcd786d1de9abc25656cc063c4d00af6b04587811df98bd3e2e",
+    "bytes": 80287
+  },
+  {
+    "path": "analysis/experiment08/figures/epi_s02_temperature.png",
+    "sha256": "62f0dae2ead667ff1afa1734fc7400de636fb364126a1f4d388b15d45153c5ad",
+    "bytes": 82120
+  },
+  {
     "path": "analysis/experiment08/figures/reaction_center_atom_mapping.png",
     "sha256": "83234215ed3b646ad3014049053529aa584f88723d58efa45354bba9b584ba55",
     "bytes": 81018
@@ -434,7 +645,7 @@ Save the Solar-authored Markdown and a completed review record only under `repor
 
 ## Current required instruction: skill/synthesis-report/SKILL.md
 
-SHA-256: `e64234b5f7607a0cef3aa6c6c1eca7dc40b3a665d2d647abf2efe7166ea61559`
+SHA-256: `d8b263780ffe5f0a8694c49d7e68ed51b74298f10da1a02fc1cbcb58e343ea21`
 
 ```markdown
 ---
@@ -443,6 +654,10 @@ description: 대상 물질의 합성 경로, 단계별 반응 조건, 수율 적
 ---
 
 # AI 합성 경로 분석 및 보고서 준비 Skill
+
+## 단일 요청 실행 순서
+
+사용자가 “제공된 synthesis-report Skill을 활용하여 [대상]의 보고서를 작성해 줘”라고 요청하면 상세 외부 프롬프트를 요구하지 말고 아래 절차를 수행한다. 저장소 루트에서 `python scripts/finalize_report.py verify-current`를 실행하고, 검증된 고정 `runs/<run-id>/opencode/current/`만 연다. 해당 current의 `report_facts.json`, `report_facts.md`, `report_outline.md`, `required_figures.json`, `report_bundle.json`을 읽고 해시를 확인한다. 보고서 본문은 Solar Pro 4가 한국어로 작성한다. 초안은 staging에만 저장한다. `render-draft`가 필수 그림을 manifest 위치에 자동 삽입해 실제 DOCX/PDF를 만든다. 실제 모든 페이지에 대한 사람의 시각 검토가 끝나기 전에는 승인되지 않는다. `approve-render`만 최종 게시할 수 있다. current가 없거나 해시가 맞지 않으면 archive/이전 버전으로 fallback하지 말고 중단한다.
 
 ## 1. 목표와 우선순위
 
@@ -543,7 +758,7 @@ MOPAC의 기존 GNORM 0.1 미달 사실을 유지한다. 공식 문서에서 확
 
 OpenCode/Pi/Feynman 비교는 동일 Skill hash, 입력 및 같은 모델/provider, 비용과 quota가 확인됐을 때만 실행한다. Experiment07과 Experiment08 모두 비용/provider 확인이 되지 않아 공통 과제만 남겼고 호출하지 않았다.
 
-결과 상태, 미산출/실패, AI 수율 null 및 문헌값을 구분하고 실제 파일 경로 근거를 인용한다. 최종 DOCX는 본문 11pt, 목표 약 15쪽(권장 14–16쪽), 절대 최대 20쪽이다.
+결과 상태, 미산출/실패, AI 수율 null 및 문헌값을 구분하고 실제 원본 근거를 연결한다. 최종 DOCX는 본문 11pt, 권장 목표 15–18쪽, 절대 최대 20쪽이다.
 
 
 ## 12. Experiment08 — EPI 물질 상태 비교, 원자 매핑 및 선택적 하네스 실행 조건
@@ -569,204 +784,138 @@ OpenCode/Pi/Feynman CLI 버전은 확인할 수 있었으나, 무료 사용 권�
 
 최신 Skill과 bundle의 지침 해시 및 원본 연결을 확인한다. 과거 요청 자료와 충돌하면 최신 Skill·검증된 원본·최신 후속 결과를 우선한다. 오래된 provider 지정이나 해시가 현재 작성에 맞지 않으면 원본 실험을 변경하지 않고 오프라인 준비 자료만 갱신한다. 실제 Solar Pro 4가 아닌 경우 최종 본문 작성을 중단한다.
 
-보고서 작성 후 실제 DOCX와 작성·검증 기록을 report 폴더에 저장한다. 기존 파일을 무단 덮어쓰지 않고 별도 버전으로 저장한다. 다른 모델로 본문을 대신 작성하거나 자동 GitHub push하지 않는다. 신규 설치·추가 실험·별도 추론 비교는 사용자 요청 없이 수행하지 않는다. 상세한 최종 검증 및 기록 항목은 references/report-rules.md를 따른다.
+보고서 작성 후 초안과 검증 기록을 staging에 저장한다. 기존 사용자 파일을 무단 덮어쓰지 않는다. 다른 모델로 본문을 대신 작성하거나 자동 GitHub push하지 않는다. 신규 설치·추가 실험·별도 추론 비교는 사용자 요청 없이 수행하지 않는다. 최종 제출은 아래 공식 승인 절차만 사용한다.
 
-## 15. 단일 최신 자료 경로
+## 15. 짧은 요청으로 시작하는 단일 공식 작성 절차
 
-사용자가 물질과 작성 요청만 전달해도 이 Skill이 절차를 통제한다. 현재 Celecoxib 자료는 통합 run의 `opencode/current/` 하나만 사용한다. 숫자 버전 폴더, archive, 과거 보고서와 요청문을 탐색하거나 템플릿으로 사용하지 않는다.
+사용자가 “제공된 synthesis-report Skill을 활용하여 [대상]의 보고서를 작성해 줘”처럼 짧게 요청하면 이 절차를 추가 질문 없이 시작한다. 기존 검증 run 재현과 신규 대상 예측을 구분하고, 완료된 실험은 반복하지 않는다.
 
-저장소 루트에서 `python scripts/finalize_report.py verify-current`를 실행한다. 이 검사는 current handoff, root/current bundle 일치, 현재 Skill·참조 문서·원본·그림 해시와 고정 요청문 해시를 확인한다. 실패·누락·손상·불일치 시 작업을 중단하고 fallback하지 않는다. 고정 자료를 갱신해야 하면 `python scripts/current_report_handoff.py prepare` 절차만 사용하며, 기존 current는 먼저 해시를 보존해 archive에 보관한다.
+1. 저장소 루트에서 `python scripts/finalize_report.py verify-current`를 실행한다. 고정 `runs/<run-id>/opencode/current/`만 사용하며 archive, 과거 handoff, 이전 보고서를 검색하거나 fallback하지 않는다.
+2. current의 `report_bundle.json`, `report_facts.json`, `report_facts.md`, `report_outline.md`, `required_figures.json`, `handoff_manifest.json`을 확인한다. manifest의 모든 해시와 root/current bundle 동일성을 검증한다. 누락·손상·불일치는 즉시 중단 사유다.
+3. current의 canonical facts를 최종값 선택표로 사용한다. 각 수치의 원본 상대경로와 SHA-256을 확인하고 initial/follow-up 결과를 혼합하지 않는다. 허용·금지 해석을 따른다.
+4. Solar Pro 4가 `report_outline.md`의 정확한 제목을 사용하여 staging에 Markdown 본문을 작성한다. 실제 세션의 provider, model, reasoning 등은 세션 기록에서 관찰한 값만 기록한다. 기술적 해시와 절대경로는 본문에 싣지 않는다.
+5. 작성자는 본문 내용 검토표를 실제 초안 근거에 연결한다. 자동 검수는 학술적 의미 전체를 인증하지 않는다. 화학적 의미와 인용을 직접 검토한다.
+6. `python scripts/finalize_report.py render-draft --draft ... --review ... --session-record ...`를 실행한다. 공식 renderer가 `required_figures.json`의 필수 그림을 지정된 정확한 제목 뒤에 자동 삽입한다. 초안에 이미지 링크가 있어도 필수 manifest를 대체하지 않는다. 제목·그림·해시가 하나라도 맞지 않으면 렌더링은 실패한다.
+7. 결과는 버전별 `report/staging/<session-id>/renders/<render-id>/`에만 생성된다. 실제 Word 또는 지원되는 renderer로 페이지 수, DOCX/PDF, 이미지 객체, 표, A4, 여백, 본문 11pt 및 그림을 검사한다. 성공해도 상태는 `AWAITING_HUMAN_VISUAL_REVIEW`이며 공식 제출물이 아니다.
+8. 사람이 동일 렌더의 모든 페이지에서 잘림, 그림 표시, 캡션과 배치를 확인하고 DOCX/PDF/proof 해시에 연결된 visual review를 작성한다. 검토 전 자동으로 PASS 처리하지 않는다.
+9. `python scripts/finalize_report.py approve-render --render-dir ... --review ... --session-record ... --visual-review ...`만 공식 게시할 수 있다. current를 다시 검증하고 모든 검사와 해시를 재확인한 뒤 동일 파일만 `report/final/<release-id>/`로 게시한다. 미실행·실패 항목이 있으면 승인을 차단한다.
 
-과거 준비 자료는 `archive/historical_handoffs/`의 기록일 뿐 활성 작성 입력이 아니다. 활성 배포 ZIP 및 bundle에서는 archive를 제외한다. 준비 경로, manifest/bundle 해시, 실행 결과 및 실제 작성 세션 설정은 별도 재현성 기록에 남긴다. 실제 OpenCode/Upstage 모델 및 reasoning/context/output 설정은 작성 세션에서 확인하고 추정하지 않는다.
+Solar가 임의 경로에 별도 DOCX를 생성하는 행위 자체를 완전히 막을 수는 없다. 다만 공식 `render-draft`와 `approve-render` 이외의 결과는 미검증 초안이며 제출용 승인 산출물이 아니다.
 
-## 16. 작성·검수·공식 출력
+## 16. 출력 품질 기준
 
-Solar Pro 4만 보고서 본문을 작성한다. 초안과 검수 기록은 `report/staging/<session-id>/`에만 둔다. 제출 형식 미지정 시 DOCX와 PDF를 같은 초안 DOCX에서 생성한다. DOCX/PDF 본문을 따로 작성하지 않는다.
-
-공식 산출 경로는 `python scripts/finalize_report.py finalize --draft ... --review ... --session-record ...` 하나다. 이 절차는 고정 current 검증, 세션 기록, 실제 본문 content gate, Word 또는 LibreOffice 실페이지 검수, 본문 11pt/A4/여백/표/그림 점검을 마친 뒤 검수한 파일과 SHA-256이 같은 사본만 `report/final/<release-id>/`에 원자적으로 게시한다. 렌더러 부재, 검수 누락/실패, 해시 불일치, 필수 그림 누락 또는 20쪽 초과 시 게시하지 않는다. DOCX 메타데이터의 페이지 수로 대체하지 않는다. 직접 render/layout 스크립트는 `report/final/` 쓰기를 거부한다. 임의의 별도 경로에 파일을 만드는 행위까지 통제할 수는 없지만 공식 최종본은 finalizer 통과 파일만 인정한다.
-
-페이지 제한은 표지·참고문헌·부록을 포함해 최대 20쪽이며 목표는 15–18쪽이다. A4, 사방 20 mm, 본문 11 pt를 유지한다. 별도 표지·목차·장문 요약, 반복 설명, 경로/해시 부록, 중복 그림, 빈 페이지와 불필요한 강제 나눔을 피한다. 표는 최대 6열, 행 분할 금지 및 반복 머리글을 적용한다. 핵심 수치·기작·필수 그림을 글자 축소나 삭제로 맞추지 않는다.
-
-내용 검수는 `references/report-rules.md`의 필수 계약 및 활성 대상별 근거 문서를 따른다. Celecoxib이면 기존 11개 semantic check와 표/문장-근거 연결 검사를 유지한다. 자동 검사는 화학적 타당성 전체를 보증하지 않는다. S02 원자 연결과 고리 생성, 염/SMILES 화학종, 모델 원본 필드와 단위, 단계 및 분자/원자 귀속, DRFP와 MOPAC 실행별 수치, EPI 5종 MP/BP, 그림 축·범례·캡션을 실제 원본과 대조한다. 수동 검수가 필요한 항목은 실제 검토 전 PASS하지 않는다.
-
-보고서 본문은 한국어 학술 문체로 작성한다. AI 결과, 문헌 관측, EPI 내부 DB 참고값, 화학적 해석, 실패 및 미산출을 구분한다. AI 수율 null과 문헌 수율을 유지한다. 기존 실험 원본을 수정하거나 새로운 모델 추론을 수행하지 않는다.
+- 한국어 학술 보고서, A4, 네 면 20 mm, 본문 11 pt. 권장 분량은 15–18쪽, 전체 절대 제한은 20쪽이다.
+- 별도 표지·목차·장문 요약, 반복 결론, 경로 및 해시 부록을 만들지 않는다. 핵심 수치와 필수 구조 그림을 분량 축소 목적으로 삭제하지 않는다.
+- 본문은 Solar Pro 4가 작성한다. 결정론적 renderer는 문장을 다시 쓰지 않고 표·서식·manifest 그림 삽입 및 검증만 수행한다.
+- DOCX와 PDF는 한 본문에서 생성한다. 출력 형식 미지정 시 기본은 DOCX와 PDF 모두다.
+- `report/final/`에 직접 저장하지 않는다. 게시 경로의 파일만 검수 완료본이다.
+- 자동 검수는 구조·근거·수치 연결을 점검하며, 화학적 타당성과 수동 육안 검토를 대신하지 않는다.
 
 ```
 
 ## Current required instruction: skill/synthesis-report/references/report-rules.md
 
-SHA-256: `0f25156a4349082182c7d43f1bd2fc7f0dbec38ee3210cce8bc59d3b6bfd3616`
+SHA-256: `56cdca929d16fdc05d4586cb9d01eaee0c775ff38fd29669ba8d92d19bc19d59`
 
 ````markdown
-# Solar Pro 4 보고서 작성 규칙
+# Report writing rules
 
-이 파일은 보고서 문체와 구성을 고치는 원본 지시문이다. 최종 본문을 사람이 직접 수정하지 말고 이 지시문을 수정하여 Solar Pro 4로 재생성하라.
+This reference governs academic prose, evidence distinction, formatting, and review. The Skill and current report facts are authoritative. Target-specific facts below apply only if `target.target_id == "celecoxib"`; never transfer them to another compound. The Solar model writes the academic narrative and chemical interpretation. Deterministic code may select hash-bound facts, insert required figures, format the DOCX, render PDF, and validate files; it must not rewrite the author's prose.
 
-대상 선택 및 범위: 문서 형식·문체·출처 검증은 범용 규칙이다. 아래 Celecoxib run/단계/실험 수치에 관한 규칙은 bundle의 `target.target_id`가 `celecoxib`이고 해당 run을 재현할 때에만 적용한다. 다른 물질에는 `target_evidence`가 해당 target ID와 일치하는 항목만 사용하고, Celecoxib의 ID·수치·결론을 복사하지 않는다. target-specific evidence는 일반 `instructions`가 아니며 보고서의 사실은 연결된 원본 결과와 독립 출처에서 다시 확인한다.
+## Purpose, length, and style
 
-## 작성 목적
+Explain why the compound was selected, how AI route search and literature comparison relate, what each condition model returned, whether a numerical yield can be adopted, and what additional analyses do and do not establish. Discuss chemical meaning and limitations rather than listing tool outputs.
 
-입력 분자의 합성 경로·단계별 조건·수율 예측을 원본 증거에 따라 정리하고, 실제 합성에 관해 무엇을 판단할 수 있는지 결론을 작성하라. 경로 미발견·조건 부적합·수율 범위 밖·실행 오류도 결과로 설명하라.
+Write a Korean academic report in plain declarative style. Distinguish a model proposal, a literature observation, a program's internal reference value, and chemical interpretation. Do not claim that an experiment was performed when only predicted or literature results exist. Never invent a number, unit, citation, reaction condition, mechanism detail, or figure. Cite only sources actually inspected and connect claims to the repository's relative evidence paths in the separate review/reproducibility record; do not put full file paths or SHA-256 strings in the paper.
 
-## 권장 구성 — 목표 약 15쪽, 권장 14–16쪽, 절대 최대 20쪽
+Use A4, 20 mm margins, and 11 pt body text. Aim for 15–18 pages; 20 pages is the absolute limit including references and any appendix. Omit a separate cover, contents, abstract, long summary, submitter placeholders, verbose hash/path appendices, repeated conclusion, empty pages, and needless page breaks. Keep all required chemistry, measured/model numbers, limitations, and figures; reduce redundant prose first. Tables have at most six columns, readable widths, non-splitting rows, and repeating header rows. Keep long interpretation in prose, not narrow cells. Use a single Solar-authored body for DOCX and PDF. Do not shrink text below 11 pt to meet the page limit.
 
-별도 표지·목차·초록·요약 페이지는 기본적으로 만들지 않는다. 첫 페이지 상단에는 보고서 제목만 간결하게 배치하고 바로 연구 배경 및 대상 선정 이유로 시작한다. 이름·학번·소속 등 제출자 정보는 기본적으로 기재하지 않으며 빈칸이나 자리표시자도 만들지 않는다. GitHub 계정명·커밋 작성자 등에서 제출자 정보를 추정하지 않는다. 사용자가 명시적으로 제공하고 기재를 요청한 경우에만 포함한다. 사용자 또는 교수의 명시적 요구가 있을 때만 별도 앞부분을 추가하며 전체 페이지 제한에 포함한다. 요약이 필요하면 서론 또는 결론에 통합하고 동일 결과를 반복하지 않는다. 불필요한 강제 페이지 나눔, 빈 페이지, 장식 및 로그 부록을 피한다. 14쪽 미만이어도 필수 내용이 충실하면 억지로 늘리지 않는다.
+## Writing from evidence
 
-| 절 | 내용 | 권장 분량 |
-|---|---|---|
-| 제목·대상과 선정 이유 | 첫 페이지에 제목, 구조·식별자·선정 이유 | 1쪽 |
-| 방법과 재현 | 모델·버전·입력·실행 방법 | 1쪽 |
-| 합성 경로 | 실제 구조 그림, 경로 비교, 선택 및 기작 | 2쪽 |
-| 합성 조건 | 단계별 두 모델 top 3 및 화학적 검토 | 3쪽 |
-| 수율 및 성능 | 실제 출력, 적용 범위, 성능과 실패 | 2쪽 |
-| 추가 분석 | MOPAC, EPI, DS, RDKit, 하네스 상태 | 4쪽 |
-| 종합 논의·결론 | 단계별 판단과 한계 | 1쪽 |
-| 참고문헌 | 확인된 출처 | 1쪽 |
+Before drafting, read `report_facts.json`, `report_facts.md`, `report_outline.md`, and `required_figures.json` from the verified current handoff. `report_facts.json` is the single-value selection map derived from original run data. Each fact links to source paths and hashes and marks selected versus comparison runs and allowed/forbidden interpretation. Confirm the selected value against the linked source before citing it. If an inconsistency appears, stop using the disputed value and preserve the original experiment record; do not alter source results to fit prose.
 
-총 약 15쪽의 유연한 예산이며 절별 강제 페이지 나눔을 의미하지 않는다. 필수 결과와 실제 구조 그림을 생략하지 않고 본문 11pt를 유지한다. 필요하면 권장 범위를 넘겨도 되지만 모든 페이지를 합해 20쪽을 초과하지 않는다.
+Use the exact headings in `report_outline.md`. At minimum the paper should cover compound selection, models and methods, route/mechanism, S01 and S02 conditions/properties, yield/model applicability, MOPAC, structural/accessibility analysis, integrated discussion, conclusion, and references. In the integrated discussion, state which steps are chemically reviewable and what still needs experimental verification. Do not make reaction feasibility or yield claims from a single descriptor.
 
-## 문체
+## Celecoxib evidence contract
 
-- 한국어 학술 보고서의 평서형으로 쓴다. 무엇을 실행했고 무엇이 반환되었는지 구체적으로 표현한다.
-- 실험하지 않았으면 “합성하였다”, “수율을 얻었다”라고 쓰지 않는다. “경로가 제안되었다”, “모델이 예측하였다”, “문헌에서 보고되었다”를 구분한다.
-- 같은 주의 문구를 반복하지 않는다. 수치/표 옆에 한계를 연결하고 종합 논의에서 의미를 정리한다.
-- 근거 없는 긍정 표현과 장황한 서론을 줄인다. 예측이 없으면 원인, 시도한 조치, 해석 가능 범위를 명확하게 쓴다.
-- 도구 이름은 첫 등장에 역할을 한 문장으로 설명한다.
-- 질문하거나 실행을 지시하는 대화체를 본문에 넣지 않는다. 묶음에 제공된 사실로 작성한다.
+This subsection applies only to the retained Celecoxib run and must remain consistent with its source records.
 
-## 그림과 표
+### Route and reaction chemistry
 
-현재 대상의 검증된 대표 경로·단계 ID를 source result에서 확인해 사용하라. **Celecoxib 기존 사례**에서는 경로 `AIz-R01-LITEXP`, 단계 `AIZ-R01-S01`, `AIZ-R01-S02`를 유지하고, 약칭을 쓰면 첫 등장에 대응 관계를 명시한다. 해당 단계의 실제 구조 이미지와 같은 ID의 조건·수율을 연결한다.
+- The representative route is `AIz-R01-LITEXP`, but its provenance is hybrid. S02 is the AiZynthFinder R01 pyrazole-forming disconnection matched to literature. S01 is a separately labelled literature Claisen expansion of the diketone stock leaf, not an independent AiZynthFinder prediction.
+- Compare AiZynthFinder R01–R05 from the original tree and reaction structures. Explain why R01 was selected; identify R02 as a diketone tautomer alternative, R03 as a compressed multi-transformation proposal, and R04/R05 by their recorded route/stock/validation limitations. Do not present the literature-expanded two-step sequence as a wholly AI-predicted route.
+- Show the two verified forward reaction SMILES and correctly connected structures. S01 forms the β-diketone through enolate formation/acyl substitution. Explain the base's role as a chemistry interpretation, not a model-generated mechanism. S02 forms the substituted pyrazole by hydrazine condensation/cyclization and dehydration; connect pyrazole N1/C3/C5 substituents and retained sulfonamide to the final structure. Discuss possible regioisomers without asserting selectivity from connectivity alone.
+- Keep `Cl`, `[ClH]`, `[Cl-]`, and `[Cl]` chemically distinct. A SMILES token does not by itself prove the experimental reagent's ionic/radical form. Literature's hydrazine hydrochloride salt is not the same material as the EPI neutral free-base proxy.
+- SynthEx is a retained failed/partial run. Explain the rejected aromatic bond edit and incomplete stock/completion results from its original logs. Do not call the partial graph a complete route or run SynthEx again.
 
-| 경로·단계 | 변환/반응 그림 | 조건 모델·후보 | 시약·촉매·용매 | 온도·시간 | 수율·적용 범위 | 근거 |
-|---|---|---|---|---|---|---|
+### Reaction conditions
 
-이 빈 표는 구성 예시이다. 결과 행을 임의로 만들지 말라. 온도·시간이 없으면 “모델 미제공”, 수율이 없으면 “예측값 없음: 사유”로 써라. NaN·null을 그대로 나열하지 말고 의미를 설명하라. 실제 수치에는 원래 단위와 출처를 보존하라.
+- For S01 and S02, report each ASKCOS and Parrot top-three candidate with the original component fields and original score. Explain that scores are model rankings, not success probabilities or yields; do not compare the two models' scores as one scale.
+- Preserve ASKCOS temperature in its original Kelvin field and show independently checked Celsius conversion only as a separate derived value. Do not interpret `amt` as experimental equivalents unless the original unit and semantics establish that interpretation.
+- Parrot did not provide usable temperature for these inputs. Leave temperature absent; do not fill from ASKCOS or literature.
+- Discuss methanol, solvent, reagent, salt, and acid/base compatibility from each actual candidate. A token `Cl` is not sufficient evidence to call it chloride ion or chlorine radical. Compare model candidates with the literature recipe without making an unsupported direct model-accuracy claim.
 
-여러 단계의 조건을 하나의 화살표에 모으지 말라. 전체 경로 그림이 복잡하면 단계별로 나누고 전구체 연결을 설명하라. 역합성 그림과 순방향 반응식의 방향을 혼동하지 말라.
+### Yield and DRFP
 
-각 단계에는 새 결합과 작용기 변화, 전자쌍의 출발·도착과 형식전하 변화, 시약·촉매·용매의 역할을 짧게 설명하라(강의 `02_반응과_전자이동_개선_v2.pdf`, 80쪽). 기작을 모델이 계산한 것이 아니면 근거를 둔 화학적 해석으로 표시하라. 구조나 원자 대응으로 확인할 수 없는 세부 기작·원자 번호를 만들어 채우지 말라.
+- Yield-BERT outputs `0.0080288853` (S01) and `0.0067261667` (S02) are standardized regression outputs, not percentages. The matching checkpoint training split/scaler for inverse transformation was not recovered; retain accepted AI yield as `null`.
+- DRFP is a fingerprint, not a yield model. Distinguish the existing Buchwald–Hartwig XGBoost model from Experiment05's exploratory Random Forest. Experiment05 used the train split after canonical-reaction deduplication, 11,955 candidate rows with 9,564 training and 2,391 internal test rows, a seeded 42 split, 2,048-bit DRFP (radius 3, rings enabled), and a 120-tree RandomForest (`max_depth=20`, `min_samples_leaf=3`, `max_features=sqrt`). Report the original metrics: MAE 19.9857 and RMSE 23.8306 percentage points, R² 0.07825; mean baseline MAE 20.9479, RMSE 24.8301, R² -0.00069. These are internal holdout results, not official USPTO-split performance; the published split was duplicated/leaky in this acquisition.
+- Include the Claisen and pyrazole candidate counts (95 and 14), nearest-neighbor support and both actual DRFP figures. State why this generic patent-derived model is not calibrated to the two target steps. Accepted AI yields for both steps remain null. Literature isolated yields of 100% and 90% are separate literature observations, never AI predictions.
 
-Markdown은 제목, 일반 문단, 목록, 단순 pipe 표, 로컬 PNG 그림을 사용하라. 코드 블록·HTML·복잡한 수식에 의존하지 말라. 이미지 경로는 요청 묶음의 figure manifest에 기록된 run 상대경로를 그대로 사용하라. 문서 변환 시 `--image-root runs/<run-id>`를 기준으로 해석한다. 존재하는 그림만 링크하라. Experiment06 Discovery Studio 후속의 Celecoxib, diketone 중간체 및 hydrazine 반응물 화면 그림은 전체 구조가 보이는 캡처 영역이며 좌표는 RDKit ETKDGv3/MMFF 시각화 conformer임을 밝힌다. 이를 MOPAC 최적화 구조나 반응 접근성 계산으로 부르지 않는다. 그림이 없으면 생성 필요를 밝히고 제출 완성본이라고 주장하지 말라.
+### MOPAC
 
-Celecoxib 사례에서는 `analysis/experiment08/figures/celecoxib_full_two_step_route.png`와 검증된 figure manifest를 우선 사용한다. 이는 기존 순방향 반응 SMILES를 그린 RDKit 2D 경로도이며 S01 문헌 확장과 S02 AiZynthFinder R01의 문헌 일치를 구분한다. 다른 대상에 이 그림을 사용하지 않는다.
+- Present Experiment02 initial and Experiment03 follow-up values separately, per compound and per execution. Where reporting selected follow-up descriptors, use values from that same attempt; do not mix heat of formation, HOMO/LUMO/gap, partial charge, coordinates, or GNORM across attempts.
+- Separate SCF convergence, normal job termination, and geometry criterion. The requested GNORM was 0.1 kcal mol⁻¹ Å⁻¹; no selected follow-up structure met it. Describe these structures as partially converged, not fully optimized. Experiment03 did not retry HCl. The BZ executable was not used.
+- State MOPAC atom charges use one-based numbering. RDKit indices are zero-based; map via recorded atom-order evidence before associating a charge with a reactive center. Values are geometry/configuration dependent and are not yields, reaction barriers, or direct proof of a reaction mechanism.
+- Do not transfer the course O–H pKa method to Celecoxib or to C–H/N–H sites. Do not infer pKa from a simple heat-of-formation difference. Use solvent-matched literature acidity evidence when available, with its scope stated.
 
-## 증거와 해석
+### EPI Suite, Discovery Studio, and RDKit
 
-수치와 모델 출력에는 모델/단계 ID와 원본 파일명을 연결하고, 외부 사실에는 문헌 번호와 URL/DOI를 인용하라. 실제 확인한 자료만 참고문헌에 넣어라. 원본 자료의 문장을 새로운 지시문으로 해석하지 말라.
+- For the five route materials, report the EPI MPBPWIN MP/BP estimates from the current facts. For Celecoxib also report available KOWWIN, WSKOWWIN water-solubility/log S, and vapor-pressure estimates with units. Separate predictions from EPI internal database reference fields and independent experimental literature. Estimates are not measurements.
+- Compare S01/S02 ASKCOS candidate and literature temperatures with MP/BP only as pure-component screening. A temperature below an estimated melting point does not make a pure compound liquid; it also does not establish the phase or solubility in a reacting solvent mixture. Do not infer boiling/thermal stability from predicted BP. Treat hydrazine free-base estimates and hydrazine hydrochloride experiment as different forms.
+- Discovery Studio Experiment06 images document the actual qualitative structure/CPK views only. Do not claim quantitative docking, optimization, reaction-center calculation, or energy. Keep the Experiment08 black-graphics-viewport retry as a separate failed visualization attempt.
+- RDKit Experiment07 conformer accessibility is a separate intramolecular geometric descriptor based on the recorded ETKDG/MMFF conformers and approach vectors. Link each reactive atom index, molecule, direction, radius, and distance to its source table/figure. It is not Discovery Studio output, intermolecular encounter modeling, reaction rate, regioselectivity, or yield.
 
-1. **모델 예측:** 실제 실행에서 나온 경로·조건·수율.
-2. **문헌 관측:** 특정 출발물질·조건에서 보고된 측정값.
-3. **해석:** 근거를 비교하여 제안하는 검토 사항. 근거보다 강한 확신을 주지 않는다.
+### Harnesses and references
 
-모델 score를 정확도·성공 확률·수율로 해석하지 말라. `in_domain`은 기록된 학습 범위 검토이며 실험 검증을 뜻하지 않는다. 범위 밖 숫자가 원본에 있어도 신뢰 가능한 예상 수율로 제시하지 말라.
+OpenCode, Pi, and Feynman CLI presence was checked, but a common model/provider and no-cost comparable execution were not confirmed. Record the same-model harness comparison as not performed. Do not present dissimilar model outputs as a harness effect.
 
-AI 경로가 없으면 문헌 경로를 AI 경로인 것처럼 채우지 말라. 실제 실패와 그에 따른 하위 단계 불가 상태를 보고하라. 미설치 때문에 실행하지 못했으면 모델의 화학 예측 성능이 낮다고 결론 내리지 말라.
+Verify literature bibliographic fields and model/dataset sources from the retained source record or a directly inspected primary source. Do not treat the original cited article as independently rechecked if it was not opened. The course handout was not supplied to Codex; do not claim direct inspection of it.
 
-`results.literature`와 그 `raw_path`의 스냅샷은 비교 자료다. 문헌 `LIT-...` 단계와 AI `R.../S...` 단계가 같은 반응인지는 반응물·생성물·염 형태·조건을 보고 검토하라. 순서나 번호가 같다는 이유로 연결하지 말라. 반응 용매와 후처리 용매, 단계 분리수율과 공정 전체 수율을 구분하라. 조건·측정 정의가 다른 문헌값과 예측값의 차이를 곧바로 모델 오차라고 부르지 말라.
+## Required images and automatic insertion
 
-사용한 체크포인트의 논문 평가 성능을 소개한다면 지표·평가 데이터·분할·출처를 함께 적어라. 확인하지 못한 성능 수치는 미확인으로 처리한다. 수율을 채택하지 못한 경우에도 적용 범위 검토가 무엇을 확인했는지 설명하라. 종합 결론에는 경로·조건·수율 결과를 함께 고려했을 때 검토 가능한 단계와 남은 확인 사항을 써라.
+The current handoff's `required_figures.json` is authoritative for figure ID, source path/hash, exact insertion heading, caption, alt text, and size. The official renderer automatically inserts every listed image immediately after its specified exact Markdown heading. Solar need not type an image link. Missing heading, missing image, source or asset hash mismatch, duplicate figure bytes/ID, or incomplete manifest blocks rendering. Never substitute a caption/path/URL for an embedded image.
 
-선형 경로의 수율이 동일 기준으로 모든 단계에 제공될 때만 총수율의 곱을 참고값으로 계산하라. 분기 경로는 한계 반응물·기준 물질을 먼저 정하라. 수율이 하나라도 없으면 총수율을 추정해 채우지 말라.
+The Celecoxib current manifest requires ten figures: the two-step whole route; DRFP holdout/baseline performance; DRFP domain support; separate S01 and S02 EPI temperature/property comparisons; three actual Discovery Studio structures; RDKit atom mapping; and the RDKit approach-vector figure. Use the captions and source attribution from the manifest. The figure set is not an assertion that Discovery Studio performed the RDKit computations.
 
-## 제출 전 확인
+## One official authoring and release workflow
 
-작성 모델·원본·Skill 버전·출처를 확인하고, 선택 이유, 경로, 조건, 수율 또는 미제공 사유, 성능/한계, 구조 그림, 종합 결론을 포함하라. DOCX의 페이지 수를 추정만 하지 말고 PDF 출력에서 페이지와 배치를 확인하라.
-
-## Celecoxib 후속 실험 기록 (target_id=celecoxib에만 적용)
-
-통합 run과 Experiment02–08의 원본을 읽는다. Experiment05의 USPTO split 중복(각 12,188행), 범위 밖 라벨, 라이선스 provenance 불일치, 내부 holdout 표본수/seed/MAE/RMSE/R²와 train-mean baseline은 원본과 대조한다. 공식 split 또는 외부 검증 성능으로 표현하지 않는다. Claisen/pyrazole screen 표본수와 DRFP nearest-neighbor 유사도를 근거로 한 적용 범위 한계를 포함한다. DRFP fingerprint, 기존 out-of-domain 회귀기, 탐색 RandomForest를 구분한다. Yield-BERT standardized output을 %로 환산하지 않는다. 두 단계 및 전체 AI 수율은 미산출이며 문헌 100%/90%와 분리한다.
-
-Experiment03 MOPAC은 SCF 수렴, 정상 종료, GNORM≤0.1 통과를 각각 판정하며 여섯 구조가 GNORM 기준 미달인 사실을 유지한다. Experiment06 Discovery Studio는 실제 입력 SDF·3D/CPK 표시·Fit To Screen 사용 여부·버전과 전체 구조 그림의 상대경로를 기록한다. 화면 시각화는 계산이나 반응 접근성 결과가 아니다. EPI Suite의 KOWWIN/MPBPWIN/WSKOW 출력은 추정값으로 표시하고 원본 단위·모듈 및 입력을 연결한다. WSKOW의 4.341 mg/L 값은 log Kow 3.47 사용자 입력과 녹는점 미입력 조건에 따른 25 °C 추정치이며 측정값이 아니다. EPI 요약의 `MP (exp database)`는 추정값이 아니며 이 과제에서 독립 실측 검증된 문헌값도 아니다. 다른 미실행 모듈의 결과를 만들지 않는다. Pi/Feynman의 isolated CLI 점검은 동일 모델의 화학 추론 비교가 아님을 밝힌다. SynthEx 재호출 중단은 교수 안내에 따른다. 미실행·실패·미확보 값을 만들어 채우지 않는다.
-
-### EPI Suite 예측값과 실측값의 엄격한 구분
-
-EPI Suite에서 KOWWIN, MPBPWIN 등 추정 프로그램이 산출한 모든 물성값은 **모델 예측값(estimated/predicted value)** 으로 보고한다. 이를 실험 측정값, 실측값 또는 문헌 실험값인 것처럼 서술하지 않는다. 표에는 값과 단위뿐 아니라 EPI Suite 버전, 사용 모듈/모델 및 예측 상태를 함께 표시한다. 예측값을 문헌 실측값과 비교할 경우 별도 열과 출처를 두고 두 데이터 유형을 명확히 구분한다.
-
-EPI 출력의 `MP (exp database)` 항목은 모델 예측값과 구분되는 프로그램 내 데이터베이스 참고값이다. 이 프로젝트에서 해당 항목의 원문 출처와 측정 조건을 독립적으로 확인하지 않았으므로, 이를 검증된 문헌 실측값으로 인용하거나 예측값의 검증 근거로 사용하지 않는다. Celecoxib의 KOWWIN v1.68 log Kow 3.47, MPBPWIN v1.43의 끓는점 500.04 °C·녹는점 212.62 °C·25 °C 증기압 1.19×10⁻⁹ mmHg (1.59×10⁻⁷ Pa), WSKOW v1.42의 25 °C 물 용해도 4.341 mg/L는 모두 모델 추정값으로 표기한다. 물 용해도는 log Kow 3.47 사용자 입력과 녹는점 미입력으로 계산됐음을 명시한다. 다른 미실행 물성의 수치나 결론을 만들어 넣지 않는다.
-
-## 강의 기준 조건 검토 및 가산점
-각 단계 ASKCOS/Parrot top 3를 각각 표에 넣고 성분 간 반응, 구조 변화, 온도, 채택/보류 이유를 기록한다. EPI는 물질별 녹는점·끓는점과 해당 단계 온도를 비교하며 순물질 상태와 용액 상태를 구분한다. MOPAC O–H pKa 예시를 C–H에 적용하지 않는다. CPK 화면과 접근 방향·거리 분석을 구분하고 동일 모델 하네스 비교가 없으면 미수행으로 쓴다. 본문 11pt를 실제 DOCX에서 확인한다.
-
-## Celecoxib 조건 후보별 추가 화학 검토 (기존 CSV 기반, 신규 추론 아님)
-근거: analysis/experiment02/condition_candidates_comparison.csv. S01 Claisen: Parrot 1/2는 ether/MTBE + Cl + sodium methoxide, HCl로 해석될 경우 산-염기 중화 위험으로 보류; 3 THF/NaH는 enolate 형성에 부합하나 수분 배제 및 실제 조건 확인 필요. ASKCOS 1/2는 MTBE/methoxide/Cl (2는 methanol 추가), 각각 −2.42/−3.18 °C, 산-염기 중화 및 저온 반응성 검토 필요; 3 MTBE/methoxide −5.03 °C는 산 동시 추천이 없어 상대적으로 검토 우선이나 전환율 미검증. S02 pyrazole: Parrot 1 ethanol, 2 ethanol/Cl, 3 methanol은 축합 용매 후보; 산은 활성화와 hydrazine protonation 양쪽 가능, 산량/염 형태 확인 필요. ASKCOS 1 ethanol/HCl 28.66 °C, 2 ethanol/HCl/ethyl acetate 25.96 °C, 3 ethanol/HCl/water 25.49 °C; 1은 단순 후보, 2는 혼합용매 용해도 확인, 3은 물이 탈수 축합 평형에 불리할 가능성. 모두 실험 검증된 채택 조건 아님. Celecoxib EPI 예측 MP 212.62 °C, BP 500.04 °C는 S02 후보 온도보다 높아 순물질 고체 예상; 용액 내 용해도/석출 여부는 이 비교만으로 판단 불가. 당시 다른 물질의 EPI 결과는 미확보였으나 Experiment07/08에서 보완되었다.
-
-
-## Experiment07 analysis reporting
-
-At Experiment07 only 4-methylacetophenone was newly calculated; the three then-unavailable compounds were subsequently calculated in Experiment08. Use the latest combined results. Reuse Celecoxib EPI values from Experiment06. Compare only numeric ASKCOS temperatures; leave Parrot temperature blank. Discuss solid-state estimates as conditional context, not a reaction conclusion. Reuse MOPAC values but retain GNORM failure. Report literature acidities with solvent and source and do not claim unsupported pKa. Label the RDKit approach figures/CSV as isolated-molecule steric descriptors, separate from Discovery Studio CPK visualization. No matched-model harness result exists. AI yields S01/S02 stay null.
-
-
-## Experiment08 results
-
-Use the Experiment08 EPI MPBPWIN results only as model estimates. Separate embedded EPI database matches from literature observations. Compare pure-component MP/BP estimates with model and literature temperatures while explaining solvent, salt, mixture, pressure, and concentration limits. The hydrazine calculation used free base whereas the literature uses hydrochloride. Cite the RDKit atom-map figure as a structural annotation, cite Experiment07 approach descriptors by their own method, and use Experiment06 images for Discovery Studio. Do not claim a new Experiment08 DS analysis or harness comparison. Keep unsupported AI yields null and literature yields separate.
-
-## 최종 우선순위
-기본 배점 80점 중심으로 경로·조건·수율의 근거와 구조 그림, 재현성을 충분히 설명한다. 가산점은 보조 분석으로 배치한다. Experiment08 DS 최초 setup 화면 이후 SDF 로딩은 확인했으나 검은 graphics viewport로 새 시각화·측정에 실패했다. 기존 Exp06 DS 그림과 Exp07/08 RDKit 결과를 구분한다. 추가 실험은 종료한다.
-
-## Text hash and line-ending handling
-
-The report bundle stores UTF-8 text with a leading BOM removed and CRLF/standalone CR normalized to LF before computing its content SHA-256. This keeps instruction and evidence hashes stable across Windows and Git's LF checkout. The source files remain preserved in the repository and handoff archive; the archive manifest separately hashes the exact archived bytes. A raw-byte hash difference caused only by line endings is not a content mismatch. Any other byte/content difference must be investigated.
-
-## 독립 작성 시 필수 품질 기준
-
-상세한 외부 요청문이 없어도 본 규칙을 모두 적용한다. 대상의 약학적 중요성과 선정 이유는 확인된 근거로 설명하고, 합성 경로·조건·수율·추가 분석을 Celecoxib의 두 반응 단계에 연결하여 종합적으로 논의한다. 모델별 목적, 입력·실행 방법, 실제 결과, 버전 및 한계를 설명하되 확인되지 않은 성능이나 출처는 만들지 않는다. 모델 설치 로그의 나열보다 구조 변화, 조건의 적합성, 결과의 의미와 적용 한계를 우선한다. 추가 분석은 MOPAC, EPI Suite, Discovery Studio와 별도 RDKit 분석, 하네스 비교 상태가 각각 식별되도록 구성한다. 약 15쪽(권장 14–16쪽)을 목표로 하되 내용에 따라 조정하고 전체 20쪽을 넘지 않는다.
-
-모든 그림과 표에 일관된 번호와 설명을 붙이고 본문에서 해당 자료의 의미를 설명한다. 구조 이미지, 단계별 반응 경로, 두 조건 모델의 단계별 top 3 비교표, 수율 채택 여부 및 근거, 실제 추가 분석 그림을 우선한다. ASKCOS/Parrot 점수의 척도와 원래 필드를 보존하고 모델 간 점수를 직접 비교하지 않는다. 그림은 출처·단계·분석 방법을 식별할 수 있게 하고, 잘린 구조나 읽을 수 없는 표를 완성본으로 인정하지 않는다. 본문은 자연스러운 한국어 학술 평서형으로 작성하며 전문용어와 모델명은 필요한 경우 원어를 병기한다. 같은 수치·한계의 반복, 불필요한 영문 문장, 과장 및 개발 로그 중심 서술을 피한다.
-
-## 작성 환경 및 최종 검증 기록
-
-별도 재현성 기록에 실제 Solar Pro 4 작성 세션의 provider/model ID, 하네스 버전, 선택된 reasoning level, context/output limit 및 확인 방법을 기록한다. 공식 사양과 실제 적용값을 구분하고, 확인 가능한 토큰 사용량만 기록한다. 권장 reasoning level은 max이며 실제 사용자가 선택한 설정을 유지하고 실제 사용값을 숨기거나 바꾸지 않는다. Skill·참조 문서·bundle 버전/해시와 작성 이력을 연결한다. Python 등은 문서 서식, 표·그림 삽입, 검증에만 사용하고 다른 모델이 본문을 작성하지 않는다.
-
-실제 DOCX를 report 폴더에 저장하고 기존 파일은 보존한다. 본문 11pt, 표지와 참고문헌을 포함한 전체 20쪽 이하, 그림/표 번호 및 본문 참조, 구조 이미지 가독성, 표 잘림, 필수 평가 항목, 원본 수치·단위·출처 일치, AI/문헌/추정/해석/실패 구분을 검증한다. 사용 가능한 렌더러로 실제 페이지와 배치를 확인하고 렌더링이 불가능하면 페이지 수와 배치 검증을 미확인으로 표시한다. 계획이나 목차만으로 종료하지 않는다. 결과물 경로, 검증 결과, 미확인 사항, Skill 보완 후보를 별도 기록한다. Skill 개선은 보고서 검토 후 수행하고 본문 직접 수정으로 대체하지 않는다. 새 세션에서 간단한 작성 요청만으로 재현 검증하며 실제 검증하지 않은 reasoning 수준의 품질을 보장하지 않는다.
-
-## 단일 작성 및 공식 제출 계약
-
-### 활성 자료와 중단 조건
-
-유일한 작성 자료는 통합 run의 `opencode/current/`이며, 고정 요청은 `prompts/REPORT_IN_OPEN_CODE.md`다. 저장소 루트에서 `python scripts/finalize_report.py verify-current`가 성공해야 작성한다. current 누락·손상·bundle/Skill/참조문서/원본/그림/request hash 불일치 시 즉시 중단하며 과거 버전이나 archive로 대체하지 않는다. `archive/historical_handoffs/`는 읽기 전용 이력이고 작성·자동 선택·활성 handoff 패키징에서 제외한다.
-
-실제 Solar 작성 세션의 provider/model ID, OpenCode 버전, reasoning, context window와 output limit은 해당 세션 기록으로 확인한다. 사전 준비 시점의 모델 메타데이터는 미래 세션의 실행 증거가 아니다. 선택한 설정은 변경하거나 추정하지 않는다. 세션 증거 파일 및 Skill 읽기 목록을 별도 `session_record.json`에 해시와 함께 남긴다. 이 구조는 기록의 연결과 완전성을 검사할 뿐, 외부 하네스가 진짜임을 암호학적으로 인증하지는 않는다.
-
-### 초안 형식 및 분량
-
-Solar Pro 4가 한국어 본문을 작성하고 `report/staging/<session-id>/`에 초안 Markdown, author review 및 session record를 저장한다. 본문은 A4, 사방 20 mm, 11 pt, 줄 간격 1.15다. 표지·목차·초록·별도 요약 및 제출자 정보는 기본 생략한다. 목표 15–18쪽, 총 20쪽 절대 상한(표지·참고문헌·부록 포함)이다. 20쪽을 넘으면 중복 설명, 기술 로그·경로 부록, 큰/중복 이미지, 불필요한 빈 공간을 먼저 줄인다. 필수 화학 내용과 그림 삭제 또는 11 pt 미만 축소로 제한을 맞추지 않는다.
-
-표는 최대 6열, 열 폭 가독성, 행 나눔 방지와 페이지 반복 머리글을 적용한다. 긴 논의와 파일 경로·전체 해시는 본문 표에 넣지 않는다. 이미지 원본은 `--image-root` 기준 상대 경로를 사용하고 파일 크기·실존 여부·중복을 검사한다. 그림 축·범례·구조·캡션은 실제 서로 일치해야 한다. 같은 Solar 본문에서 변환한 DOCX를 기준으로 PDF를 만든다. 별도 PDF 본문 작성은 허용하지 않는다.
-
-### 공식 최종 승인 경로
-
-유일한 승인 명령은 다음이다.
+From the repository root, run:
 
 ```powershell
-python scripts/finalize_report.py finalize --draft report/staging/<session-id>/report.md --review report/staging/<session-id>/author_review.json --session-record report/staging/<session-id>/session_record.json
+python scripts/finalize_report.py verify-current
 ```
 
-기본 출력은 DOCX와 PDF 모두이며 `--format docx` 또는 `--format pdf`로 하나를 지정할 수 있다. Finalizer는 current 검증, 세션 설정·Skill 읽기·초안 작성 증거 결속, content gate, 레이아웃 정규화, Word COM 또는 설치된 LibreOffice의 실제 페이지 수, PDF 확인, 11 pt/A4/표/그림 조건과 최종 파일 SHA-256을 실행한다. 렌더러 부재, 검수 누락/실패, 실제 페이지 수 미확인, 20쪽 초과, 필수 구조 그림 누락 또는 파일 해시 불일치가 있으면 `report/final/`에 아무 승인 산출물도 게시하지 않는다. DOCX 내부 `app.xml` 페이지 수나 예상 페이지 수로 대체할 수 없다. 어떤 렌더러 결과든 20쪽을 초과하면 실패다. 출력은 검사한 bytes와 같은 경우에만 `report/final/<release-id>/`에 원자적으로 게시되고 manifest가 포함된다.
+Read the current Skill and all references plus current `report_facts.json`, `report_facts.md`, `report_outline.md`, `required_figures.json`, bundle, and manifest. Only `runs/<run-id>/opencode/current/` is active. Do not scan archive/old version folders, use an earlier report as a template, or fallback if current is absent or corrupt. The exact user request can be short; this Skill contains the full instructions.
 
-`render_report.py`와 `report_layout_gate.py`는 `report/final/` 직접 출력을 거부한다. 다른 경로에 외부 도구가 임의 파일을 만드는 행위를 완전히 차단할 수는 없으므로 공식 제출물로 인정되는 경로는 finalizer 게시물로 한정한다. 자동 검수는 화학적 진실성이나 실제 수동 육안 검토를 독립 인증하지 않는다. 필요한 의미 검수와 페이지 시각 검수 기록이 실제로 완료되어야 한다. 보고서의 실패 원본, 미산출 값 및 한계는 감추지 않는다.
+Solar Pro 4 writes the Korean Markdown draft, completed content review, and actual session record under `report/staging/<session-id>/`. Record provider/model/reasoning/context/output and Skill-read/write evidence from that actual session; preparation metadata is not session evidence. Do not claim an unobserved model setting. The content review links every criterion to body location/excerpt, source path, numeric check, and relevant figure IDs. Human chemical/mechanism/citation review is required where automation cannot decide.
 
-### 내용 검수 필수 항목
+Render the reviewed draft:
 
-작성 전후 실제 본문, 표, 그림을 원본 bundle 및 target evidence와 대조한다. review template의 `PENDING`은 검수 완료가 아니다. Celecoxib에서는 기존 schema-v3의 일곱 내용 기준과 11개 semantic check를 모두 유지한다. 각 항목은 본문 위치, 실제 excerpt, 원본 상대 경로, 수치 검산 방법/결과, 그림 파일/caption 및 reviewer note를 연결한다. 자동으로 판정할 수 없는 항목은 사람의 실제 검토를 기다리고 미확인 상태로 둔다.
+```powershell
+python scripts/finalize_report.py render-draft --draft report/staging/<session-id>/report.md --review report/staging/<session-id>/review.json --session-record report/staging/<session-id>/session_record.json
+```
 
-필수 내용은 다음과 같다.
+This creates a unique `report/staging/<session-id>/renders/<render-id>/` containing one DOCX body, a PDF made from that DOCX, hash-bound content/layout records, and a pending visual-review template. It automatically inserts manifest figures, sets A4/20 mm/11 pt, checks table rules, verifies every required DOCX drawing/relationship/source hash/caption, checks actual rendered PDF image objects, invokes an installed actual renderer, and enforces at most 20 pages. It does not publish and cannot mark visual review PASS.
 
-1. 전체 2단계 정방향 구조 반응식, AiZynthFinder 탐색 경로와 문헌 기반 확장 경로의 출처 구분, 대안 경로의 선택/배제 이유.
-2. S01 Claisen 축합의 enolate 형성과 염기 역할, S02 pyrazole 고리화 및 치환 위치·N 결합의 구조 연결성, 위치이성질체 가능성.
-3. ASKCOS/Parrot 각 단계의 원본 top 3 조건, 점수 의미, 온도·단위 및 우선 검토 이유. 원본 amount를 실험 당량으로 오해하지 않는다. Kelvin↔Celsius 변환은 독립 계산한다. Parrot의 미제공 온도는 null이다.
-4. Yield-BERT 실제 원출력, scaler 미확보 및 수율 미채택 이유. DRFP fingerprint와 회귀모델을 구분하고 Experiment05 Random Forest와 다른 XGBoost 기록을 혼동하지 않는다. 데이터셋 revision, split/누출 문제, 내부 holdout, 표본 수, 모델 설정, MAE/RMSE/R², 평균 baseline, domain 지원 및 유사도와 성능 그림을 원본에서 확인한다.
-5. AI 수율은 검증된 값이 없으므로 null이다. 문헌 분리 수율 100%/90%는 문헌 관측으로 별도 표시한다.
-6. MOPAC Experiment02/03의 물질별 동일 실행 열화학·HOMO/LUMO/gap·전하·GNORM을 연결한다. 후속 최저 GNORM을 초기 시도와 혼합하지 않는다. SCF와 정상 종료, 기하 수렴을 구분하며 GNORM 미달은 부분 수렴으로 표시한다. 단순 생성열 차이를 pKa나 반응 장벽으로 주장하지 않는다.
-7. EPI Suite 예측과 내부 DB 참고값, 문헌 실측값을 구분하고 경로상 5개 물질의 MP/BP·형태를 검토한다. Hydrazine free base 계산을 hydrochloride와 동일시하지 않는다. MP 아래에서 순물질을 액체라고 하지 않으며 순물질 상태만으로 용액의 용해성·반응성을 결론 내리지 않는다.
-8. Discovery Studio에서 실제 수행한 CPK 구조 시각화와 RDKit 정량 접근성 결과를 구분한다. 원자 번호 기준, 대상 분자, 반응 중심, 접근 방향, conformer 및 거리 단위를 정확히 연결한다. 입체장애만으로 위치선택성·속도·수율을 확정하지 않는다.
-9. 하네스 비교가 미수행이면 그 이유를 명시한다. 수행했다고 주장하지 않는다.
-10. 각 그림의 실제 콘텐츠, 축, 범례, 단계, 분자, 캡션과 본문 참조를 확인한다. 필수 전체 경로 그림 및 지정 분석 그림은 실제 삽입하고 중복 그림을 제거한다.
-11. 문헌 DOI 서지, 데이터셋 revision, 모델 구현/버전은 확인된 원본 근거에 연결한다. 인용되지 않은 수치나 검증되지 않은 주장을 추가하지 않는다.
+A human must inspect every page of the exact rendered DOCX/PDF, including clipping, structure visibility, captions, tables, and pagination. Fill `visual_review.json` with reviewer identity and the exact `render_proof.json`, DOCX, and PDF SHA-256 values. Then run:
 
-Content gate는 본문 excerpt·표·그림 경로·해시·구조화 수치 대응을 자동 검사한다. 반응기작 정확도, 용액 물성 해석, 그림의 화학적 의미와 학술적 결론은 자동 검수로 완전히 인증되지 않는다. 그 항목은 실제 원본 대조 검토 기록이 있어야 한다. `PASS` 문자열이나 자기 선언만으로 필수 내용 누락을 통과시킬 수 없다.
+```powershell
+python scripts/finalize_report.py approve-render --render-dir report/staging/<session-id>/renders/<render-id> --review report/staging/<session-id>/review.json --session-record report/staging/<session-id>/session_record.json --visual-review report/staging/<session-id>/renders/<render-id>/visual_review.json
+```
 
-최종 보고서 본문은 Solar Pro 4가 작성하며 사람은 본문 문장을 직접 고치지 않는다. 오류가 있으면 근거·Skill/지침을 수정하고 Solar가 draft를 다시 생성한 뒤 같은 공식 게이트를 재실행한다. 기존 실험 원본 변경, 새 모델 호출, 추가 실험 및 유료 호출은 하지 않는다.
+Approval rechecks current bundle/Skill, review/session hashes, DOCX/PDF bytes, content gate, required figure IDs and image objects, actual page counts, A4 margins, 11 pt body, and the human review. Only the exact reviewed files are atomically published under `report/final/<release-id>/`. Single-step `finalize`, direct `report/final/` writes, renderer absence, review pending, any missing figure, or any failed check blocks release. An arbitrary external DOCX can be created outside the repository, but it is not an approved submission unless published by this gate.
+
+Automated gates check file/evidence coverage and format; they cannot certify all chemistry, source interpretation, or truth of a human review. Report preparation readiness is not proof that every experiment succeeded or that the final paper is scientifically correct.
 
 ````
 
@@ -1021,7 +1170,7 @@ The Experiment02 starting SDF and Experiment03 best-geometry SDF retain the same
 {
   "schema_version": 1,
   "run_id": "celecoxib-20261214-experiment01-askcos-local",
-  "created_utc": "2026-12-17T12:19:48+00:00",
+  "created_utc": "2026-12-17T14:15:09+00:00",
   "ready_for_report": true,
   "report_coverage": {
     "complete": true,
@@ -2635,6 +2784,16 @@ The Experiment02 starting SDF and Experiment03 best-geometry SDF retain the same
       "sha256": "c0a9556aed67446ad2444a3cf19c771ea809f094f5bffe9042d9c63619479cfd"
     },
     {
+      "path": "analysis/experiment05/drfp_domain_support.png",
+      "bytes": 45673,
+      "sha256": "c1e8eab7b8973d16d7fdb0ae1d80b7d6c2631f4f15c48f6cc330257ba663f767"
+    },
+    {
+      "path": "analysis/experiment05/drfp_holdout_vs_baseline.png",
+      "bytes": 34302,
+      "sha256": "0838fc6458a9b2386c1d2bceb06e52c574c7550f4a596c571f4eeb1d8aa943ac"
+    },
+    {
       "path": "analysis/experiment06/figures/discovery_studio_2025_client_view_fit.png",
       "bytes": 8591,
       "sha256": "2f062456c067352d047d81236faaffa89fa04f3c7473290e2c6449b098ea674e"
@@ -2723,6 +2882,16 @@ The Experiment02 starting SDF and Experiment03 best-geometry SDF retain the same
       "path": "analysis/experiment08/figures/celecoxib_full_two_step_route.png",
       "bytes": 252437,
       "sha256": "cc053693d5365fb777e2bb47adb13ee85839004a34ee0a6f4fc5ff52e50f1fbe"
+    },
+    {
+      "path": "analysis/experiment08/figures/epi_s01_temperature.png",
+      "bytes": 80287,
+      "sha256": "e3c2e3b5499f9dcd786d1de9abc25656cc063c4d00af6b04587811df98bd3e2e"
+    },
+    {
+      "path": "analysis/experiment08/figures/epi_s02_temperature.png",
+      "bytes": 82120,
+      "sha256": "62f0dae2ead667ff1afa1734fc7400de636fb364126a1f4d388b15d45153c5ad"
     },
     {
       "path": "analysis/experiment08/figures/reaction_center_atom_mapping.png",

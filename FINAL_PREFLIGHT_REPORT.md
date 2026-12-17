@@ -1,58 +1,61 @@
 # OrganicSynthesisFinal report-authoring preflight
 
 Date: 2026-12-17
-Scope: report-writing controls, historical handoff preservation, release gating, and offline verification. No chemistry experiment, model inference, paid API call, Solar Pro 4 call, or final report authoring was performed.
+Scope: report generation reproducibility, canonical evidence, required figure insertion, and fail-closed release checks. No chemical experiment, model inference, paid API call, Solar Pro 4 call, or final report authoring was performed.
 
-## v14 incident
+## Incident findings
 
-The available OpenCode logs confirm the report session ran from a stale user-profile checkout, explicitly read its `final-preflight-prepared-v14` prompt and bundle, and rendered `celecoxib_report_final_v14.docx` with `scripts/render_report.py`. That checkout was not the canonical workspace repository and lacked `skill/synthesis-report/references/celecoxib-evidence.md`. The renderer recorded `rendered_page_count_unverified`; no content, layout, or Word page-gate invocation appears in the available session logs.
+The latest available image-less report is `C:\Users\elsan\Downloads\Celecoxib_Synthesis_Report.docx` (SHA-256 `d66a5b74353d0d8bd22650a56f1c5bb38de7fc5ff96470cc41820a466442139c`). It contains zero inline drawing objects. The corresponding Markdown at `home/celecoxib_report_draft.md` contained no image links, and the local converter `home/convert_md_to_docx.py` did not implement image insertion. The actual session ran from `C:\Users\elsan`, used a custom converter, and did not call the repository's official `render_report.py` / `finalize_report.py` release path. Available session records show Upstage `solar-pro4`, variant `medium`, and fetches of Skill/current-like material, but no hash-bound proof that the canonical `opencode/current` bundle was read. The exact materials loaded into the writing context therefore remain unverified.
 
-Read-only Microsoft Word COM 16.0 repagination confirmed 32 pages. The original file hash is `cef861a36481cad36be42958f58654f2e8aa194cb88a8b193caf8f9f09825a21`. The report-content gate failed with 152 findings across seven semantic criteria. The DOCX was not modified. Session metadata confirms OpenCode 2.5.1, Upstage, model ID `solar-pro4`, variant `medium`; context and output limits were not recorded. Details are preserved in `verification/report_authoring_control/incident_v14.json` and `v14_content_gate.json`.
+The report's asserted `v14` relationship is not supported by the available logs: this 15-page file does not itself establish that it used the old v14 handoff. It is distinct from the older `celecoxib_report_final_v14.docx` incident, whose recorded original hash is `cef861a36481cad36be42958f58654f2e8aa194cb88a8b193caf8f9f09825a21` and whose Word COM 16.0 count was 32 pages. Reasoning for omitting later MOPAC follow-up values cannot be determined from surviving records.
 
-Confirmed cause: the session used an older checkout and v14 materials while v23 existed in the canonical clone, and no enforced final-output gate was used. The logs cannot establish whether every instruction was read, or recover the session context/output limits. See the incident JSON for the full confirmed/unconfirmed split.
+The direct cause of missing images in the 15-page report is confirmed: the Markdown supplied to the used converter had no image references, and that converter had no image insertion implementation. It did not pass through the official renderer or any final approval gate. Whether all latest chemical instructions were read is unverified. The report was not modified during this investigation. The current required-figure gate rejects it with `DOCX has no embedded figure objects`; its hash and inspection evidence are in `verification/report_authoring_control/image_less_report_gate.json`.
 
-## Active and archived paths
+## Canonical evidence and figures
+
+`scripts/build_report_authoring_materials.py` deterministically assembles `report_facts.json`, `report_facts.md`, `report_outline.md`, and `required_figures.json` from retained Experiment01-08 records. It binds 16 original evidence files by relative path and SHA-256, separates initial and follow-up MOPAC results, keeps accepted AI yield null, and records allowed and forbidden interpretations. It does not copy a prior report or run a model.
+
+The manifest binds 10 figures: full two-step reaction scheme; DRFP performance and domain plots; S01 and S02 EPI temperature comparisons; three Discovery Studio structure images; RDKit atom mapping; and RDKit approach vectors. The official renderer inserts each exact asset after its designated outline heading, validates its source hash, embeds an ID/source digest in the DOCX drawing metadata, and writes a caption. Solar Markdown does not need to contain image links. Missing anchors, assets, hashes, or duplicate required figures block rendering.
+
+The synthetic integration smoke rendered the current outline with no Markdown image links. Microsoft Word 16.0 produced a 6-page DOCX/PDF pair. The DOCX contains all 10 required drawing objects; the rendered PDF contains 10 image objects. DOCX checks confirmed A4, 20 mm margins, and 11 pt body style. Evidence is in `verification/report_authoring_control/figure_render_smoke_latest.json`. This is a document-pipeline test, not the final Celecoxib report.
+
+## Active and historical paths
 
 - Sole active handoff: `runs/celecoxib-20261214-experiment01-askcos-local/opencode/current/`
-- Sole fixed authoring request: `prompts/REPORT_IN_OPEN_CODE.md`
-- Historical handoffs and old request prompts: `archive/historical_handoffs/`
-- Drafts/reviews: `report/staging/<session-id>/`
-- Official releases: `report/final/<release-id>/`
+- Sole fixed author request: `prompts/REPORT_IN_OPEN_CODE.md`
+- Historical current generations and earlier handoffs: `archive/historical_handoffs/`
+- Drafts and review records: `report/staging/<session-id>/`
+- Official approved releases only: `report/final/<release-id>/`
 
-The selector validates only `opencode/current`; it does not scan or fall back to archived versions. Missing/corrupt current files, instruction-hash mismatch, bundle mismatch, or request mismatch fail closed. Historical materials remain in GitHub but are excluded from active selection and the handoff ZIP. `.gitattributes` preserves archive and current-handoff bytes so the recorded hashes survive checkout.
+Each current refresh first copies the previous current tree into a dated archive generation, compares file paths, sizes, and SHA-256 values, then creates the new current handoff. The current selector validates only the fixed path and has no historical fallback. Archives are excluded from active bundle and handoff package selection. No prior experiment, original report, or scratch MOPAC/EPI file was deleted. The only official publication path is `scripts/finalize_report.py approve-render`; the legacy one-step finalizer is disabled.
 
-The archive migration contains 52 move entries and 130 historical files. The latest audit verified pre/post hashes for 108 files (all 103 files in prepared handoff directories and five request prompts). For 22 leaf request prompts the original pre-move hashes were not captured because the initial inventory helper treated a file as a directory. A same-volume rename was used and their present hashes are recorded; equality to a missing baseline is not claimed. Five prompts matched an independent read-only checkout or Git-history blob. All five archived current generations independently match their six-file preservation manifests. The limitation is recorded in `verification/report_authoring_control/archive_integrity.json` and the archive manifest.
+## Official report flow
 
-## Official release gate
+1. Verify fixed current, Skill/reference hashes, root/current bundle equality, canonical fact/figure hashes.
+2. Solar Pro 4 writes a Markdown draft and review record under staging using the short Skill request.
+3. The content gate checks the actual draft against the bound review and evidence.
+4. `render-draft` generates versioned staging DOCX/PDF, automatically inserts the required figures, and performs actual Word/LibreOffice layout checks. It records hashes and remains pending human visual review.
+5. A reviewer inspects the exact rendered files and records page count, clipping, captions, and image content against the render proof and file hashes.
+6. `approve-render` repeats current/content/package/layout/hash checks, requires an actual renderer result and <=20 pages, and only then publishes the same reviewed files.
 
-`scripts/finalize_report.py` is the only supported publisher into `report/final/`. It requires a verified current handoff, bound draft/session/review records, current Skill hashes, content review, A4/20 mm/11 pt document checks, <=6 table columns, non-splitting/repeating table headers, embedded non-duplicated images, actual Word/LibreOffice rendering, and <=20 rendered pages. DOCX and PDF are produced from the same normalized DOCX. Publication occurs only after all gates pass and the reviewed/returned file hashes match. Direct rendering into `report/final/` is rejected.
+The 20-page limit is enforced against actual renderer output. Regression tests use Word COM to verify an exact 20-page document passes and 21/32-page documents fail. The official path requires human visual review; it does not synthesize a PASS. The gate cannot stop a model from writing an unofficial file outside the repository, but that file cannot be published as the official release without passing the gate.
 
-The gate cannot prevent a model from creating an unreviewed file outside the official release path. It blocks official approval/publication unless the required checks and evidence are present. It also cannot cryptographically authenticate exported external-session logs or independently prove chemical correctness; the required human/source-based semantic review remains necessary.
+## Verification
 
-## Retained academic and chemistry review rules
+- `python -m compileall -q scripts tests verification/report_authoring_control`: passed.
+- `python -m unittest discover -s tests`: **122/122 passed** on the latest source state.
+- `python scripts/project.py check`: `preparation_valid`; it confirms file readiness only, not chemical validation.
+- `python scripts/opencode_handoff.py verify-current`: passed; selected fixed `opencode/current`, no fallback.
+- `python scripts/finalize_report.py verify-current`: passed; Skill/reference, manifest, root/current bundle, request, evidence, and figure bindings verified.
+- Current handoff: `runs/celecoxib-20261214-experiment01-askcos-local/opencode/current/`; manifest SHA-256 `478131e3b97ec4383daf53567d9b7a4c401203ccf71d8d161e89cd91d362d681`; root and current bundle SHA-256 `0f52d7a0d4909cc0c2b7efcca7a682ed236b26d91010153a8d512edc8ab9e91e`; fixed request SHA-256 `2b8ca421fa73d6a1248a779daffbf2835c0bf632c1c2c46d33a0a365750aff0a`.
+- Required-figure integration: 10/10 DOCX drawing objects and 10/10 rendered PDF image objects; Word 16.0 reported 6 pages for the synthetic smoke document.
+- The image-less report above failed the actual DOCX package gate as expected.
+- Microsoft Word COM tests verified exact 20 pages pass, 21 and 32 pages fail; the 20-page PDF page count and output hashes matched the layout verification record.
+- LibreOffice was not installed; Word COM was available and used.
+- Historical archive refreshes and source records are preserved. The final distributable ZIP will be generated only after the source commit is pushed; its independent extraction/test and SHA-256 are recorded in the accompanying external handoff manifest.
 
-- Solar Pro 4 authors the Korean report body; no report was generated in this preflight.
-- A4, 20 mm margins, 11 pt body, target 15–18 pages, hard maximum 20 pages.
-- Existing Celecoxib-specific semantic checks and row-local molecule/step/atom/evidence bindings remain enabled.
-- S01/S02 mechanism and pyrazole substitution checks, salt/SMILES distinctions, ASKCOS/Parrot candidates and units, Yield-BERT/DRFP limits, MOPAC run/GNORM bindings, EPI Suite states, Discovery Studio/RDKit distinctions, figure/caption review, and failed/unavailable outcomes remain in the Skill and content review template.
-- AI yield remains null; literature yields are separate. Partial MOPAC optimization is not described as full convergence or a reaction barrier.
-- Automated checks are not presented as complete chemical validation. The reviewer must record actual report locations and inspect figures and chemistry.
+## Limits and readiness
 
-## Verification performed
+Automated gates establish file, source-binding, formatting, figure, and rendering checks. They do not certify chemical meaning, citation quality, or the Solar-authored prose. A human must review those items and visually inspect every page. The actual Solar report has not yet been regenerated, so its content and page count are not claimed as verified.
 
-- Full local regression suite: **118/118 passed**.
-- Independent handoff ZIP extraction (Windows `tar` to a short path): **118/118 passed**; `compileall`, `project.py check`, fixed-current selection, and finalizer current verification passed. ZIP CRC and every packaged-file SHA-256 passed. The ZIP excludes archive history and final reports.
-- Word COM 16.0 layout test: an actual 20-page generated DOCX passed; 21-page and 32-page documents were blocked. The test also checked Word-exported PDF page count for the 20-page case. The actual v14 report measured 32 pages and failed content review.
-- Python `compileall -q scripts tests`: passed locally and in the independent ZIP extraction.
-- `project.py check`: `preparation_valid`; this is a file/readiness check, not chemical or model validation.
-- `opencode_handoff.py verify-current` and `finalize_report.py verify-current`: selected only the fixed current path and verified the manifest, bundle, request, Skill references, and figure hashes.
-- `verify_historical_handoffs.py`: passed with the explicit 22-file pre-move hash gap above.
-- LibreOffice was not found; Word COM was available and used.
-
-At the time of this verification record, the current root/current handoff bundle SHA-256 is `9f80ef585e22883e45411920ed4d77a8224a00d24597ec37ca9cd22d8dda3b5a`; current handoff manifest SHA-256 is `707c4e410f812151afc77116aafaa24a8e3d9ad1ebafce4a22878f761e5b941e`; fixed request SHA-256 is `6619fb42072f7ad2289bead2c273974c1ad67c35e7c2756d6fd3d5089a4b8502`. Skill/reference hashes are recorded in the current handoff manifest.
-
-An independent ZIP build from commit `aa457f3499f6a74cf697d9f1e7bd2bf35782179f` passed 118/118 tests. A later ZIP build exposed a regression in a test that creates historical attempts: that helper rewrote the canonical root bundle and thereby invalidated current. The implementation was changed so only the fixed `current` attempt owns and writes the canonical bundle, and the test now asserts that historical attempts leave it untouched. The corrected full local suite passed 118/118. The corrected source and preflight are committed before generating the final ZIP; its CRC, entry hashes, fixed-current verification, and full independent test run are confirmed in the final completion report and external manifest.
-
-## Readiness decision
-
-**READY_FOR_SOLAR (authoring preparation only).** Use the sole fixed paths above. Before writing, OpenCode must verify the current manifest and hashes, read the current Skill/references, confirm the actual Solar Pro 4 provider/model/settings for that session, and write only into staging. The report is not approved until the official finalizer passes. No claim is made about the content or page count of a not-yet-written final report.
+**READY_FOR_SOLAR — authoring preparation only.** Use the one-sentence request in `prompts/REPORT_IN_OPEN_CODE.md`; the Skill leads the writer through the fixed current materials. The official report remains a draft until the exact Solar-authored output passes content review, actual rendering, human visual review, and the official finalizer.

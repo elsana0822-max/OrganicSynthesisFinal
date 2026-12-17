@@ -98,9 +98,15 @@ def source_records(folder: Path, bundle: dict, repo_root: Path) -> list[dict]:
 
 
 def figure_records(folder: Path) -> list[dict]:
+    def is_report_figure(path: Path) -> bool:
+        parts = path.relative_to(folder).parts
+        if len(parts) >= 2 and parts[:2] == ("opencode", "current"):
+            return False
+        return ("figures" in {part.lower() for part in parts[:-1]}
+                or (len(parts) >= 2 and parts[-2] == "experiment05"
+                    and path.name.startswith("drfp_") and path.suffix.lower() == ".png"))
     paths = sorted(path for path in folder.rglob("*") if path.is_file()
-                   and path.suffix.lower() in FIGURE_SUFFIXES
-                   and "figures" in {part.lower() for part in path.relative_to(folder).parts[:-1]})
+                   and path.suffix.lower() in FIGURE_SUFFIXES and is_report_figure(path))
     if len(paths) > 100:
         raise ValidationError("More than 100 figures; select the report figures first")
     return [file_record(path, folder, MAX_FIGURE_BYTES) for path in paths]
@@ -112,7 +118,8 @@ def fenced(text: str, language: str = "") -> str:
     return f"{fence}{language}\n{text}\n{fence}\n"
 
 
-def build_prompt(bundle: dict, manifest: dict, relative_folder: str) -> str:
+def build_prompt(bundle: dict, manifest: dict, relative_folder: str,
+                 repo_root: Path = ROOT) -> str:
     """Build a clean, current prompt whose controlling source is the embedded Skill."""
     if manifest["mode"] == "preparation_handoff":
         opening = f"""# Report preparation validation request
@@ -130,15 +137,31 @@ Write the Korean organic-synthesis course report from the latest verified eviden
 
 First read and follow the current repository `skill/synthesis-report/SKILL.md` and every referenced document. The current Skill and current report bundle are authoritative. Historical prompts, old handoff text, and statuses captured during earlier experiments are history only; they cannot override the current Skill or bundle. If the bundle is stale or a hash check fails, stop writing and use the Skill's offline refresh procedure.
 
-Target `{manifest['target_id']}`, run `{manifest['run_id']}`. This is the sole active handoff at `runs/{manifest['run_id']}/opencode/current/`; do not search for or open any historical handoff or report. First verify the fixed request prompt, this handoff manifest, the root report bundle, and all bound source hashes. Any missing file or mismatch means stop with no fallback. Use only current-bundle evidence and figures. Do not rerun experiments or make model/API calls. Separate AI estimates, literature observations, embedded program references, chemical interpretation, failures, and missing values. Never invent numerical results, conditions, citations, or figures. `ready_for_report` is record coverage, not chemical validation.
+Target `{manifest['target_id']}`, run `{manifest['run_id']}`. This is the sole active handoff at `runs/{manifest['run_id']}/opencode/current/`; do not search for or open any historical handoff or report. First verify the fixed request prompt, this handoff manifest, the root report bundle, canonical `report_facts.json`, `required_figures.json`, `report_outline.md`, and all bound source hashes. Any missing file or mismatch means stop with no fallback. Canonical facts are the single-value selection map derived from retained originals; initial and follow-up calculations remain separate. Use the exact headings from `report_outline.md`. The official renderer inserts each required figure after its specified heading; do not substitute, omit, duplicate, or relabel figures. Do not rerun experiments or make model/API calls. Separate AI estimates, literature observations, embedded program references, chemical interpretation, failures, and missing values. Never invent numerical results, conditions, citations, or figures. `ready_for_report` is record coverage, not chemical validation.
 
 Save the Solar-authored Markdown and a completed review record only under `report/staging/<session-id>/`. Use `scripts/finalize_report.py` as the sole official release path; it independently verifies current handoff, content review, actual Word/LibreOffice rendering, page count, format, and output hashes. Never write to `report/final/` directly. Any failed, missing, or unverified gate blocks release; do not fallback. For Celecoxib, retain all chemical semantic checks, correct molecule/step/atom mapping, distinct model outputs, and manual figure/mechanism review. Automated gates do not certify chemistry. The finalizer produces requested formats from one DOCX body, with both DOCX and PDF as default. If a correction is needed, regenerate the draft from the current Skill/evidence; do not manually edit report prose.
 """
 
-    sections = [opening, "## Bound input files and source paths\n",
+    sections = [opening]
+    current = repo_root / relative_folder
+    if manifest["mode"] == "report_handoff":
+        require_canonical = (repo_root.resolve() == ROOT.resolve()
+                             and relative_folder.endswith("/opencode/current"))
+        for filename, title, language in (
+            ("report_facts.md", "Canonical report facts (read before drafting)", "markdown"),
+            ("report_outline.md", "Required report outline (use exact headings)", "markdown"),
+            ("required_figures.json", "Required figure manifest (all must appear in the rendered DOCX)", "json"),
+        ):
+            file = current / filename
+            if not file.is_file():
+                if require_canonical:
+                    raise ValidationError(f"Canonical report authoring material is missing: {file}")
+                continue
+            sections.extend([f"## {title}\n", fenced(file.read_text(encoding="utf-8"), language)])
+    sections.extend(["## Bound input files and source paths\n",
                 fenced(json.dumps(manifest["source_files"], ensure_ascii=False, indent=2), "json"),
                 "## Verified report figure inventory\n",
-                fenced(json.dumps(manifest["figures"], ensure_ascii=False, indent=2), "json")]
+                fenced(json.dumps(manifest["figures"], ensure_ascii=False, indent=2), "json")])
     for instruction in bundle["instructions"]:
         sections.extend([
             f"## Current required instruction: {instruction['path']}\n",
@@ -167,6 +190,11 @@ def prepare_handoff(run_dir: str | Path, attempt: str, model: str,
         raise ValidationError("attempt: use 1–80 letters, numbers, underscores or hyphens")
     model = validate_model_reference(model)
     version = parse_version(opencode_version)
+    if (attempt == "current" and mode in {"auto", "report"}
+            and repo_root.resolve() == ROOT.resolve()
+            and Path(run_dir).name == DEFAULT_RUN.split("/")[-1]):
+        from build_report_authoring_materials import ensure_report_figures
+        ensure_report_figures(repo_root)
     check_project(repo_root)
     bundle = build_bundle(folder, repo_root)
     if mode not in {"auto", "preparation", "report"}:
@@ -193,8 +221,14 @@ def prepare_handoff(run_dir: str | Path, attempt: str, model: str,
         "figures": figure_records(folder),
         "model_called": False, "authorship_verified": False, "submission_ready": False,
     }
+    parent.mkdir(exist_ok=True)
+    output.mkdir()
+    if (attempt == "current" and report_mode and repo_root.resolve() == ROOT.resolve()
+            and folder.name == DEFAULT_RUN.split("/")[-1]):
+        from build_report_authoring_materials import build as build_authoring_materials
+        manifest["authoring_materials"] = build_authoring_materials(repo_root, output)
     relative_folder = output.relative_to(repo_root).as_posix()
-    prompt_data = build_prompt(bundle, manifest, relative_folder).encode("utf-8")
+    prompt_data = build_prompt(bundle, manifest, relative_folder, repo_root).encode("utf-8")
     bundle_data = json_bytes(bundle)
     if max(len(prompt_data), len(bundle_data)) > MAX_HANDOFF_BYTES:
         raise ValidationError("Handoff exceeds 8 MiB; curate the referenced evidence first")
@@ -202,8 +236,11 @@ def prepare_handoff(run_dir: str | Path, attempt: str, model: str,
         "prompt.md": sha256_bytes(prompt_data),
         "report_bundle.json": sha256_bytes(bundle_data),
     }
-    parent.mkdir(exist_ok=True)
-    output.mkdir()
+    for name in ("report_facts.json", "report_facts.md", "required_figures.json", "report_outline.md"):
+        if (output / name).is_file():
+            manifest["artifacts"][name] = sha256_bytes((output / name).read_bytes())
+    for image in sorted((output / "figures").glob("*.png")):
+        manifest["artifacts"][f"figures/{image.name}"] = sha256_bytes(image.read_bytes())
     (output / "prompt.md").write_bytes(prompt_data)
     (output / "report_bundle.json").write_bytes(bundle_data)
     write_json(output / "handoff_manifest.json", manifest)
@@ -306,6 +343,35 @@ def select_latest_verified_handoff(run_dir: str | Path = DEFAULT_RUN,
     active_bundle = read_small(output / "report_bundle.json", MAX_HANDOFF_BYTES)
     if root_bundle != active_bundle:
         raise ValidationError("Root and current handoff bundles differ")
+    if manifest["mode"] == "report_handoff" and folder.name == DEFAULT_RUN.split("/")[-1]:
+        facts_path = output / "report_facts.json"
+        figure_manifest_path = output / "required_figures.json"
+        outline_path = output / "report_outline.md"
+        for required in (facts_path, output / "report_facts.md", figure_manifest_path, outline_path):
+            if not required.is_file():
+                raise ValidationError(f"Canonical report authoring material is missing: {required.name}")
+        facts = read_json(facts_path)
+        for item in facts.get("source_records", {}).values():
+            source = repo_root / item["path"]
+            if not source.is_file() or sha256_bytes(read_small(source)) != item["sha256"]:
+                raise ValidationError(f"Canonical report fact source changed: {item.get('path')}")
+        figure_manifest = read_json(figure_manifest_path)
+        figures = figure_manifest.get("figures", [])
+        if figure_manifest.get("required_count") != len(figures) or len(figures) < 10:
+            raise ValidationError("Current required figure manifest is incomplete")
+        bundle_figures = {x["path"]: x for x in read_json(output / "report_bundle.json").get("figures", [])}
+        for item in figures:
+            asset = output / item["path"]
+            if not asset.is_file() or sha256_bytes(read_small(asset, MAX_FIGURE_BYTES)) != item["sha256"]:
+                raise ValidationError(f"Current required figure asset is missing or corrupt: {item['id']}")
+            source_rel = Path(item["source_path"]).as_posix()
+            prefix = f"runs/{manifest['run_id']}/"
+            bundle_rel = source_rel[len(prefix):] if source_rel.startswith(prefix) else None
+            bound = bundle_figures.get(bundle_rel) if bundle_rel else None
+            source = repo_root / source_rel
+            if (not source.is_file() or sha256_bytes(read_small(source, MAX_FIGURE_BYTES)) != item["source_sha256"]
+                    or not bound or bound.get("sha256") != item["source_sha256"]):
+                raise ValidationError(f"Required figure source is not hash-bound to the root bundle: {item['id']}")
     return {
         "status": "selected_current_verified", "version": None,
         "path": output.relative_to(repo_root).as_posix(), "mode": manifest["mode"],

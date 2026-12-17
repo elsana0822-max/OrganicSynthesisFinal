@@ -1,32 +1,33 @@
-# Report preparation and release commands
+# Reproducible project and report tools
 
-All commands run offline unless stated otherwise.
+Run from the repository root. The code uses existing project outputs and does not call a chemistry model or a language model unless a separate experiment runner is explicitly invoked.
 
-## Current preparation
-
-```powershell
-python scripts/current_report_handoff.py verify
-python scripts/current_report_handoff.py prepare
-```
-
-`verify` checks only the fixed `runs/celecoxib-20261214-experiment01-askcos-local/opencode/current/`. It never scans numbered versions or falls back. `prepare` refreshes the root bundle, archives a valid previous current generation by hash, and creates a new current handoff. It reads the installed OpenCode version only; it does not start a model session.
-
-Historical handoffs are preserved in `archive/historical_handoffs/` and excluded from active selection and handoff packaging.
-
-## Official report release
-
-Solar-authored Markdown, `author_review.json`, and `session_record.json` belong in `report/staging/<session-id>/`. The only official publishing command is:
+## Current report materials
 
 ```powershell
-python scripts/finalize_report.py finalize --draft report/staging/<session-id>/report.md --review report/staging/<session-id>/author_review.json --session-record report/staging/<session-id>/session_record.json
+python scripts/finalize_report.py verify-current
 ```
 
-It defaults to DOCX and PDF generated from one DOCX. The command checks the fixed current handoff, session evidence, content gate, actual Word/LibreOffice rendering, page count, document geometry, tables, images, and output hashes. Files enter `report/final/<release-id>/` only after every required gate passes. Renderer absence or any missing/failed check blocks publication. `render_report.py` and `report_layout_gate.py` refuse direct writes into `report/final/`.
+The fixed report handoff is `runs/celecoxib-20261214-experiment01-askcos-local/opencode/current/`. `current_report_handoff.py prepare` archives the previous current snapshot, regenerates the bundle and canonical report facts, stages the required figure manifest/assets, and verifies hashes offline. Archives are not searched as fallbacks.
 
-Other useful offline checks:
+`build_report_authoring_materials.py` derives the target-specific facts and ten required figures from retained source files. It creates no new chemical prediction. `render_report.py` automatically inserts every hash-bound required image after its exact outline heading. The report cannot be rendered if a required source, image, hash, or heading is missing. Solar does not need to author Markdown image links.
+
+## Official report staging and approval
+
+Solar's Korean Markdown draft, content review, and actual session record belong in `report/staging/<session-id>/`. First render to a unique staging subdirectory:
 
 ```powershell
-python scripts/project.py check
-python -m unittest discover -s tests
-python -m compileall -q scripts tests
+python scripts/finalize_report.py render-draft --draft report/staging/<session-id>/report.md --review report/staging/<session-id>/review.json --session-record report/staging/<session-id>/session_record.json
 ```
+
+The command validates current materials, inserts required images, produces DOCX and PDF from one body, checks the required image relationships/captions, invokes an available real renderer, and verifies A4, 20 mm margins, 11 pt text, tables, and actual page limits. It returns `AWAITING_HUMAN_VISUAL_REVIEW` and never publishes.
+
+A human inspects every page of the exact rendered DOCX/PDF and completes the render-hash-bound `visual_review.json`. Then run:
+
+```powershell
+python scripts/finalize_report.py approve-render --render-dir report/staging/<session-id>/renders/<render-id> --review report/staging/<session-id>/review.json --session-record report/staging/<session-id>/session_record.json --visual-review report/staging/<session-id>/renders/<render-id>/visual_review.json
+```
+
+Only `approve-render` publishes the exact reviewed files under `report/final/<release-id>/`. The legacy single-phase `finalize` command is intentionally blocked. Do not write directly to `report/final/`. An external unverified DOCX may exist elsewhere, but it is not an approved deliverable.
+
+Automated checks do not certify scientific interpretation or the truth of a human visual review. Keep manual chemistry/source review distinct from automated file and content coverage checks.

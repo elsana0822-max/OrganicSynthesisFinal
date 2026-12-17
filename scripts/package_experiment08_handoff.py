@@ -69,6 +69,7 @@ for rel in [
     "scripts/report_layout_gate.py", "scripts/report_content_gate.py", "scripts/report_semantic_checks.py", "scripts/word_page_gate.ps1",
     "scripts/run_aizynth.py", "scripts/draw_structures.py", "scripts/draw_full_route.py", "scripts/solar_report.py", "scripts/prepare_solar_pro4_request.py", "scripts/opencode_handoff.py", "scripts/finalize_experiment08.py",
     "scripts/package_experiment08_handoff.py", "scripts/current_report_handoff.py",
+    "scripts/build_report_authoring_materials.py",
     "scripts/archive_historical_handoffs.py", "scripts/verify_historical_handoffs.py",
     "scripts/finalize_report.py", "tests", "report", "templates", "literature",
     "prompts/REPORT_IN_OPEN_CODE.md", "prompts/LAPTOP_PREPARE.md", "school_handoff",
