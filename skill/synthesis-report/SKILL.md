@@ -9,9 +9,9 @@ description: 대상 물질의 합성 경로, 단계별 반응 조건, 수율 적
 
 짧은 보고서 작성 요청만으로 다음을 실제 수행한다. 초안이나 실행 안내만 반환하는 것은 완료가 아니다.
 
-1. 저장소 루트에서 `python scripts/finalize_report.py verify-current`를 한 번 실행한다. 실패하면 중단한다. 성공하면 current의 report_facts.md, report_outline.md, required_figures.json 및 references/report-rules.md와 해당 대상 evidence를 먼저 읽는다. report_facts.json과 report_bundle.json은 필요한 항목만 조회한다. 기계적 해시 검증은 프로그램 결과를 이용하고 원본 전체를 대화에 반복 적재하지 않는다. 원본은 누락·충돌·정확한 인용 확인에 필요한 부분만 추가 조회한다. 아래 실험 및 품질 기준은 모두 유지한다.
+1. 저장소 루트에서 `python scripts/finalize_report.py verify-current`를 한 번 실행한다. 실패하면 중단한다. 성공하면 current의 report_facts.md, report_outline.md, required_figures.json 및 references/report-rules.md와 해당 대상 evidence를 먼저 읽는다. report_facts.json과 report_bundle.json은 필요한 항목만 조회한다. 기계적 해시 검증은 프로그램 결과를 이용하고 원본 전체를 대화에 반복 적재하지 않는다. 원본은 누락·충돌·정확한 인용 확인에 필요한 부분만 추가 조회한다. 아래 실험 및 품질 기준은 모두 유지한다. 특히 references/report-rules.md의 대상별 section completion matrix를 본문 작성 및 기존 검토 기록의 필수 완료 기준으로 사용한다. 수치 제시·화학적 해석·한계가 모두 있어야 완료이며, 한계만 언급하거나 원본 경로만 제시하는 것은 누락이다.
 2. Solar Pro 4가 개요의 정확한 제목과 필수 수치·표·단계별 화학 분석을 포함한 Markdown 본문을 staging에 작성한다. 그림은 manifest가 삽입하므로 별도 이미지 링크나 경로 목록을 본문에 넣지 않는다. SMILES는 일반 문단 또는 코드 블록으로 작성할 수 있다. 세션 정보는 별도 기록에 둔다.
-3. Keep actual session evidence and content review beside the staged draft. The finalizer computes and writes the draft path/SHA-256; do not calculate hashes manually. Run the single official render command in section 15. Do not create a separate DOCX converter.
+3. 실제 세션 증거와 기존 본문 검토 기록을 staging에 저장한다. section completion matrix의 각 절을 실제 초안과 대조하여 누락을 작성 단계에서 해결한다. 해시는 finalizer가 계산한다. §15의 공식 render-draft 명령을 실행하며 별도 DOCX 변환기를 만들지 않는다.
 4. 실패하면 오류를 모아 한 번의 수정으로 해결하고 한 번만 재렌더링한다. 동일 오류 반복, API 제한, 환경·코드 오류 또는 두 번째 실패 시 즉시 중단하여 오류와 staging 경로를 보고한다. 검수기를 수정하거나 우회하지 않는다. 기존 자료나 실험을 다시 생성하지 않는다.
 5. 성공하면 실제 그림이 삽입된 DOCX/PDF와 검수 상태를 반환하고 사람의 시각 검토를 기다린다. approve-render만 최종 게시한다. 승인 전 파일은 검토용으로 명시한다.
 
@@ -127,7 +127,7 @@ OpenCode/Pi/Feynman 비교는 동일 Skill hash, 입력 및 같은 모델/provid
 
 새로운 `reaction_center_atom_mapping.png`는 RDKit을 이용한 2차원 주석 이미지이다. Experiment07의 접근성 분석 수치와 Experiment06의 Discovery Studio 3D 구조 캡처는 선행 작업으로 연결되어 있다. Experiment08에서는 최초 실행 시 `Set Up Discovery Studio` 창이 열렸고, 이후 재시도에서 SDF 파일을 불러왔으나 그래픽 뷰포트가 검은 화면으로 남아(`FAILED_RENDER_BLACK_GRAPHICS_VIEW`) 새로운 Discovery Studio 반응 중심 시각화 이미지를 생성하지 못했다. RDKit 분석을 Discovery Studio의 결과로 기술하지 않는다.
 
-OpenCode/Pi CLI 버전과 Feynman 설치 패키지 버전은 확인했으나 Feynman CLI 버전 명령은 시간 초과되었고,, 무료 사용 권한과 사용량 한도가 검증된 동일 모델 및 제공자를 확보하지 못했다. 하네스를 통한 모델 호출은 수행하지 않았다. 해당 비교는 미실행 상태로 유지한다. 기존 AI 수율 값은 null로 유지하며, MOPAC의 GNORM 기준은 여전히 미충족 상태이고 Solar Pro 4는 호출하지 않았다.
+OpenCode/Pi CLI 버전과 Feynman 설치 패키지 버전은 확인했으나 Feynman CLI 버전 명령은 시간 초과되었고, 무료 사용 권한과 사용량 한도가 검증된 동일 모델 및 제공자를 확보하지 못했다. 하네스를 통한 모델 호출은 수행하지 않았다. 해당 비교는 미실행 상태로 유지한다. 기존 AI 수율 값은 null로 유지하며, MOPAC의 GNORM 기준은 여전히 미충족 상태이고 Solar Pro 4는 호출하지 않았다.
 
 ## 13. 최종 작성 우선순위
 기본 배점 80점(정보 다양성 30, 구조 이미지 중심 가독성 30, Solar Pro 4 재현성 20)을 우선한다. Experiment08로 추가 실험을 종료하며 가산점 미수행 항목 때문에 보고서 작성을 지연하지 않는다. 최신 결과가 과거 기록보다 우선한다. DS 재시도 근거는 analysis/experiment08/discovery_studio_retry.json을 확인하되 실제 경로는 manifest를 따른다.
