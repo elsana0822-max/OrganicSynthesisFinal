@@ -55,6 +55,40 @@ def safe_relative(root: Path, value: str) -> Path:
     return resolved
 
 
+def load_current_facts(repo_root: Path, bundle_path: Path, bundle: dict) -> tuple[dict | None, str | None, str | None]:
+    """Load current report facts only when the active handoff binds their hash."""
+    targets = {item.get("target_id") for item in bundle.get("target_evidence", [])
+               if isinstance(item, dict)}
+    if "celecoxib" not in targets:
+        return None, None, None
+    current = bundle_path.parent
+    if current.name != "current":
+        run_id = bundle.get("run_id")
+        if not run_id:
+            return None, None, None
+        if not isinstance(run_id, str) or Path(run_id).name != run_id:
+            raise GateError("Report bundle run ID is unsafe or missing")
+        current = repo_root / "runs" / run_id / "opencode" / "current"
+    facts_path = current / "report_facts.json"
+    manifest_path = current / "handoff_manifest.json"
+    if not facts_path.is_file() or not manifest_path.is_file():
+        # Legacy isolated fixtures intentionally omit the current handoff.
+        # A project bundle may not: it carries a run ID and is checked strictly.
+        if bundle.get("run_id"):
+            raise GateError("Canonical current facts or handoff manifest is missing")
+        return None, None, None
+    facts_hash = digest(facts_path.read_bytes())
+    handoff = json.loads(manifest_path.read_text(encoding="utf-8-sig"))
+    if handoff.get("authoring_materials", {}).get("facts") != facts_hash:
+        raise GateError("Canonical current facts hash does not match its handoff manifest")
+    facts = json.loads(facts_path.read_text(encoding="utf-8-sig"))
+    if facts.get("target_id") != "celecoxib":
+        raise GateError("Canonical current facts target is not Celecoxib")
+    if bundle.get("run_id") and handoff.get("run_id") != bundle.get("run_id"):
+        raise GateError("Canonical facts handoff run ID does not match report bundle")
+    return facts, facts_path.relative_to(repo_root).as_posix(), facts_hash
+
+
 def extract_report(path: Path) -> tuple[str, set[str], list[list[str]]]:
     suffix = path.suffix.lower()
     if suffix in {".md", ".txt"}:
@@ -95,6 +129,7 @@ def run_gate(report_path: Path, review_path: Path, bundle_path: Path,
     body_n = norm(body)
     review = json.loads(review_path.read_text(encoding="utf-8-sig"))
     bundle = json.loads(bundle_path.read_text(encoding="utf-8-sig"))
+    facts, facts_path, facts_hash = load_current_facts(repo_root, bundle_path, bundle)
     contract = review.get("content_review", {})
     criteria = contract.get("criteria", [])
     by_id = {row.get("id"): row for row in criteria if isinstance(row, dict)}
@@ -171,7 +206,7 @@ def run_gate(report_path: Path, review_path: Path, bundle_path: Path,
     target_ids = {item.get("target_id") for item in bundle.get("target_evidence", [])
                   if isinstance(item, dict)}
     if "celecoxib" in target_ids:
-        failures.extend(validate_semantic_review(review, body, table_rows, bundle, repo_root))
+        failures.extend(validate_semantic_review(review, body, table_rows, bundle, repo_root, facts))
     result = {
         "schema_version": 1,
         "status": "PASS" if not failures else "FAIL",
@@ -180,6 +215,8 @@ def run_gate(report_path: Path, review_path: Path, bundle_path: Path,
         "criteria_checked": len(by_id),
         "embedded_image_count": len(embedded_media),
         "structured_table_row_count": len(table_rows),
+        "canonical_facts_path": facts_path,
+        "canonical_facts_sha256": facts_hash,
         "failures": failures,
         "scope_note": "Automated content coverage only; chemical interpretation, source validity, and scholarly correctness still require human review against originals.",
     }

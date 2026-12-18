@@ -83,6 +83,126 @@ def _number_present(text: str, value: str) -> bool:
     return re.search(rf"(?<![\d.]){re.escape(value)}(?![\d.])", text) is not None
 
 
+def _numeric_values(text: str) -> list[float]:
+    return [float(value.replace(",", "")) for value in
+            re.findall(r"(?<![\w])[-+]?\d[\d,]*(?:\.\d+)?(?:[eE][-+]?\d+)?", text)]
+
+
+def _contains_number_near(text: str, expected: float, tolerance: float = 0.0001) -> bool:
+    return any(abs(value - expected) <= tolerance for value in _numeric_values(text))
+
+
+def check_report_completeness(text: str, table_rows: list[list[str]], facts: dict) -> list[str]:
+    """Require the data-bearing rows promised by current Celecoxib facts.
+
+    This checks coverage and row association, not chemical interpretation. The
+    semantic review still requires a human for mechanistic and visual judgment.
+    """
+    failures: list[str] = []
+    rows = [" | ".join(str(cell) for cell in row) for row in table_rows]
+    normalized_rows = [_norm(row) for row in rows]
+    compact_text = re.sub(r"\s+", "", _norm(text))
+
+    # All five alternative AiZynthFinder disconnections must be represented in
+    # a route-comparison table with row-local information beyond the route ID.
+    route_requirements = {
+        "AIz-R01": ("diketone", "stock", "hydrazine", "β-diketone", "beta-diketone"),
+        "AIz-R02": ("enol", "tautomer", "keto", "diketone"),
+        "AIz-R03": ("compressed", "three-precursor", "one-step", "acetophenone", "ethyl trifluoroacetate"),
+        "AIz-R04": ("fluoro", "fluoride", "n-arylation", "arylation"),
+        "AIz-R05": ("bromo", "bromide", "n-arylation", "arylation"),
+    }
+    for route_id, markers in route_requirements.items():
+        route_rows = [row for row in normalized_rows if route_id.casefold() in row.casefold()]
+        if not route_rows or not any(_has_any(row, markers) for row in route_rows):
+            failures.append(f"route_completeness:{route_id}: route ID and its candidate-specific precursor/disconnection rationale must appear together in a table row")
+
+    # Both verified forward transformations are literal evidence, not a
+    # paraphrased two-step summary.
+    for step in facts.get("route", {}).get("route_interpretation", {}).get("expanded_forward_steps", []):
+        step_id = str(step.get("step_id", ""))
+        reaction = re.sub(r"\s+", "", str(step.get("reaction_smiles", "")))
+        if not step_id or not reaction or step_id.casefold() not in compact_text or reaction.casefold() not in compact_text:
+            failures.append(f"forward_reaction_smiles:{step_id or 'unknown'}: exact verified forward reaction SMILES is missing from the report body")
+
+    # Every one of the 4 x 3 model outputs must be individually identifiable
+    # by step, model, rank, and that candidate's own score in a report table.
+    groups = facts.get("conditions", [])
+    for group in groups:
+        step_id = str(group.get("step_id", ""))
+        model = str(group.get("model_id", "")).casefold()
+        for candidate in group.get("candidates", []):
+            rank = candidate.get("rank")
+            score = candidate.get("score")
+            score_name = str(candidate.get("score_name", "score")).casefold()
+            candidate_rows = []
+            for raw, row in zip(rows, normalized_rows):
+                cells = [cell.strip() for cell in raw.split("|")]
+                rank_cell = any(re.fullmatch(rf"(?:rank\s*)?{rank}(?:st|nd|rd|th|위)?", _norm(cell)) for cell in cells)
+                has_rank = rank_cell or re.search(rf"\b(?:rank|순위)\s*{rank}\b|\b{rank}(?:st|nd|rd|th)\b|{rank}위", row) is not None
+                model_present = model in row or (model.startswith("askcos") and "askcos" in row)
+                if (step_id.casefold() in row and model_present and has_rank and
+                        score_name in row and _contains_number_near(raw, float(score), 0.00015)):
+                    candidate_rows.append(raw)
+            if not candidate_rows:
+                failures.append(f"condition_candidate_completeness:{step_id}:{model}:rank{rank}: candidate must be individually tabulated with its own {score_name} score")
+                continue
+            if model.startswith("askcos"):
+                temperature = candidate.get("temperature_original")
+                temperature_c = float(temperature) - 273.15 if temperature is not None else None
+                amt_agents = [agent for agent in candidate.get("agents", [])
+                              if agent.get("amt") is not None]
+                row = candidate_rows[0]
+                if temperature is None or not _contains_number_near(row, float(temperature), 0.015):
+                    failures.append(f"condition_candidate_completeness:{step_id}:askcos:rank{rank}: raw Kelvin temperature is missing")
+                if temperature_c is None or not _contains_number_near(row, temperature_c, 0.03):
+                    failures.append(f"condition_candidate_completeness:{step_id}:askcos:rank{rank}: Celsius conversion is missing or mismatched")
+                if not amt_agents or not any(_contains_number_near(row, float(agent["amt"]), 0.002)
+                                             for agent in amt_agents):
+                    failures.append(f"condition_candidate_completeness:{step_id}:askcos:rank{rank}: raw amt field is missing")
+
+    # Existing exact-value checks cover the paired six-compound MOPAC table,
+    # seven reaction-center charges, five EPI MP/BP rows, and DRFP settings.
+    # Here ensure the complete DRFP data-flow and support counts are visible,
+    # so a short overview cannot pass on metrics alone.
+    drfp_text = _norm(text)
+    for token in ("36564", "12188", "11955", "9564", "2391", "95", "14",
+                  "0.274194", "0.386207"):
+        if not _number_present(drfp_text, token):
+            failures.append(f"drfp_completeness: dataset flow, reaction-family support, or target similarity value {token} is absent")
+    for metric in ("19.9857", "23.8306", "0.0782", "20.9479", "24.8301", "-0.0007"):
+        if not _number_present(drfp_text, metric):
+            failures.append(f"drfp_completeness: model/baseline metric {metric} is absent")
+    if not (_has_any(drfp_text, ("official split", "공식 split", "공식 분할")) and
+            _has_any(drfp_text, ("identical", "duplicate", "leakage", "중복", "누출")) and
+            _has_any(drfp_text, ("internal holdout", "내부 holdout", "내부 홀드아웃"))):
+        failures.append("drfp_completeness: explain the duplicated official split and the separately evaluated internal holdout")
+    mopac_labels = _norm(" ".join(rows))
+    if not ("homo" in mopac_labels and "lumo" in mopac_labels and "gnorm" in mopac_labels and
+            _has_any(mopac_labels, ("heat of formation", "Δhf", "생성열")) and
+            _has_any(mopac_labels, ("kcal/mol", "kcal mol")) and "ev" in mopac_labels):
+        failures.append("mopac_completeness: the six-compound E02/E03 table must label heat of formation, HOMO, LUMO, gap, GNORM, and their units")
+    if not (_has_any(drfp_text, ("hcl", "hydrogen chloride", "염화수소")) and
+            _has_any(drfp_text, ("e02 retained", "e02 result retained", "earlier result retained",
+                                 "experiment02 결과를 유지", "기존 e02 결과를 유지", "재계산하지 않",
+                                 "not retried", "not recalculated"))):
+        failures.append("mopac_completeness: state that HCl's selected value is retained from E02 and was not a new retry")
+
+    epi = facts.get("epi_suite", {}).get("celecoxib_experiment06", {}).get("predicted_properties", {})
+    log_kow = epi.get("log_kow", {}).get("value")
+    vapor = epi.get("vapor_pressure_25c", [])
+    if log_kow is not None and not any("celecoxib" in row and "kowwin" in row and
+                                       _contains_number_near(row, float(log_kow), 0.005)
+                                       for row in normalized_rows):
+        failures.append("epi_completeness: Celecoxib KOWWIN log Kow estimate is absent from a paired row")
+    vapor_mm = next((item.get("value") for item in vapor if item.get("unit", "").casefold() == "mm hg"), None)
+    if vapor_mm is not None and not any("celecoxib" in row and "mm hg" in row and
+                                        _contains_number_near(row, float(vapor_mm), max(1e-12, abs(float(vapor_mm))*0.03))
+                                        for row in normalized_rows):
+        failures.append("epi_completeness: Celecoxib 25 °C vapor-pressure estimate and unit are absent from a paired row")
+    return failures
+
+
 def _is_corrective(text: str) -> bool:
     return _has_any(text, ("not assigned", "not mapped", "not associated", "does not map", "not the correct", "not an experimental",
                           "not validated", "incorrect mapping", "잘못된 배정", "배정하지 않", "귀속하지 않",
@@ -398,8 +518,10 @@ def check_celecoxib_report(text: str, table_rows: list[list[str]]) -> list[str]:
 
 
 def validate_semantic_review(review: dict, text: str, table_rows: list[list[str]],
-                             bundle: dict, repo_root) -> list[str]:
+                              bundle: dict, repo_root, facts: dict | None = None) -> list[str]:
     failures = check_celecoxib_report(text, table_rows)
+    if facts is not None:
+        failures.extend(check_report_completeness(text, table_rows, facts))
     semantic = review.get("semantic_review")
     if not isinstance(semantic, dict) or semantic.get("schema_version") != 1 or semantic.get("target_id") != "celecoxib":
         return failures + ["semantic_review: Celecoxib semantic review schema/target is missing"]

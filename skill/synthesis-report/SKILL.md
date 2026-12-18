@@ -9,7 +9,7 @@ description: 대상 물질의 합성 경로, 단계별 반응 조건, 수율 적
 
 짧은 보고서 작성 요청만으로 다음을 실제 수행한다. 초안이나 실행 안내만 반환하는 것은 완료가 아니다.
 
-**작성 모드 판정:** 기본은 Solar Pro 4 제출용이다. 사용자가 명시적으로 다른 모델의 독립 비교 보고서를 요청한 경우에만 비교용 모드를 허용한다. 비교용도 동일 current, 정확한 11개 절, 필수 수치·분석·그림 10개, 11pt/20쪽 및 검수 기준을 적용한다. 작성자 조건만 다르며 공식 제출 승인 대상은 아니다. 비교용이라는 이유로 요약본을 작성하지 않는다. 공식 렌더러가 비Solar 작성자를 거부하면 검수 실패를 보고하고 우회하지 않는다.
+**작성 모드 판정:** 기본은 Solar Pro 4 제출용이다. 사용자가 명시적으로 다른 모델의 독립 비교 보고서를 요청한 경우에만 비교용 모드를 허용한다. 비교용도 동일 current, 정확한 11개 절, 필수 수치·분석·그림 10개, 11pt/20쪽 및 내용·형식 검수 기준을 적용한다. 작성자 조건만 다르며 공식 제출 승인 대상은 아니다. 비교용이라는 이유로 요약본을 작성하지 않는다. 비교용 Markdown은 공식 `render-draft --comparison`으로 동일하게 검수하며, 결과는 staging에만 남고 `approve-render`에서 거부된다.
 
 1. 저장소 루트에서 `python scripts/finalize_report.py verify-current`를 한 번 실행한다. 실패하면 중단한다. 성공하면 current의 report_facts.md, report_outline.md, required_figures.json 및 references/report-rules.md와 해당 대상 evidence를 먼저 읽는다. report_facts.json과 report_bundle.json은 필요한 항목만 조회한다. 기계적 해시 검증은 프로그램 결과를 이용하고 원본 전체를 대화에 반복 적재하지 않는다. 원본은 누락·충돌·정확한 인용 확인에 필요한 부분만 추가 조회한다. 아래 실험 및 품질 기준은 모두 유지한다. 특히 references/report-rules.md의 대상별 section completion matrix를 본문 작성 및 기존 검토 기록의 필수 완료 기준으로 사용한다. 수치 제시·화학적 해석·한계가 모두 있어야 완료이며, 한계만 언급하거나 원본 경로만 제시하는 것은 누락이다.
 2. 해당 모드의 실제 작성 모델이 개요의 정확한 제목과 필수 수치·표·단계별 화학 분석을 포함한 Markdown 본문을 staging에 작성한다. 그림은 manifest가 삽입하므로 별도 이미지 링크나 경로 목록을 본문에 넣지 않는다. SMILES는 일반 문단 또는 코드 블록으로 작성할 수 있다. 세션 정보는 별도 기록에 둔다.
@@ -155,10 +155,10 @@ OpenCode/Pi CLI 버전과 Feynman 설치 패키지 버전은 확인했으나 Fey
 3. current의 canonical facts를 최종값 선택표로 사용한다. 각 수치의 원본 상대경로와 SHA-256을 확인하고 initial/follow-up 결과를 혼합하지 않는다. 허용·금지 해석을 따른다.
 4. 해당 모드의 실제 작성 모델이 `report_outline.md`의 정확한 제목을 사용하여 staging에 Markdown 본문을 작성한다. 실제 세션의 provider, model, reasoning 등은 세션 기록에서 관찰한 값만 기록한다. 기술적 해시와 절대경로는 본문에 싣지 않는다.
 5. 작성자는 본문 내용 검토표를 실제 초안 근거에 연결한다. 자동 검수는 학술적 의미 전체를 인증하지 않는다. 화학적 의미와 인용을 직접 검토한다.
-6. Run `python scripts/finalize_report.py render-draft --draft report/staging/<session-id>/report.md`. Adjacent `review.json` and `session_record.json` are defaults. The renderer synchronizes the draft path/hash. If bound bytes changed, prior approvals are reset and rendering stops until re-review. Required figures are inserted automatically.
-7. 결과는 버전별 `report/staging/<session-id>/renders/<render-id>/`에만 생성된다. 실제 Word 또는 지원되는 renderer로 페이지 수, DOCX/PDF, 이미지 객체, 표, A4, 여백, 본문 11pt 및 그림을 검사한다. 성공해도 상태는 `AWAITING_HUMAN_VISUAL_REVIEW`이며 공식 제출물이 아니다.
+6. 제출용은 `python scripts/finalize_report.py render-draft --draft report/staging/<session-id>/report.md`, 명시적인 독립 비교용은 같은 명령에 `--comparison`을 추가해 실행한다. Adjacent `review.json` and `session_record.json` are defaults. The renderer synchronizes the draft path/hash. If bound bytes changed, prior approvals are reset and rendering stops until re-review. Required figures are inserted automatically; both modes use the same content and layout gates.
+7. 결과는 버전별 `report/staging/<session-id>/renders/<render-id>/`에만 생성된다. 실제 Word 또는 지원되는 renderer로 페이지 수, DOCX/PDF, 이미지 객체, 표, A4, 여백, 본문 11pt 및 그림을 검사한다. Solar 제출용은 `AWAITING_HUMAN_VISUAL_REVIEW`, 비교용은 `COMPARISON_RENDER_AWAITING_REVIEW` 상태이며 둘 다 staging 검토본이다. 비교용은 공식 승인 및 게시가 불가능하다.
 8. 사람이 동일 렌더의 모든 페이지에서 잘림, 그림 표시, 캡션과 배치를 확인하고 DOCX/PDF/proof 해시에 연결된 visual review를 작성한다. 검토 전 자동으로 PASS 처리하지 않는다.
-9. After a human completes visual review, only `python scripts/finalize_report.py approve-render --render-dir report/staging/<session-id>/renders/<render-id>` may publish. Review/session/visual-review paths default to the session/render directories. Current sources and output hashes are checked again; missing or failed gates block publication.
+9. After a human completes visual review, only a verified Solar Pro 4 submission render may be published using `python scripts/finalize_report.py approve-render --render-dir report/staging/<session-id>/renders/<render-id>`. Review/session/visual-review paths default to the session/render directories. Comparison-mode renders are rejected even if they pass every content and layout check. Current sources and output hashes are checked again; missing or failed gates block publication.
 
 Solar가 임의 경로에 별도 DOCX를 생성하는 행위 자체를 완전히 막을 수는 없다. 다만 공식 `render-draft`와 `approve-render` 이외의 결과는 미검증 초안이며 제출용 승인 산출물이 아니다.
 

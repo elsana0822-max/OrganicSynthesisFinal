@@ -124,11 +124,12 @@ class FinalizeReportTests(unittest.TestCase):
         result={"status":"PASS","report_sha256":digest(docx.read_bytes()),"failures":[]}
         output.write_text(json.dumps(result),encoding="utf-8"); return result
 
-    def run_render(self, run_content=None, run_layout=None):
+    def run_render(self, run_content=None, run_layout=None, comparison_mode=False):
         with patch.object(finalizer, "render", side_effect=self.fake_render), \
              patch.object(finalizer, "verify_rendered_pdf_figures", return_value={"rendered_image_objects_verified": True}):
             return finalizer.render_draft(self.draft,self.review,self.record,
-                    run_layout=run_layout or self.fake_layout,run_content=run_content or self.fake_content)
+                    run_layout=run_layout or self.fake_layout,run_content=run_content or self.fake_content,
+                    comparison_mode=comparison_mode)
 
     def test_render_is_pending_then_hash_bound_visual_review_can_publish(self):
         rendered=self.run_render()
@@ -147,6 +148,24 @@ class FinalizeReportTests(unittest.TestCase):
         self.assertEqual(result["status"],"OFFICIAL_RELEASE_APPROVED")
         self.assertEqual(json.loads((release/"release_manifest.json").read_text(encoding="utf-8"))["actual_rendered_pages"],20)
         self.assertEqual(digest((release/"celecoxib_report.docx").read_bytes()),proof["docx_sha256"])
+
+    def test_non_solar_comparison_uses_render_gates_but_cannot_publish(self):
+        record=json.loads(self.record.read_text(encoding="utf-8"))
+        record["provider_id"]="openai"
+        record["model_id"]="gpt-luna-medium"
+        self.record.write_text(json.dumps(record),encoding="utf-8")
+        review=json.loads(self.review.read_text(encoding="utf-8"))
+        review["observed_provider_id"]="openai"
+        review["observed_model_id"]="gpt-luna-medium"
+        self.review.write_text(json.dumps(review),encoding="utf-8")
+        rendered=self.run_render(comparison_mode=True)
+        self.assertEqual(rendered["status"],"COMPARISON_RENDER_AWAITING_REVIEW")
+        self.assertFalse(rendered["publish_allowed"])
+        self.assertFalse(self.final.exists())
+        render_dir=self.root/rendered["render_dir"]
+        with self.assertRaisesRegex(finalizer.ValidationError,"staging-only"):
+            finalizer.approve_render(render_dir,self.review,self.record,
+                render_dir/"visual_review.json",self.fake_content)
 
     def test_changed_draft_rebinds_hash_and_invalidates_prior_approvals(self):
         review = json.loads(self.review.read_text(encoding="utf-8"))

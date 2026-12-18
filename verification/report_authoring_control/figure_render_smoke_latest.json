@@ -1,7 +1,7 @@
 {
   "status": "PASS",
   "source": "synthetic test prose; no Solar/model call",
-  "rendered_docx_sha256": "81f1318f816b94c94e7e579c13613fec8972d50b96f0dae6b02aae1149fe6685",
+  "rendered_docx_sha256": "a892a94c699512d3c73371ed7ed8957f409cd1543122937953a6b75d94c40b3b",
   "docx": {
     "sections": 1,
     "tables": 2,

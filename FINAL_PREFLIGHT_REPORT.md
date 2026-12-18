@@ -144,3 +144,15 @@ This ZIP was built from commit `4a3d46f`; this report update will be committed a
 - Required figure manifest: `c571440770e91be683457eb73e11376ac48c3555f913ec19cb93422bdac7dd66`.
 
 `READY_FOR_SOLAR`: the fixed preparation and official rendering path are ready for a fresh Solar Pro 4 writing session. This does not approve an authored report. The new draft must pass current content checks and actual Word/PDF layout checks, then a human must inspect the exact rendered files before `approve-render`.
+
+# 2026-12-18 completeness and comparison-render update
+
+- Synced upstream `8baca046bf3cdfaa7eb702bccb5257fda75f83d9` by fast-forward. Existing untracked user archives and EPI output files were preserved.
+- The user confirmed that the specific nine-page GPT Luna Medium report had been deleted. It was not recovered. Added `tests/fixtures/short_comparison_report.md` as a synthetic omissions fixture; it is not represented as the deleted report or as an actual nine-page render.
+- Extended the existing semantic/content gate to bind report completeness to the SHA-256-verified current `report_facts.json`. It now checks the five route comparison rows, both exact forward reaction SMILES, all 12 individually identified model/step/rank/score candidate rows, and ASKCOS raw Kelvin/Celsius/amt coverage. Existing row-bound checks still enforce six paired MOPAC E02/E03 tuples and seven reactive charges, five EPI MP/BP rows, DRFP split/filtering/metrics, the chemistry error regressions, and manifest-bound figures. Added coverage for MOPAC units/HCl retained-attempt status and Celecoxib log Kow/vapor pressure.
+- Added `render-draft --comparison`. A comparison author with observed session identity can use the same content gate, figure insertion, Word/PDF layout checks and 20-page limit. Comparison proofs are marked staging-only; `approve-render` rejects them. The submission path still requires observed Upstage Solar Pro 4 authorship. No minimum page count was added.
+- Updated the Skill/reference instructions with the comparison-render command and the no-publication boundary.
+- Focused content/finalizer suite: 42 tests passed. Full suite: 147 tests passed. `compileall` and `project.py check` passed. Current handoff verification passed with the updated Skill hashes.
+- The synthetic short-report fixture was passed through the full report content gate using the active bundle and facts: it failed with 256 reported omissions across route/SMILES, condition candidates, MOPAC, EPI, DRFP, semantic review, and section coverage. This verifies that a short summary cannot pass by reviewer assertions alone.
+- Word 16.0 integrated render smoke: 6 actual pages; A4, 20 mm margins, 11 pt; all 10 required figures embedded in DOCX and found as PDF image objects; fenced reaction SMILES round-tripped. Existing Word page-boundary tests retain 20-page acceptance and 21/32-page rejection. Smoke materials are synthetic and are not submission content.
+- No experiment, model inference, Solar/API call, or installation was performed. Final package hashes and GitHub commit are recorded in the handoff manifest and completion response after final synchronization.

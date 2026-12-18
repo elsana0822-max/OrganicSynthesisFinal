@@ -114,14 +114,18 @@ def session_id_for(path: Path) -> str:
 
 
 def validate_session_record(record_path: Path, draft: Path, session_id: str,
-                            bundle: dict) -> dict:
+                            bundle: dict, allow_comparison: bool = False) -> dict:
     if not record_path.is_file() or record_path.parent.resolve() != draft.parent.resolve():
         raise ValidationError("session_record.json must be in the same staging session directory")
     record = json.loads(record_path.read_text(encoding="utf-8-sig"))
     if record.get("schema_version") != 1 or record.get("session_id") != session_id:
         raise ValidationError("Session record schema/session ID mismatch")
-    if record.get("harness") != "opencode" or record.get("provider_id") != "upstage" or record.get("model_id") != "solar-pro4":
-        raise ValidationError("Verified session must record the actual OpenCode Upstage Solar Pro 4 identity")
+    identity = (record.get("harness"), record.get("provider_id"), record.get("model_id"))
+    if allow_comparison:
+        if any(not isinstance(value, str) or not value.strip() for value in identity):
+            raise ValidationError("Comparison render must record the observed harness, provider, and model")
+    elif identity != ("opencode", "upstage", "solar-pro4"):
+        raise ValidationError("Official submission render requires actual OpenCode Upstage Solar Pro 4 identity")
     if not isinstance(record.get("opencode_version"), str) or not record["opencode_version"].strip():
         raise ValidationError("Actual OpenCode version is required")
     if not isinstance(record.get("reasoning_level"), str) or not record["reasoning_level"].strip():
@@ -332,7 +336,8 @@ def verify_rendered_pdf_figures(path: Path, required_count: int) -> dict:
 
 
 def render_draft(draft: Path, review_path: Path, session_record_path: Path,
-                 run_layout=run_layout_gate, run_content=run_content_gate) -> dict:
+                 run_layout=run_layout_gate, run_content=run_content_gate,
+                 comparison_mode: bool = False) -> dict:
     draft, review_path, session_record_path = (p.resolve() for p in (draft, review_path, session_record_path))
     session_id = session_id_for(draft)
     if not draft.read_text(encoding="utf-8-sig").strip():
@@ -344,7 +349,8 @@ def render_draft(draft: Path, review_path: Path, session_record_path: Path,
     handoff_manifest = read_json(handoff_manifest_path)
     bundle_path = current / "report_bundle.json"
     bundle = read_json(bundle_path)
-    session_record = validate_session_record(session_record_path, draft, session_id, bundle)
+    session_record = validate_session_record(session_record_path, draft, session_id, bundle,
+                                             allow_comparison=comparison_mode)
     review = validate_draft_review(review_path, draft, session_id, session_record)
     session_dir = draft.parent
     current_figures = current / "required_figures.json"
@@ -382,7 +388,9 @@ def render_draft(draft: Path, review_path: Path, session_record_path: Path,
     if content.get("status") != "PASS" or content.get("report_sha256") != sha(normalized_docx.read_bytes()):
         raise ValidationError("Content gate failed on the exact normalized DOCX")
     proof = {
-        "schema_version": 1, "status": "AWAITING_HUMAN_VISUAL_REVIEW",
+        "schema_version": 1,
+        "status": "COMPARISON_RENDER_AWAITING_REVIEW" if comparison_mode else "AWAITING_HUMAN_VISUAL_REVIEW",
+        "comparison_mode": comparison_mode,
         "session_id": session_id, "render_id": render_id,
         "draft_path": draft.relative_to(ROOT).as_posix(), "draft_sha256": sha(draft.read_bytes()),
         "docx_path": normalized_docx.relative_to(ROOT).as_posix(), "docx_sha256": sha(normalized_docx.read_bytes()),
@@ -394,7 +402,8 @@ def render_draft(draft: Path, review_path: Path, session_record_path: Path,
         "layout": layout, "docx_package_checks": docx_checks,
         "pdf_figure_checks": pdf_figure_checks,
         "visual_review_template": "visual_review.template.json",
-        "note": "This is a staged render, not an approved final. A human must inspect the exact DOCX/PDF and fill a hash-bound visual review.",
+        "note": ("Comparison renders are staging-only and cannot be approved or published. " if comparison_mode else "") +
+                "This is a staged render, not an approved final. A human must inspect the exact DOCX/PDF and fill a hash-bound visual review.",
     }
     proof_path = render_dir / "render_proof.json"
     proof_path.write_text(json.dumps(proof, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -409,7 +418,8 @@ def render_draft(draft: Path, review_path: Path, session_record_path: Path,
     return {"status": proof["status"], "render_dir": render_dir.relative_to(ROOT).as_posix(),
             "docx_sha256": proof["docx_sha256"], "pdf_sha256": proof["pdf_sha256"],
             "pages": layout["rendered_pages"], "embedded_images": docx_checks["embedded_images"],
-            "human_visual_review_required": True}
+            "human_visual_review_required": True, "comparison_mode": comparison_mode,
+            "publish_allowed": not comparison_mode}
 
 
 def approve_render(render_dir: Path, review_path: Path, session_record_path: Path,
@@ -422,6 +432,8 @@ def approve_render(render_dir: Path, review_path: Path, session_record_path: Pat
     if not proof_path.is_file():
         raise ValidationError("Render proof is missing")
     proof = json.loads(proof_path.read_text(encoding="utf-8-sig"))
+    if proof.get("comparison_mode") is True:
+        raise ValidationError("Comparison-model renders are staging-only and cannot be published")
     if proof.get("status") != "AWAITING_HUMAN_VISUAL_REVIEW":
         raise ValidationError("Render proof is not awaiting review")
     if proof.get("render_id") != render_dir.name:
@@ -535,10 +547,12 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("verify-current", help="Verify only current handoff; no fallback")
-    draft_cmd = sub.add_parser("render-draft", help="Render a reviewed Solar draft to versioned staging; never publishes")
+    draft_cmd = sub.add_parser("render-draft", help="Render a reviewed draft to versioned staging; never publishes")
     draft_cmd.add_argument("--draft", type=Path, required=True)
     draft_cmd.add_argument("--review", type=Path)
     draft_cmd.add_argument("--session-record", type=Path)
+    draft_cmd.add_argument("--comparison", action="store_true",
+                           help="Use the same gates for another observed author; the render can never be published")
     approve_cmd = sub.add_parser("approve-render", help="Publish only a hash-bound render after human page review")
     approve_cmd.add_argument("--render-dir", type=Path, required=True)
     approve_cmd.add_argument("--review", type=Path)
@@ -556,7 +570,8 @@ def main(argv=None) -> int:
         elif args.command == "render-draft":
             result = render_draft(args.draft,
                                   args.review or args.draft.parent / "review.json",
-                                  args.session_record or args.draft.parent / "session_record.json")
+                                  args.session_record or args.draft.parent / "session_record.json",
+                                  comparison_mode=args.comparison)
         elif args.command == "approve-render":
             session_dir = args.render_dir.parent.parent
             result = approve_render(args.render_dir,

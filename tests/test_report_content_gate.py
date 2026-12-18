@@ -138,6 +138,75 @@ class ReportContentGateTests(unittest.TestCase):
         result = gate.run_gate(self.report, self.review, self.bundle, self.root)
         self.assertEqual(result["status"], "PASS", result["failures"])
 
+    def test_short_comparison_report_with_omitted_material_fails_completeness(self):
+        facts = json.loads((RUN / "opencode/current/report_facts.json").read_text(encoding="utf-8"))
+        short_text = (ROOT / "tests/fixtures/short_comparison_report.md").read_text(encoding="utf-8")
+        failures = semantics.check_report_completeness(short_text, [], facts)
+        self.assertTrue(any("route_completeness" in x for x in failures), failures)
+        self.assertTrue(any("forward_reaction_smiles" in x for x in failures), failures)
+        self.assertTrue(any("condition_candidate_completeness" in x for x in failures), failures)
+        self.assertTrue(any("drfp_completeness" in x for x in failures), failures)
+
+    def test_candidate_coverage_requires_all_twelve_row_bound_predictions(self):
+        facts = json.loads((RUN / "opencode/current/report_facts.json").read_text(encoding="utf-8"))
+        text = " ".join(step["step_id"] + " " + step["reaction_smiles"]
+                         for step in facts["route"]["route_interpretation"]["expanded_forward_steps"])
+        rows = [["AIz-R01", "β-diketone", "stock", "hydrazine"],
+                ["AIz-R02", "enol", "tautomer", "diketone"],
+                ["AIz-R03", "compressed", "one-step", "acetophenone"],
+                ["AIz-R04", "fluoro", "N-arylation"],
+                ["AIz-R05", "bromo", "N-arylation"]]
+        for group in facts["conditions"]:
+            for candidate in group["candidates"]:
+                row = [group["step_id"], group["model_id"], f"rank {candidate['rank']}",
+                       f"{candidate['score_name']} {candidate['score']:.8f}"]
+                if candidate.get("temperature_original") is not None:
+                    temp = candidate["temperature_original"]
+                    row.extend([f"{temp:.5f} K", f"{temp - 273.15:.5f} °C"])
+                    amounts = [agent["amt"] for agent in candidate.get("agents", [])
+                               if agent.get("amt") is not None]
+                    row.append(f"amt {amounts[0]:.8f}")
+                rows.append(row)
+        rows += [["MOPAC table", "heat of formation ΔHf (kcal/mol)", "HOMO (eV)", "LUMO (eV)", "gap (eV)", "GNORM"],
+                 ["HCl", "E02 result retained", "not retried"],
+                 ["Celecoxib", "KOWWIN", "log Kow", "3.47"],
+                 ["Celecoxib", "vapor pressure 25 °C", "1.19e-09", "mm Hg"]]
+        text += " HCl E02 result retained, not retried. Official split duplicated with identical records and leakage; internal holdout used. 36564 12188 11955 9564 2391 95 14 0.274194 0.386207 19.9857 23.8306 0.0782 20.9479 24.8301 -0.0007"
+        self.assertEqual(semantics.check_report_completeness(text, rows, facts), [])
+        incomplete_rows=rows[:]
+        del incomplete_rows[5]
+        failures = semantics.check_report_completeness(text, incomplete_rows, facts)
+        self.assertTrue(any("condition_candidate_completeness" in x for x in failures), failures)
+
+    def test_route_comparison_rows_require_five_distinct_disconnections(self):
+        facts = json.loads((RUN / "opencode/current/report_facts.json").read_text(encoding="utf-8"))
+        rows = [["AIz-R01", "β-diketone", "stock", "hydrazine"],
+                ["AIz-R02", "enol", "tautomer", "diketone"],
+                ["AIz-R03", "compressed", "one-step", "acetophenone"],
+                ["AIz-R04", "fluoro", "N-arylation"],
+                ["AIz-R05", "bromo", "N-arylation"]]
+        self.assertFalse(any("route_completeness" in x
+                             for x in semantics.check_report_completeness("", rows, facts)))
+        failures = semantics.check_report_completeness("", rows[:-1], facts)
+        self.assertTrue(any("AIz-R05" in x for x in failures), failures)
+
+    def test_canonical_facts_must_match_active_handoff_hash(self):
+        current=self.root/"runs/test-run/opencode/current"
+        current.mkdir(parents=True)
+        fact_data=b'{"target_id":"celecoxib"}\n'
+        (current/"report_facts.json").write_bytes(fact_data)
+        expected=gate.digest(fact_data)
+        (current/"handoff_manifest.json").write_text(json.dumps({"run_id":"test-run",
+            "authoring_materials":{"facts":expected}}),encoding="utf-8")
+        bundle={"run_id":"test-run","target_evidence":[{"target_id":"celecoxib"}]}
+        loaded,path,sha=gate.load_current_facts(self.root,self.root/"runs/test-run/opencode/current/report_bundle.json",bundle)
+        self.assertEqual(loaded["target_id"],"celecoxib")
+        self.assertEqual(path,"runs/test-run/opencode/current/report_facts.json")
+        self.assertEqual(sha,expected)
+        (current/"report_facts.json").write_text('{"target_id":"celecoxib","changed":true}\n',encoding="utf-8")
+        with self.assertRaisesRegex(gate.GateError,"hash"):
+            gate.load_current_facts(self.root,self.root/"runs/test-run/opencode/current/report_bundle.json",bundle)
+
     def test_review_template_cannot_make_missing_body_pass(self):
         self.report.write_text("A report with none of the required evidence.", encoding="utf-8")
         result = gate.run_gate(self.report, self.review, self.bundle, self.root)

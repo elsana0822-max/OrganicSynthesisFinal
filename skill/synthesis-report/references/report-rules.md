@@ -52,6 +52,9 @@ The current handoff's `required_figures.json` is authoritative for figure ID, so
 
 The Celecoxib current manifest requires ten figures: the two-step whole route; DRFP holdout/baseline performance; DRFP domain support; separate S01 and S02 EPI temperature/property comparisons; three actual Discovery Studio structures; RDKit atom mapping; and the RDKit approach-vector figure. Use the captions and source attribution from the manifest. The figure set is not an assertion that Discovery Studio performed the RDKit computations.
 
+## Comparison-author rendering
+An independently authored comparison draft uses the same current Skill, facts, outline, required-figure manifest, content gate, DOCX/PDF renderer, 11 pt/A4 layout, and 20-page maximum as a Solar draft. Record the actually observed author/provider/model; do not claim Solar authorship. Stage it with `python scripts/finalize_report.py render-draft --draft report/staging/<session-id>/report.md --comparison`. This mode runs the same completeness and layout gates but is explicitly staging-only. `approve-render` must reject it; only an actually verified Upstage Solar Pro 4 session may enter the official release path. A short comparison draft that omits required evidence fails content review regardless of its author or page count.
+
 ## One official authoring and release workflow
 
 From the repository root, run:

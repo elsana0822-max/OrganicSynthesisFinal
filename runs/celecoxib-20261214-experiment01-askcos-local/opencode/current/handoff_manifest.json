@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "created_utc": "2026-12-17T17:47:04+00:00",
+  "created_utc": "2026-12-18T02:53:56+00:00",
   "mode": "report_handoff",
   "run_id": "celecoxib-20261214-experiment01-askcos-local",
   "target_id": "celecoxib",
-  "source_commit": "c16a219aa7c7e6f5d0601d4d4cdfef4aa7a1a095",
+  "source_commit": "8baca046bf3cdfaa7eb702bccb5257fda75f83d9",
   "requested_model": "upstage/solar-pro4",
   "opencode_version": "opencode v2.6.1",
   "version_source": "user_supplied_command_output",
@@ -276,8 +276,8 @@
     },
     {
       "path": "skill/synthesis-report/references/report-rules.md",
-      "sha256": "ac6a91ddb7056098520c1f0b311358a12a41fa83f04a9c5f3ed95f1f63c9e0fd",
-      "bytes": 16610
+      "sha256": "0dbff612dc75af7785d6a48857e86662bdb80467af8f179a0f235604243c44f3",
+      "bytes": 19415
     },
     {
       "path": "skill/synthesis-report/references/result-contract.md",
@@ -286,8 +286,8 @@
     },
     {
       "path": "skill/synthesis-report/SKILL.md",
-      "sha256": "05a76312faf9f374397aca2bae173961ae68e09466073858151027ad2bc668c3",
-      "bytes": 27360
+      "sha256": "085d5f45abab12b3fbb598a69104f6ab70991d24404dc349370a97adef5a8d32",
+      "bytes": 29003
     }
   ],
   "figures": [
@@ -465,7 +465,7 @@
   },
   "artifacts": {
     "prompt.md": "1212d5beb88bdcc3b0f1fe87902650df5cffadc631ced087d5a289bae49ad319",
-    "report_bundle.json": "3fd1bf515352fb64d856ebe4beb7bb5002be88443ec5aeb69b9f9eec9050d5ef",
+    "report_bundle.json": "912b82b94ed7ef70f298736c71694fff12644c54ae8dc43a284dadd1e188ff49",
     "report_facts.json": "843d67ca688733e60509d12b3378e5ed6e0e21a18155ec9a7aceef6027e9e2cf",
     "report_facts.md": "fc38490c5989a7d56f2413437e6073def6fa20a21d1720c9c9ff30cd32fe427b",
     "required_figures.json": "c571440770e91be683457eb73e11376ac48c3555f913ec19cb93422bdac7dd66",
@@ -480,8 +480,8 @@
     "figures/rdkit_access_vectors.png": "3502d6d3b506cc0a777da65031d72dfba8a643390e46b02d5ac287fb5b0c9cb3",
     "figures/rdkit_atom_map.png": "83234215ed3b646ad3014049053529aa584f88723d58efa45354bba9b584ba55",
     "figures/route_full.png": "cc053693d5365fb777e2bb47adb13ee85839004a34ee0a6f4fc5ff52e50f1fbe",
-    "runtime_profile.json": "f1c09c83fa5a7de217ff5e1506130b188fa638e9ac175d46e153b961d6050e41",
-    "session_record.template.json": "8d7b46a3a018cbd72875c47024a6ced8f9095142bc46a3ff1c7ccf52611803b3",
+    "runtime_profile.json": "106e5dee2ba304055da4343336a4fe1f4f718c598933257716cfcdd42f4c050a",
+    "session_record.template.json": "96d871fc84aff69e639e8ca477d08d05a415689c4e9c1b518e74d08e7236e66c",
     "author_review.template.json": "a076b678dacdb86657ff7d96708bcaa425930a9c5d20179fed5dcb1a969e26cb"
   },
   "request_prompt": {
