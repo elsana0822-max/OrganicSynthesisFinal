@@ -140,7 +140,7 @@ OpenCode/Pi CLI 버전과 Feynman 설치 패키지 버전은 확인했으나 Fey
 
 평가 기준은 합성 정보 다양성 30점(경로·수율·조건), 가독성 30점(실제 구조 이미지 중심), Skill 활용 Solar Pro 4 재현성 20점, 추가 분석 20점(하네스 비교·MOPAC·EPI Suite·Discovery Studio)이다. 미수행 항목을 성공으로 채우지 않는다.
 
-작성 전 실제 작성 모델 ID, provider, 하네스/버전, 선택된 reasoning level, context window, output limit을 확인 가능한 범위에서 별도 재현성 기록에 남긴다. Upstage 직접 연결과 AIMy 등 다른 제공자를 구분하며 과거 handoff의 모델 ID를 현재 실행값으로 복사하지 않는다. 권장 reasoning level은 max이며, 실제 실행에서는 사용자가 선택한 추론 수준을 유지하고 임의 변경하지 않는다. 모델 공식 최대 사양, 로컬 설정값, 실제 API 전달 및 서버 적용 확인 수준을 구분하고 미확인값은 미확인으로 남긴다. 특정 reasoning 수준의 품질 검증은 실제 수행한 경우에만 완료로 기록한다. Skill의 권장값 자체가 API 설정을 바꾸지는 않는다. 과제에서 별도 요구하지 않는 한 provider/model ID, context/output limit, reasoning 설정을 보고서 본문에 기술환경 표로 삽입하지 않는다. 본문에는 화학 모델의 역할·출처·버전·반응/데이터 범위와 학술적 재현에 필요한 설정을 포함한다.
+작성 전 실제 작성 모델 ID, provider, 하네스/버전, 선택된 reasoning level, context window, output limit을 확인 가능한 범위에서 별도 재현성 기록에 남긴다. Upstage 직접 연결과 AIMy 등 다른 제공자를 구분하며 과거 handoff의 모델 ID를 현재 실행값으로 복사하지 않는다. 교수의 Solar Pro 4 재현 시험 권장 reasoning level은 max이며, 실제 실행에서는 사용자가 선택한 추론 수준을 유지하고 임의 변경하지 않는다. 모델 공식 최대 사양, 로컬 설정값, 실제 API 전달 및 서버 적용 확인 수준을 구분하고 미확인값은 미확인으로 남긴다. 특정 reasoning 수준의 품질 검증은 실제 수행한 경우에만 완료로 기록한다. Skill의 권장값 자체가 API 설정을 바꾸지는 않는다. 과제에서 별도 요구하지 않는 한 provider/model ID, context/output limit, reasoning 설정을 보고서 본문에 기술환경 표로 삽입하지 않는다. 본문에는 화학 모델의 역할·출처·버전·반응/데이터 범위와 학술적 재현에 필요한 설정을 포함한다.
 
 최신 Skill과 bundle의 지침 해시 및 원본 연결을 확인한다. 과거 요청 자료와 충돌하면 최신 Skill·검증된 원본·최신 후속 결과를 우선한다. 오래된 provider 지정이나 해시가 현재 작성에 맞지 않으면 원본 실험을 변경하지 않고 오프라인 준비 자료만 갱신한다. 작성 모델의 종류는 실행 차단 조건이 아니다.
 
@@ -154,7 +154,7 @@ OpenCode/Pi CLI 버전과 Feynman 설치 패키지 버전은 확인했으나 Fey
 2. current의 `report_bundle.json`, `report_facts.json`, `report_facts.md`, `report_outline.md`, `required_figures.json`, `handoff_manifest.json`을 확인한다. manifest의 모든 해시와 root/current bundle 동일성을 검증한다. 누락·손상·불일치는 즉시 중단 사유다.
 3. current의 canonical facts를 최종값 선택표로 사용한다. 각 수치의 원본 상대경로와 SHA-256을 확인하고 initial/follow-up 결과를 혼합하지 않는다. 허용·금지 해석을 따른다.
 4. 현재 선택된 작성 모델이 `report_outline.md`의 정확한 제목을 사용하여 staging에 Markdown 본문을 작성한다. 실제 세션의 provider, model, reasoning 등은 세션 기록에서 관찰한 값만 기록한다. 기술적 해시와 절대경로는 본문에 싣지 않는다.
-5. 작성자는 본문 내용 검토표를 실제 초안 근거에 연결한다. 자동 검수는 학술적 의미 전체를 인증하지 않는다. 화학적 의미와 인용을 직접 검토한다.
+5. 작성자는 화학적 의미 검토에 집중한다. 검수 기록의 기계적 필드는 공식 코드가 생성하도록 하며, 해당 기능이 아직 구현되지 않았다면 반복 수작업 대신 준비 단계의 결함으로 보고한다. 자동 검수는 학술적 의미 전체를 인증하지 않는다. 화학적 의미와 인용을 직접 검토한다.
 6. `python scripts/finalize_report.py render-draft --draft report/staging/<session-id>/report.md`를 실행한다. Adjacent review.json and session_record.json are defaults. The renderer synchronizes draft path/hash; changed bytes reset approvals and require re-review. Required figures are inserted automatically; common content and layout gates apply.
 7. 결과는 버전별 `report/staging/<session-id>/renders/<render-id>/`에만 생성된다. 실제 Word 또는 지원되는 renderer로 페이지 수, DOCX/PDF, 이미지 객체, 표, A4, 여백, 본문 11pt 및 그림을 검사한다. 모든 모델에 동일한 AWAITING_HUMAN_VISUAL_REVIEW 상태를 적용한다.
 8. 사람이 동일 렌더의 모든 페이지에서 잘림, 그림 표시, 캡션과 배치를 확인하고 DOCX/PDF/proof 해시에 연결된 visual review를 작성한다. 검토 전 자동으로 PASS 처리하지 않는다.
@@ -175,3 +175,7 @@ OpenCode/Pi CLI 버전과 Feynman 설치 패키지 버전은 확인했으나 Fey
 ## 최신 필수 완료 조건 — 29쪽 비공식 초안 재발 방지
 짧은 보고서 작성/변환 요청에도 본 절을 적용한다. Celecoxib이면 references/celecoxib-evidence.md의 '29쪽 비공식 변환 초안 재발 방지'와 references/report-rules.md의 '최신 초안 오류 회귀 검수 및 분량 계약'을 반드시 읽고 실제 초안의 각 절과 대조한다. 기존 모호한 설명보다 최신 판정표 및 검증 원본 우선. 특히 MOPAC 전하/후속 GNORM, RDKit C5/C8 및 거리 의미, 조건 화학종, EPI 용해도, 서지정보를 원본에서 확인한다. canonical facts와 원본이 다르면 중단하고 오프라인 준비 자료를 수정한다. 수치 오류가 있는 MD는 렌더링하지 않는다.
 MD 작성만으로 완료하지 않는다. DOCX/PDF 요청은 공식 render-draft를 실행해 실제 페이지 수와 필수 그림 및 content/layout gate 결과를 확인한다. 20쪽 초과 또는 오류 시 작성 모델이 중복을 줄이고 재작성/재렌더링한다. 11pt와 필수 결과/그림을 희생하지 않는다. 공식 렌더 실패 시 원인을 보고하고 일반 변환본으로 우회하지 않는다. 사람 시각 검토 전에는 공식 staging 결과만 검토용으로 제공하며 approve-render 후에만 검수 완료본으로 표시한다. 별도 상세 사용자 프롬프트는 필요하지 않다.
+
+
+## 공통 실행 효율 계약
+현재 선택된 작성 모델에 동일하게 적용한다. 기존 정확성·완전성·필수 그림·11pt·20쪽 기준을 유지한다. 검증된 manifest의 명시적 기준 디렉터리로 경로를 해석하고 원본 존재 및 해시를 코드에서 확인한다. 본문 발췌는 실제 초안에서 추출하며 쉼표나 공백 때문에 본문을 수정하지 않는다. 한국어 설폰아마이드/술폰아미드와 sulfonamide 등 검증된 동등 용어는 문맥과 구조를 확인하여 인정한다. 파일 경로와 해시는 본문에 강제로 넣지 않는다. 기계적 검수 필드는 코드가 생성하고 의미 검토와 사람 승인 상태를 자동 PASS로 만들지 않는다. 검수 오류는 한 번에 모아 본문 오류와 시스템 오류를 구분한다. 본문 수정은 최대 두 차례 후에도 실패하면 초안과 진단을 보존하고 중단한다. 시스템 오류는 모델의 반복 수정으로 우회하지 않는다. 공식 코드가 이 계약을 지원하지 않으면 준비 단계에서 수정 및 시험해야 하며 작성 중 임의 검수 우회나 코드 변경을 하지 않는다.
