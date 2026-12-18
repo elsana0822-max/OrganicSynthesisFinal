@@ -46,6 +46,8 @@ def validate_model_reference(value: str) -> str:
 
 def parse_version(value: str) -> str:
     value = value.strip()
+    if value == "unverified":
+        return value
     if not value or len(value) > 120 or "\n" in value or "\r" in value:
         raise ValidationError("Supply one line of actual opencode --version output")
     if not re.search(r"\b\d+\.\d+(?:\.\d+)?", value):
@@ -128,18 +130,18 @@ This is an offline preparation handoff, not a request to write the final report.
 
 Check `report_coverage.missing`, `not_run` statuses, evidence paths, file formats, and hashes. Do not change an unrun experiment to success or infer missing results. In this mode do not call a model/API, install or download software, run chemistry models, or create final prose or DOCX.
 
-Requested model `{manifest['requested_model']}` and OpenCode `{manifest['opencode_version']}` are preparation metadata only; they do not prove active provider connectivity or authorship.
+The handoff-tool model field `{manifest['requested_model']}` and OpenCode `{manifest['opencode_version']}` are preparation metadata only. Neither selects or restricts the authoring model, proves active provider connectivity, nor verifies authorship.
 """
     else:
-        opening = f"""# Solar Pro 4 report writing request
+        opening = f"""# Model-independent report writing request
 
-Write the Korean organic-synthesis course report from the latest verified evidence. Solar Pro 4 must author the report body. Requested model `{manifest['requested_model']}` and OpenCode `{manifest['opencode_version']}` are handoff metadata, not proof of the active session identity. Preserve the user's actual provider, model, and reasoning selections; record verified and unverified settings separately.
+Write the Korean organic-synthesis course report from the latest verified evidence using the model selected by the user. Every model uses the same Skill, evidence, content checks, renderer, human review, and quality approval path. The professor's Solar Pro 4 requirement is assignment submission guidance only; it does not restrict this workflow. The handoff-tool model field `{manifest['requested_model']}` and OpenCode `{manifest['opencode_version']}` are preparation metadata only, not author identity. Record the actual session harness, provider, model, and observed settings; use `unverified` where a setting cannot be confirmed.
 
 First read and follow the current repository `skill/synthesis-report/SKILL.md` and every referenced document. The current Skill and current report bundle are authoritative. Historical prompts, old handoff text, and statuses captured during earlier experiments are history only; they cannot override the current Skill or bundle. If the bundle is stale or a hash check fails, stop writing and use the Skill's offline refresh procedure.
 
 Target `{manifest['target_id']}`, run `{manifest['run_id']}`. This is the sole active handoff at `runs/{manifest['run_id']}/opencode/current/`; do not search for or open any historical handoff or report. First verify the fixed request prompt, this handoff manifest, the root report bundle, canonical `report_facts.json`, `required_figures.json`, `report_outline.md`, and all bound source hashes. Any missing file or mismatch means stop with no fallback. Canonical facts are the single-value selection map derived from retained originals; initial and follow-up calculations remain separate. Use the exact headings from `report_outline.md`. The official renderer inserts each required figure after its specified heading; do not substitute, omit, duplicate, or relabel figures. Do not rerun experiments or make model/API calls. Separate AI estimates, literature observations, embedded program references, chemical interpretation, failures, and missing values. Never invent numerical results, conditions, citations, or figures. `ready_for_report` is record coverage, not chemical validation.
 
-Save the Solar-authored Markdown and a completed review record only under `report/staging/<session-id>/`. Use `scripts/finalize_report.py` as the sole official release path; it independently verifies current handoff, content review, actual Word/LibreOffice rendering, page count, format, and output hashes. Never write to `report/final/` directly. Any failed, missing, or unverified gate blocks release; do not fallback. For Celecoxib, retain all chemical semantic checks, correct molecule/step/atom mapping, distinct model outputs, and manual figure/mechanism review. Automated gates do not certify chemistry. The finalizer produces requested formats from one DOCX body, with both DOCX and PDF as default. If a correction is needed, regenerate the draft from the current Skill/evidence; do not manually edit report prose.
+Save the selected-model Markdown and completed review/session records only under `report/staging/<session-id>/`. Use `scripts/finalize_report.py` as the sole official release path; it independently verifies current handoff, content review, actual Word/LibreOffice rendering, page count, format, and output hashes. Never write to `report/final/` directly. Any failed gate blocks quality approval; do not fallback. For Celecoxib, retain all chemical semantic checks, correct molecule/step/atom mapping, distinct model outputs, and manual figure/mechanism review. Automated gates do not certify chemistry. The finalizer produces requested formats from one DOCX body, with both DOCX and PDF as default. If a correction is needed, regenerate the draft from the current Skill/evidence; do not manually edit report prose. Course submission eligibility is assessed separately from quality approval.
 """
 
         # Keep the active model-facing prompt small. Full bundle JSON, Skill text,
@@ -220,7 +222,11 @@ def prepare_handoff(run_dir: str | Path, attempt: str, model: str,
     folder = resolve_run(run_dir, repo_root)
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,79}", attempt):
         raise ValidationError("attempt: use 1–80 letters, numbers, underscores or hyphens")
-    model = validate_model_reference(model)
+    if model == "unselected":
+        # Fixed authoring materials must not require a model choice at preparation time.
+        pass
+    else:
+        model = validate_model_reference(model)
     version = parse_version(opencode_version)
     if (attempt == "current" and mode in {"auto", "report"}
             and repo_root.resolve() == ROOT.resolve()
@@ -248,7 +254,8 @@ def prepare_handoff(run_dir: str | Path, attempt: str, model: str,
         "mode": "report_handoff" if report_mode else "preparation_handoff",
         "run_id": bundle["run_id"], "target_id": bundle["target"]["target_id"],
         "source_commit": git_head(repo_root), "requested_model": model,
-        "opencode_version": version, "version_source": "user_supplied_command_output",
+        "opencode_version": version,
+        "version_source": "not_available_at_preparation" if version == "unverified" else "user_supplied_command_output",
         "source_files": source_records(folder, bundle, repo_root),
         "figures": figure_records(folder),
         "model_called": False, "authorship_verified": False, "submission_ready": False,
@@ -283,7 +290,8 @@ def prepare_handoff(run_dir: str | Path, attempt: str, model: str,
         "session_id": None, "observed_provider_id": None, "observed_model_id": None,
         "model_identity_source": None, "writer_message_ids": [],
         "skill_read_evidence": None, "report_write_evidence": None,
-        "authorship_verified": False, "submission_ready": False,
+        "authorship_verified": False,
+        "course_submission_eligibility": "NOT_ASSESSED_BY_QUALITY_GATE",
         "visual_review": {"status": "PENDING", "all_pages_inspected": False,
                           "reviewer_id": None, "method": None,
                           "clipping_checked": False, "captions_checked": False,
@@ -472,7 +480,8 @@ def main(argv=None) -> int:
     prepare = commands.add_parser("prepare", help="Create immutable report handoff; no model call")
     prepare.add_argument("--run-dir", required=True)
     prepare.add_argument("--attempt", required=True)
-    prepare.add_argument("--model", required=True, help="Actual provider/model entry from /models")
+    prepare.add_argument("--model", default="unselected",
+                         help="Optional preparation metadata only; the author model is chosen in the actual writing session")
     prepare.add_argument("--opencode-version", required=True)
     prepare.add_argument("--mode", choices=("auto", "preparation", "report"), default="auto",
                          help="auto uses preparation mode for not_run stages or missing step/model evidence")

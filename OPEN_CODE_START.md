@@ -1,24 +1,24 @@
-# Solar Pro 4 report writing entry point
+# Report writing entry point
 
-Use the synthesis-report Skill. A short request is sufficient; the Skill is the controlling instruction. From the repository root, verify the fixed current handoff:
+Use the `synthesis-report` Skill. The user-selected model follows the same evidence, content, rendering, review, and quality-approval workflow. The professor's Solar Pro 4 requirement is assignment submission guidance only; it does not restrict this software workflow.
+
+From the repository root, verify the fixed current handoff:
 
 ```powershell
 python scripts/finalize_report.py verify-current
 ```
 
-The only active material is `runs/celecoxib-20261214-experiment01-askcos-local/opencode/current/`. Read `report_bundle.json`, `report_facts.json`, `report_facts.md`, `report_outline.md`, `required_figures.json` and their bound hashes. Never search archives or fall back to an older handoff.
+The only active material is `runs/celecoxib-20261214-experiment01-askcos-local/opencode/current/`. Read its `report_bundle.json`, canonical facts, outline, required figures, manifest, and bound hashes. Never scan the archive or fall back to older material.
 
-Solar Pro 4 writes Korean academic prose to `report/staging/<session-id>/report.md`, using every exact heading in the outline. The renderer preserves fenced SMILES/code text, inserts every required figure from the hash-bound manifest, and computes draft hashes; Solar does not need image links or manual SHA-256 calculations.
+The selected model writes Korean academic prose to `report/staging/<session-id>/report.md` using the exact outline headings. The renderer inserts all hash-bound required figures, preserves fenced SMILES/code, calculates draft hashes, and applies the shared content and layout gates. Record the actual harness/provider/model and observed runtime settings. Mark unavailable settings `unverified`; do not invent or copy preparation-time identity.
 
-Record provider, model, reasoning and Skill-read/write events from the actual authoring session. Do not copy preparation-time settings as session facts.
-
-The official release path has two commands. `review.json` and `session_record.json` are the defaults beside the draft; `visual_review.json` defaults inside its render directory. Hash synchronization is mechanical only and never creates authorship/session evidence or a PASS decision. If already-bound draft bytes change, earlier review approvals are reset and rendering stops until the content is reviewed again.
+Use the same two commands for every author model:
 
 ```powershell
 python scripts/finalize_report.py render-draft --draft report/staging/<session-id>/report.md
 python scripts/finalize_report.py approve-render --render-dir report/staging/<session-id>/renders/<render-id>
 ```
 
-`render-draft` creates a versioned staging DOCX/PDF and records real page/layout checks. It does not publish. A human must inspect every page of those exact files for clipping, image display and captions, then complete the hash-bound visual review. `approve-render` rechecks current sources and all gates before publishing. Never write directly to `report/final/`; an unreviewed draft is not an approved report.
+`review.json` and `session_record.json` default beside the draft; `visual_review.json` defaults inside the render directory. Hash synchronization is mechanical and never creates authorship/session evidence or a PASS decision. If already-bound draft bytes change, prior review approvals reset and the draft must be reviewed again.
 
-For details, follow the Skill and its references. Solar authors the report body; deterministic code inserts figures and applies document formatting without rewriting prose.
+The render command creates versioned staging DOCX/PDF and does not publish. A human must inspect every page of those exact files for clipping, figures, captions, and pagination, then complete the hash-bound visual review. Approval rechecks current sources and all gates before publishing. Never write directly to `report/final/`; an unreviewed draft is not approved. Quality approval and course submission eligibility are separate decisions.

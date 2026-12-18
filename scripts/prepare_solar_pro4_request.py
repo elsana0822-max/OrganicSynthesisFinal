@@ -18,7 +18,7 @@ from project import resolve_run
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-dir", default=DEFAULT_RUN)
-    parser.add_argument("--output-name", default="solar_pro4_request_latest.md")
+    parser.add_argument("--output-name", default="report_request_latest.md")
     args = parser.parse_args(argv)
     selected = select_latest_verified_handoff(args.run_dir, ROOT)
     folder = resolve_run(args.run_dir, ROOT)
@@ -27,7 +27,7 @@ def main(argv: list[str] | None = None) -> int:
     output = folder / "opencode" / args.output_name
     if output.exists():
         raise SystemExit(f"Refusing to overwrite an existing request: {output}")
-    text = f"""# Current Solar Pro 4 report request (offline preparation)
+    text = f"""# Current report request (offline preparation)
 
 Use the latest verified handoff selected by the current Skill rules:
 
@@ -37,7 +37,7 @@ Use the latest verified handoff selected by the current Skill rules:
 - Selected version: `v{selected['version']}`
 - Model call made while preparing this pointer: `false`
 
-In the actual OpenCode session, verify that Solar Pro 4 is the selected provider/model. Read the current repository Skill and every required reference before using the handoff. The current Skill and its verified bundle are authoritative; historical prompts and older experiment status text cannot override them. Do not run experiments or make another model/API call during this offline preparation step. Follow the Skill's output, layout, page-count, citation, and authorship verification requirements.
+The author may use the model selected by the user. All author models use the same current Skill, evidence, content gate, renderer, human review and quality-approval procedure. The professor's Solar Pro 4 condition is assignment guidance, not a software restriction. During authoring, record the actual harness/provider/model and settings; do not claim values that were not observed. Read the current repository Skill and every required reference before using the handoff. The current Skill and its verified bundle are authoritative; historical prompts and older experiment status text cannot override them. Do not run experiments or make another model/API call during this offline preparation step. Follow the Skill's output, layout, page-count, citation, and authorship verification requirements.
 """
     output.parent.mkdir(exist_ok=True)
     output.write_text(text, encoding="utf-8")

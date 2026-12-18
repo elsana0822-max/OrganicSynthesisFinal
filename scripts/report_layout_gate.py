@@ -1,4 +1,4 @@
-"""Normalize a Solar-authored DOCX and fail closed on actual rendered pages.
+"""Normalize a model-authored DOCX and fail closed on actual rendered pages.
 
 No model call or prose authoring occurs. Requires python-docx and either
 Microsoft Word on Windows or an existing LibreOffice installation. PDF page

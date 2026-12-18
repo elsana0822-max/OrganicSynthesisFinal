@@ -1,5 +1,7 @@
 """Two-phase fail-closed report release tests; fixtures are synthetic only."""
 import hashlib
+import contextlib
+import io
 import json
 import sys
 import tempfile
@@ -67,7 +69,7 @@ class FinalizeReportTests(unittest.TestCase):
         instruction = self.bundle["instructions"][0]
         self.record.write_text(json.dumps({
             "schema_version": 1, "session_id": "sess_001", "harness": "opencode",
-            "opencode_version": "2.5.1", "provider_id": "upstage", "model_id": "solar-pro4",
+            "harness_version": "2.5.1", "provider_id": "upstage", "model_id": "solar-pro4",
             "reasoning_level": "max", "context_window": 32000, "output_limit": 8000,
             "draft_path": self.draft.relative_to(self.root).as_posix(), "draft_sha256": digest(self.draft.read_bytes()),
             "evidence_files": [{"kind": kind, "path": self.export.relative_to(self.root).as_posix(),
@@ -101,6 +103,8 @@ class FinalizeReportTests(unittest.TestCase):
         sec = doc.sections[0]; sec.page_width=Cm(21); sec.page_height=Cm(29.7)
         sec.top_margin=sec.bottom_margin=sec.left_margin=sec.right_margin=Cm(2)
         doc.add_heading("Test section", level=2)
+        actual_record=json.loads(self.record.read_text(encoding="utf-8"))
+        doc.add_paragraph(f"Synthetic test author identity: {actual_record['provider_id']}/{actual_record['model_id']}")
         p = doc.add_paragraph(); shape = p.add_run().add_picture(str(self.current / "figure.png"), width=Cm(4))
         shape._inline.docPr.set("title", "fixture-route")
         shape._inline.docPr.set("descr", f"report-figure:fixture-route;source-sha256:{self.figure_hash}")
@@ -124,12 +128,11 @@ class FinalizeReportTests(unittest.TestCase):
         result={"status":"PASS","report_sha256":digest(docx.read_bytes()),"failures":[]}
         output.write_text(json.dumps(result),encoding="utf-8"); return result
 
-    def run_render(self, run_content=None, run_layout=None, comparison_mode=False):
+    def run_render(self, run_content=None, run_layout=None):
         with patch.object(finalizer, "render", side_effect=self.fake_render), \
              patch.object(finalizer, "verify_rendered_pdf_figures", return_value={"rendered_image_objects_verified": True}):
             return finalizer.render_draft(self.draft,self.review,self.record,
-                    run_layout=run_layout or self.fake_layout,run_content=run_content or self.fake_content,
-                    comparison_mode=comparison_mode)
+                    run_layout=run_layout or self.fake_layout,run_content=run_content or self.fake_content)
 
     def test_render_is_pending_then_hash_bound_visual_review_can_publish(self):
         rendered=self.run_render()
@@ -146,26 +149,46 @@ class FinalizeReportTests(unittest.TestCase):
             result=finalizer.approve_render(render_dir,self.review,self.record,visual,self.fake_content)
         release=self.root/result["path"]
         self.assertEqual(result["status"],"OFFICIAL_RELEASE_APPROVED")
-        self.assertEqual(json.loads((release/"release_manifest.json").read_text(encoding="utf-8"))["actual_rendered_pages"],20)
+        release_manifest=json.loads((release/"release_manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(release_manifest["actual_rendered_pages"],20)
+        self.assertEqual(release_manifest["quality_approval"],"PASS")
+        self.assertEqual(release_manifest["course_submission_eligibility"],"NOT_ASSESSED_BY_QUALITY_GATE")
         self.assertEqual(digest((release/"celecoxib_report.docx").read_bytes()),proof["docx_sha256"])
 
-    def test_non_solar_comparison_uses_render_gates_but_cannot_publish(self):
-        record=json.loads(self.record.read_text(encoding="utf-8"))
-        record["provider_id"]="openai"
-        record["model_id"]="gpt-luna-medium"
-        self.record.write_text(json.dumps(record),encoding="utf-8")
-        review=json.loads(self.review.read_text(encoding="utf-8"))
-        review["observed_provider_id"]="openai"
-        review["observed_model_id"]="gpt-luna-medium"
-        self.review.write_text(json.dumps(review),encoding="utf-8")
-        rendered=self.run_render(comparison_mode=True)
-        self.assertEqual(rendered["status"],"COMPARISON_RENDER_AWAITING_REVIEW")
-        self.assertFalse(rendered["publish_allowed"])
-        self.assertFalse(self.final.exists())
-        render_dir=self.root/rendered["render_dir"]
-        with self.assertRaisesRegex(finalizer.ValidationError,"staging-only"):
-            finalizer.approve_render(render_dir,self.review,self.record,
-                render_dir/"visual_review.json",self.fake_content)
+    def test_distinct_actual_model_identities_use_same_render_and_approval_path(self):
+        for harness, version, provider, model in (
+                ("opencode", "2.5.1", "upstage", "solar-pro4"),
+                ("codex", "1.0-test", "openai", "gpt-luna-medium")):
+            with self.subTest(harness=harness, provider=provider, model=model):
+                # Each synthetic identity is test-only; no model/API is called.
+                record=json.loads(self.record.read_text(encoding="utf-8"))
+                record.update({"harness": harness, "harness_version": version,
+                               "opencode_version": None, "provider_id": provider, "model_id": model})
+                self.record.write_text(json.dumps(record),encoding="utf-8")
+                review=json.loads(self.review.read_text(encoding="utf-8"))
+                review.update({"observed_provider_id": provider, "observed_model_id": model})
+                self.review.write_text(json.dumps(review),encoding="utf-8")
+                rendered=self.run_render()
+                self.assertEqual(rendered["status"],"AWAITING_HUMAN_VISUAL_REVIEW")
+                render_dir=self.root/rendered["render_dir"]
+                proof=json.loads((render_dir/"render_proof.json").read_text(encoding="utf-8"))
+                self.assertEqual(proof["author_identity"],
+                                 {"harness": harness, "provider_id": provider, "model_id": model})
+                visual=render_dir/"visual_review.json"
+                visual.write_text(json.dumps({"schema_version":1,"status":"PASS",
+                    "reviewer_id":"human-reviewer","all_pages_inspected":True,
+                    "clipping_checked":True,"captions_and_figure_content_checked":True,
+                    "render_proof_sha256":digest((render_dir/"render_proof.json").read_bytes()),
+                    "docx_sha256":proof["docx_sha256"],"pdf_sha256":proof["pdf_sha256"],"pages":20}),
+                    encoding="utf-8")
+                with patch.object(finalizer,"verify_rendered_pdf_figures",return_value={"rendered_image_objects_verified":True}):
+                    result=finalizer.approve_render(render_dir,self.review,self.record,visual,self.fake_content)
+                self.assertEqual(result["status"],"OFFICIAL_RELEASE_APPROVED")
+                released=json.loads((self.root/result["path"]/"release_manifest.json").read_text(encoding="utf-8"))
+                self.assertEqual(released["session_record_sha256"],digest(self.record.read_bytes()))
+                self.assertEqual(released["authoring_session"]["provider_id"],provider)
+                self.assertEqual(released["authoring_session"]["model_id"],model)
+                self.assertEqual(released["actual_rendered_pages"],20)
 
     def test_changed_draft_rebinds_hash_and_invalidates_prior_approvals(self):
         review = json.loads(self.review.read_text(encoding="utf-8"))
@@ -227,6 +250,11 @@ class FinalizeReportTests(unittest.TestCase):
     def test_single_phase_finalize_is_disabled(self):
         with self.assertRaisesRegex(finalizer.ValidationError,"Single-phase finalize is disabled"):
             finalizer.finalize(self.draft,self.review,self.record)
+
+    def test_model_specific_comparison_flag_is_not_part_of_official_cli(self):
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as raised:
+            finalizer.main(["render-draft", "--draft", str(self.draft), "--comparison"])
+        self.assertEqual(raised.exception.code, 2)
 
 
 if __name__ == "__main__": unittest.main()

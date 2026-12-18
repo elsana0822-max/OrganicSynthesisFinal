@@ -29,8 +29,8 @@
     "missing_value": null
   },
   "report": {
-    "writer_model": "solar-pro-4",
-    "preferred_harness": "opencode",
+    "writer_model": "user-selected-at-writing-session",
+    "preferred_harness": "user-selected at actual writing session",
     "remote_writing_allowed_on_laptop": true,
     "language": "Korean",
     "limit_pages": 20,
@@ -49,7 +49,7 @@
     "manual_prose_editing": false,
     "body_font_size_pt": 11,
     "format": "DOCX",
-    "authoring_model": "Solar Pro 4"
+    "authoring_model": "user-selected at actual writing session"
   },
   "optional_analyses": {
     "harness_comparison": "Experiment08 not run: provider mapping and no-charge/remaining quota not established. Solar Pro 4 was not called.",
@@ -99,7 +99,7 @@
     "No further optional experiments for this submission; Experiment08 closes experimental work.",
     "Retain accepted Celecoxib AI yields as null; distinguish literature isolated yields from model outputs.",
     "Same-model harness comparison remains unperformed; document limitation, do not initiate additional calls.",
-    "Proceed with offline report preparation and verified Solar Pro 4 authoring only."
+    "Proceed with offline report preparation and the user-selected author model through the common Skill and quality gates."
   ],
   "experiment04_status": {
     "status": "SOURCE_REVIEW_COMPLETE_APPROVALS_PENDING",

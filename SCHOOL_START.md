@@ -16,4 +16,4 @@ This is a fallback for using an already available school computer or instructor-
 - Store any genuinely new alternate-computer result under `school_handoff/results/` with date, environment, model/program version, actual input/output, command or UI steps, and exit/status evidence. Do not overwrite existing run records.
 - Never store API keys, credentials, or personal information in result files.
 
-Use `school_handoff/scripts/package_school_results.ps1` only when alternate-computer work exists. The final report must still be authored by Solar Pro 4 after reading the project Skill; style improvements go through Skill revisions and regeneration.
+Use `school_handoff/scripts/package_school_results.ps1` only when alternate-computer work exists. The professor requires Solar Pro 4 for course submission. This assignment condition does not restrict the model-independent Skill and quality-approval workflow; record whichever model actually authors a draft, and assess submission eligibility separately.

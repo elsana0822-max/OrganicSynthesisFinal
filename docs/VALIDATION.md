@@ -1,13 +1,13 @@
 # Offline validation record
 
-Validation is run with the existing Python environment; it does not call remote chemistry models or Solar Pro 4. Tests may use clearly synthetic fixtures and must not be interpreted as chemical predictions.
+Validation is run with the existing Python environment; it does not call remote chemistry models or any report-authoring model. Tests may use clearly synthetic fixtures and must not be interpreted as chemical predictions.
 
 ## Experiment06 checks
 
 - `scripts/build_experiment06_records.py` attaches the observed EPI Suite outputs, Discovery Studio partial GUI evidence, Pi/Feynman CLI state, resource measurements, and existing experiment references to the integrated run.
 - `scripts/project.py check` validates project configuration and required files.
 - `scripts/project.py bundle --run-dir runs/celecoxib-20261214-experiment01-askcos-local` validates local evidence paths/hashes and assembles the report bundle. `ready_for_report` is a record-coverage check, not a chemistry validation or optional-analysis completion claim.
-- `scripts/prepare_solar_pro4_request.py` creates an immutable offline request; it does not call any model.
+- `scripts/current_report_handoff.py prepare` refreshes the fixed, model-neutral current materials offline; it does not call any model. The older `prepare_solar_pro4_request.py` pointer is retained for compatibility and does not restrict the selected author model.
 - The existing unit test suite covers project and model I/O invariants. The Experiment06 preparation must additionally verify the EPI transcribed values against the original screenshot, input structure identifiers against RDKit, all referenced figures/files, and that the route yield values remain null.
 - `scripts/render_report.py` can be tested with a synthetic temporary Markdown document and image; do not create a mock final report in the real run folder.
 

@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "created_utc": "2026-12-18T02:53:56+00:00",
+  "created_utc": "2026-12-18T03:38:33+00:00",
   "mode": "report_handoff",
   "run_id": "celecoxib-20261214-experiment01-askcos-local",
   "target_id": "celecoxib",
-  "source_commit": "8baca046bf3cdfaa7eb702bccb5257fda75f83d9",
-  "requested_model": "upstage/solar-pro4",
-  "opencode_version": "opencode v2.6.1",
-  "version_source": "user_supplied_command_output",
+  "source_commit": "5833a3fe2ebf70d9b4f1708ecb8b37f0c9679b0f",
+  "requested_model": "unselected",
+  "opencode_version": "unverified",
+  "version_source": "not_available_at_preparation",
   "source_files": [
     {
       "path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment02/condition_candidates_comparison.csv",
@@ -151,8 +151,8 @@
     },
     {
       "path": "runs/celecoxib-20261214-experiment01-askcos-local/config.json",
-      "sha256": "a375a95e4ba8a7123d584ae55308d9db7e14d3ed74280ed2cd061aa8c7b19f3e",
-      "bytes": 2441
+      "sha256": "ee4c8cfe00919def70b36a8dd58273f0ca3767e59954af90606995168301a416",
+      "bytes": 2460
     },
     {
       "path": "runs/celecoxib-20261214-experiment01-askcos-local/manifest.json",
@@ -271,13 +271,13 @@
     },
     {
       "path": "skill/synthesis-report/references/models.md",
-      "sha256": "b76195c2c3ed9ea9bc926ff797b0864a84de099f08d5f4d7fc8e4f33628846c2",
-      "bytes": 7578
+      "sha256": "33044c9cf34235db08198fba140f479724db94456f061df6ea94cbd3489e8c7b",
+      "bytes": 7764
     },
     {
       "path": "skill/synthesis-report/references/report-rules.md",
-      "sha256": "0dbff612dc75af7785d6a48857e86662bdb80467af8f179a0f235604243c44f3",
-      "bytes": 19415
+      "sha256": "75b12b536316a840a9e020aaf3099062d694cb6e334ed14632d74598a94271a6",
+      "bytes": 19170
     },
     {
       "path": "skill/synthesis-report/references/result-contract.md",
@@ -286,8 +286,8 @@
     },
     {
       "path": "skill/synthesis-report/SKILL.md",
-      "sha256": "085d5f45abab12b3fbb598a69104f6ab70991d24404dc349370a97adef5a8d32",
-      "bytes": 29003
+      "sha256": "d9b7d9831c084f6dd2eadf6e5d83bd0488a0bed15d183e6da467d232609d9320",
+      "bytes": 28171
     }
   ],
   "figures": [
@@ -464,8 +464,8 @@
     "source_count": 18
   },
   "artifacts": {
-    "prompt.md": "1212d5beb88bdcc3b0f1fe87902650df5cffadc631ced087d5a289bae49ad319",
-    "report_bundle.json": "912b82b94ed7ef70f298736c71694fff12644c54ae8dc43a284dadd1e188ff49",
+    "prompt.md": "4f70d343cad664249b2a702255570be7b726b8abe49080330e3a6b3fbd4095a8",
+    "report_bundle.json": "dd07b4cbc9944f7b164237387fd9036ca347f5260b9e4d8ac45d80f7e3d2dbc5",
     "report_facts.json": "843d67ca688733e60509d12b3378e5ed6e0e21a18155ec9a7aceef6027e9e2cf",
     "report_facts.md": "fc38490c5989a7d56f2413437e6073def6fa20a21d1720c9c9ff30cd32fe427b",
     "required_figures.json": "c571440770e91be683457eb73e11376ac48c3555f913ec19cb93422bdac7dd66",
@@ -480,9 +480,9 @@
     "figures/rdkit_access_vectors.png": "3502d6d3b506cc0a777da65031d72dfba8a643390e46b02d5ac287fb5b0c9cb3",
     "figures/rdkit_atom_map.png": "83234215ed3b646ad3014049053529aa584f88723d58efa45354bba9b584ba55",
     "figures/route_full.png": "cc053693d5365fb777e2bb47adb13ee85839004a34ee0a6f4fc5ff52e50f1fbe",
-    "runtime_profile.json": "106e5dee2ba304055da4343336a4fe1f4f718c598933257716cfcdd42f4c050a",
-    "session_record.template.json": "96d871fc84aff69e639e8ca477d08d05a415689c4e9c1b518e74d08e7236e66c",
-    "author_review.template.json": "a076b678dacdb86657ff7d96708bcaa425930a9c5d20179fed5dcb1a969e26cb"
+    "runtime_profile.json": "c3989429f0e9307c6e0e241ea182cc869d6021d175aa74b1e0c653872d5ea981",
+    "session_record.template.json": "5ead97e9eff97ccce6208e011160d9ea45ec0d54051b1a13d456980e9dae3ad0",
+    "author_review.template.json": "53829c4e6c6e400ee789ae87a9de5bf26333838f1a9d8807f7b8eda1c3a78e26"
   },
   "request_prompt": {
     "path": "prompts/REPORT_IN_OPEN_CODE.md",

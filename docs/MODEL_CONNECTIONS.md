@@ -43,14 +43,16 @@ For Yield-BERT, inspect the exact checkpoint's reaction scope, output scale, tra
 
 ## Bundle and report provenance
 
-For a recorded experiment:
+For the existing integrated run, refresh the fixed authoring materials with:
 
 ```powershell
-python scripts/project.py bundle --run-dir runs/<run-id>
-python scripts/prepare_solar_pro4_request.py --run-dir runs/<run-id> --output-name solar_pro4_request_pending.md
+python scripts/current_report_handoff.py prepare
+python scripts/finalize_report.py verify-current
 ```
 
-`ready_for_report` means required records and evidence links are present; it does not assert chemical validity or complete every optional analysis. Keep AI output, literature observations, chemical interpretation, and failed/partial work in separate fields. Never overwrite an existing run or a pending Solar Pro 4 request. The final Korean DOCX text is authored by Solar Pro 4 after the Skill and its references are read; inspect the converted document and page count separately.
+For a distinct new experiment, first use `project.py init` and `project.py bundle` as documented by `python scripts/project.py --help`; do not replace the existing report current by creating another run.
+
+`ready_for_report` means required records and evidence links are present; it does not assert chemical validity or complete every optional analysis. Keep AI output, literature observations, chemical interpretation, and failed/partial work in separate fields. Never overwrite an existing run or pending report request. The user-selected model authors the Korean DOCX text after reading the Skill and references; all author models use the same official renderer and quality gates. The professor's Solar Pro 4 requirement is separate course-submission guidance.
 
 ## Versioned source map
 

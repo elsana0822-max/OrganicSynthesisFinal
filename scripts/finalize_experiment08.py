@@ -265,7 +265,7 @@ Experiment08은 EPI 세 화합물 추정값과 RDKit 반응 중심 그림 기준
     for config_path in (ROOT / "config" / "project.json", RUN / "config.json"):
         config = load(config_path)
         report_settings = config.setdefault("report", {})
-        report_settings.update({"limit_pages": 20, "suggested_pages": "about 15 pages; maximum 20", "body_font_size_pt": 11, "format": "DOCX", "language": "Korean", "authoring_model": "Solar Pro 4"})
+        report_settings.update({"limit_pages": 20, "suggested_pages": "about 15 pages; maximum 20", "body_font_size_pt": 11, "format": "DOCX", "language": "Korean", "authoring_model": "selected by user at the actual writing session"})
         config.setdefault("optional_analyses", {}).update({
             "episuite": "Experiment08: MPBPWIN v1.43 estimates for ethyl trifluoroacetate, beta-diketone, and neutral hydrazine free base; reuse Experiment06/07 for Celecoxib and 4-methylacetophenone. Distinguish EPI internal references and literature data.",
             "discovery_studio": "Experiment06 complete CPK images reused. Experiment08 new DS reaction-center work not completed; RDKit atom highlight figure is not DS output.",
@@ -342,7 +342,7 @@ Experiment08 adds three MPBPWIN property estimates and compares them with ASKCOS
 """
     put(readme, r)
 
-    open_start = """# Solar Pro 4 보고서 작성 준비 — OrganicSynthesisFinal
+    open_start = """# 모델 공통 보고서 작성 준비 — OrganicSynthesisFinal
 
 1. 저장소의 `skill/synthesis-report/SKILL.md`와 `references/` 전체, 통합 run의 `manifest.json`, `results.json`, 최신 `report_bundle.json` 및 Experiment01–08 연결 원본·그림을 읽는다.
 2. 최신 Experiment08 문서를 기준으로 EPI Suite 추정값, EPI 내부 database 참고값, 문헌값, AI 출력, 화학적 해석을 분리한다. hydrazine EPI는 free base이며 문헌 투입물은 hydrochloride salt다.
@@ -350,16 +350,16 @@ Experiment08 adds three MPBPWIN property estimates and compares them with ASKCOS
 4. Experiment06 Discovery Studio 전체 CPK 그림, Experiment07 접근성 분석, Experiment08 RDKit atom-map 및 온도/물성 그림을 실제 경로와 caption으로 연결한다. RDKit 그림을 Discovery Studio 결과로 표현하지 않는다.
 5. SynthEx 실패, MOPAC GNORM 미달, 수율 체크포인트의 한계, Experiment08 미완료 DS/harness 항목을 숨기지 않는다. ready_for_report는 기록 충족이지 화학적 인증이 아니다.
 6. 한국어 학술 DOCX를 본문 11pt, 최대 20쪽(권장 약 15쪽)으로 작성하고 출처·실패·한계를 포함한다. 표와 구조 그림은 실제 bundle에 있는 것만 쓴다.
-7. 최종 본문은 Solar Pro 4가 작성한다. 실제 provider/model ID와 이용 가능 범위를 UI에서 확인하고 호출 기록을 남긴다. 이 요청 파일을 준비하는 과정에서는 모델/API 호출을 하지 않았다.
+7. 사용자가 선택한 모델이 최종 본문을 작성한다. 교수님의 Solar Pro 4 조건은 과제 제출 안내이며 소프트웨어 실행 제한이 아니다. 실제 harness/provider/model 및 확인 가능한 설정을 세션 기록에 남기고, 확인할 수 없는 값은 unverified로 표시한다. 이 요청 파일을 준비하는 과정에서는 모델/API 호출을 하지 않았다.
 """
     put(ROOT / "OPEN_CODE_START.md", open_start)
-    put(ROOT / "prompts" / "REPORT_IN_OPEN_CODE.md", """# Solar Pro 4 보고서 요청 지침
+    put(ROOT / "prompts" / "REPORT_IN_OPEN_CODE.md", """# 보고서 작성 요청 지침
 
 먼저 `skill/synthesis-report/SKILL.md`, references 전체, 최신 통합 run의 `report_bundle.json`, Experiment01–08 원본과 그림을 읽는다. 실험 근거 없는 값을 만들지 말고, 부족/미완료 결과를 상태와 이유로 기록한다. Experiment08 EPI estimates, EPI embedded DB reference values, literature measurements, AI predictions, and chemical interpretation must remain distinct. The hydrazine estimate is for free base while the literature uses hydrochloride. Cite Experiment06 Discovery Studio CPK screenshots only as DS output; Experiment08 reaction-center drawing is RDKit. Parrot temperature and accepted AI yields remain null.
 
 작성 조건: Celecoxib, 한국어 학술 문체, DOCX, 본문 11 pt, 총 20쪽 이하(약 15쪽 목표), 실제 경로 구조도·단계별 조건/수율·모델 역할/한계·추가 분석·실패·참고문헌 포함. `ready_for_report`는 근거 연결 상태다.
 
-현재 파일은 내부 작성 지침이며, Solar Pro 4 호출이나 최종 보고서 본문을 포함하지 않는다.
+현재 파일은 내부 작성 지침이며, 선택된 모델 호출이나 최종 보고서 본문을 포함하지 않는다. Solar Pro 4는 교수님의 제출 요건 안내일 뿐 작성 프로그램의 제한이 아니다.
 """)
 
     print(json.dumps({"experiment08_report": str(AN / "EXPERIMENT08_REPORT.md"), "manifest_files": len(files), "run_manifest_updated": True}, ensure_ascii=False, indent=2))

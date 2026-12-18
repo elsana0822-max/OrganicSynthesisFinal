@@ -11,7 +11,7 @@
   "skill_read_evidence": null,
   "report_write_evidence": null,
   "authorship_verified": false,
-  "submission_ready": false,
+  "course_submission_eligibility": "NOT_ASSESSED_BY_QUALITY_GATE",
   "visual_review": {
     "status": "PENDING",
     "all_pages_inspected": false,

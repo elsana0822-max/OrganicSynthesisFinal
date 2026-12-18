@@ -13,7 +13,7 @@
 | 물성 추정 | [EPA EPI Suite](https://www.epa.gov/tsca-screening-tools/download-epi-suitetm-estimation-program-interface-v411) | 관찰 GUI EPI v4.10. 기존 KOWWIN v1.68, MPBPWIN v1.43 값을 보존하고 후속 WSKOW v1.42에서 Celecoxib의 물 용해도 4.341 mg/L (25 °C), log S = −4.944 (log10[S/(mol/L)])를 추정했다. 기존 log Kow 3.47을 사용자 입력했고 녹는점은 입력하지 않았다. 원본 .dat·화면을 확인한다. `MP (exp database)`는 독립 검증하지 않은 별도 참고값이다. |
 | 3D viewer | [BIOVIA Discovery Studio](https://www.3ds.com/products/biovia/discovery-studio/visualization/) | Client 2025 v25.1.0.24284에서 기존 6-entry SDF를 열고 CPK 화면을 확인했다. Celecoxib와 diketone 및 4-sulfamidophenylhydrazine 반응물의 전체 화면 이미지를 저장했다. 좌표는 RDKit ETKDGv3/MMFF 시각화 conformer이며 계산·접근성 분석은 없다. |
 | 실행 harness | Pi coding agent 1.10.0; Feynman 0.5.83 | 프로젝트 전용 npm prefix. Pi CLI 검증, Feynman version만 확인. 모델 호출과 동일 모델 비교 없음. |
-| 최종 보고서 | Solar Pro 4 | OpenCode 또는 교수가 선택한 Solar Pro 4에서만 최종 본문을 작성한다. 동일 Skill·자료를 넘기고 provider/model ID와 작성 세션을 기록한다. |
+| Final report author | User-selected model | Every author model uses the same Skill, evidence, content gate, renderer and approval flow. The professor requires Solar Pro 4 for assignment submission; this is not a workflow restriction. Record the actual session identity. |
 
 ## 기록 필수 항목
 
@@ -27,7 +27,7 @@
 
 ## 기존 원본을 가져오기
 
-조건은 `scripts/model_io.py import-conditions`를, 수율 검토는 `import-yield-review`를 사용해 기존 원본에 연결한다. 최신 실행에서 완료된 AiZynthFinder/ASKCOS/Parrot 추론은 다시 실행하지 않는다. 모델별 실행 예시는 `docs/MODEL_CONNECTIONS.md`와 해당 analysis 보고서를 읽는다. Solar 작성 프롬프트 생성은 `scripts/prepare_solar_pro4_request.py` 및 `scripts/opencode_handoff.py`의 `--help`에서 현재 인자를 확인한다.
+조건은 `scripts/model_io.py import-conditions`를, 수율 검토는 `import-yield-review`를 사용해 기존 원본에 연결한다. 최신 실행에서 완료된 AiZynthFinder/ASKCOS/Parrot 추론은 다시 실행하지 않는다. 모델별 실행 예시는 `docs/MODEL_CONNECTIONS.md`와 해당 analysis 보고서를 읽는다. 현재 작성 자료 갱신은 `python scripts/current_report_handoff.py prepare`를 사용하며 특정 작성 모델을 선택하거나 요구하지 않는다. 이전 offline 요청 포인터 도구가 필요하면 `scripts/prepare_solar_pro4_request.py --help`를 참고하되, 이 도구는 작성 모델을 제한하지 않는다.
 
 ## 모델별 실행 계약 (W13 16쪽)
 - AiZynthFinder: 목표 SMILES, stock/config/checkpoint → scripts/run_aizynth.py의 현재 --help와 저장된 실행 명령 → raw route trees → 분기·score·문헌 확장 구분.

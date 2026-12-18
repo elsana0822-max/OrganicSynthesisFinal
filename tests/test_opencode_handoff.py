@@ -55,7 +55,7 @@ class OpenCodeHandoffTests(unittest.TestCase):
         project.write_json(self.run / "results.json", results)
 
     def prepare(self, name="v1", **kwargs):
-        return handoff.prepare_handoff(self.run, name, "fixture-provider/solar-pro-4",
+        return handoff.prepare_handoff(self.run, name, "fixture-provider/fixture-model",
                                        "2.0.21", self.root, **kwargs)
 
     def make_current(self):
@@ -121,6 +121,10 @@ class OpenCodeHandoffTests(unittest.TestCase):
         self.assertLess(len(prompt.encode("utf-8")), 12_000)
         self.assertIn("report_facts.json", prompt)
         self.assertIn("specific missing fact", prompt)
+        self.assertIn("model selected by the user", prompt)
+        self.assertIn("same Skill, evidence, content checks, renderer", prompt)
+        self.assertNotIn("Solar Pro 4 must author", prompt)
+        self.assertNotIn("--comparison", prompt)
         self.assertNotIn("Synthetic execution error.", prompt)
         self.assertNotIn("raw/failure.txt", prompt)
         manifest = project.read_json(output / "handoff_manifest.json")

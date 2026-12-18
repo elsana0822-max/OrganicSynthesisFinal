@@ -74,3 +74,7 @@ Historical Experiment07 snapshot: runs/celecoxib-20261214-experiment01-askcos-lo
 ## Experiment08 Discovery Studio retry (2026-12-16)
 
 After the user accepted the setup prompt, the existing Discovery Studio Client opened the `celecoxib_route_structures_3d` SDF and showed its six-molecule table. The Graphics view was enabled, but its viewport remained black. Fit-to-screen, reaction-center labels/distances, and new DS image export therefore remain uncompleted. Evidence and hashes are recorded in `analysis/experiment08/discovery_studio_retry.json`; existing Experiment06 DS images remain the only successful DS figures. This is a GUI rendering failure, not a molecular-analysis result.
+
+## Report authoring workflow clarification (2026-12-18)
+
+The active report workflow is model-independent: the user-selected author uses the same Skill, fixed `opencode/current` evidence, renderer, content/layout gates, human visual review, and quality approval. Solar Pro 4 remains the professor's course-submission requirement only; software quality approval does not assess submission eligibility. Older status lines above describe historical experiment decisions and are not model-selection gates.

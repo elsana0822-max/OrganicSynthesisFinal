@@ -72,7 +72,7 @@ for rel in [
     "scripts/build_report_authoring_materials.py", "scripts/experiment05_make_figures.py",
     "scripts/archive_historical_handoffs.py", "scripts/verify_historical_handoffs.py",
     "scripts/finalize_report.py", "tests", "report", "templates", "literature",
-    "prompts/REPORT_IN_OPEN_CODE.md", "prompts/LAPTOP_PREPARE.md", "school_handoff",
+    "prompts/REPORT_IN_OPEN_CODE.md", "school_handoff",
     "runs/celecoxib-20261214-experiment01-askcos-local/target.json",
     "runs/celecoxib-20261214-experiment01-askcos-local/config.json",
     "runs/celecoxib-20261214-experiment01-askcos-local/manifest.json",

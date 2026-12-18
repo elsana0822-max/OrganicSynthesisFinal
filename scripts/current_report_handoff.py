@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from opencode_handoff import (DEFAULT_RUN, check_handoff, prepare_handoff,
-                              probe_version, select_latest_verified_handoff)
+                              select_latest_verified_handoff)
 from project import ROOT, ValidationError, read_json, sha256_bytes, write_json
 
 RUN = ROOT / DEFAULT_RUN
@@ -57,22 +57,21 @@ def archive_current() -> Path | None:
     return dest
 
 
-def prepare_current(model: str = "upstage/solar-pro4") -> dict:
+def prepare_current() -> dict:
     if not REQUEST.is_file():
         raise ValidationError("Fixed request prompt is missing")
-    version_result = probe_version(ROOT)
-    if version_result.get("status") != "version_observed":
-        raise ValidationError("Cannot prepare current without observing local opencode --version")
     archived = archive_current()
-    output = prepare_handoff(DEFAULT_RUN, "current", model, version_result["version"], ROOT, mode="report")
+    output = prepare_handoff(DEFAULT_RUN, "current", "unselected", "unverified", ROOT, mode="report")
     manifest_path = output / "handoff_manifest.json"
     manifest = read_json(manifest_path)
     bundle = read_json(output / "report_bundle.json")
     profile = {
         "schema_version": 1,
         "purpose": "Record preparation-time environment only; it is not evidence about a future writing session.",
-        "opencode_version_observed": version_result["version"],
-        "requested_model_reference": model,
+        "preparation_tool_version": "unverified",
+        "preparation_tool_version_status": "not_required_for_authoring",
+        "requested_model_reference": None,
+        "author_model_selection": "chosen in the actual writing session; no preparation-time model is selected",
         "provider_id_observed_for_future_session": None,
         "model_id_observed_for_future_session": None,
         "reasoning_setting_observed_for_future_session": None,
@@ -89,9 +88,9 @@ def prepare_current(model: str = "upstage/solar-pro4") -> dict:
     (output / "runtime_profile.json").write_text(
         json.dumps(profile, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (output / "session_record.template.json").write_text(json.dumps({
-        "schema_version": 1, "session_id": None, "harness": "opencode",
-        "opencode_version": None, "provider_id": None, "model_id": None,
-        "reasoning_level": None, "context_window": None, "output_limit": None,
+        "schema_version": 1, "session_id": None, "harness": None,
+        "harness_version": "unverified", "provider_id": None, "model_id": None,
+        "reasoning_level": "unverified", "context_window": "unverified", "output_limit": "unverified",
         "draft_path": None, "draft_sha256": None,
         "evidence_files": [
             {"kind": "session_metadata", "path": None, "sha256": None},
@@ -101,7 +100,7 @@ def prepare_current(model: str = "upstage/solar-pro4") -> dict:
         "skill_reads": [{"path": item["path"], "sha256": item["sha256"]}
                         for item in bundle["instructions"]],
         "report_write_event": None,
-        "note": "Fill from the actual OpenCode session export/log. Do not copy preparation-time values as session facts.",
+        "note": "Fill from the actual authoring session evidence. Do not copy preparation-time values or claim an unobserved model/harness.",
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     review_path = output / "author_review.template.json"
     review = read_json(review_path)
@@ -135,10 +134,9 @@ def main(argv=None) -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("verify", help="Validate only fixed current; no fallback")
     prep = sub.add_parser("prepare", help="Archive prior current and regenerate fixed current; no model call")
-    prep.add_argument("--model", default="upstage/solar-pro4")
     args = parser.parse_args(argv)
     try:
-        result = select_latest_verified_handoff() if args.command == "verify" else prepare_current(args.model)
+        result = select_latest_verified_handoff() if args.command == "verify" else prepare_current()
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0
     except (ValidationError, OSError, UnicodeError, KeyError, TypeError, ValueError) as exc:
