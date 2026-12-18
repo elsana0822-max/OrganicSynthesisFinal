@@ -124,5 +124,5 @@
       "bytes": 348436
     }
   ],
-  "rule": "All figures are inserted by the official renderer after the specified exact heading; Solar image links are not required. Missing anchor or asset blocks rendering."
+  "rule": "All figures are inserted by the official renderer after the specified exact heading; The selected author model need not add image links. Missing anchor or asset blocks rendering."
 }

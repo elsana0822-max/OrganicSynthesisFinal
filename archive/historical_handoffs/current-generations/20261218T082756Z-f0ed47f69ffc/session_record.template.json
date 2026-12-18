@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "session_id": null,
+  "harness": null,
+  "harness_version": "unverified",
+  "provider_id": null,
+  "model_id": null,
+  "reasoning_level": "unverified",
+  "context_window": "unverified",
+  "output_limit": "unverified",
+  "draft_path": null,
+  "draft_sha256": null,
+  "evidence_files": [
+    {
+      "kind": "session_metadata",
+      "path": null,
+      "sha256": null
+    },
+    {
+      "kind": "skill_read_events",
+      "path": null,
+      "sha256": null
+    },
+    {
+      "kind": "report_write_event",
+      "path": null,
+      "sha256": null
+    }
+  ],
+  "skill_reads": [
+    {
+      "path": "skill/synthesis-report/SKILL.md",
+      "sha256": "d9b7d9831c084f6dd2eadf6e5d83bd0488a0bed15d183e6da467d232609d9320"
+    },
+    {
+      "path": "skill/synthesis-report/references/report-rules.md",
+      "sha256": "75b12b536316a840a9e020aaf3099062d694cb6e334ed14632d74598a94271a6"
+    },
+    {
+      "path": "skill/synthesis-report/references/models.md",
+      "sha256": "33044c9cf34235db08198fba140f479724db94456f061df6ea94cbd3489e8c7b"
+    },
+    {
+      "path": "skill/synthesis-report/references/result-contract.md",
+      "sha256": "5372193270371c817e6950947d023adfd9cc8aa22c1efaf3285f69d679d80642"
+    }
+  ],
+  "report_write_event": null,
+  "note": "Fill from the actual authoring session evidence. Do not copy preparation-time values or claim an unobserved model/harness."
+}

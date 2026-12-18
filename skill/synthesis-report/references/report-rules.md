@@ -98,3 +98,10 @@ Automated gates check file/evidence coverage and format; they cannot certify all
 
 ## 공통 실행 효율 계약
 현재 선택된 작성 모델에 동일하게 적용한다. 기존 정확성·완전성·필수 그림·11pt·20쪽 기준을 유지한다. 검증된 manifest의 명시적 기준 디렉터리로 경로를 해석하고 원본 존재 및 해시를 코드에서 확인한다. 본문 발췌는 실제 초안에서 추출하며 쉼표나 공백 때문에 본문을 수정하지 않는다. 한국어 설폰아마이드/술폰아미드와 sulfonamide 등 검증된 동등 용어는 문맥과 구조를 확인하여 인정한다. 파일 경로와 해시는 본문에 강제로 넣지 않는다. 기계적 검수 필드는 코드가 생성하고 의미 검토와 사람 승인 상태를 자동 PASS로 만들지 않는다. 검수 오류는 한 번에 모아 본문 오류와 시스템 오류를 구분한다. 본문 수정은 최대 두 차례 후에도 실패하면 초안과 진단을 보존하고 중단한다. 시스템 오류는 모델의 반복 수정으로 우회하지 않는다. 공식 코드가 이 계약을 지원하지 않으면 준비 단계에서 수정 및 시험해야 하며 작성 중 임의 검수 우회나 코드 변경을 하지 않는다.
+
+
+### Mechanical review metadata and bounded correction
+
+The official `render-draft` path derives `body_excerpt`, section location, evidence paths and hashes, figure bindings, the exact draft hash, and numeric-record metadata from the staged Markdown plus verified current bundle. Do not ask the authoring model to calculate or repair these fields manually. Generation must preserve `status`, semantic decisions, reviewer identity, manual verification, and visual attestations; no human or semantic decision may be set to PASS by automation.
+
+The gate returns a deduplicated diagnostic set grouped into report-content/completeness, mechanical record, source/system integrity, and human semantic/visual review. The authoring model may revise actual prose at most twice. Generated-path/hash or execution failures are not prose errors: preserve the draft and diagnostic output, stop, and have the environment owner repair the tool/source issue. The Skill cannot prevent a harness from retrying transport requests internally; never initiate a new API request for rate-limit or environment failures.

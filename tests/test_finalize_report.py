@@ -229,6 +229,17 @@ class FinalizeReportTests(unittest.TestCase):
         self.assertEqual(updated["review_status"], "PENDING")
         self.assertFalse(updated["authorship_verified"])
 
+    def test_two_failed_content_gate_attempts_stop_further_render_retries(self):
+        renders = self.session / "renders"
+        for index in range(2):
+            attempt = renders / f"attempt-{index}"
+            attempt.mkdir(parents=True)
+            (attempt / "content_gate.json").write_text(json.dumps({
+                "status": "FAIL", "failures": ["fixture failure"]}), encoding="utf-8")
+        self.assertEqual(finalizer.failed_content_gate_count(self.session), 2)
+        with self.assertRaisesRegex(finalizer.ValidationError, "Two content-gate attempts"):
+            finalizer.render_draft(self.draft, self.review, self.record)
+
     def test_21_and_32_page_renders_never_publish(self):
         for page_count in (21,32):
             self.pages=page_count

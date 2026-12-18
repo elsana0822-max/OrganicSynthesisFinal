@@ -1,6 +1,6 @@
 # Required report outline
 
-Use these exact headings so the renderer can place figures deterministically. Solar writes all academic prose and analysis; the renderer only formats and inserts bound figures.
+Use these exact headings so the renderer can place figures deterministically. The user-selected model writes all academic prose and analysis; the renderer only formats and inserts bound figures.
 
 ## 선정 이유와 연구 질문
 ## 모델과 연구 방법

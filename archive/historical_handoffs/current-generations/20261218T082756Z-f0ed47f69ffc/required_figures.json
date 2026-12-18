@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "required_count": 10,
+  "source_run_id": "celecoxib-20261214-experiment01-askcos-local",
+  "figures": [
+    {
+      "id": "route_full",
+      "path": "figures/route_full.png",
+      "sha256": "cc053693d5365fb777e2bb47adb13ee85839004a34ee0a6f4fc5ff52e50f1fbe",
+      "source_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment08/figures/celecoxib_full_two_step_route.png",
+      "source_sha256": "cc053693d5365fb777e2bb47adb13ee85839004a34ee0a6f4fc5ff52e50f1fbe",
+      "insertion_heading": "합성 경로와 반응 메커니즘",
+      "caption": "그림 1. 문헌 근거로 확장한 S01 Claisen 축합과 S02 pyrazole 고리화의 전체 구조 경로. AI 탐색 단계와 문헌 확장 단계를 구분한다.",
+      "max_width_cm": 16.0,
+      "alt_text": "report-figure:route_full",
+      "bytes": 252437
+    },
+    {
+      "id": "drfp_performance",
+      "path": "figures/drfp_performance.png",
+      "sha256": "4507b20414aee1f024d9d87dd7b0e6e6e8b557cd86feafce9317e669852ff5bc",
+      "source_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment08/figures/drfp_performance_report.png",
+      "source_sha256": "4507b20414aee1f024d9d87dd7b0e6e6e8b557cd86feafce9317e669852ff5bc",
+      "insertion_heading": "수율 모델 성능과 적용 범위",
+      "caption": "그림 2. Experiment05 Random Forest와 train-mean baseline의 내부 holdout MAE/RMSE 및 R² 비교. 공식 split은 중복 누출로 사용하지 않았다.",
+      "max_width_cm": 15.5,
+      "alt_text": "report-figure:drfp_performance",
+      "bytes": 78413
+    },
+    {
+      "id": "drfp_domain",
+      "path": "figures/drfp_domain.png",
+      "sha256": "e3b3f8669f93f157834ef33d7d528cd5520b96119ba1433ef73db7962273f568",
+      "source_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment08/figures/drfp_domain_report.png",
+      "source_sha256": "e3b3f8669f93f157834ef33d7d528cd5520b96119ba1433ef73db7962273f568",
+      "insertion_heading": "수율 모델 성능과 적용 범위",
+      "caption": "그림 3. Experiment05의 거친 SMARTS 반응군 표본 수와 S01/S02 최대 DRFP Tanimoto 유사도. 수율 예측이나 보정 성능을 나타내지 않는다.",
+      "max_width_cm": 15.5,
+      "alt_text": "report-figure:drfp_domain",
+      "bytes": 91002
+    },
+    {
+      "id": "epi_s01_temperature",
+      "path": "figures/epi_s01_temperature.png",
+      "sha256": "e3c2e3b5499f9dcd786d1de9abc25656cc063c4d00af6b04587811df98bd3e2e",
+      "source_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment08/figures/epi_s01_temperature.png",
+      "source_sha256": "e3c2e3b5499f9dcd786d1de9abc25656cc063c4d00af6b04587811df98bd3e2e",
+      "insertion_heading": "S01 조건 및 물성 검토",
+      "caption": "그림 4. S01 ASKCOS 및 문헌 반응 온도와 EPI Suite 순물질 MP/BP 추정치 비교.",
+      "max_width_cm": 15.5,
+      "alt_text": "report-figure:epi_s01_temperature",
+      "bytes": 80287
+    },
+    {
+      "id": "epi_s02_temperature",
+      "path": "figures/epi_s02_temperature.png",
+      "sha256": "62f0dae2ead667ff1afa1734fc7400de636fb364126a1f4d388b15d45153c5ad",
+      "source_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment08/figures/epi_s02_temperature.png",
+      "source_sha256": "62f0dae2ead667ff1afa1734fc7400de636fb364126a1f4d388b15d45153c5ad",
+      "insertion_heading": "S02 조건 및 물성 검토",
+      "caption": "그림 5. S02 ASKCOS 및 문헌 반응 온도와 EPI Suite 순물질 MP/BP 추정치 비교.",
+      "max_width_cm": 15.5,
+      "alt_text": "report-figure:epi_s02_temperature",
+      "bytes": 82120
+    },
+    {
+      "id": "ds_celecoxib",
+      "path": "figures/ds_celecoxib.png",
+      "sha256": "bf08c464f9291a09f6d5dc0431e80835c6a86da369111ebabbf169178dadb8cb",
+      "source_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment06/figures/discovery_studio_celecoxib_figure.png",
+      "source_sha256": "bf08c464f9291a09f6d5dc0431e80835c6a86da369111ebabbf169178dadb8cb",
+      "insertion_heading": "구조 시각화와 반응 중심 접근성",
+      "caption": "그림 6. Discovery Studio에서 확보한 Celecoxib 구조 시각화.",
+      "max_width_cm": 5.25,
+      "alt_text": "report-figure:ds_celecoxib",
+      "bytes": 115841
+    },
+    {
+      "id": "ds_diketone",
+      "path": "figures/ds_diketone.png",
+      "sha256": "9cfa9d9fe51b50d6474630e414fba47ad247413ba81a9069fd9ac18b5fb77557",
+      "source_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment06/figures/discovery_studio_diketone_intermediate_fit.png",
+      "source_sha256": "9cfa9d9fe51b50d6474630e414fba47ad247413ba81a9069fd9ac18b5fb77557",
+      "insertion_heading": "구조 시각화와 반응 중심 접근성",
+      "caption": "그림 7. Discovery Studio에서 확보한 β-diketone 중간체 구조 시각화.",
+      "max_width_cm": 5.25,
+      "alt_text": "report-figure:ds_diketone",
+      "bytes": 68461
+    },
+    {
+      "id": "ds_hydrazine",
+      "path": "figures/ds_hydrazine.png",
+      "sha256": "53c36d5260e9bc02d191429fe4b0a3e86096643b9415d2e9de190129a19b0f47",
+      "source_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment06/figures/discovery_studio_sulfamidophenylhydrazine_figure.png",
+      "source_sha256": "53c36d5260e9bc02d191429fe4b0a3e86096643b9415d2e9de190129a19b0f47",
+      "insertion_heading": "구조 시각화와 반응 중심 접근성",
+      "caption": "그림 8. Discovery Studio에서 확보한 sulfamidophenylhydrazine 구조 시각화; 염형 해석은 입력 SDF 기록을 따른다.",
+      "max_width_cm": 5.25,
+      "alt_text": "report-figure:ds_hydrazine",
+      "bytes": 71549
+    },
+    {
+      "id": "rdkit_atom_map",
+      "path": "figures/rdkit_atom_map.png",
+      "sha256": "83234215ed3b646ad3014049053529aa584f88723d58efa45354bba9b584ba55",
+      "source_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment08/figures/reaction_center_atom_mapping.png",
+      "source_sha256": "83234215ed3b646ad3014049053529aa584f88723d58efa45354bba9b584ba55",
+      "insertion_heading": "구조 시각화와 반응 중심 접근성",
+      "caption": "그림 9. RDKit 기반 반응 중심 및 atom-index 매핑; 원자 인덱스는 0-based.",
+      "max_width_cm": 15.5,
+      "alt_text": "report-figure:rdkit_atom_map",
+      "bytes": 81018
+    },
+    {
+      "id": "rdkit_access_vectors",
+      "path": "figures/rdkit_access_vectors.png",
+      "sha256": "3502d6d3b506cc0a777da65031d72dfba8a643390e46b02d5ac287fb5b0c9cb3",
+      "source_path": "runs/celecoxib-20261214-experiment01-askcos-local/analysis/experiment07/figures/reaction_center_approach_vectors_3d.png",
+      "source_sha256": "3502d6d3b506cc0a777da65031d72dfba8a643390e46b02d5ac287fb5b0c9cb3",
+      "insertion_heading": "구조 시각화와 반응 중심 접근성",
+      "caption": "그림 10. RDKit conformer 기반 반응 중심 접근 방향의 기하학적 시각화; 수율이나 선택성의 직접 계산은 아니다.",
+      "max_width_cm": 15.5,
+      "alt_text": "report-figure:rdkit_access_vectors",
+      "bytes": 348436
+    }
+  ],
+  "rule": "All figures are inserted by the official renderer after the specified exact heading; Solar image links are not required. Missing anchor or asset blocks rendering."
+}

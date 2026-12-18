@@ -382,11 +382,11 @@ def build(repo: Path, current: Path) -> dict:
         })
     fig_manifest = {"schema_version": 1, "required_count": len(figures),
                     "source_run_id": RUN_ID, "figures": figures,
-                    "rule": "All figures are inserted by the official renderer after the specified exact heading; Solar image links are not required. Missing anchor or asset blocks rendering."}
+                    "rule": "All figures are inserted by the official renderer after the specified exact heading; The selected author model need not add image links. Missing anchor or asset blocks rendering."}
     (current / "required_figures.json").write_text(json.dumps(fig_manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     outline = """# Required report outline
 
-Use these exact headings so the renderer can place figures deterministically. Solar writes all academic prose and analysis; the renderer only formats and inserts bound figures.
+Use these exact headings so the renderer can place figures deterministically. The user-selected model writes all academic prose and analysis; the renderer only formats and inserts bound figures.
 
 ## 선정 이유와 연구 질문
 ## 모델과 연구 방법

@@ -28,7 +28,7 @@ A human inspects every page of the exact rendered DOCX/PDF and completes the ren
 python scripts/finalize_report.py approve-render --render-dir report/staging/<session-id>/renders/<render-id>
 ```
 
-Both commands default to `review.json` and `session_record.json` adjacent to the draft; approval also defaults to `visual_review.json` in the selected render directory. Draft changes after an earlier binding reset approvals and require a fresh review. This updates hash metadata only and never fabricates actual session evidence or PASS decisions.
+Both commands default to `review.json` and `session_record.json` adjacent to the draft; approval also defaults to `visual_review.json` in the selected render directory. Draft changes after an earlier binding reset approvals and require a fresh review. The official render flow also derives body excerpts, section locations, evidence bindings, figure links, and numeric-record metadata from the exact draft and bundle. It never creates authorship/session evidence, semantic approval, human visual review, or PASS decisions. Do not hand-edit generated fields.
 
 Only `approve-render` publishes the exact reviewed files under `report/final/<release-id>/`. The legacy single-phase `finalize` command is intentionally blocked. Do not write directly to `report/final/`. An external unverified DOCX may exist elsewhere, but it is not an approved deliverable.
 

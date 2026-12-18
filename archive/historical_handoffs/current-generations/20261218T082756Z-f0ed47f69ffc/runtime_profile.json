@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "purpose": "Record preparation-time environment only; it is not evidence about a future writing session.",
+  "preparation_tool_version": "unverified",
+  "preparation_tool_version_status": "not_required_for_authoring",
+  "requested_model_reference": null,
+  "author_model_selection": "chosen in the actual writing session; no preparation-time model is selected",
+  "provider_id_observed_for_future_session": null,
+  "model_id_observed_for_future_session": null,
+  "reasoning_setting_observed_for_future_session": null,
+  "context_window_observed_for_future_session": null,
+  "output_limit_observed_for_future_session": null,
+  "future_session_values_status": "unverified_until_actual_report_session",
+  "request_prompt_path": "prompts/REPORT_IN_OPEN_CODE.md",
+  "request_prompt_sha256": "2b8ca421fa73d6a1248a779daffbf2835c0bf632c1c2c46d33a0a365750aff0a",
+  "skill_hashes": {
+    "skill/synthesis-report/SKILL.md": "d9b7d9831c084f6dd2eadf6e5d83bd0488a0bed15d183e6da467d232609d9320",
+    "skill/synthesis-report/references/report-rules.md": "75b12b536316a840a9e020aaf3099062d694cb6e334ed14632d74598a94271a6",
+    "skill/synthesis-report/references/models.md": "33044c9cf34235db08198fba140f479724db94456f061df6ea94cbd3489e8c7b",
+    "skill/synthesis-report/references/result-contract.md": "5372193270371c817e6950947d023adfd9cc8aa22c1efaf3285f69d679d80642"
+  },
+  "created_utc": "2026-12-18T03:44:06.853593+00:00",
+  "model_called": false
+}

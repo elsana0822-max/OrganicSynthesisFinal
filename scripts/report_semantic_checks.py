@@ -9,6 +9,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 import hashlib
+from evidence_paths import EvidencePathError, evidence_path, evidence_sha256
 
 REQUIRED_SEMANTIC_CHECKS = (
     "s02_connectivity", "s02_mechanism", "s01_accessibility_scope",
@@ -66,8 +67,17 @@ MOPAC_REACTIVE_CHARGES_E03 = {
 }
 
 def _norm(value: str) -> str:
-    value = value.replace("−", "-").replace("–", "-")
-    return re.sub(r"\s+", " ", value).strip().casefold()
+    """Normalize typography and equivalent Korean/English chemistry labels.
+
+    This is used for lexical matching only; it does not make a chemical claim
+    valid without the relationship checks below.
+    """
+    value = value.translate(str.maketrans({"\u2212": "-", "\u2013": "-", "\u2014": "-", "\uFE63": "-", "\uFF0C": ","}))
+    value = re.sub(r"(?<=\d),(?=\d{3}(?:\D|$))", "", value)
+    value = re.sub(r"\s+", " ", value).strip().casefold()
+    for alias in ("\uC124\uD3F0\uC544\uB9C8\uC774\uB4DC", "\uC124\uD3F0\uC544\uBBF8\uB4DC", "\uC220\uD3F0\uC544\uB9C8\uC774\uB4DC", "\uC220\uD3F0\uC544\uBBF8\uB4DC"):
+        value = value.replace(alias, "sulfonamide")
+    return value
 
 
 def _sentences(text: str) -> list[str]:
@@ -80,7 +90,9 @@ def _has_any(text: str, choices: tuple[str, ...]) -> bool:
 
 
 def _number_present(text: str, value: str) -> bool:
-    return re.search(rf"(?<![\d.]){re.escape(value)}(?![\d.])", text) is not None
+    normalized_text = _norm(text)
+    normalized_value = _norm(value)
+    return re.search(rf"(?<![\d.]){re.escape(normalized_value)}(?![\d.])", normalized_text) is not None
 
 
 def _numeric_values(text: str) -> list[float]:
@@ -518,7 +530,8 @@ def check_celecoxib_report(text: str, table_rows: list[list[str]]) -> list[str]:
 
 
 def validate_semantic_review(review: dict, text: str, table_rows: list[list[str]],
-                              bundle: dict, repo_root, facts: dict | None = None) -> list[str]:
+                              bundle: dict, repo_root, facts: dict | None = None,
+                              bundle_path: Path | None = None) -> list[str]:
     failures = check_celecoxib_report(text, table_rows)
     if facts is not None:
         failures.extend(check_report_completeness(text, table_rows, facts))
@@ -529,10 +542,24 @@ def validate_semantic_review(review: dict, text: str, table_rows: list[list[str]
     by_id = {row.get("id"): row for row in entries if isinstance(row, dict)}
     if set(by_id) != set(REQUIRED_SEMANTIC_CHECKS):
         failures.append("semantic_review: required semantic check IDs are missing or unexpected")
-    evidence_paths = {x.get("path") for x in bundle.get("evidence", []) if isinstance(x, dict)}
-    evidence_paths.update(x.get("path") for x in bundle.get("target_evidence", []) if isinstance(x, dict))
-    figure_paths = {x.get("path") for x in bundle.get("figures", []) if isinstance(x, dict)}
-    figure_entries = {x.get("path"): x for x in bundle.get("figures", []) if isinstance(x, dict)}
+    run_id = bundle.get("run_id")
+    bundle_dir = bundle_path.parent if bundle_path else None
+    linked: dict[Path, dict] = {}
+    try:
+        for key in ("evidence", "target_evidence", "figures"):
+            for item in bundle.get(key, []):
+                if not isinstance(item, dict) or not isinstance(item.get("path"), str):
+                    continue
+                resolved = evidence_path(repo_root, run_id, item["path"], bundle_dir)
+                expected = item.get("sha256")
+                if isinstance(expected, str) and evidence_sha256(resolved, item.get("hash_normalization")) != expected:
+                    failures.append(f"semantic_review: source SHA-256 mismatch: {item['path']}")
+                linked[resolved] = item
+    except (EvidencePathError, OSError, UnicodeError) as exc:
+        return failures + [f"semantic_review: evidence path verification failed: {exc}"]
+    figure_entries = {path: item for path, item in linked.items()
+                      if item in bundle.get("figures", [])}
+    figure_paths = set(figure_entries)
     for check_id in REQUIRED_SEMANTIC_CHECKS:
         row = by_id.get(check_id)
         if not row:
@@ -547,47 +574,48 @@ def validate_semantic_review(review: dict, text: str, table_rows: list[list[str]
         paths = row.get("evidence_paths", [])
         if not isinstance(paths, list) or not paths:
             failures.append(f"semantic_review:{check_id}: evidence paths are required")
-        for path in paths if isinstance(paths, list) else []:
-            if path not in evidence_paths and path not in figure_paths:
-                failures.append(f"semantic_review:{check_id}: evidence is not linked in report bundle: {path}")
-                continue
+        resolved_paths = set()
+        for raw_path in paths if isinstance(paths, list) else []:
             try:
-                candidate = Path(path)
-                if candidate.is_absolute() or ".." in candidate.parts:
-                    raise ValueError("path must stay repository relative")
-                resolved = (repo_root / candidate).resolve()
-                if not resolved.is_relative_to(repo_root.resolve()):
-                    raise ValueError("path escapes repository")
-                if not resolved.is_file():
-                    failures.append(f"semantic_review:{check_id}: evidence file is absent: {path}")
-                elif path in figure_entries and hashlib.sha256(resolved.read_bytes()).hexdigest() != figure_entries[path].get("sha256"):
-                    failures.append(f"semantic_review:{check_id}: figure hash differs from bundle: {path}")
-            except (OSError, ValueError) as exc:
-                failures.append(f"semantic_review:{check_id}: cannot verify evidence path {path}: {exc}")
+                resolved = evidence_path(repo_root, run_id, raw_path, bundle_dir)
+                resolved_paths.add(resolved)
+                if resolved not in linked:
+                    failures.append(f"semantic_review:{check_id}: evidence is not linked in report bundle: {raw_path}")
+            except (EvidencePathError, OSError, TypeError) as exc:
+                failures.append(f"semantic_review:{check_id}: cannot verify evidence path {raw_path}: {exc}")
         if check_id == "figure_axis_caption_review":
             visual = row.get("visual_inspection", {})
             if not isinstance(visual, dict) or not visual.get("reviewer_id") or not all(
                     visual.get(k) is True for k in ("axes_checked", "legend_checked", "caption_checked")):
                 failures.append("semantic_review:figure_axis_caption_review: actual visual inspection of axes, legend, and caption is required")
             visual_path = visual.get("figure_path") if isinstance(visual, dict) else None
-            if visual_path not in figure_paths or visual_path not in paths:
+            try:
+                visual_resolved = evidence_path(repo_root, run_id, visual_path, bundle_dir)
+            except (EvidencePathError, OSError, TypeError):
+                visual_resolved = None
+            if visual_resolved not in figure_paths or visual_resolved not in resolved_paths:
                 failures.append("semantic_review:figure_axis_caption_review: reviewed figure must be indexed in bundle")
             caption = visual.get("caption_excerpt") if isinstance(visual, dict) else None
             if not isinstance(caption, str) or len(caption.strip()) < 10 or _norm(caption) not in _norm(text):
                 failures.append("semantic_review:figure_axis_caption_review: checked caption excerpt must occur in report")
         if check_id == "drfp_visual_review":
-            visual = row.get("visual_inspection", {})
             required_drfp_paths = {
-                item.get("path") for item in bundle.get("figures", []) if isinstance(item, dict)
-                and item.get("id") in {"drfp_performance", "drfp_domain"}
+                path for path, item in figure_entries.items()
+                if item.get("id") in {"drfp_performance", "drfp_domain"}
             }
-            reviewed_paths = set(visual.get("figure_paths", [])) if isinstance(visual, dict) else set()
+            visual = row.get("visual_inspection", {})
+            reviewed_paths = set()
+            for raw_path in visual.get("figure_paths", []) if isinstance(visual, dict) else []:
+                try:
+                    reviewed_paths.add(evidence_path(repo_root, run_id, raw_path, bundle_dir))
+                except (EvidencePathError, OSError, TypeError):
+                    pass
             if len(required_drfp_paths) != 2 or not required_drfp_paths.issubset(reviewed_paths):
                 failures.append("semantic_review:drfp_visual_review: both indexed DRFP performance/domain figures must be visually reviewed")
             if not isinstance(visual, dict) or not visual.get("reviewer_id") or not all(
                     visual.get(key) is True for key in ("axes_checked", "legend_checked", "captions_checked")):
                 failures.append("semantic_review:drfp_visual_review: actual axis, legend, and caption inspection is required")
-            if not required_drfp_paths.issubset(set(paths)):
+            if not required_drfp_paths.issubset(resolved_paths):
                 failures.append("semantic_review:drfp_visual_review: both reviewed figures must be linked as check evidence")
         if not row.get("reviewer_notes") or len(str(row.get("reviewer_notes"))) < 30:
             failures.append(f"semantic_review:{check_id}: review rationale must explain the decision")

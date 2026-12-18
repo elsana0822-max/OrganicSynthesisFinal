@@ -366,8 +366,8 @@
   "current_authoring_materials": {
     "report_facts.json": "843d67ca688733e60509d12b3378e5ed6e0e21a18155ec9a7aceef6027e9e2cf",
     "report_facts.md": "fc38490c5989a7d56f2413437e6073def6fa20a21d1720c9c9ff30cd32fe427b",
-    "report_outline.md": "e7a6cc2ebe9ad47851ba6db0bbdc9d9af4841cac91bc54604abd30195f1b1f37",
-    "required_figures.json": "c571440770e91be683457eb73e11376ac48c3555f913ec19cb93422bdac7dd66"
+    "report_outline.md": "fc1bbb5e47749a93e825afe7a13c932eff393f59325fdc02d6d669cd33227c20",
+    "required_figures.json": "4b642b7bf86f697a77cda331b3de1d8e85e13e095e332d2064a449502de279ce"
   },
   "required_figure_review": [
     {

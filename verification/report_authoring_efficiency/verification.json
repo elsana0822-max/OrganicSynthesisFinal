@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "scope": "Offline report-authoring workflow efficiency investigation and regression verification; no model/API call or experiment.",
+  "latest_main_base": "9b6301980ea6c29449791e6de6486b0498952e16",
+  "observed_open_code_activity": {
+    "session_id": "ses_d78b7a538ffeZSgt6LSTEBAzp3",
+    "updated_utc": "2026-12-18T13:12:00",
+    "logged_working_directory": "C:/Users/elsan",
+    "observed_older_repo_subtree": "organic_synthesis/repo",
+    "render_draft_command_attempts": 17,
+    "review_json_write_or_edit_actions": 11,
+    "manual_hash_script_actions": 8,
+    "context_display_claim": "187.9K to 252.0K was reported by user; exact UI context display was not recoverable from local logs.",
+    "session_aggregate_tokens_logged": {
+      "input": 675270,
+      "output": 110685,
+      "note": "Session-wide aggregate counters; not equivalent to the reported context-window display."
+    },
+    "draft_sha256": "b1c050a5c976a226d7c5508ef2063159a3da3ae9dbb7d747acbc0223e7da0bc8",
+    "review_sha256": "2d623482a6ec8318c20dc1b69472e8e2b5c0974ddbba4ed5deb10148479aba7f",
+    "source_files_modified_for_investigation": false
+  },
+  "root_cause_findings": [
+    "The observed session began at the user profile directory and issued work against an older organic_synthesis/repo checkout, while the canonical repository is C:/OrganicSynthesisWorkspace/repositories/OrganicSynthesisFinal.",
+    "The report workflow mixed repository-root and run-relative evidence paths, causing repeated existence checks and review edits.",
+    "body_excerpt and report_location were manually reconstructed from Markdown, so punctuation and heading formatting caused avoidable mismatches.",
+    "The run ID itself contains the substring askcos; naive evidence path substring matching therefore linked unrelated run files. Matching now strips the run prefix before source selection.",
+    "The available log does not establish that current Skill/bundle hashes were read in the observed writing session; this remains unverified."
+  ],
+  "automated_review_trial": {
+    "copied_staging_draft_gate_status": "FAIL",
+    "gate_failure_count": 84,
+    "embedded_image_count": 0,
+    "generated_mechanical_field_count": 74,
+    "original_draft_and_review_unchanged": true,
+    "human_semantic_and_visual_attestations_auto_passed": false,
+    "mechanical_generator_runs": 5,
+    "mechanical_generator_seconds": [
+      0.4503,
+      0.2076,
+      0.2264,
+      0.2256,
+      0.528
+    ],
+    "median_seconds": 0.2264
+  },
+  "before_after_observed_actions": {
+    "prior_review_file_edit_actions": 11,
+    "prior_manual_hash_script_actions": 8,
+    "new_required_manual_mechanical_edits": 0,
+    "new_author_flow": "One official render-draft call triggers deterministic review metadata derivation. Only substantive meaning/session evidence and human inspection remain author/reviewer supplied.",
+    "api_generation_time_or_token_savings": "NOT_MEASURED; no model was called."
+  },
+  "actual_word_smoke_test": {
+    "renderer": "Microsoft Word COM 16.0",
+    "formats": [
+      "DOCX",
+      "PDF"
+    ],
+    "required_figures": 10,
+    "docx_embedded_figures": 10,
+    "rendered_pdf_image_objects": 10,
+    "actual_pages": 5,
+    "a4_20mm_11pt_verified": true,
+    "renderer_wall_seconds": 7.45,
+    "docx_sha256": "69961db6c9c9f3e38d6ea7a040e1475ff687fe14a6579fc49ad75a0b2cce0899",
+    "pdf_sha256": "ff0d33262147e04f1e86b0769d2cbe36a2ce2cd0754140545d3ce396c346691f",
+    "test_only_not_submission_report": true
+  },
+  "actual_word_page_limit_tests": {
+    "20_pages": "PASS",
+    "21_pages": "BLOCKED",
+    "renderer": "Microsoft Word COM 16.0"
+  },
+  "libreoffice": "Not installed or discoverable; not run.",
+  "retry_limit": {
+    "max_recorded_content_gate_failures_per_staging_session": 2,
+    "note": "Harness transport retries/context compaction cannot be controlled from repository code; rate limits/system errors instruct stop."
+  },
+  "validation": {
+    "compileall": "PASS",
+    "unit_tests": 150,
+    "unit_tests_passed": 150,
+    "project_check": "preparation_valid",
+    "current_handoff": "selected_current_verified",
+    "model_calls": 0,
+    "experiments_rerun": 0
+  }
+}

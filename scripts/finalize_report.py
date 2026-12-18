@@ -23,6 +23,7 @@ from pathlib import Path
 from current_report_handoff import select_latest_verified_handoff
 from project import ROOT, ValidationError, read_json
 from render_report import render
+from review_mechanics import populate_review_mechanics
 
 RUN_ID = "celecoxib-20261214-experiment01-askcos-local"
 RUN = ROOT / "runs" / RUN_ID
@@ -94,6 +95,43 @@ def synchronize_draft_bindings(review_path: Path, session_record_path: Path,
     if changed:
         raise ValidationError("Draft bytes changed since prior binding; hash updated and prior review approvals reset. Re-review the draft before rendering.")
     return False
+
+
+def synchronize_mechanical_review(review_path: Path, draft: Path, bundle_path: Path,
+                                   current_dir: Path) -> dict:
+    """Refresh deterministic review metadata before pre-render validation.
+
+    Human review states, author/session evidence, and PASS fields are preserved
+    exactly; this only binds the actual draft text to verified current sources.
+    """
+    review = json.loads(review_path.read_text(encoding="utf-8-sig"))
+    bundle = json.loads(bundle_path.read_text(encoding="utf-8-sig"))
+    figures_path = current_dir / "required_figures.json"
+    report_text = draft.read_text(encoding="utf-8-sig")
+    try:
+        updated = populate_review_mechanics(
+            report_text, review, bundle, bundle_path, ROOT, figures_path,
+            report_sha256=sha(draft.read_bytes()))
+    except (OSError, UnicodeError, ValueError, KeyError, TypeError) as exc:
+        raise ValidationError(f"Cannot generate source-bound mechanical review fields: {exc}") from exc
+    _write_json(review_path, updated)
+    return updated
+
+
+def failed_content_gate_count(session_dir: Path) -> int:
+    """Count recorded content-gate failures in this staging session only."""
+    renders = session_dir / "renders"
+    if not renders.is_dir():
+        return 0
+    count = 0
+    for result_path in renders.glob("*/content_gate.json"):
+        try:
+            result = json.loads(result_path.read_text(encoding="utf-8-sig"))
+        except (OSError, json.JSONDecodeError, UnicodeError):
+            continue
+        if result.get("status") == "FAIL":
+            count += 1
+    return count
 
 
 def within(path: Path, base: Path) -> bool:
@@ -227,7 +265,16 @@ def run_content_gate(docx: Path, review: Path, bundle: Path, output: Path) -> di
         raise ValidationError(f"Content gate did not write a result (exit {proc.returncode}): {proc.stderr[-2000:]}")
     result = json.loads(output.read_text(encoding="utf-8"))
     if proc.returncode != 0 or result.get("status") != "PASS":
-        raise ValidationError("Content gate failed: " + "; ".join(result.get("failures", [])[:12]))
+        groups = result.get("failure_groups", {})
+        summary = []
+        for category in ("report_content_or_completeness", "mechanical_record",
+                         "source_or_system_integrity", "human_semantic_or_visual_review"):
+            rows = groups.get(category, []) if isinstance(groups, dict) else []
+            if rows:
+                summary.append(f"{category} ({len(rows)}): " + " | ".join(rows[:4]))
+        if not summary:
+            summary = result.get("failures", [])[:12]
+        raise ValidationError("Content gate failed: " + " ; ".join(summary))
     return result
 
 
@@ -338,6 +385,8 @@ def render_draft(draft: Path, review_path: Path, session_record_path: Path,
                  run_layout=run_layout_gate, run_content=run_content_gate) -> dict:
     draft, review_path, session_record_path = (p.resolve() for p in (draft, review_path, session_record_path))
     session_id = session_id_for(draft)
+    if failed_content_gate_count(draft.parent) >= 2:
+        raise ValidationError("Two content-gate attempts have already failed in this session; preserve the draft and diagnostics and stop.")
     if not draft.read_text(encoding="utf-8-sig").strip():
         raise ValidationError("Draft Markdown is empty")
     synchronize_draft_bindings(review_path, session_record_path, draft)
@@ -347,6 +396,7 @@ def render_draft(draft: Path, review_path: Path, session_record_path: Path,
     handoff_manifest = read_json(handoff_manifest_path)
     bundle_path = current / "report_bundle.json"
     bundle = read_json(bundle_path)
+    synchronize_mechanical_review(review_path, draft, bundle_path, current)
     session_record = validate_session_record(session_record_path, draft, session_id, bundle)
     review = validate_draft_review(review_path, draft, session_id, session_record)
     session_dir = draft.parent

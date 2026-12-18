@@ -36,20 +36,29 @@ class ReportContentGateTests(unittest.TestCase):
         self.review = self.root / "review.json"
         self.bundle = self.root / "bundle.json"
         self.output = self.root / "gate.json"
-        source = "## 검수 section"
-        text = ("이 보고서는 Celecoxib의 pyrazole N1, C3, C5 치환기와 sulfonamide를 설명한다. "
-                "Claisen 단계와 pyrazole 생성 반응을 정방향 그림으로 제시한다. "
-                "## 조건 검토 AIZ-R01-S01 AIZ-R01-S02 ASKCOS Parrot Kelvin °C 후보를 검토했다. "
-                "## 수율 검토 DRFP MAE 19.9857 RMSE 23.8306 R2 0.0782 baseline 미산출. "
-                "## MOPAC GNORM HOMO LUMO gap 미수렴을 함께 대조했다. "
-                "## 물성 분석 MPBPWIN WSKOWWIN Discovery Studio RDKit Bürgi-Dunitz. "
-                "## 종합 판단 문헌 100% 90% AI 우선 검토. "
-                "## 참고문헌 DOI 10.1039/D0RE00346H revision 출처 미실행. "
-                "RDKit 0-based와 MOPAC 1-based 원자 번호를 구별했다. S02에서는 탈수로 물이 빠진다. "
-                "S01 literature conditions and AI yield null were assessed together. "
-                "S02 literature conditions and AI yield null were assessed together. "
-                "The primary source is Chantal Scholtz and Darren L. Riley, Improved batch and flow syntheses of the nonsteroidal anti-inflammatory COX-2 inhibitor celecoxib, Reaction Chemistry & Engineering, 2021, volume 6, pages 138-146, DOI 10.1039/D0RE00346H. "
-                "The EPI Suite Celecoxib WSKOWWIN estimate is 4.341 mg/L and log S is -4.944; this is an estimate, not a measurement.")
+        text = """## Synthesis route and mechanism
+Celecoxib pyrazole N1, C3, C5 substitution and sulfonamide connectivity, Claisen condensation and ring formation are described with structures and chemistry.
+
+## S01 conditions and S02 conditions ASKCOS temperature
+AIZ-R01-S01 and AIZ-R01-S02 ASKCOS and Parrot condition candidates, Kelvin and Celsius values are compared.
+
+## Yield and DRFP
+DRFP MAE 19.9857, RMSE 23.8306, R2 0.0782 and baseline are reported; AI yield remains unavailable; AI yield is null and \uBBF8\uC0B0\uCD9C.
+
+## MOPAC electronic structure
+MOPAC GNORM, HOMO, LUMO and gap are compared by attempt, with optimization convergence limitations and \uBBF8\uC218\uB834.
+
+## Physical properties, structure visualization and accessibility
+MPBPWIN, WSKOWWIN, Discovery Studio, RDKit and B\u00FCrgi-Dunitz accessibility are reported.
+
+## Integrated discussion and conclusion
+Literature yields 100% and 90% are distinguished from AI yield and stage-specific decisions; \uBB38\uD5CC \uC218\uC728 and \uC6B0\uC120 \uAC80\uD1A0.
+
+## References and sources
+DOI 10.1039/D0RE00346H, revision and source verification status \uCD9C\uCC98 and \uBBF8\uC2E4\uD589 are stated. RDKit 0-based and MOPAC 1-based atom indices are distinguished. S02 loses water by dehydration.
+S01 literature conditions and AI yield null were assessed together. S02 literature conditions and AI yield null were assessed together.
+The primary source is Chantal Scholtz and Darren L. Riley, Improved batch and flow syntheses of the nonsteroidal anti-inflammatory COX-2 inhibitor celecoxib, Reaction Chemistry & Engineering, 2021, volume 6, pages 138-146, DOI 10.1039/D0RE00346H.
+The EPI Suite Celecoxib WSKOWWIN estimate is 4.341 mg/L and log S is -4.944; this is an estimate, not a measurement."""
         rows = [
             ["S02", "terminal NH2-derived N2", "bonds to", "CF3-side carbonyl-derived C3"],
             ["S02", "aryl-bound N1", "bonds to", "aryl-side carbonyl-derived C5"],
@@ -80,7 +89,7 @@ class ReportContentGateTests(unittest.TestCase):
             ["MOPAC E03 partial charge", "hydrazine", "MOPAC atom 1 terminal nitrogen", "-0.430976 e"],
             ["MOPAC E03 partial charge", "hydrazine", "MOPAC atom 2 aryl-bound nitrogen", "-0.324624 e"],
         ]
-        body = source + "\n\n" + text + "\n\n" + "\n".join("| " + " | ".join(row) + " |" for row in rows) + "\n"
+        body = text + "\n\n" + "\n".join("| " + " | ".join(row) + " |" for row in rows) + "\n"
         refs = {"route.png": "Figure 1", "holdout.png": "Figure 2", "domain.png": "Figure 3",
                 "epi.png": "Figure 4", "ds.png": "Figure 5", "rdkit.png": "Figure 6"}
         body += "\n".join(f"{label}: ![{label}]({name})" for name, label in refs.items())
@@ -88,7 +97,7 @@ class ReportContentGateTests(unittest.TestCase):
         criteria = []
         for key in gate.EXPECTED:
             criteria.append({
-                "id": key, "status": "PASS", "report_location": source.splitlines()[0],
+                "id": key, "status": "PASS", "report_location": "## " + key,
                 "body_excerpt": text, "evidence_paths": ["evidence.json"],
                 "numeric_check": {"status": "PASS", "method": "fixture comparison", "notes": "test only"},
                 "figure_refs": (["Figure 1"] if key == "structure_mechanism" else
@@ -211,16 +220,19 @@ class ReportContentGateTests(unittest.TestCase):
         self.report.write_text("A report with none of the required evidence.", encoding="utf-8")
         result = gate.run_gate(self.report, self.review, self.bundle, self.root)
         self.assertEqual(result["status"], "FAIL")
-        self.assertTrue(any("section-specific body excerpt" in error for error in result["failures"]))
+        self.assertTrue(any("automatically extracted section excerpt" in error for error in result["failures"]))
+        self.assertEqual(len(result["failures"]), len(set(result["failures"])))
+        self.assertIn("report_content_or_completeness", result["failure_groups"])
+        self.assertEqual(sum(len(rows) for rows in result["failure_groups"].values()), len(result["failures"]))
+        self.assertEqual(result["max_author_revision_attempts"], 2)
 
     def test_missing_source_and_figure_are_rejected(self):
-        review = json.loads(self.review.read_text(encoding="utf-8"))
-        review["content_review"]["criteria"][0]["evidence_paths"] = ["../outside.json"]
-        review["content_review"]["criteria"][0]["figure_paths"] = ["missing.png"]
-        self.review.write_text(json.dumps(review), encoding="utf-8")
+        bundle = json.loads(self.bundle.read_text(encoding="utf-8"))
+        bundle["evidence"][0]["path"] = "missing-source.json"
+        self.bundle.write_text(json.dumps(bundle), encoding="utf-8")
         result = gate.run_gate(self.report, self.review, self.bundle, self.root)
         self.assertEqual(result["status"], "FAIL")
-        self.assertTrue(any("Path must be repository relative" in error or "not linked in bundle" in error
+        self.assertTrue(any("Evidence file not found" in error or "source" in error.casefold()
                             for error in result["failures"]))
 
     def semantic_failures(self, edit):

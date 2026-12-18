@@ -62,7 +62,7 @@ paths: set[Path] = set()
 for rel in [
     "README.md", "START_HERE.md", "OPEN_CODE_START.md", "SCHOOL_START.md", "AGENTS.md",
     "FINAL_PREFLIGHT_REPORT.md",
-    "verification/report_authoring_control/incident_v14.json",
+    "verification/report_authoring_control/incident_v14.json", "verification/report_authoring_efficiency",
     "config/project.json", "config/model_sources.json", "inputs/celecoxib.json",
     "docs/STATUS.md", "docs/COURSE_ALIGNMENT.md", "docs/MODEL_CONNECTIONS.md", "docs/REQUIREMENTS.md",
     "skill/synthesis-report", "scripts/project.py", "scripts/model_io.py", "scripts/render_report.py",
@@ -71,7 +71,8 @@ for rel in [
     "scripts/package_experiment08_handoff.py", "scripts/current_report_handoff.py",
     "scripts/build_report_authoring_materials.py", "scripts/experiment05_make_figures.py",
     "scripts/archive_historical_handoffs.py", "scripts/verify_historical_handoffs.py",
-    "scripts/finalize_report.py", "tests", "report", "templates", "literature",
+    "scripts/finalize_report.py", "scripts/evidence_paths.py", "scripts/review_mechanics.py",
+    "tests", "report", "templates", "literature",
     "prompts/REPORT_IN_OPEN_CODE.md", "school_handoff",
     "runs/celecoxib-20261214-experiment01-askcos-local/target.json",
     "runs/celecoxib-20261214-experiment01-askcos-local/config.json",
@@ -115,7 +116,7 @@ if report_copy is None or report_copy.read_bytes() != bundle.read_bytes():
     raise SystemExit("The packaged report bundle is not the current run bundle")
 handoff_bundle = REPO / LATEST_PREPARATION / "report_bundle.json"
 if not handoff_bundle.is_file() or handoff_bundle.read_bytes() != bundle.read_bytes():
-    raise SystemExit("The latest Solar handoff bundle differs from the standalone run bundle")
+    raise SystemExit("The current report handoff bundle differs from the standalone run bundle")
 
 internal = {
     "format": "organic-synthesis-handoff-v1", "project": "OrganicSynthesisFinal",
