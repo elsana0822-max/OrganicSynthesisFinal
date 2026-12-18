@@ -1,6 +1,6 @@
 # Report writing rules
 
-This reference governs academic prose, evidence distinction, formatting, and review. The Skill and current report facts are authoritative. Target-specific facts below apply only if `target.target_id == "celecoxib"`; never transfer them to another compound. The Solar model writes the academic narrative and chemical interpretation. Deterministic code may select hash-bound facts, insert required figures, format the DOCX, render PDF, and validate files; it must not rewrite the author's prose.
+This reference governs academic prose, evidence distinction, formatting, and review. The Skill and current report facts are authoritative. Target-specific facts below apply only if `target.target_id == "celecoxib"`; never transfer them to another compound. The selected author model writes the academic narrative and chemical interpretation. Deterministic code may select hash-bound facts, insert required figures, format the DOCX, render PDF, and validate files; it must not rewrite the author's prose.
 
 ## Purpose, length, and style
 
@@ -8,7 +8,7 @@ Explain why the compound was selected, how AI route search and literature compar
 
 Write a Korean academic report in plain declarative style. Distinguish a model proposal, a literature observation, a program's internal reference value, and chemical interpretation. Do not claim that an experiment was performed when only predicted or literature results exist. Never invent a number, unit, citation, reaction condition, mechanism detail, or figure. Cite only sources actually inspected and connect claims to the repository's relative evidence paths in the separate review/reproducibility record; do not put full file paths or SHA-256 strings in the paper.
 
-Use A4, 20 mm margins, and 11 pt body text. Aim for 15–18 pages; 20 pages is the absolute limit including references and any appendix. Omit a separate cover, contents, abstract, long summary, submitter placeholders, verbose hash/path appendices, repeated conclusion, empty pages, and needless page breaks. Keep all required chemistry, measured/model numbers, limitations, and figures; reduce redundant prose first. Tables have at most six columns, readable widths, non-splitting rows, and repeating header rows. Keep long interpretation in prose, not narrow cells. Use a single Solar-authored body for DOCX and PDF. Do not shrink text below 11 pt to meet the page limit.
+Use A4, 20 mm margins, and 11 pt body text. Aim for 15–18 pages; 20 pages is the absolute limit including references and any appendix. Omit a separate cover, contents, abstract, long summary, submitter placeholders, verbose hash/path appendices, repeated conclusion, empty pages, and needless page breaks. Keep all required chemistry, measured/model numbers, limitations, and figures; reduce redundant prose first. Tables have at most six columns, readable widths, non-splitting rows, and repeating header rows. Keep long interpretation in prose, not narrow cells. Use a single model-authored body for DOCX and PDF. Do not shrink text below 11 pt to meet the page limit.
 
 ## Writing from evidence
 
@@ -36,8 +36,8 @@ Applies only to target_id=celecoxib. Use the exact current outline headings. Eac
 
 Preserve the strengths of the comparison report: clear AI/literature/interpretation separation, exact raw outputs, candid failure and domain limitations, coherent Korean academic prose. Avoid its omissions: a GNORM-only table, MP/BP without phase analysis, images without spatial interpretation, generic mechanism without connectivity, and a conclusion that only repeats earlier sections. Keep long interpretations outside tables; omit author/runtime sections, abstract and path appendix. Before rendering, check every row against actual draft excerpts and missing fields in the existing review record; do not add another review file or another model call.
 
-## 완전성 판정 — 제출용과 독립 비교용 공통
-위 11개 절 기준표를 실제 산출물의 합격 조건으로 사용한다. 모델의 reasoning 수준이나 비교용 작성자 여부에 따라 내용 범위를 줄이지 않는다. 기존 review의 각 항목에 실제 본문 위치와 근거를 연결한다. 아래는 별도 파일을 요구하지 않는 핵심 누락 판정이다.
+## 완전성 판정 — 모든 작성 모델 공통
+위 11개 절 기준표를 실제 산출물의 합격 조건으로 사용한다. 모델 종류나 reasoning 수준에 따라 내용 범위를 줄이지 않는다. 기존 review의 각 항목에 실제 본문 위치와 근거를 연결한다. 아래는 별도 파일을 요구하지 않는 핵심 누락 판정이다.
 - R01–R05 각각의 전구체/절단/선정 근거와 S01/S02 정방향 SMILES 2개, S02 연결성 4개가 실제 본문에 있어야 한다.
 - 조건 후보는 단계별 ASKCOS 3개와 Parrot 3개씩 총 12개 개별 식별 가능해야 한다. 원본 score/K/°C/amt 및 화학종을 해당 후보에 연결한다. 미제공 필드는 명시하고 통합 행으로 후보 조합을 숨기지 않는다.
 - DRFP 36564→12188→11955→9564/2391, 설정/성능/적용 범위, 두 그림, 직접 보고된 문헌 batch 90%/20h 필수.
@@ -48,12 +48,12 @@ Preserve the strengths of the comparison report: clear AI/literature/interpretat
 
 ## Required images and automatic insertion
 
-The current handoff's `required_figures.json` is authoritative for figure ID, source path/hash, exact insertion heading, caption, alt text, and size. The official renderer automatically inserts every listed image immediately after its specified exact Markdown heading. Solar need not type an image link. Missing heading, missing image, source or asset hash mismatch, duplicate figure bytes/ID, or incomplete manifest blocks rendering. Never substitute a caption/path/URL for an embedded image.
+The current handoff's `required_figures.json` is authoritative for figure ID, source path/hash, exact insertion heading, caption, alt text, and size. The official renderer automatically inserts every listed image immediately after its specified exact Markdown heading. The author need not type an image link. Missing heading, missing image, source or asset hash mismatch, duplicate figure bytes/ID, or incomplete manifest blocks rendering. Never substitute a caption/path/URL for an embedded image.
 
 The Celecoxib current manifest requires ten figures: the two-step whole route; DRFP holdout/baseline performance; DRFP domain support; separate S01 and S02 EPI temperature/property comparisons; three actual Discovery Studio structures; RDKit atom mapping; and the RDKit approach-vector figure. Use the captions and source attribution from the manifest. The figure set is not an assertion that Discovery Studio performed the RDKit computations.
 
-## Comparison-author rendering
-An independently authored comparison draft uses the same current Skill, facts, outline, required-figure manifest, content gate, DOCX/PDF renderer, 11 pt/A4 layout, and 20-page maximum as a Solar draft. Record the actually observed author/provider/model; do not claim Solar authorship. Stage it with `python scripts/finalize_report.py render-draft --draft report/staging/<session-id>/report.md --comparison`. This mode runs the same completeness and layout gates but is explicitly staging-only. `approve-render` must reject it; only an actually verified Upstage Solar Pro 4 session may enter the official release path. A short comparison draft that omits required evidence fails content review regardless of its author or page count.
+## Common model-independent rendering
+Every author model uses the same current Skill, facts, outline, required figures, content gate, renderer and approval path. Record actual author/provider/model without guessing. Use render-draft without model-specific flags. Quality approval is independent of model identity; for course submission select the Solar Pro 4-authored report as required by the professor. Missing evidence fails regardless of author or page count.
 
 ## One official authoring and release workflow
 
@@ -65,7 +65,7 @@ python scripts/finalize_report.py verify-current
 
 Follow the Skill's priority reading sequence: verified current facts, outline, figures and relevant references first; query other fields only when needed. Do not repeatedly load full raw files. Only `runs/<run-id>/opencode/current/` is active. Do not scan archive/old version folders, use an earlier report as a template, or fallback if current is absent or corrupt. The exact user request can be short; this Skill contains the full instructions.
 
-Solar Pro 4 writes the Korean Markdown draft, completed content review, and actual session record under `report/staging/<session-id>/`. Record provider/model/reasoning/context/output and Skill-read/write evidence from that actual session; preparation metadata is not session evidence. Do not claim an unobserved model setting. The content review links every criterion to body location/excerpt, source path, numeric check, and relevant figure IDs. Human chemical/mechanism/citation review is required where automation cannot decide.
+The selected author model writes the Korean Markdown draft, completed content review, and actual session record under `report/staging/<session-id>/`. Record provider/model/reasoning/context/output and Skill-read/write evidence from that actual session; preparation metadata is not session evidence. Do not claim an unobserved model setting. The content review links every criterion to body location/excerpt, source path, numeric check, and relevant figure IDs. Human chemical/mechanism/citation review is required where automation cannot decide.
 
 Write ordinary Markdown paragraphs, headings, tables (up to six columns), lists, blockquotes, inline emphasis/links, and fenced literal/code blocks as needed. The converter preserves fenced SMILES/code content as text. Do not use embedded HTML. The official renderer inserts figures from the manifest. Hashes are calculated by the renderer, not by the author.
 
