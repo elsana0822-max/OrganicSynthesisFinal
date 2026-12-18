@@ -12,7 +12,7 @@ Use A4, 20 mm margins, and 11 pt body text. Aim for 15–18 pages; 20 pages is t
 
 ## Writing from evidence
 
-Before drafting, read `report_facts.json`, `report_facts.md`, `report_outline.md`, and `required_figures.json` from the verified current handoff. `report_facts.json` is the single-value selection map derived from original run data. Each fact links to source paths and hashes and marks selected versus comparison runs and allowed/forbidden interpretation. Confirm the selected value against the linked source before citing it. If an inconsistency appears, stop using the disputed value and preserve the original experiment record; do not alter source results to fit prose.
+Before drafting, read `report_facts.md`, `report_outline.md`, and `required_figures.json` from the verified current handoff; query `report_facts.json` only as needed. `report_facts.json` is the single-value selection map derived from original run data. Each fact links to source paths and hashes and marks selected versus comparison runs and allowed/forbidden interpretation. Confirm the selected value against the linked source before citing it. If an inconsistency appears, stop using the disputed value and preserve the original experiment record; do not alter source results to fit prose.
 
 Use the exact headings in `report_outline.md`. At minimum the paper should cover compound selection, models and methods, route/mechanism, S01 and S02 conditions/properties, yield/model applicability, MOPAC, structural/accessibility analysis, integrated discussion, conclusion, and references. In the integrated discussion, state which steps are chemically reviewable and what still needs experimental verification. Do not make reaction feasibility or yield claims from a single descriptor.
 
@@ -48,7 +48,7 @@ Preserve the strengths of the comparison report: clear AI/literature/interpretat
 
 ## Required images and automatic insertion
 
-The current handoff's `required_figures.json` is authoritative for figure ID, source path/hash, exact insertion heading, caption, alt text, and size. The official renderer automatically inserts every listed image immediately after its specified exact Markdown heading. The author need not type an image link. Missing heading, missing image, source or asset hash mismatch, duplicate figure bytes/ID, or incomplete manifest blocks rendering. Never substitute a caption/path/URL for an embedded image.
+The current handoff's `required_figures.json` is authoritative for figure ID, source path/hash, exact insertion heading, caption, alt text, and size. The official renderer automatically inserts every listed image immediately after its specified exact Markdown heading. The author must not type placeholder insertion markers, manual figure captions or image links. Missing heading, missing image, source or asset hash mismatch, duplicate figure bytes/ID, or incomplete manifest blocks rendering. Never substitute a caption/path/URL for an embedded image.
 
 The Celecoxib current manifest requires ten figures: the two-step whole route; DRFP holdout/baseline performance; DRFP domain support; separate S01 and S02 EPI temperature/property comparisons; three actual Discovery Studio structures; RDKit atom mapping; and the RDKit approach-vector figure. Use the captions and source attribution from the manifest. The figure set is not an assertion that Discovery Studio performed the RDKit computations.
 
@@ -63,7 +63,7 @@ From the repository root, run:
 python scripts/finalize_report.py verify-current
 ```
 
-Follow the Skill's priority reading sequence: verified current facts, outline, figures and relevant references first; query other fields only when needed. Do not repeatedly load full raw files. Only `runs/<run-id>/opencode/current/` is active. Do not scan archive/old version folders, use an earlier report as a template, or fallback if current is absent or corrupt. The exact user request can be short; this Skill contains the full instructions.
+Follow the Skill's priority reading sequence: verified current facts, outline, figures and relevant references first; query other fields only when needed. Do not repeatedly load full raw files. Only `runs/<run-id>/opencode/current/` is active. Do not scan archive/old version folders, use an earlier report as a template, or fallback if current is absent or corrupt. If verification fails solely because the Skill revision changed, run `python scripts/current_report_handoff.py prepare` once and verify again. No separate Codex session, ZIP, or full test suite is required. The exact user request can be short; this Skill contains the full instructions.
 
 The selected author model writes the Korean Markdown draft and substantive scientific review, with observed session metadata under `report/staging/<session-id>/`. Record the actual harness/provider/model and observed reasoning/context/output plus Skill-read/write evidence from that session. Mark unavailable settings `unverified`; never substitute preparation metadata or block quality review because of model identity. The official tooling must derive mechanical evidence links, literal excerpts, numeric checks and figure IDs from the verified draft and manifest; the author supplies substantive judgments, not manually reconstructed metadata. Human chemical/mechanism/citation review is required where automation cannot decide.
 
@@ -92,16 +92,16 @@ Automated gates check file/evidence coverage and format; they cannot certify all
 작성 전 current facts와 대상별 최신 판정표를 대조한다. 숫자·화학종·원자 ID·서지정보는 검증된 원본 필드에서 직접 복사하고 별도 review에 출처와 실제 본문 위치를 기록한다. 원본과 불일치하거나 출처 없는 값은 수정 전 render 금지. 표뿐 아니라 종합 논의/결론의 반복 수치와 방향 해석도 검수한다. 자동 검수가 통과해도 화학적 검토를 생략하지 않는다.
 - 조건표는 짧은 화학종 이름/원본 SMILES와 rank/score/K/°C/amt를 읽기 쉽게 배치하고 긴 역할 설명은 공통 주석으로 분리. 원본 필드를 생략하지 않되 반복 반응물은 공통 행/문장으로 묶는다. 경로표는 실제 전구체와 절단 설명 중심, 긴 매핑 템플릿 반복 금지. 반응 SMILES는 단계별 한 번만 제시하고 모델 입력이 다르면 차이를 명시한다.
 - MOPAC 초기/후속 동일 시도 수치와 GNORM, 전하 표 필수. EPI 5종 단일 표, DRFP 데이터 흐름과 실제 그림 설명, DS 정성적 공간 관찰, RDKit 거리 방향 해석 필수. 종합 논의는 후보별 판단과 상충 근거를 연결하고 결론은 짧게. 불필요한 환경/해시/경로/중복 설명 제거.
-- 그림 번호는 실제 등장 순서와 본문 참조 일치; manifest가 다르면 공식 렌더러/manifest를 수정하고 해시 갱신 후 사용. DS 3개는 가독성을 유지하는 컴팩트 배치 권장. 10개 필수 원본 그림 삭제 금지. 실제 Word/PDF 20쪽 이하, 본문 11pt, 표 행 분할 금지, 반복 헤더, Markdown 기호 노출·잘린 코드·목록 번호 오류 검수.
+- 그림 번호는 실제 등장 순서와 본문 참조 일치; manifest가 다르면 시스템 오류로 보고하고 작성 중 임의 변경하지 않는다. DS 3개는 가독성을 유지하는 컴팩트 배치 권장. 10개 필수 원본 그림 삭제 금지. 실제 Word/PDF 20쪽 이하, 본문 11pt, 표 행 분할 금지, 반복 헤더, Markdown 기호 노출·잘린 코드·목록 번호 오류 검수.
 - 사용자가 DOCX 변환을 요청해도 일반 Markdown 변환으로 대체하지 않는다. 반드시 공식 render-draft 실행 및 결과 확인. 실패 시 실패 이유와 수정할 항목을 명시하고 현재 작성 모델이 MD를 수정한 뒤 재렌더링한다. 승인 대기 중이면 공식 staging 렌더만 검토용으로 제공하고 최종본이라고 하지 않는다. 사람 검수 없이 approve-render 금지. 외부 변환본 제공을 완료로 처리 금지.
 
 
 ## 공통 실행 효율 계약
-현재 선택된 작성 모델에 동일하게 적용한다. 기존 정확성·완전성·필수 그림·11pt·20쪽 기준을 유지한다. 검증된 manifest의 명시적 기준 디렉터리로 경로를 해석하고 원본 존재 및 해시를 코드에서 확인한다. 본문 발췌는 실제 초안에서 추출하며 쉼표나 공백 때문에 본문을 수정하지 않는다. 한국어 설폰아마이드/술폰아미드와 sulfonamide 등 검증된 동등 용어는 문맥과 구조를 확인하여 인정한다. 파일 경로와 해시는 본문에 강제로 넣지 않는다. 기계적 검수 필드는 코드가 생성하고 의미 검토와 사람 승인 상태를 자동 PASS로 만들지 않는다. 검수 오류는 한 번에 모아 본문 오류와 시스템 오류를 구분한다. 본문 수정은 최대 두 차례 후에도 실패하면 초안과 진단을 보존하고 중단한다. 시스템 오류는 모델의 반복 수정으로 우회하지 않는다. 공식 코드가 이 계약을 지원하지 않으면 준비 단계에서 수정 및 시험해야 하며 작성 중 임의 검수 우회나 코드 변경을 하지 않는다.
+현재 선택된 작성 모델에 동일하게 적용한다. 기존 정확성·완전성·필수 그림·11pt·20쪽 기준을 유지한다. 검증된 manifest의 명시적 기준 디렉터리로 경로를 해석하고 원본 존재 및 해시를 코드에서 확인한다. 본문 발췌는 실제 초안에서 추출하며 쉼표나 공백 때문에 본문을 수정하지 않는다. 한국어 설폰아마이드/술폰아미드와 sulfonamide 등 검증된 동등 용어는 문맥과 구조를 확인하여 인정한다. 파일 경로와 해시는 본문에 강제로 넣지 않는다. 기계적 검수 필드는 코드가 생성하고 의미 검토와 사람 승인 상태를 자동 PASS로 만들지 않는다. 검수 오류는 한 번에 모아 본문 오류와 시스템 오류를 구분한다. 본문 수정은 최대 한 차례 후에도 실패하면 초안과 진단을 보존하고 중단한다. 시스템 오류는 모델의 반복 수정으로 우회하지 않는다. 공식 코드가 이 계약을 지원하지 않으면 준비 단계에서 수정 및 시험해야 하며 작성 중 임의 검수 우회나 코드 변경을 하지 않는다.
 
 
 ### Mechanical review metadata and bounded correction
 
 The official `render-draft` path derives `body_excerpt`, section location, evidence paths and hashes, figure bindings, the exact draft hash, and numeric-record metadata from the staged Markdown plus verified current bundle. Do not ask the authoring model to calculate or repair these fields manually. Generation must preserve `status`, semantic decisions, reviewer identity, manual verification, and visual attestations; no human or semantic decision may be set to PASS by automation.
 
-The gate returns a deduplicated diagnostic set grouped into report-content/completeness, mechanical record, source/system integrity, and human semantic/visual review. The authoring model may revise actual prose at most twice. Generated-path/hash or execution failures are not prose errors: preserve the draft and diagnostic output, stop, and have the environment owner repair the tool/source issue. The Skill cannot prevent a harness from retrying transport requests internally; never initiate a new API request for rate-limit or environment failures.
+The gate returns a deduplicated diagnostic set grouped into report-content/completeness, mechanical record, source/system integrity, and human semantic/visual review. The authoring model may revise actual prose once after the initial render. Generated-path/hash or execution failures are not prose errors: preserve the draft and diagnostic output, stop, and have the environment owner repair the tool/source issue. The Skill cannot prevent a harness from retrying transport requests internally; never initiate a new API request for rate-limit or environment failures.
