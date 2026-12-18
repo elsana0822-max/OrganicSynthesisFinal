@@ -36,6 +36,16 @@ Applies only to target_id=celecoxib. Use the exact current outline headings. Eac
 
 Preserve the strengths of the comparison report: clear AI/literature/interpretation separation, exact raw outputs, candid failure and domain limitations, coherent Korean academic prose. Avoid its omissions: a GNORM-only table, MP/BP without phase analysis, images without spatial interpretation, generic mechanism without connectivity, and a conclusion that only repeats earlier sections. Keep long interpretations outside tables; omit author/runtime sections, abstract and path appendix. Before rendering, check every row against actual draft excerpts and missing fields in the existing review record; do not add another review file or another model call.
 
+## 완전성 판정 — 제출용과 독립 비교용 공통
+위 11개 절 기준표를 실제 산출물의 합격 조건으로 사용한다. 모델의 reasoning 수준이나 비교용 작성자 여부에 따라 내용 범위를 줄이지 않는다. 기존 review의 각 항목에 실제 본문 위치와 근거를 연결한다. 아래는 별도 파일을 요구하지 않는 핵심 누락 판정이다.
+- R01–R05 각각의 전구체/절단/선정 근거와 S01/S02 정방향 SMILES 2개, S02 연결성 4개가 실제 본문에 있어야 한다.
+- 조건 후보는 단계별 ASKCOS 3개와 Parrot 3개씩 총 12개 개별 식별 가능해야 한다. 원본 score/K/°C/amt 및 화학종을 해당 후보에 연결한다. 미제공 필드는 명시하고 통합 행으로 후보 조합을 숨기지 않는다.
+- DRFP 36564→12188→11955→9564/2391, 설정/성능/적용 범위, 두 그림, 직접 보고된 문헌 batch 90%/20h 필수.
+- MOPAC 6종 초기 및 선택 후속 수치(ΔHf/HOMO/LUMO/gap/GNORM), HCl 재사용 표시, 7개 반응 중심 전하와 원자 ID/시도, 산성도 및 화학적 해석 필수. 수렴 실패 설명만으로 대체 불가.
+- EPI 5종 MP/BP와 Celecoxib 추가 물성, S01/S02 각각의 온도-상태-혼합/휘발/분리 분석, DS 3종 공간 관찰, RDKit 2D/3D와 거리 정의/방향 해석 필수.
+- S01/S02 각각의 종합 판단, 개별 모델/데이터/문헌 출처, manifest 10개 그림을 검수한다. 실제 미수행 항목과 이미 확보했으나 본문에서 생략한 항목은 구분한다. 후자는 FAIL이다.
+분량 계획은 연구 목적/모델 1.5쪽, 경로/기작 2쪽, 조건 3쪽, 수율 2쪽, MOPAC 2.5쪽, EPI 1.5쪽, 구조/접근성 2.5쪽, 종합/결론 1.5쪽, 참고문헌 1쪽(합계 약 17.5쪽)을 참고한다. 이는 최소 페이지 강제가 아니며 EPI 분석은 단계별 절에 배분한다. 20쪽 초과 시 중복과 배치를 먼저 개선한다. 정확성 및 완전성 모두 충족하기 전 완료로 표시하지 않는다.
+
 ## Required images and automatic insertion
 
 The current handoff's `required_figures.json` is authoritative for figure ID, source path/hash, exact insertion heading, caption, alt text, and size. The official renderer automatically inserts every listed image immediately after its specified exact Markdown heading. Solar need not type an image link. Missing heading, missing image, source or asset hash mismatch, duplicate figure bytes/ID, or incomplete manifest blocks rendering. Never substitute a caption/path/URL for an embedded image.
