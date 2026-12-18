@@ -122,7 +122,7 @@ def validate_session_record(record_path: Path, draft: Path, session_id: str,
         raise ValidationError("Session record schema/session ID mismatch")
     identity = (record.get("harness"), record.get("provider_id"), record.get("model_id"))
     if any(not isinstance(value, str) or not value.strip() for value in identity):
-        raise ValidationError("Record the actual authoring harness, provider, and model identity")
+        raise ValidationError("Record each authoring identity field or use the explicit value 'unverified'")
     harness_version = record.get("harness_version", record.get("opencode_version"))
     if not isinstance(harness_version, str) or not harness_version.strip():
         raise ValidationError("Record the actual harness version or an explicit 'unverified' value")

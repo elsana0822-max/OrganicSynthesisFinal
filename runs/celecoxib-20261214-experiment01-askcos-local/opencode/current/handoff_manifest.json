@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "created_utc": "2026-12-18T03:38:33+00:00",
+  "created_utc": "2026-12-18T03:44:06+00:00",
   "mode": "report_handoff",
   "run_id": "celecoxib-20261214-experiment01-askcos-local",
   "target_id": "celecoxib",
-  "source_commit": "5833a3fe2ebf70d9b4f1708ecb8b37f0c9679b0f",
+  "source_commit": "fbdf781af35744ff9d873a4d9de37a9d0631f0bb",
   "requested_model": "unselected",
   "opencode_version": "unverified",
   "version_source": "not_available_at_preparation",
@@ -465,7 +465,7 @@
   },
   "artifacts": {
     "prompt.md": "4f70d343cad664249b2a702255570be7b726b8abe49080330e3a6b3fbd4095a8",
-    "report_bundle.json": "dd07b4cbc9944f7b164237387fd9036ca347f5260b9e4d8ac45d80f7e3d2dbc5",
+    "report_bundle.json": "4809ff23447affd2f4d5cec020a3a7e1561a6ac8cfb587ceb10918d1b548e34d",
     "report_facts.json": "843d67ca688733e60509d12b3378e5ed6e0e21a18155ec9a7aceef6027e9e2cf",
     "report_facts.md": "fc38490c5989a7d56f2413437e6073def6fa20a21d1720c9c9ff30cd32fe427b",
     "required_figures.json": "c571440770e91be683457eb73e11376ac48c3555f913ec19cb93422bdac7dd66",
@@ -480,9 +480,9 @@
     "figures/rdkit_access_vectors.png": "3502d6d3b506cc0a777da65031d72dfba8a643390e46b02d5ac287fb5b0c9cb3",
     "figures/rdkit_atom_map.png": "83234215ed3b646ad3014049053529aa584f88723d58efa45354bba9b584ba55",
     "figures/route_full.png": "cc053693d5365fb777e2bb47adb13ee85839004a34ee0a6f4fc5ff52e50f1fbe",
-    "runtime_profile.json": "c3989429f0e9307c6e0e241ea182cc869d6021d175aa74b1e0c653872d5ea981",
+    "runtime_profile.json": "14517e76bf620b92b55c40203f03e1807f97e52b1e62e1a1621456409c607842",
     "session_record.template.json": "5ead97e9eff97ccce6208e011160d9ea45ec0d54051b1a13d456980e9dae3ad0",
-    "author_review.template.json": "53829c4e6c6e400ee789ae87a9de5bf26333838f1a9d8807f7b8eda1c3a78e26"
+    "author_review.template.json": "f6eb6635869b777a9a8e3d6cfecfb7edcd8f69f0d6246bbfb5d5b5f3500d9e8d"
   },
   "request_prompt": {
     "path": "prompts/REPORT_IN_OPEN_CODE.md",

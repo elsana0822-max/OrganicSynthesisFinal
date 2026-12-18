@@ -287,7 +287,7 @@ def prepare_handoff(run_dir: str | Path, attempt: str, model: str,
     write_json(output / "author_review.template.json", {
         "schema_version": 3, "review_status": "pending",
         "draft_path": "report/staging/<session-id>/report.md", "draft_sha256": None,
-        "session_id": None, "observed_provider_id": None, "observed_model_id": None,
+        "session_id": None, "observed_provider_id": "unverified", "observed_model_id": "unverified",
         "model_identity_source": None, "writer_message_ids": [],
         "skill_read_evidence": None, "report_write_evidence": None,
         "authorship_verified": False,

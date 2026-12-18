@@ -158,7 +158,8 @@ class FinalizeReportTests(unittest.TestCase):
     def test_distinct_actual_model_identities_use_same_render_and_approval_path(self):
         for harness, version, provider, model in (
                 ("opencode", "2.5.1", "upstage", "solar-pro4"),
-                ("codex", "1.0-test", "openai", "gpt-luna-medium")):
+                ("codex", "1.0-test", "openai", "gpt-luna-medium"),
+                ("unverified", "unverified", "unverified", "unverified")):
             with self.subTest(harness=harness, provider=provider, model=model):
                 # Each synthetic identity is test-only; no model/API is called.
                 record=json.loads(self.record.read_text(encoding="utf-8"))
