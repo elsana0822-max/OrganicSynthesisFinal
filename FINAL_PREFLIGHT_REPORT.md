@@ -43,3 +43,10 @@ The logs do not prove whether the writing session loaded the latest Skill/curren
 - Detailed machine-readable record: verification/report_authoring_efficiency/verification.json
 
 The current preparation uses the model-independent workflow. Human/session evidence is still required, and no test draft is a deliverable report.
+
+## Independent package verification
+
+- The handoff ZIP generated from source commit `1ef5b4dbdb6ed1de3c69e911208171bc160b010a` was extracted outside the repository to `C:/OrganicSynthesisWorkspace/handoff/independent-efficiency-1ef5b4d/`.
+- In that isolated copy, `python -m compileall -q scripts tests` passed; the complete suite passed 150/150; `project.py check` returned `preparation_valid`; both current-handoff verification commands returned `selected_current_verified`.
+- ZIP CRC and all packaged entry SHA-256 values passed. The ZIP manifest confirms the root and current bundle are byte-identical.
+- Package archive SHA-256: `064fb1c9e030810c3da519de8d99af2e03a45b27d11cb8bceb05b92cf979c028`. A refreshed archive is generated after this verification record is committed.

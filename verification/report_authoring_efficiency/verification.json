@@ -85,5 +85,15 @@
     "current_handoff": "selected_current_verified",
     "model_calls": 0,
     "experiments_rerun": 0
+  },
+  "independent_zip_test": {
+    "archive_source_commit": "1ef5b4dbdb6ed1de3c69e911208171bc160b010a",
+    "archive_sha256": "064fb1c9e030810c3da519de8d99af2e03a45b27d11cb8bceb05b92cf979c028",
+    "extracted_outside_repository": true,
+    "compileall": "PASS",
+    "unit_tests": 150,
+    "unit_tests_passed": 150,
+    "project_check": "preparation_valid",
+    "current_handoff": "selected_current_verified"
   }
 }
