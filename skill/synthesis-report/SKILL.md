@@ -9,9 +9,11 @@ description: 대상 물질의 합성 경로, 단계별 반응 조건, 수율 적
 
 짧은 보고서 작성 요청만으로 다음을 실제 수행한다. 초안이나 실행 안내만 반환하는 것은 완료가 아니다.
 
+**작성 모드 판정:** 기본은 Solar Pro 4 제출용이다. 사용자가 명시적으로 다른 모델의 독립 비교 보고서를 요청한 경우에만 비교용 모드를 허용한다. 비교용도 동일 current, 정확한 11개 절, 필수 수치·분석·그림 10개, 11pt/20쪽 및 검수 기준을 적용한다. 작성자 조건만 다르며 공식 제출 승인 대상은 아니다. 비교용이라는 이유로 요약본을 작성하지 않는다. 공식 렌더러가 비Solar 작성자를 거부하면 검수 실패를 보고하고 우회하지 않는다.
+
 1. 저장소 루트에서 `python scripts/finalize_report.py verify-current`를 한 번 실행한다. 실패하면 중단한다. 성공하면 current의 report_facts.md, report_outline.md, required_figures.json 및 references/report-rules.md와 해당 대상 evidence를 먼저 읽는다. report_facts.json과 report_bundle.json은 필요한 항목만 조회한다. 기계적 해시 검증은 프로그램 결과를 이용하고 원본 전체를 대화에 반복 적재하지 않는다. 원본은 누락·충돌·정확한 인용 확인에 필요한 부분만 추가 조회한다. 아래 실험 및 품질 기준은 모두 유지한다. 특히 references/report-rules.md의 대상별 section completion matrix를 본문 작성 및 기존 검토 기록의 필수 완료 기준으로 사용한다. 수치 제시·화학적 해석·한계가 모두 있어야 완료이며, 한계만 언급하거나 원본 경로만 제시하는 것은 누락이다.
-2. Solar Pro 4가 개요의 정확한 제목과 필수 수치·표·단계별 화학 분석을 포함한 Markdown 본문을 staging에 작성한다. 그림은 manifest가 삽입하므로 별도 이미지 링크나 경로 목록을 본문에 넣지 않는다. SMILES는 일반 문단 또는 코드 블록으로 작성할 수 있다. 세션 정보는 별도 기록에 둔다.
-3. 실제 세션 증거와 기존 본문 검토 기록을 staging에 저장한다. section completion matrix의 각 절을 실제 초안과 대조하여 누락을 작성 단계에서 해결한다. 해시는 finalizer가 계산한다. §15의 공식 render-draft 명령을 실행하며 별도 DOCX 변환기를 만들지 않는다.
+2. 해당 모드의 실제 작성 모델이 개요의 정확한 제목과 필수 수치·표·단계별 화학 분석을 포함한 Markdown 본문을 staging에 작성한다. 그림은 manifest가 삽입하므로 별도 이미지 링크나 경로 목록을 본문에 넣지 않는다. SMILES는 일반 문단 또는 코드 블록으로 작성할 수 있다. 세션 정보는 별도 기록에 둔다.
+3. 실제 세션 증거와 기존 본문 검토 기록을 staging에 저장한다. **완전성 선검수:** 각 절의 필수 항목별 실제 본문/표 위치와 수치 또는 해석을 확인한다. MOPAC 수치표 없는 한계 문단, 합쳐진 Parrot 후보, 반응 SMILES 누락, 그림 경로만 나열, 단계별 종합 분석 없는 결론은 모두 FAIL이다. 9쪽처럼 짧아도 내용이 완전하면 허용하되 누락된 상태는 완료가 아니다. section completion matrix의 각 절을 실제 초안과 대조하여 누락을 작성 단계에서 해결한다. 해시는 finalizer가 계산한다. §15의 공식 render-draft 명령을 실행하며 별도 DOCX 변환기를 만들지 않는다.
 4. 실패하면 오류를 모아 한 번의 수정으로 해결하고 한 번만 재렌더링한다. 동일 오류 반복, API 제한, 환경·코드 오류 또는 두 번째 실패 시 즉시 중단하여 오류와 staging 경로를 보고한다. 검수기를 수정하거나 우회하지 않는다. 기존 자료나 실험을 다시 생성하지 않는다.
 5. 성공하면 실제 그림이 삽입된 DOCX/PDF와 검수 상태를 반환하고 사람의 시각 검토를 기다린다. approve-render만 최종 게시한다. 승인 전 파일은 검토용으로 명시한다.
 
@@ -140,7 +142,7 @@ OpenCode/Pi CLI 버전과 Feynman 설치 패키지 버전은 확인했으나 Fey
 
 작성 전 실제 Solar Pro 4 모델 ID, provider, 하네스/버전, 선택된 reasoning level, context window, output limit을 확인 가능한 범위에서 별도 재현성 기록에 남긴다. Upstage 직접 연결과 AIMy 등 다른 제공자를 구분하며 과거 handoff의 모델 ID를 현재 실행값으로 복사하지 않는다. 권장 reasoning level은 max이며, 실제 실행에서는 사용자가 선택한 추론 수준을 유지하고 임의 변경하지 않는다. 모델 공식 최대 사양, 로컬 설정값, 실제 API 전달 및 서버 적용 확인 수준을 구분하고 미확인값은 미확인으로 남긴다. 특정 reasoning 수준의 품질 검증은 실제 수행한 경우에만 완료로 기록한다. Skill의 권장값 자체가 API 설정을 바꾸지는 않는다. 과제에서 별도 요구하지 않는 한 provider/model ID, context/output limit, reasoning 설정을 보고서 본문에 기술환경 표로 삽입하지 않는다. 본문에는 화학 모델의 역할·출처·버전·반응/데이터 범위와 학술적 재현에 필요한 설정을 포함한다.
 
-최신 Skill과 bundle의 지침 해시 및 원본 연결을 확인한다. 과거 요청 자료와 충돌하면 최신 Skill·검증된 원본·최신 후속 결과를 우선한다. 오래된 provider 지정이나 해시가 현재 작성에 맞지 않으면 원본 실험을 변경하지 않고 오프라인 준비 자료만 갱신한다. 실제 Solar Pro 4가 아닌 경우 최종 본문 작성을 중단한다.
+최신 Skill과 bundle의 지침 해시 및 원본 연결을 확인한다. 과거 요청 자료와 충돌하면 최신 Skill·검증된 원본·최신 후속 결과를 우선한다. 오래된 provider 지정이나 해시가 현재 작성에 맞지 않으면 원본 실험을 변경하지 않고 오프라인 준비 자료만 갱신한다. 실제 Solar Pro 4가 아닌 경우 제출용 본문 작성을 중단한다. 단, 사용자가 명시적으로 요청한 독립 비교용 작성은 상단 작성 모드 판정에 따라 허용하며 제출용 승인과 분리한다.
 
 보고서 작성 후 초안과 검증 기록을 staging에 저장한다. 기존 사용자 파일을 무단 덮어쓰지 않는다. 다른 모델로 본문을 대신 작성하거나 자동 GitHub push하지 않는다. 신규 설치·추가 실험·별도 추론 비교는 사용자 요청 없이 수행하지 않는다. 최종 제출은 아래 공식 승인 절차만 사용한다.
 
@@ -151,7 +153,7 @@ OpenCode/Pi CLI 버전과 Feynman 설치 패키지 버전은 확인했으나 Fey
 1. 저장소 루트에서 `python scripts/finalize_report.py verify-current`를 실행한다. 고정 `runs/<run-id>/opencode/current/`만 사용하며 archive, 과거 handoff, 이전 보고서를 검색하거나 fallback하지 않는다.
 2. current의 `report_bundle.json`, `report_facts.json`, `report_facts.md`, `report_outline.md`, `required_figures.json`, `handoff_manifest.json`을 확인한다. manifest의 모든 해시와 root/current bundle 동일성을 검증한다. 누락·손상·불일치는 즉시 중단 사유다.
 3. current의 canonical facts를 최종값 선택표로 사용한다. 각 수치의 원본 상대경로와 SHA-256을 확인하고 initial/follow-up 결과를 혼합하지 않는다. 허용·금지 해석을 따른다.
-4. Solar Pro 4가 `report_outline.md`의 정확한 제목을 사용하여 staging에 Markdown 본문을 작성한다. 실제 세션의 provider, model, reasoning 등은 세션 기록에서 관찰한 값만 기록한다. 기술적 해시와 절대경로는 본문에 싣지 않는다.
+4. 해당 모드의 실제 작성 모델이 `report_outline.md`의 정확한 제목을 사용하여 staging에 Markdown 본문을 작성한다. 실제 세션의 provider, model, reasoning 등은 세션 기록에서 관찰한 값만 기록한다. 기술적 해시와 절대경로는 본문에 싣지 않는다.
 5. 작성자는 본문 내용 검토표를 실제 초안 근거에 연결한다. 자동 검수는 학술적 의미 전체를 인증하지 않는다. 화학적 의미와 인용을 직접 검토한다.
 6. Run `python scripts/finalize_report.py render-draft --draft report/staging/<session-id>/report.md`. Adjacent `review.json` and `session_record.json` are defaults. The renderer synchronizes the draft path/hash. If bound bytes changed, prior approvals are reset and rendering stops until re-review. Required figures are inserted automatically.
 7. 결과는 버전별 `report/staging/<session-id>/renders/<render-id>/`에만 생성된다. 실제 Word 또는 지원되는 renderer로 페이지 수, DOCX/PDF, 이미지 객체, 표, A4, 여백, 본문 11pt 및 그림을 검사한다. 성공해도 상태는 `AWAITING_HUMAN_VISUAL_REVIEW`이며 공식 제출물이 아니다.
