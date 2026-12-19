@@ -31,7 +31,12 @@ try {
   $pages = [int]$doc.ComputeStatistics(2)
   $version = [string]$word.Version
   if ($pdfPath -and $pages -ge 1 -and $pages -le 20) {
-    $doc.ExportAsFixedFormat($pdfPath, 17)
+    try {
+      $doc.ExportAsFixedFormat($pdfPath, 17)
+    } catch {
+      [Console]::Error.WriteLine("Word PDF export failed: $($_.Exception.GetType().Name)")
+      exit 4
+    }
   }
   $after = (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()
   $pdfExists = if ($pdfPath) { Test-Path -LiteralPath $pdfPath } else { $false }
@@ -51,3 +56,4 @@ try {
   if ($null -ne $doc) { [void][System.Runtime.InteropServices.Marshal]::FinalReleaseComObject($doc) }
   if ($null -ne $word) { [void][System.Runtime.InteropServices.Marshal]::FinalReleaseComObject($word) }
 }
+

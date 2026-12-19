@@ -11,7 +11,7 @@
 - 단일 활성 자료: `runs/celecoxib-20261214-experiment01-askcos-local/opencode/current/`
 - 단일 요청 파일: `prompts/REPORT_IN_OPEN_CODE.md`
 - current 검증: `python scripts/current_report_handoff.py ensure` (지침만 변경된 경우 자동 갱신)
-- 검토용 실제 조립: `python scripts/finalize_report.py preview-draft --draft report/staging/<session-id>/report.md` (일반 보고서 작성·변환은 이 명령을 사용; 원본 표·SMILES·실제 그림·페이지·서식 검사, 세션 증빙이나 수동 해시 기록 불필요, 최종 승인 아님)
+- 검토용 실제 조립: `python scripts/finalize_report.py preview-draft --draft report/staging/<session-id>/report.md` (일반 보고서 작성·변환은 이 명령을 사용; 원본 표·SMILES·실제 그림·페이지·서식 검사, 세션 증빙이나 수동 해시 기록 불필요, 최종 승인 아님). 실제 DOCX와 동일 DOCX의 PDF 전달이 기본이며, PDF 변환 불가 시 검증된 DOCX만 전달하고 실제 페이지 수 미검증을 명시한다. MD는 중간 산출물이다.
 - 별도 `report/final/` 게시 요청과 실제 검수 증거가 있을 때만 공식 렌더: `python scripts/finalize_report.py render-draft --draft report/staging/<session-id>/report.md --review report/staging/<session-id>/review.json --session-record report/staging/<session-id>/session_record.json`
 - 사람의 전체 페이지 검토 후 승인: `python scripts/finalize_report.py approve-render --render-dir report/staging/<session-id>/renders/<render-id> --review report/staging/<session-id>/review.json --session-record report/staging/<session-id>/session_record.json --visual-review report/staging/<session-id>/renders/<render-id>/visual_review.json`
 

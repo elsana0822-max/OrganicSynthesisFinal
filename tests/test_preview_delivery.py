@@ -1,0 +1,92 @@
+"""DOCX delivery is independent of PDF export capability; no model calls."""
+import contextlib
+import io
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import finalize_report as finalizer
+import report_layout_gate as layout_gate
+from report_evidence_tables import HEADINGS
+
+CURRENT = ROOT / "runs/celecoxib-20261214-experiment01-askcos-local/opencode/current"
+
+
+class PreviewDeliveryTests(unittest.TestCase):
+    def setUp(self):
+        finalizer.STAGING.mkdir(parents=True, exist_ok=True)
+        self.temp = tempfile.TemporaryDirectory(prefix="preview_test_", dir=finalizer.STAGING)
+        self.addCleanup(self.temp.cleanup)
+        self.draft = Path(self.temp.name) / "report.md"
+        self.draft.write_text("# Test\n\n" + "\n\n".join(
+            "## " + h + "\n\n검증용 문장입니다." for h in HEADINGS), encoding="utf-8")
+        self.selected = {"path": CURRENT.relative_to(ROOT).as_posix(), "bundle_sha256": "test-selection"}
+        self.selection = patch.object(finalizer, "select_latest_verified_handoff", return_value=self.selected)
+        self.selection.start()
+        self.addCleanup(self.selection.stop)
+
+    def no_renderer_layout(self, docx, output, file_format):
+        self.assertEqual(file_format, "preview")
+        with patch.object(layout_gate.shutil, "which", return_value=None), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(layout_gate.main([str(docx), str(output), "--allow-docx-only"]), 0)
+        return json.loads(output.with_suffix(".layout.json").read_text(encoding="utf-8"))
+
+    def test_no_renderer_returns_verified_docx_without_pdf_or_page_claim(self):
+        result = finalizer.preview_draft(self.draft, run_layout=self.no_renderer_layout)
+        self.assertEqual(result["status"], "DOCX_ONLY_PREVIEW_PAGES_UNVERIFIED")
+        self.assertIsNone(result["pdf_path"])
+        self.assertIsNone(result["pages"])
+        self.assertFalse(result["page_count_verified"])
+        self.assertFalse(result["publish_allowed"])
+        self.assertEqual(result["docx_package_checks"]["embedded_images"], 10)
+        docx = ROOT / result["docx_path"]
+        self.assertTrue(docx.is_file())
+        self.assertFalse(docx.with_suffix(".pdf").exists())
+        self.assertEqual(finalizer.sha(docx.read_bytes()), result["docx_sha256"])
+        self.assertTrue(result["pdf_unavailable_reason"])
+        with patch.object(layout_gate.shutil, "which", return_value=None):
+            with self.assertRaises(SystemExit):
+                layout_gate.main([str(docx), str(docx.with_name("strict.docx"))])
+
+    def test_export_error_returns_docx_but_known_page_limit_does_not(self):
+        def fake_renderer(name):
+            return "fake-soffice" if name == "soffice" else None
+        def failed_export(*args):
+            raise RuntimeError("simulated converter failure")
+        def failure_layout(docx, output, file_format):
+            with patch.object(layout_gate.shutil, "which", side_effect=fake_renderer), \
+                 patch.object(layout_gate, "convert_libreoffice", side_effect=failed_export), \
+                 contextlib.redirect_stdout(io.StringIO()):
+                layout_gate.main([str(docx), str(output), "--allow-docx-only"])
+            return json.loads(output.with_suffix(".layout.json").read_text(encoding="utf-8"))
+        result = finalizer.preview_draft(self.draft, run_layout=failure_layout)
+        self.assertIn("simulated converter failure", result["pdf_unavailable_reason"])
+        docx = ROOT / result["docx_path"]
+        target = docx.with_name("over-limit.docx")
+        with patch.object(layout_gate.shutil, "which", side_effect=fake_renderer), \
+             patch.object(layout_gate, "convert_libreoffice"), \
+             patch.object(layout_gate, "pdf_pages", return_value=21), \
+             patch.object(layout_gate, "assert_no_blank_pages"):
+            with self.assertRaisesRegex(SystemExit, "REVISE"):
+                layout_gate.main([str(docx), str(target), "--allow-docx-only"])
+        self.assertFalse(target.exists())
+
+    def test_real_renderer_if_available(self):
+        if not (layout_gate.shutil.which("soffice") or layout_gate.shutil.which("libreoffice")):
+            self.skipTest("No actual LibreOffice renderer available")
+        result = finalizer.preview_draft(self.draft)
+        self.assertEqual(result["status"], "LAYOUT_CHECKED_PREVIEW_NOT_FINAL")
+        self.assertTrue((ROOT / result["docx_path"]).is_file())
+        self.assertTrue((ROOT / result["pdf_path"]).is_file())
+        self.assertTrue(1 <= result["pages"] <= 20)
+        self.assertTrue(result["page_count_verified"])
+        self.assertTrue(result["pdf_figure_checks"]["rendered_image_objects_verified"])
+        self.assertFalse(result["publish_allowed"])
+
+if __name__ == "__main__":
+    unittest.main()

@@ -279,13 +279,22 @@ def run_content_gate(docx: Path, review: Path, bundle: Path, output: Path) -> di
 
 
 def run_layout_gate(docx: Path, outbase: Path, file_format: str) -> dict:
-    proc = subprocess.run([sys.executable, str(ROOT / "scripts/report_layout_gate.py"),
-                           str(docx), str(outbase), "--format", file_format],
+    preview = file_format == "preview"
+    cmd = [sys.executable, str(ROOT / "scripts/report_layout_gate.py"),
+           str(docx), str(outbase), "--format", "both" if preview else file_format]
+    if preview:
+        cmd.append("--allow-docx-only")
+    proc = subprocess.run(cmd,
                           cwd=ROOT, capture_output=True, text=True, timeout=300, check=False)
     layout_path = outbase.with_suffix(".layout.json")
     if proc.returncode != 0 or not layout_path.is_file():
         raise ValidationError(f"Layout/render gate failed (exit {proc.returncode}): {(proc.stderr or proc.stdout)[-3000:]}")
     result = json.loads(layout_path.read_text(encoding="utf-8"))
+    if preview and result.get("status") == "docx_only_preview_pages_unverified":
+        if (result.get("rendered_pages") is not None or result.get("pdf_sha256") is not None
+                or result.get("renderer_checks") or not result.get("pdf_unavailable_reason")):
+            raise ValidationError("Invalid DOCX-only preview status")
+        return result
     if result.get("status") != "layout_gate_pass_visual_review_required":
         raise ValidationError("Layout gate did not pass")
     pages = result.get("rendered_pages")
@@ -445,22 +454,29 @@ def preview_draft(draft: Path, run_layout=run_layout_gate) -> dict:
     if failures:
         raise ValidationError(f"Preview content checks failed ({len(failures)}); see {out / 'preview_content.json'}")
     docx = out / "review-copy.docx"
-    layout = run_layout(raw, docx, "both")
+    layout = run_layout(raw, docx, "preview")
     pdf = docx.with_suffix(".pdf")
-    if not docx.is_file() or not pdf.is_file():
-        raise ValidationError("Preview requires both actual normalized DOCX and rendered PDF")
-    if sha(docx.read_bytes()) != layout.get("docx_sha256") or sha(pdf.read_bytes()) != layout.get("pdf_sha256"):
-        raise ValidationError("Preview output hashes do not match the exact rendered files")
+    partial = layout.get("status") == "docx_only_preview_pages_unverified"
+    if not docx.is_file() or sha(docx.read_bytes()) != layout.get("docx_sha256"):
+        raise ValidationError("Preview DOCX hash does not match the exact normalized file")
+    if partial:
+        if pdf.exists() or layout.get("pdf_sha256") is not None or layout.get("rendered_pages") is not None:
+            raise ValidationError("DOCX-only preview must not claim a PDF or verified pages")
+    elif (layout.get("status") != "layout_gate_pass_visual_review_required"
+          or not pdf.is_file() or sha(pdf.read_bytes()) != layout.get("pdf_sha256")):
+        raise ValidationError("Preview PDF is missing, unverified or hash-mismatched")
     body, _, rows = extract_report(docx)
     failures = check_automatic_report(body, rows, facts, ROOT)
     if failures:
         raise ValidationError("Normalized DOCX changed automatic evidence: "+str(failures))
     checks = verify_docx_package(docx, manifest)
-    pdf_checks = verify_rendered_pdf_figures(pdf, len(read_json(manifest)["figures"]))
+    pdf_checks = None if partial else verify_rendered_pdf_figures(pdf, len(read_json(manifest)["figures"]))
     result = {
-        "status": "LAYOUT_CHECKED_PREVIEW_NOT_FINAL",
+        "status": "DOCX_ONLY_PREVIEW_PAGES_UNVERIFIED" if partial else "LAYOUT_CHECKED_PREVIEW_NOT_FINAL",
         "docx_path": docx.relative_to(ROOT).as_posix(),
-        "pdf_path": pdf.relative_to(ROOT).as_posix(),
+        "pdf_path": None if partial else pdf.relative_to(ROOT).as_posix(),
+        "pdf_unavailable_reason": layout.get("pdf_unavailable_reason") if partial else None,
+        "page_count_verified": not partial,
         "draft_sha256": sha(draft.read_bytes()),
         "bundle_sha256": selected["bundle_sha256"],
         "pages": layout["rendered_pages"],
@@ -692,7 +708,7 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("verify-current", help="Verify only current handoff; no fallback")
-    preview_cmd = sub.add_parser("preview-draft", help="Build layout-checked review copy; does not certify content or publish")
+    preview_cmd = sub.add_parser("preview-draft", help="Build DOCX review copy and PDF when renderable; no publication")
     preview_cmd.add_argument("--draft", type=Path, required=True)
     draft_cmd = sub.add_parser("render-draft", help="Render a reviewed draft to versioned staging; never publishes")
     draft_cmd.add_argument("--draft", type=Path, required=True)

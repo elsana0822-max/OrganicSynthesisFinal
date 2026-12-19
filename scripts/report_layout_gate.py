@@ -56,12 +56,21 @@ def assert_no_blank_pages(path: Path) -> None:
                 raise RuntimeError(f"Rendered PDF contains an empty page: {number}")
 
 
+class PDFExportUnavailable(RuntimeError):
+    """PDF export unavailable without a known content or page-limit violation."""
+
+
 def run_word(shell: str, script: Path, docx: Path, pdf: Path) -> dict:
+    before = sha(docx.read_bytes())
     proc = subprocess.run(
         [shell, "-NoProfile", "-NonInteractive", "-File", str(script),
          "-Docx", str(docx), "-Pdf", str(pdf)],
         capture_output=True, text=True, timeout=240, check=False,
     )
+    if proc.returncode == 4:
+        if sha(docx.read_bytes()) != before:
+            raise RuntimeError("Microsoft Word changed DOCX bytes during failed PDF export")
+        raise PDFExportUnavailable(proc.stderr.strip() or "Microsoft Word PDF export failed")
     if proc.returncode == 3:
         raise FileNotFoundError(proc.stdout.strip() or "Microsoft Word COM is unavailable")
     try:
@@ -83,7 +92,7 @@ def run_word(shell: str, script: Path, docx: Path, pdf: Path) -> dict:
     if result.get("word_page_gate_pass") is not True:
         raise RuntimeError("Microsoft Word page gate failed its hash or PDF export check")
     if not pdf.is_file() or pdf.stat().st_size < 8 or not pdf.read_bytes().startswith(b"%PDF-"):
-        raise RuntimeError("Microsoft Word did not produce a valid PDF export")
+        raise PDFExportUnavailable("Microsoft Word did not produce a valid PDF export")
     return result
 
 
@@ -229,6 +238,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("draft", type=Path)
     parser.add_argument("output", type=Path, help="New .docx base path; PDF uses the same stem")
     parser.add_argument("--format", choices=("both", "docx", "pdf"), default="both")
+    parser.add_argument("--allow-docx-only", action="store_true",
+                        help="Preview only: preserve normalized DOCX if PDF export is unavailable; never certify pages")
     args = parser.parse_args(argv)
 
     if not args.draft.is_file():
@@ -252,7 +263,9 @@ def main(argv: list[str] | None = None) -> int:
     shell = shutil.which("powershell.exe") or shutil.which("powershell") or shutil.which("pwsh")
     word_script = Path(__file__).with_name("word_page_gate.ps1")
     can_try_word = os.name == "nt" and bool(shell) and word_script.is_file()
-    if not renderer and not can_try_word:
+    if args.allow_docx_only and args.format != "both":
+        raise SystemExit("--allow-docx-only requires --format both")
+    if not renderer and not can_try_word and not args.allow_docx_only:
         raise SystemExit("UNVERIFIED: no supported Word or LibreOffice renderer is available")
 
     try:
@@ -273,6 +286,39 @@ def main(argv: list[str] | None = None) -> int:
         root = Path(temp)
         normalized = root / "normalized.docx"
         document.save(normalized)
+        normalized_hash = sha(normalized.read_bytes())
+        def docx_only(reason: str) -> int:
+            if not args.allow_docx_only:
+                raise SystemExit(f"UNVERIFIED: conversion/rendering failed: {reason}")
+            data = normalized.read_bytes()
+            if sha(data) != normalized_hash:
+                raise SystemExit("UNVERIFIED: normalized DOCX bytes changed during PDF conversion")
+            layout = {
+                "schema_version": 1,
+                "status": "docx_only_preview_pages_unverified",
+                "requested_format": args.format,
+                "rendered_pages": None,
+                "renderer_checks": [],
+                "word_verification": None,
+                "input_draft_sha256": sha(args.draft.read_bytes()),
+                "docx_output": docx_out.name,
+                "docx_sha256": sha(data),
+                "normalized_docx_sha256": sha(data),
+                "pdf_output": None, "pdf_sha256": None,
+                "verification_pdf_sha256": None,
+                "pdf_unavailable_reason": reason,
+                "visual_review_required": True, "content_review_required": True,
+            }
+            # No placeholder PDF, no fabricated page count, no approval.
+            with docx_out.open("xb") as handle:
+                handle.write(data)
+            with layout_out.open("x", encoding="utf-8") as handle:
+                handle.write(json.dumps(layout, ensure_ascii=False, indent=2) + "\n")
+            print(json.dumps(layout, ensure_ascii=False, indent=2))
+            return 0
+
+        if not renderer and not can_try_word:
+            return docx_only("No supported Word or LibreOffice renderer is available")
         word_result = None
         primary_pdf = root / "word.pdf"
         renderer_used = None
@@ -288,24 +334,33 @@ def main(argv: list[str] | None = None) -> int:
                     assert_no_blank_pages(primary_pdf)
             except FileNotFoundError:
                 if not renderer:
-                    raise RuntimeError("UNVERIFIED: Microsoft Word is not available and LibreOffice is absent")
+                    return docx_only("Microsoft Word is not available and LibreOffice is absent")
                 word_result = None
-            except (RuntimeError, subprocess.TimeoutExpired) as exc:
+            except (PDFExportUnavailable, subprocess.TimeoutExpired) as exc:
+                if not args.allow_docx_only:
                     raise SystemExit(f"UNVERIFIED: conversion/rendering failed: {exc}") from exc
+                if not renderer:
+                    return docx_only(f"Microsoft Word PDF export unavailable: {exc}")
+                word_result = None
+            except RuntimeError as exc:
+                # Integrity, page-count and blank-page errors are not conversion unavailability.
+                raise SystemExit(f"UNVERIFIED: Word verification failed: {exc}") from exc
 
         if word_result is None:
             primary_pdf = root / "primary.pdf"
             try:
                 convert_libreoffice(renderer, normalized, primary_pdf, root / "lo-profile-primary")
-                primary_pages = pdf_pages(primary_pdf)
-                assert_no_blank_pages(primary_pdf)
             except (RuntimeError, OSError, subprocess.TimeoutExpired) as exc:
-                raise SystemExit(f"UNVERIFIED: conversion/rendering failed: {exc}") from exc
+                return docx_only(f"LibreOffice PDF export failed: {exc}")
+            primary_pages = pdf_pages(primary_pdf)
+            assert_no_blank_pages(primary_pdf)
             renderer_used = "LibreOffice"
         else:
             primary_pages = int(word_result["pages"])
 
         renderer_checks = [{"renderer": renderer_used, "pages": primary_pages}]
+        if not 1 <= primary_pages <= 20:
+            raise SystemExit("REVISE: actual rendered page count is outside 1–20")
         if renderer and word_result is not None:
             lo_pdf = root / "libreoffice.pdf"
             try:
@@ -323,6 +378,8 @@ def main(argv: list[str] | None = None) -> int:
         # rendering) while retaining both actual counts in the validation record.
         pdf_bytes = primary_pdf.read_bytes()
         docx_bytes = normalized.read_bytes()
+        if sha(docx_bytes) != normalized_hash:
+            raise SystemExit("UNVERIFIED: normalized DOCX bytes changed during PDF conversion")
         outputs = {}
         if wanted[0]:
             outputs[docx_out] = docx_bytes
