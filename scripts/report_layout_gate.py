@@ -180,6 +180,11 @@ def set_layout(document) -> None:
             # numeric/rank column to unreadable widths.
             content_factor = max(0.9, min(1.35, (max(lengths, default=1) / 24) ** 0.2))
             weights.append(semantic_weight * content_factor)
+        # The three Discovery Studio cells contain pictures, not text columns.
+        # Equal widths prevent a longer caption from squeezing an adjacent image.
+        if count == 3 and len(table.rows) == 1 and all(
+                cell._tc.xpath(".//wp:inline") for cell in table.rows[0].cells):
+            weights = [1, 1, 1]
         for index, column in enumerate(table.columns):
             width = Mm(170 * weights[index] / sum(weights))
             column.width = width
@@ -201,14 +206,20 @@ def set_layout(document) -> None:
 
 
 def convert_libreoffice(renderer: str, docx: Path, pdf: Path, profile: Path) -> None:
+    # LibreOffice always derives the output basename from the input DOCX.
+    actual = pdf.parent / (docx.stem + ".pdf")
+    if actual.exists() or pdf.exists():
+        raise RuntimeError("Refusing to overwrite an existing PDF render")
     proc = subprocess.run(
         [renderer, "-env:UserInstallation=" + profile.as_uri(), "--headless",
          "--convert-to", "pdf", "--outdir", str(pdf.parent), str(docx)],
         capture_output=True, text=True, timeout=240, check=False,
     )
-    if proc.returncode or not pdf.is_file():
+    if proc.returncode or not actual.is_file():
         detail = proc.stderr.strip() or proc.stdout.strip() or f"exit {proc.returncode}"
         raise RuntimeError(f"LibreOffice PDF rendering failed: {detail}")
+    if actual != pdf:
+        actual.replace(pdf)
 
 
 def main(argv: list[str] | None = None) -> int:

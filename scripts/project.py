@@ -28,6 +28,7 @@ REQUIRED_FILES = (
     "README.md", "START_HERE.md", "SCHOOL_START.md", "OPEN_CODE_START.md",
     "skill/synthesis-report/SKILL.md",
     "skill/synthesis-report/references/report-rules.md",
+    "skill/synthesis-report/references/final-review.md",
     "skill/synthesis-report/references/models.md",
     "skill/synthesis-report/references/result-contract.md",
     "config/project.json",
@@ -35,6 +36,7 @@ REQUIRED_FILES = (
 INSTRUCTION_FILES = (
     "skill/synthesis-report/SKILL.md",
     "skill/synthesis-report/references/report-rules.md",
+    "skill/synthesis-report/references/final-review.md",
     "skill/synthesis-report/references/models.md",
     "skill/synthesis-report/references/result-contract.md",
 )

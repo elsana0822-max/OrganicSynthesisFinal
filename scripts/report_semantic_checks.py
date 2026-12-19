@@ -183,7 +183,8 @@ def check_report_completeness(text: str, table_rows: list[list[str]], facts: dic
         if not _number_present(drfp_text, token):
             failures.append(f"drfp_completeness: dataset flow, reaction-family support, or target similarity value {token} is absent")
     for metric in ("19.9857", "23.8306", "0.0782", "20.9479", "24.8301", "-0.0007"):
-        if not _number_present(drfp_text, metric):
+        # Accept source precision as well as a correctly rounded display value.
+        if not _contains_number_near(drfp_text, float(metric), 0.0001):
             failures.append(f"drfp_completeness: model/baseline metric {metric} is absent")
     if not (_has_any(drfp_text, ("official split", "공식 split", "공식 분할")) and
             _has_any(drfp_text, ("identical", "duplicate", "leakage", "중복", "누출")) and
@@ -312,13 +313,17 @@ def check_celecoxib_report(text: str, table_rows: list[list[str]]) -> list[str]:
 
     # DRFP/XGBoost family distinction and RF reproducibility settings.
     rf_lines = [line for line in text.splitlines() if "random forest" in _norm(line) or "randomforest" in _norm(line)]
-    rf_text = _norm(" ".join(rf_lines))
+    # Methods, settings and metrics may be in separate adjacent paragraphs/tables.
+    # Restrict to the dedicated yield section when present, rather than force all
+    # fields into a single artificial sentence containing the model name.
+    rf_section = re.search(r"(?ms)^#{1,6}\s+수율 모델 성능과 적용 범위\s*\n(.*?)(?=^#{1,6}\s|\Z)", text)
+    rf_text = _norm(rf_section.group(1) if rf_section else " ".join(rf_lines))
     for token in ("experiment05", "jablonkagroup/uspto_yield", "6dc5f59536eb7fa882bce73f3e3361452a2d2da0",
                   "36564", "11955", "9564", "2391", "drfp 2048", "radius=3", "min_radius=0", "rings=true",
                   "120", "20", "3", "sqrt", "mae", "19.9857", "rmse", "23.8306", "r²", "0.0782",
                   "baseline", "20.9479", "24.8301", "-0.0007"):
         if token not in rf_text:
-            failures.append(f"drfp_model_and_rf_settings: Experiment05 Random Forest line is missing required setting/result {token}")
+            failures.append(f"drfp_model_and_rf_settings: Experiment05 Random Forest section is missing required setting/result {token}")
     xgb_lines = [line for line in text.splitlines() if "xgboost" in _norm(line)]
     if not any(_has_any(line, ("buchwald", "hartwig")) for line in xgb_lines) or not rf_lines:
         failures.append("drfp_model_and_rf_settings: distinguish Buchwald–Hartwig XGBoost from the Experiment05 DRFP Random Forest")

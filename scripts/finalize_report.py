@@ -310,6 +310,9 @@ def verify_docx_package(path: Path, required_figures_path: Path | None = None) -
     paragraphs = list(document.paragraphs) + [p for t in document.tables for row in t.rows for cell in row.cells for p in cell.paragraphs]
     if not document.inline_shapes:
         raise ValidationError("DOCX has no embedded figure objects")
+    for shape in document.inline_shapes:
+        if not (0 < shape.width <= Mm(165) and 0 < shape.height <= Mm(105)):
+            raise ValidationError("DOCX figure exceeds physical page bounds (165 x 105 mm)")
     for paragraph in paragraphs:
         for run in paragraph.runs:
             if run.font.size is not None and abs(run.font.size.pt - 11) > 0.01:
@@ -332,6 +335,8 @@ def verify_docx_package(path: Path, required_figures_path: Path | None = None) -
     if required_figures_path is not None:
         manifest = json.loads(required_figures_path.read_text(encoding="utf-8-sig"))
         expected = {item["id"]: item for item in manifest.get("figures", [])}
+        if len(document.inline_shapes) != len(expected):
+            raise ValidationError(f"Expected exactly {len(expected)} embedded figures, got {len(document.inline_shapes)}")
         observed = {}
         for shape in document.inline_shapes:
             docpr = shape._inline.docPr
@@ -348,6 +353,8 @@ def verify_docx_package(path: Path, required_figures_path: Path | None = None) -
             if len(shapes) != 1:
                 raise ValidationError(f"Required figure {figure_id} must be embedded exactly once; found {len(shapes)}")
             shape = shapes[0]
+            if shape.width > Mm(10 * float(item.get("max_width_cm", 16.5))) + Mm(0.1):
+                raise ValidationError(f"Figure exceeds manifest width: {figure_id}")
             descr = shape._inline.docPr.get("descr", "")
             blip = shape._inline.graphic.graphicData.pic.blipFill.blip
             rel_id = blip.embed
@@ -379,6 +386,72 @@ def verify_rendered_pdf_figures(path: Path, required_count: int) -> dict:
             raise ValidationError(f"Rendered PDF shows only {len(xrefs)} image objects; expected at least {required_count}")
         return {"rendered_pdf_image_xrefs": len(xrefs), "required_count": required_count,
                 "rendered_image_objects_verified": True}
+
+
+def preview_draft(draft: Path, run_layout=run_layout_gate) -> dict:
+    """Create a layout-checked review copy using the same renderer, without
+    impersonating a human reviewer or publishing a final release."""
+    draft = draft.resolve()
+    session_id_for(draft)
+    preview_root = draft.parent / "previews"
+    if preview_root.is_dir() and sum(1 for p in preview_root.iterdir() if p.is_dir()) >= 2:
+        raise ValidationError("Two preview attempts already exist; preserve draft and diagnostics and stop.")
+    source = draft.read_text(encoding="utf-8-sig")
+    selected = select_latest_verified_handoff(repo_root=ROOT)
+    current = ROOT / selected["path"]
+    outline = (current / "report_outline.md").read_text(encoding="utf-8-sig")
+    expected = re.findall(r"^##\s+(.+?)\s*$", outline, re.M)
+    # Ignore fenced literals when recognizing headings.
+    visible = re.sub(r"(?ms)^\s*(?:`{3,}|~{3,})[^\n]*\n.*?^\s*(?:`{3,}|~{3,})\s*$", "", source)
+    headings = list(re.finditer(r"^##\s+(.+?)\s*$", visible, re.M))
+    if not expected or [m.group(1) for m in headings] != expected:
+        raise ValidationError("Draft must contain the exact current outline headings in order")
+    for index, match in enumerate(headings):
+        end = headings[index + 1].start() if index + 1 < len(headings) else len(visible)
+        if not visible[match.end():end].strip():
+            raise ValidationError(f"Empty report section: {match.group(1)}")
+    manifest = current / "required_figures.json"
+    render_id = f"{sha(draft.read_bytes())[:12]}-{secrets.token_hex(4)}"
+    out = draft.parent / "previews" / render_id
+    out.mkdir(parents=True)
+    raw = out / "assembled.docx"
+    render(draft, raw, current, manifest)
+    from report_content_gate import extract_report
+    from report_semantic_checks import check_celecoxib_report, check_report_completeness
+    body, _, rows = extract_report(raw)
+    facts = read_json(current / "report_facts.json")
+    failures = list(dict.fromkeys(check_celecoxib_report(body, rows) +
+                                  check_report_completeness(body, rows, facts)))
+    content_check = {"status": "FAIL" if failures else "PASS_AUTOMATED_CONTENT_ONLY",
+                     "failures": failures, "scientific_review_verified": False}
+    (out / "preview_content.json").write_text(json.dumps(content_check, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if failures:
+        raise ValidationError(f"Preview content checks failed ({len(failures)}); see {out / 'preview_content.json'}")
+    docx = out / "review-copy.docx"
+    layout = run_layout(raw, docx, "both")
+    pdf = docx.with_suffix(".pdf")
+    if not docx.is_file() or not pdf.is_file():
+        raise ValidationError("Preview requires both actual normalized DOCX and rendered PDF")
+    if sha(docx.read_bytes()) != layout.get("docx_sha256") or sha(pdf.read_bytes()) != layout.get("pdf_sha256"):
+        raise ValidationError("Preview output hashes do not match the exact rendered files")
+    checks = verify_docx_package(docx, manifest)
+    pdf_checks = verify_rendered_pdf_figures(pdf, len(read_json(manifest)["figures"]))
+    result = {
+        "status": "LAYOUT_CHECKED_PREVIEW_NOT_FINAL",
+        "docx_path": docx.relative_to(ROOT).as_posix(),
+        "pdf_path": pdf.relative_to(ROOT).as_posix(),
+        "draft_sha256": sha(draft.read_bytes()),
+        "bundle_sha256": selected["bundle_sha256"],
+        "pages": layout["rendered_pages"],
+        "renderer_checks": layout["renderer_checks"],
+        "docx_sha256": layout["docx_sha256"], "pdf_sha256": layout["pdf_sha256"],
+        "docx_package_checks": checks, "pdf_figure_checks": pdf_checks,
+        "automated_content_check": content_check["status"],
+        "scientific_review_verified": False, "human_visual_review_required": True,
+        "publish_allowed": False,
+    }
+    (out / "preview_proof.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return result
 
 
 def render_draft(draft: Path, review_path: Path, session_record_path: Path,
@@ -595,6 +668,8 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("verify-current", help="Verify only current handoff; no fallback")
+    preview_cmd = sub.add_parser("preview-draft", help="Build layout-checked review copy; does not certify content or publish")
+    preview_cmd.add_argument("--draft", type=Path, required=True)
     draft_cmd = sub.add_parser("render-draft", help="Render a reviewed draft to versioned staging; never publishes")
     draft_cmd.add_argument("--draft", type=Path, required=True)
     draft_cmd.add_argument("--review", type=Path)
@@ -613,6 +688,8 @@ def main(argv=None) -> int:
     try:
         if args.command == "verify-current":
             result = select_latest_verified_handoff()
+        elif args.command == "preview-draft":
+            result = preview_draft(args.draft)
         elif args.command == "render-draft":
             result = render_draft(args.draft,
                                   args.review or args.draft.parent / "review.json",

@@ -200,6 +200,7 @@ def render(markdown: Path, output: Path, image_root: Path | None = None,
                    if item["insertion_heading"] == heading_text]
         ds_ids = {"ds_celecoxib", "ds_diketone", "ds_hydrazine"}
         ds_matches = [item for item in matches if item.get("id") in ds_ids]
+        cursor = anchor_paragraph._p
         if ds_matches:
             if {item.get("id") for item in ds_matches} != ds_ids:
                 raise ValueError("The three Discovery Studio figures must be present together for the comparison panel")
@@ -236,9 +237,9 @@ def render(markdown: Path, output: Path, image_root: Path | None = None,
             panel_header = OxmlElement("w:tblHeader")
             panel_header.set(qn("w:val"), "true")
             panel_row_pr.append(panel_header)
-            anchor_paragraph._p.addnext(panel._tbl)
+            cursor.addnext(panel._tbl)
+            cursor = panel._tbl
             matches = [item for item in matches if item.get("id") not in ds_ids]
-        cursor = anchor_paragraph
         for item in matches:
             path = resolve_image(item["path"], markdown, image_root)
             image_hash = sha256(path)
@@ -254,12 +255,14 @@ def render(markdown: Path, output: Path, image_root: Path | None = None,
                 shape.width, shape.height = round(shape.width * ratio), max_height
             shape._inline.docPr.set("descr", f"{item['alt_text']};source-sha256:{item['sha256']}")
             shape._inline.docPr.set("title", item["id"])
-            cursor._p.addnext(figure_paragraph._p)
-            cursor = figure_paragraph
+            figure_paragraph.alignment = 1
+            figure_paragraph.paragraph_format.keep_with_next = True
+            cursor.addnext(figure_paragraph._p)
+            cursor = figure_paragraph._p
             caption = document.add_paragraph(style="Caption")
             caption.add_run(item["caption"])
-            cursor._p.addnext(caption._p)
-            cursor = caption
+            cursor.addnext(caption._p)
+            cursor = caption._p
             images.append({"id": item["id"], "path": item["path"], "sha256": image_hash,
                            "caption": item["caption"], "insertion_heading": heading_text,
                            "source_path": item.get("source_path"),
@@ -298,6 +301,8 @@ def render(markdown: Path, output: Path, image_root: Path | None = None,
             continue
         image = re.fullmatch(r"!\[([^\]]*)\]\(([^)]+)\)", line)
         if image:
+            if required_figures_path is not None:
+                raise ValueError("Manifest rendering inserts all figures automatically; remove manual image links")
             path = resolve_image(image.group(2), markdown, image_root)
             image_hash = sha256(path)
             if image_hash in image_hashes:

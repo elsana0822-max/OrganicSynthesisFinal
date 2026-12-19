@@ -137,11 +137,11 @@ The handoff-tool model field `{manifest['requested_model']}` and OpenCode `{mani
 
 Write the Korean organic-synthesis course report from the latest verified evidence using the model selected by the user. Every model uses the same Skill, evidence, content checks, renderer, human review, and quality approval path. The professor's Solar Pro 4 requirement is assignment submission guidance only; it does not restrict this workflow. The handoff-tool model field `{manifest['requested_model']}` and OpenCode `{manifest['opencode_version']}` are preparation metadata only, not author identity. Record the actual session harness, provider, model, and observed settings; use `unverified` where a setting cannot be confirmed.
 
-First read and follow the current repository `skill/synthesis-report/SKILL.md` and every referenced document. The current Skill and current report bundle are authoritative. Historical prompts, old handoff text, and statuses captured during earlier experiments are history only; they cannot override the current Skill or bundle. If the bundle is stale or a hash check fails, stop writing and use the Skill's offline refresh procedure.
+First read and follow the current repository `skill/synthesis-report/SKILL.md` and every referenced document. The current Skill and current report bundle are authoritative. Historical prompts, old handoff text, and statuses captured during earlier experiments are history only; they cannot override the current Skill or bundle. Run the Skill's ensure command before writing; it refreshes only changed writing instructions, not altered experiment sources.
 
 Target `{manifest['target_id']}`, run `{manifest['run_id']}`. This is the sole active handoff at `runs/{manifest['run_id']}/opencode/current/`; do not search for or open any historical handoff or report. First verify the fixed request prompt, this handoff manifest, the root report bundle, canonical `report_facts.json`, `required_figures.json`, `report_outline.md`, and all bound source hashes. Any missing file or mismatch means stop with no fallback. Canonical facts are the single-value selection map derived from retained originals; initial and follow-up calculations remain separate. Use the exact headings from `report_outline.md`. The official renderer inserts each required figure after its specified heading; do not substitute, omit, duplicate, or relabel figures. Do not rerun experiments or make model/API calls. Separate AI estimates, literature observations, embedded program references, chemical interpretation, failures, and missing values. Never invent numerical results, conditions, citations, or figures. `ready_for_report` is record coverage, not chemical validation.
 
-Save the selected-model Markdown and completed review/session records only under `report/staging/<session-id>/`. Use `scripts/finalize_report.py` as the sole official release path; it independently verifies current handoff, content review, actual Word/LibreOffice rendering, page count, format, and output hashes. Never write to `report/final/` directly. Any failed gate blocks quality approval; do not fallback. For Celecoxib, retain all chemical semantic checks, correct molecule/step/atom mapping, distinct model outputs, and manual figure/mechanism review. Automated gates do not certify chemistry. The finalizer produces requested formats from one DOCX body, with both DOCX and PDF as default. The finalizer and content gate derive body excerpts, section locations, evidence paths and hashes, figure bindings, draft hashes, and numeric-record metadata from the actual draft and current bundle. Do not hand-edit those mechanical review fields. The content gate batches and categorizes findings; fix only actual body/content errors. A prose correction and rerender may be attempted at most twice. Mechanical/path/hash failures are system findings: do not change prose or review attestations to hide them; preserve the draft and diagnostics and stop. Course submission eligibility is assessed separately from quality approval.
+Save the selected-model Markdown and any review/session records only under `report/staging/<session-id>/`. For an ordinary authoring request use `scripts/finalize_report.py preview-draft --draft report/staging/<session-id>/report.md` for a layout-checked review copy, not a certified final. Use `scripts/finalize_report.py` as the sole official release path; it independently verifies current handoff, content review, actual Word/LibreOffice rendering, page count, format, and output hashes. Never write to `report/final/` directly. Any failed gate blocks quality approval; do not fallback. For Celecoxib, retain all chemical semantic checks, correct molecule/step/atom mapping, distinct model outputs, and manual figure/mechanism review. Automated gates do not certify chemistry. The finalizer produces requested formats from one DOCX body, with both DOCX and PDF as default. The finalizer and content gate derive body excerpts, section locations, evidence paths and hashes, figure bindings, draft hashes, and numeric-record metadata from the actual draft and current bundle. Do not hand-edit those mechanical review fields. The content gate batches and categorizes findings; fix only actual body/content errors. A prose correction and rerender may be attempted once after the initial attempt. Mechanical/path/hash failures are system findings: do not change prose or review attestations to hide them; preserve the draft and diagnostics and stop. Course submission eligibility is assessed separately from quality approval.
 """
 
         # Keep the active model-facing prompt small. Full bundle JSON, Skill text,
@@ -173,7 +173,7 @@ Use `report_facts.json` by querying only the section named in the facts index. D
 
 The prepared report outline contains the exact figure anchors. The renderer inserts every manifest figure; author no image links and do not repeat figure paths, hashes, or captions as a technical appendix. Keep prose within the Skill's 15–18 page target and 20-page limit without omitting required chemistry, numerical results, or limitations.
 
-On an API rate limit, context/resource limit, execution-environment failure, or code error, stop the report attempt and preserve the current draft/error. The Skill limits author-directed prose correction and rerender to at most two attempts, but cannot control OpenCode's transport-layer retries or internal context compaction. Never retry indefinitely. Do not make an automatic API retry if the harness is rate-limited.
+On an API rate limit, context/resource limit, execution-environment failure, or code error, stop the report attempt and preserve the current draft/error. The Skill limits author-directed prose correction and rerender to one correction after the first attempt, but cannot control OpenCode's transport-layer retries or internal context compaction. Never retry indefinitely. Do not make an automatic API retry if the harness is rate-limited.
 """
 
     sections = [opening]
@@ -217,7 +217,7 @@ On an API rate limit, context/resource limit, execution-environment failure, or 
     return "\n".join(sections)
 
 def prepare_handoff(run_dir: str | Path, attempt: str, model: str,
-                    opencode_version: str, repo_root: Path = ROOT, mode: str = "auto") -> Path:
+                    opencode_version: str, repo_root: Path = ROOT, mode: str = "auto", reuse_existing_figures: bool = False) -> Path:
     repo_root = repo_root.resolve()
     folder = resolve_run(run_dir, repo_root)
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,79}", attempt):
@@ -232,7 +232,8 @@ def prepare_handoff(run_dir: str | Path, attempt: str, model: str,
             and repo_root.resolve() == ROOT.resolve()
             and Path(run_dir).name == DEFAULT_RUN.split("/")[-1]):
         from build_report_authoring_materials import ensure_report_figures
-        ensure_report_figures(repo_root)
+        if not reuse_existing_figures:
+            ensure_report_figures(repo_root)
     check_project(repo_root)
     bundle = build_bundle(folder, repo_root)
     if mode not in {"auto", "preparation", "report"}:

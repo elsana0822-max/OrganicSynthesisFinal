@@ -15,8 +15,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from opencode_handoff import (DEFAULT_RUN, check_handoff, prepare_handoff,
-                              select_latest_verified_handoff)
-from project import ROOT, ValidationError, read_json, sha256_bytes, write_json
+                              select_latest_verified_handoff, source_records, figure_records)
+from project import ROOT, ValidationError, read_json, sha256_bytes, write_json, build_bundle
 
 RUN = ROOT / DEFAULT_RUN
 CURRENT = RUN / "opencode/current"
@@ -57,11 +57,12 @@ def archive_current() -> Path | None:
     return dest
 
 
-def prepare_current() -> dict:
+def prepare_current(reuse_existing_figures: bool = False) -> dict:
     if not REQUEST.is_file():
         raise ValidationError("Fixed request prompt is missing")
     archived = archive_current()
-    output = prepare_handoff(DEFAULT_RUN, "current", "unselected", "unverified", ROOT, mode="report")
+    output = prepare_handoff(DEFAULT_RUN, "current", "unselected", "unverified", ROOT, mode="report",
+                             reuse_existing_figures=reuse_existing_figures)
     manifest_path = output / "handoff_manifest.json"
     manifest = read_json(manifest_path)
     bundle = read_json(output / "report_bundle.json")
@@ -129,10 +130,36 @@ def prepare_current() -> dict:
             "model_called": False}
 
 
+def ensure_current() -> dict:
+    """Refresh only stale writing instructions; never mask changed experiment data."""
+    try:
+        return select_latest_verified_handoff(DEFAULT_RUN, ROOT)
+    except ValidationError as exc:
+        if str(exc) != "Inputs/instructions/evidence changed after preparation; create a new attempt":
+            raise
+    # check_handoff has checked the current artifact bytes before reporting the
+    # source-record mismatch. Compare all non-instruction sources and figures.
+    manifest = read_json(CURRENT / "handoff_manifest.json")
+    fresh = build_bundle(RUN, ROOT)
+    def originals(records):
+        return {row["path"]: row for row in records
+                if not row["path"].startswith("skill/synthesis-report/")}
+    if originals(manifest["source_files"]) != originals(source_records(RUN, fresh, ROOT)):
+        raise ValidationError("Experiment evidence changed; automatic instruction refresh refused")
+    if figure_records(RUN) != manifest["figures"]:
+        raise ValidationError("Original figures changed; automatic instruction refresh refused")
+    if (RUN / "report_bundle.json").read_bytes() != (CURRENT / "report_bundle.json").read_bytes():
+        raise ValidationError("Root/current bundle mismatch; automatic instruction refresh refused")
+    if digest(REQUEST) != manifest.get("request_prompt", {}).get("sha256"):
+        raise ValidationError("Request prompt changed; automatic instruction refresh refused")
+    return prepare_current(reuse_existing_figures=True)
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("verify", help="Validate only fixed current; no fallback")
+    sub.add_parser("ensure", help="Verify current and refresh stale writing instructions only; no model call")
     prep = sub.add_parser("prepare", help="Archive prior current and regenerate fixed current; no model call")
     args = parser.parse_args(argv)
     try:
