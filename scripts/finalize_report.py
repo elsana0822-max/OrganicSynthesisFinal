@@ -388,6 +388,22 @@ def verify_rendered_pdf_figures(path: Path, required_count: int) -> dict:
                 "rendered_image_objects_verified": True}
 
 
+def assemble_report(draft: Path, current: Path, out: Path) -> Path:
+    from report_evidence_tables import assemble
+    facts_path = current / "report_facts.json"
+    assembled, tables, literals = assemble(draft.read_text(encoding="utf-8-sig"),
+                                          read_json(facts_path), ROOT)
+    path = out / "assembled.md"
+    path.write_text(assembled, encoding="utf-8")
+    _write_json(out / "automatic_evidence.json", {
+        "schema_version": 1, "facts_sha256": sha(facts_path.read_bytes()),
+        "author_draft_sha256": sha(draft.read_bytes()),
+        "assembled_sha256": sha(path.read_bytes()), "tables": tables,
+        "literal_evidence": literals,
+    })
+    return path
+
+
 def preview_draft(draft: Path, run_layout=run_layout_gate) -> dict:
     """Create a layout-checked review copy using the same renderer, without
     impersonating a human reviewer or publishing a final release."""
@@ -415,15 +431,16 @@ def preview_draft(draft: Path, run_layout=run_layout_gate) -> dict:
     out = draft.parent / "previews" / render_id
     out.mkdir(parents=True)
     raw = out / "assembled.docx"
-    render(draft, raw, current, manifest)
+    assembled = assemble_report(draft, current, out)
+    render(assembled, raw, current, manifest)
     from report_content_gate import extract_report
-    from report_semantic_checks import check_celecoxib_report, check_report_completeness
+    from report_semantic_checks import check_automatic_report, analysis_review_findings
     body, _, rows = extract_report(raw)
     facts = read_json(current / "report_facts.json")
-    failures = list(dict.fromkeys(check_celecoxib_report(body, rows) +
-                                  check_report_completeness(body, rows, facts)))
+    failures = check_automatic_report(body, rows, facts, ROOT)
+    advisory = analysis_review_findings(source)
     content_check = {"status": "FAIL" if failures else "PASS_AUTOMATED_CONTENT_ONLY",
-                     "failures": failures, "scientific_review_verified": False}
+                     "failures": failures, "analysis_review_findings": advisory, "scientific_review_verified": False}
     (out / "preview_content.json").write_text(json.dumps(content_check, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if failures:
         raise ValidationError(f"Preview content checks failed ({len(failures)}); see {out / 'preview_content.json'}")
@@ -434,6 +451,10 @@ def preview_draft(draft: Path, run_layout=run_layout_gate) -> dict:
         raise ValidationError("Preview requires both actual normalized DOCX and rendered PDF")
     if sha(docx.read_bytes()) != layout.get("docx_sha256") or sha(pdf.read_bytes()) != layout.get("pdf_sha256"):
         raise ValidationError("Preview output hashes do not match the exact rendered files")
+    body, _, rows = extract_report(docx)
+    failures = check_automatic_report(body, rows, facts, ROOT)
+    if failures:
+        raise ValidationError("Normalized DOCX changed automatic evidence: "+str(failures))
     checks = verify_docx_package(docx, manifest)
     pdf_checks = verify_rendered_pdf_figures(pdf, len(read_json(manifest)["figures"]))
     result = {
@@ -447,6 +468,8 @@ def preview_draft(draft: Path, run_layout=run_layout_gate) -> dict:
         "docx_sha256": layout["docx_sha256"], "pdf_sha256": layout["pdf_sha256"],
         "docx_package_checks": checks, "pdf_figure_checks": pdf_checks,
         "automated_content_check": content_check["status"],
+        "automatic_evidence_sha256": sha((out / "automatic_evidence.json").read_bytes()),
+        "analysis_review_findings": advisory,
         "scientific_review_verified": False, "human_visual_review_required": True,
         "publish_allowed": False,
     }
@@ -482,7 +505,8 @@ def render_draft(draft: Path, review_path: Path, session_record_path: Path,
     render_dir = render_root / render_id
     render_dir.mkdir()
     generated_docx = render_dir / "model-authored.docx"
-    render(draft, generated_docx, current, current_figures)
+    assembled = assemble_report(draft, current, render_dir)
+    render(assembled, generated_docx, current, current_figures)
     normalized_base = render_dir / "verified-output.docx"
     layout = run_layout(generated_docx, normalized_base, "both")
     if layout.get("status") != "layout_gate_pass_visual_review_required":
@@ -712,3 +736,4 @@ def main(argv=None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

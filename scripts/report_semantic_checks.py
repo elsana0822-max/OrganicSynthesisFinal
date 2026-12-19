@@ -534,12 +534,53 @@ def check_celecoxib_report(text: str, table_rows: list[list[str]]) -> list[str]:
     return failures
 
 
+def check_automatic_report(text, table_rows, facts, repo_root):
+    """Verify regenerated exhibits; preserve contradiction detection, not old
+    row-local duplicate-token rules. Human review assesses interpretation."""
+    from report_evidence_tables import verify_rendered
+    failures = verify_rendered(text, table_rows, facts, repo_root)
+    contradiction_signals = (
+        "reversed", "positive S02", "are assigned to the S01", "incorrectly assigned",
+        "is labeled liquid", "is labeled as", "is assigned to para", "described as a simple catalyst",
+        "is inconsistent for", "is conflated", "is promoted", "known unverified charge",
+        "treated as easier access", "without a scope caveat", "is assigned to hydrochloride",
+        "an unverified solubility", "repeated as a conclusion",
+    )
+    # This list selects contradiction findings from the legacy checker, not
+    # format or coverage findings that the source-derived exhibits replace.
+    failures += [x for x in check_celecoxib_report(text, table_rows)
+                 if any(signal in x for signal in contradiction_signals)]
+    return list(dict.fromkeys(failures))
+
+
+def analysis_review_findings(text):
+    """Advisory topic coverage for prose, not a certification or exact-string gate."""
+    topics = {
+        "선정 이유와 연구 질문": [("COX-2", "cox-2"), ("연구 질문", "목적", "목표")],
+        "모델과 연구 방법": [("SynthEx", "synthex"), ("재현성", "비교")],
+        "합성 경로와 반응 메커니즘": [("Claisen", "claisen", "클라이젠"), ("탈수", "dehydration"), ("R02", "r02"), ("R03", "r03"), ("R04", "r04"), ("R05", "r05")],
+        "S01 조건 및 물성 검토": [("고체", "solid"), ("당량", "화학량론"), ("문헌",), ("AI 수율", "미산출", "미채택", "null")],
+        "S02 조건 및 물성 검토": [("염산염", "hydrochloride"), ("자유염기", "free base", "유리염기"), ("문헌",), ("AI 수율", "미산출", "미채택", "null")],
+        "수율 모델 성능과 적용 범위": [("중복", "누출"), ("XGBoost", "xgboost"), ("표준화", "scaler"), ("유사도", "도메인")],
+        "MOPAC 전자구조 분석": [("GNORM", "gnorm"), ("수렴",), ("전하",), ("HCl", "hcl")],
+        "구조 시각화와 반응 중심 접근성": [("Discovery Studio", "discovery studio"), ("RDKit", "rdkit"), ("차폐", "혼잡"), ("선택성", "한계")],
+        "종합 논의": [("S01", "s01"), ("S02", "s02"), ("한계", "불확실")],
+    }
+    sections = re.split(r"(?m)^##\s+(.+?)\s*$", text)
+    by_heading = dict(zip(sections[1::2], sections[2::2]))
+    return [heading+": 검토할 해석 주제 — "+"/".join(group)
+            for heading, groups in topics.items() for group in groups
+            if not any(term.casefold() in by_heading.get(heading,"").casefold() for term in group)]
+
 def validate_semantic_review(review: dict, text: str, table_rows: list[list[str]],
                               bundle: dict, repo_root, facts: dict | None = None,
-                              bundle_path: Path | None = None) -> list[str]:
-    failures = check_celecoxib_report(text, table_rows)
-    if facts is not None:
-        failures.extend(check_report_completeness(text, table_rows, facts))
+                              bundle_path: Path | None = None, automatic_exhibits: bool = False) -> list[str]:
+    if automatic_exhibits:
+        failures = check_automatic_report(text, table_rows, facts, repo_root)
+    else:
+        failures = check_celecoxib_report(text, table_rows)
+        if facts is not None:
+            failures.extend(check_report_completeness(text, table_rows, facts))
     semantic = review.get("semantic_review")
     if not isinstance(semantic, dict) or semantic.get("schema_version") != 1 or semantic.get("target_id") != "celecoxib":
         return failures + ["semantic_review: Celecoxib semantic review schema/target is missing"]
@@ -625,3 +666,4 @@ def validate_semantic_review(review: dict, text: str, table_rows: list[list[str]
         if not row.get("reviewer_notes") or len(str(row.get("reviewer_notes"))) < 30:
             failures.append(f"semantic_review:{check_id}: review rationale must explain the decision")
     return failures
+

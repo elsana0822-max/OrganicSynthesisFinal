@@ -129,7 +129,8 @@ class FinalizeReportTests(unittest.TestCase):
         output.write_text(json.dumps(result),encoding="utf-8"); return result
 
     def run_render(self, run_content=None, run_layout=None):
-        with patch.object(finalizer, "render", side_effect=self.fake_render), \
+        with patch.object(finalizer, "assemble_report", return_value=self.draft), \
+             patch.object(finalizer, "render", side_effect=self.fake_render), \
              patch.object(finalizer, "verify_rendered_pdf_figures", return_value={"rendered_image_objects_verified": True}):
             return finalizer.render_draft(self.draft,self.review,self.record,
                     run_layout=run_layout or self.fake_layout,run_content=run_content or self.fake_content)
@@ -270,3 +271,4 @@ class FinalizeReportTests(unittest.TestCase):
 
 
 if __name__ == "__main__": unittest.main()
+

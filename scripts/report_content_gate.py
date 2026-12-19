@@ -203,7 +203,7 @@ def run_gate(report_path: Path, review_path: Path, bundle_path: Path,
             failures.append(f"{criterion_id}: an actual report heading could not be mapped")
         missing_groups = ["/".join(group) for group in groups
                           if not any(norm(term) in body_n for term in group)]
-        if missing_groups:
+        if missing_groups and not (facts is not None and report_path.suffix.lower()==".docx"):
             failures.append(f"{criterion_id}: required report evidence is missing: {', '.join(missing_groups)}")
         sources = row.get("evidence_paths")
         if not isinstance(sources, list) or not sources:
@@ -257,7 +257,7 @@ def run_gate(report_path: Path, review_path: Path, bundle_path: Path,
                   if isinstance(item, dict)}
     if "celecoxib" in target_ids:
         failures.extend(validate_semantic_review(review, body, table_rows, bundle, repo_root, facts,
-                                                 bundle_path=bundle_path))
+                                                 bundle_path=bundle_path, automatic_exhibits=(facts is not None and report_path.suffix.lower()==".docx")))
     failures = list(dict.fromkeys(failures))
     failure_groups = {"report_content_or_completeness": [], "mechanical_record": [],
                       "source_or_system_integrity": [], "human_semantic_or_visual_review": []}
@@ -319,3 +319,4 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

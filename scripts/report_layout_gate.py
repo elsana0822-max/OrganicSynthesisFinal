@@ -163,6 +163,8 @@ def set_layout(document) -> None:
             semantic_weight = None
             if any(key in header for key in ("rank", "순위", "순번")):
                 semantic_weight = 0.58
+            elif any(key in header for key in ("화학종", "smiles", "agent", "reagent", "chemical", "species", "구조")):
+                semantic_weight = 2.35
             elif any(key in header for key in ("score", "점수", "r²", "r2", "mae", "rmse", "당량", "amt")):
                 semantic_weight = 0.82
             elif any(key in header for key in ("temperature", "온도", "temperature k", "temperature °c")):
@@ -359,3 +361,4 @@ if __name__ == "__main__":
         raise SystemExit(main())
     except (OSError, RuntimeError, ValueError, subprocess.TimeoutExpired) as exc:
         raise SystemExit(f"UNVERIFIED: {exc}") from exc
+

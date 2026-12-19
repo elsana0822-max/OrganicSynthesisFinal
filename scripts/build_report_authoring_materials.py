@@ -386,7 +386,7 @@ def build(repo: Path, current: Path) -> dict:
     (current / "required_figures.json").write_text(json.dumps(fig_manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     outline = """# Required report outline
 
-Use these exact headings so the renderer can place figures deterministically. The user-selected model writes all academic prose and analysis; the renderer only formats and inserts bound figures.
+Use these exact headings so the renderer can place figures deterministically. The user-selected model writes academic prose and analysis only. The finalizer generates evidence tables, exact reaction SMILES, primary literature citation and bound figures from verified sources. Do not author tables, code blocks or image links.
 
 ## 선정 이유와 연구 질문
 ## 모델과 연구 방법
@@ -419,3 +419,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
