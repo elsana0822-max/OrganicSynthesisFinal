@@ -18,8 +18,10 @@ report-rules.md의 11개 행마다 충족 여부를 기록한다. 아래는 이�
 ## 조립과 검토
 정확한 Markdown 제목을 기준으로 코드가 그림을 삽입한다. 공식 preview-draft는 기존 내용·수치 자동 검사도 실행한다. 실패하면 preview_content.json의 전체 지적을 확인하고 해당 문단/표만 수정한다. 반환한 동일 DOCX/PDF를 확인한다. 실제 페이지 전부의 잘림, 글자 가독성, 표·캡션 및 그림 크기, 목차/공백을 확인한다. Word 미사용 시 Word 페이지 수는 미확인으로 명시한다. 20쪽 초과라면 중복·배치를 먼저 고치고 필수 결과를 삭제하지 않는다. Preview는 내용 검수와 사람 승인을 통과한 최종본이 아니다.
 
-## 공식 최종 게시 (요청 및 실제 증빙이 있을 때)
-current의 author_review.template.json과 session_record.template.json을 staging에 review.json, session_record.json으로 복사해 실제 작성 세션 기록/의미 검토만 작성한다. 관찰하지 않은 provider/model/reasoning 등은 unverified, 실제 읽기·쓰기 증빙과 사람 판단은 별도 기록한다. 기계적 해시·발췌·근거 연결은 코드가 계산한다. 완료한 것처럼 가장하지 않는다.
+## 공식 최종 게시 (report/final/ 게시를 별도로 요청하고 실제 증빙을 확보한 경우에만)
+
+일반 보고서 작성·변환·재생성에서는 이 절을 실행하지 않는다. preview-draft에는 review.json, session_record.json, 세션 증거 파일이 필요하지 않다.
+current의 author_review.template.json과 session_record.template.json을 staging에 review.json, session_record.json으로 복사해 실제 작성 세션 기록/의미 검토만 작성한다. 관찰하지 않은 provider/model/reasoning 등은 unverified, 실제 읽기·쓰기 증빙과 사람 판단은 별도 기록한다. 기계적 해시·발췌·근거 연결은 코드가 계산한다. 검증된 기록의 해시를 문자 단위로 직접 전사하거나 추정하지 않는다. 실제 증빙이 없으면 공식 게시를 중단하고 검토용 파일을 유지한다. 완료한 것처럼 가장하지 않는다.
 
 ```sh
 python scripts/finalize_report.py render-draft --draft report/staging/<session-id>/report.md

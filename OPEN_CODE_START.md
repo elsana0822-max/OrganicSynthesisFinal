@@ -1,24 +1,14 @@
 # Report writing entry point
 
-Use the `synthesis-report` Skill. The user-selected model follows the same evidence, content, rendering, review, and quality-approval workflow. The professor's Solar Pro 4 requirement is assignment submission guidance only; it does not restrict this software workflow.
+Use the current [synthesis-report Skill](skill/synthesis-report/SKILL.md). This is the sole authoring procedure. Do not use instructions from historical handoffs, earlier Skill versions, or old prompts.
 
-From the repository root, verify the fixed current handoff:
-
-```powershell
-python scripts/finalize_report.py verify-current
-```
-
-The only active material is `runs/celecoxib-20261214-experiment01-askcos-local/opencode/current/`. Read its `report_bundle.json`, canonical facts, outline, required figures, manifest, and bound hashes. Never scan the archive or fall back to older material.
-
-The selected model writes Korean academic prose to `report/staging/<session-id>/report.md` using the exact outline headings. The renderer inserts all hash-bound required figures, preserves fenced SMILES/code, calculates draft hashes, and applies the shared content and layout gates. Record the actual harness/provider/model and observed runtime settings. Mark unavailable settings `unverified`; do not invent or copy preparation-time identity.
-
-Use the same two commands for every author model:
+For any request to write, regenerate, or convert a report (including a final report for the course), follow the Skill and use these commands at the repository root:
 
 ```powershell
-python scripts/finalize_report.py render-draft --draft report/staging/<session-id>/report.md
-python scripts/finalize_report.py approve-render --render-dir report/staging/<session-id>/renders/<render-id>
+python scripts/current_report_handoff.py ensure
+python scripts/finalize_report.py preview-draft --draft report/staging/<session-id>/report.md
 ```
 
-`review.json` and `session_record.json` default beside the draft; `visual_review.json` defaults inside the render directory. Hash and content-review metadata synchronization is mechanical: the official flow derives body excerpts, section locations, evidence links/hashes, figure bindings, and numeric metadata from the actual draft/current bundle. It never creates authorship/session evidence, semantic approval, or a PASS decision. Do not hand-edit those fields; correct only real content errors. The prose correction/rerender cycle is limited to two attempts, after which preserve the draft and diagnostics. If already-bound draft bytes change, prior review approvals reset and the draft must be reviewed again.
+Write the actual academic Markdown between those commands; substitute your session directory. The existing draft may be reused if it belongs to this request and meets the current Skill. The preview performs automated content, figure, layout, and actual page checks. It does not require review.json, session_record.json, session proof files, or manual SHA-256 transcription. Deliver the generated DOCX/PDF as the checked review copy; human scientific and visual review remain separate.
 
-The render command creates versioned staging DOCX/PDF and does not publish. A human must inspect every page of those exact files for clipping, figures, captions, and pagination, then complete the hash-bound visual review. Approval rechecks current sources and all gates before publishing. Never write directly to `report/final/`; an unreviewed draft is not approved. Quality approval and course submission eligibility are separate decisions.
+Only if the user explicitly requests publication into report/final/ and actual review/session evidence is available, follow the approval instructions in [final-review.md](skill/synthesis-report/references/final-review.md). Never impersonate a human reviewer or invent session data. The professor's Solar Pro 4 requirement is course submission guidance, not a software execution gate.

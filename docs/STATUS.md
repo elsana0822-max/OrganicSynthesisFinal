@@ -8,12 +8,12 @@
 
 최종 Solar Pro 4 보고서: 아직 작성하지 않음.
 
-## 보고서 작성 제어 상태 (2026-12-17)
+## 보고서 작성 제어 상태
 
 - 공식 활성 자료는 `runs/celecoxib-20261214-experiment01-askcos-local/opencode/current/` 하나이며, 고정 요청은 `prompts/REPORT_IN_OPEN_CODE.md`다.
-- `python scripts/finalize_report.py verify-current`가 실패하면 과거 handoff로 fallback하지 않는다. 이전 자료는 `archive/historical_handoffs/`에 해시 대조하여 보존했다.
-- 초안은 `report/staging/<session-id>/`에만 둔다. 공식 최종본은 `python scripts/finalize_report.py finalize ...`가 내용·렌더·실페이지·파일 해시 검증을 모두 통과한 경우에만 `report/final/<release-id>/`에 게시한다.
-- 실제 Solar 작성 세션에서 provider/model/reasoning/context/output 설정과 Skill 읽기 기록을 확인한다. 준비용 runtime profile은 미래 세션의 설정 증거가 아니다.
+- `python scripts/current_report_handoff.py ensure`로 검증한다. 지침만 변경됐으면 검증 후 갱신하며 그 외 오류 시 과거 handoff로 fallback하지 않는다. 이전 자료는 `archive/historical_handoffs/`에 해시 대조하여 보존했다.
+- 초안은 `report/staging/<session-id>/`에 둔다. 일반 보고서 작성·변환은 `preview-draft`로 내용·그림·페이지·서식 검사를 통과한 검토용 DOCX/PDF를 만든다. 별도 공식 게시 요청과 실제 검수 증거가 있을 때만 render-draft 및 approve-render를 사용한다.
+- 실제 작성 증빙은 공식 게시에만 요구한다. 일반 보고서 작성용 preview-draft에서는 세션/검수 JSON 및 수동 해시 기록이 필요하지 않다. 준비용 runtime profile을 실제 작성 증거로 사용하지 않는다.
 - 보고서가 아직 작성되지 않았으므로 최종 내용, 실제 제출 페이지 수와 제출 적합성은 미검증이다.
 
 ## 예측 결과
