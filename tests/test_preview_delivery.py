@@ -76,6 +76,33 @@ class PreviewDeliveryTests(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 layout_gate.main([str(docx), str(docx.with_name("strict.docx"))])
 
+    def test_delivery_verifies_exact_generated_docx_and_rejects_bypass(self):
+        from docx import Document
+        result = finalizer.preview_draft(self.draft, run_layout=self.no_renderer_layout)
+        docx = ROOT / result["docx_path"]
+        audit = finalizer.verify_preview(docx)
+        self.assertEqual(audit["status"], "PASS_DELIVERY_ASSETS_ONLY")
+        self.assertEqual(audit["data_tables"], 14)
+        self.assertEqual(audit["embedded_images"], 10)
+        self.assertFalse(audit["page_count_verified"])
+        self.assertTrue((docx.parent / "delivery_audit.json").is_file())
+        # A manually produced prose-only DOCX may not masquerade as the output.
+        bypass = docx.parent / "prose-only.docx"
+        d = Document()
+        d.add_paragraph("본문만 있는 파일")
+        d.save(bypass)
+        with self.assertRaisesRegex(finalizer.ValidationError, "actual review-copy"):
+            finalizer.verify_preview(bypass)
+        proof = docx.parent / "preview_proof.json"
+        saved = proof.read_bytes()
+        proof.unlink()
+        with self.assertRaisesRegex(finalizer.ValidationError, "Missing preview_proof"):
+            finalizer.verify_preview(docx)
+        proof.write_bytes(saved)
+        d.save(docx)
+        with self.assertRaisesRegex(finalizer.ValidationError, "path/hash differs"):
+            finalizer.verify_preview(docx)
+
     def test_export_error_returns_docx_but_known_page_limit_does_not(self):
         def fake_renderer(name):
             return "fake-soffice" if name == "soffice" else None
@@ -111,6 +138,9 @@ class PreviewDeliveryTests(unittest.TestCase):
         self.assertTrue(result["pdf_figure_checks"]["rendered_image_objects_verified"])
         self.assertEqual(result["pdf_figure_checks"]["visible_image_placements"], 10)
         self.assertTrue(result["pdf_figure_checks"]["image_page_bounds_checked"])
+        audit = finalizer.verify_preview(ROOT / result["docx_path"])
+        self.assertEqual(audit["status"], "PASS_DELIVERY_ASSETS_ONLY")
+        self.assertTrue(audit["page_count_verified"])
         self.assertTrue(result["content_preservation"]["unchanged"])
         self.assertFalse(result["publish_allowed"])
 

@@ -71,6 +71,20 @@ def check_author_prose(source, facts, root):
                     if re.search(r"모두\s*저온|저온.{0,45}공통점|공통.{0,25}온도|두\s*모델.{0,25}모두.{0,20}(?:온도|°C)|모두.{0,65}제안\s*온도", sentence):
                         if not re.search(r"미제공|제공하지|없|아니|불가|단정", sentence):
                             add("PARROT_TEMPERATURE", lineno, "Parrot 온도 미출력: 두 모델의 공통 저온 조건으로 설명할 수 없다.")
+        # The submitted report used these unambiguous shared-temperature
+        # phrasings even after explaining the Parrot limitation elsewhere.
+        for sentence in re.split(r"(?<=[.!?])\s+", line):
+            if re.search(r"ASKCOS\s*(?:와|과|및|/|·|,)\s*Parrot\)?(?:이|은|의|가)?", sentence, re.I):
+                if (re.search(r"Parrot\)?(?:이|은|가)?\s*(?:제시한|추천한)\s*저온|Parrot의\s*온도\s*범위|모두.{0,30}(?:저온|온도를)\s*(?:제시|추천)", sentence, re.I)
+                        and not re.search(r"미제공|제공하지|온도.{0,15}없|저온.{0,15}아니|온도.{0,15}불가|ASKCOS만", sentence)
+                        and not any(x["code"] == "PARROT_TEMPERATURE" and x["line"] == lineno for x in findings)):
+                    add("PARROT_TEMPERATURE", lineno, "Parrot에는 온도가 없다. ASKCOS 온도를 공동 예측으로 서술하지 않는다.")
+            if re.search(r"(?:O가|O는|O를|물\(O\)).{0,45}산소\s*원자(?:\(O\))?\s*(?:이지|이다|임|로 해석된다|로 해석한다)", sentence):
+                add("WATER_SPECIES", lineno, "조건 SMILES O는 물(H2O)이며 단일 산소 원자가 아니다. O2는 산소 분자, 오존은 O3.")
+            if re.search(r"Discovery Studio.*25\.1\.0\.25284", sentence, re.I):
+                add("DS_VERSION", lineno, "실제 Experiment06 Client 버전은 25.1.0.24284이다.")
+        if re.search(r"(?:전체 2D 반응식은|핵심 서지는|표·SMILES·핵심 서지는).{0,60}(?:코드가 삽입|코드에서 자동 삽입|원본에서 생성)|입증했다고 쓰지 않는다|DS 정량 계산을 했다고 쓰지 않는다|후보 우선 판단의 이유와 불확실성을 명시한다", line):
+            add("INSTRUCTION_LEAK", lineno, "보고서 본문에 작성 지침/자동 조립 안내를 넣지 않는다. 실제 연구 결과와 해석만 서술.")
         # Positive inference from a pure-component melting point is not
         # evidence of dissolution. Check the local inference, not all MP text.
         for sentence in re.split(r"(?<=[.!?])\s+", line):

@@ -42,6 +42,18 @@ class ProseChecksTests(unittest.TestCase):
             "Hydrazine N0의 2.5 Å 중앙값 4.741 Å, N1의 중앙값 3.487 Å이다.",
         )), "**부제**"), [])
 
+    def test_latest_explicit_contradictions_and_instruction_leak(self):
+        codes = self.check("\n".join((
+            "ASKCOS와 Parrot의 온도 범위 25~29°C는 녹는점보다 낮다.",
+            "ASKCOS와 Parrot이 제시한 저온 조건은 문헌과 다르다.",
+            "3순위에는 O가 포함되나 산소 원자(O)이지 오존(O2)이 아니다.",
+            "Discovery Studio 2025 Client v25.1.0.25284.",
+            "RDKit 전체 2D 반응식은 공식 코드가 삽입한다.",
+        )))
+        self.assertCountEqual(codes, ["PARROT_TEMPERATURE", "PARROT_TEMPERATURE",
+                                    "WATER_SPECIES", "DS_VERSION", "INSTRUCTION_LEAK"])
+        self.assertEqual(self.check("ASKCOS와 Parrot을 비교하였다. Parrot은 온도를 제공하지 않았다. O는 물이다. Discovery Studio v25.1.0.24284."), [])
+
     def test_no_forced_duplication(self):
         self.assertEqual(self.check("자동 표의 근거를 비교해 해석한다."), [])
 

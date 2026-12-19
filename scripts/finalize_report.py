@@ -502,6 +502,7 @@ def preview_draft(draft: Path, run_layout=run_layout_gate) -> dict:
         "pdf_path": None if partial else pdf.relative_to(ROOT).as_posix(),
         "pdf_unavailable_reason": layout.get("pdf_unavailable_reason") if partial else None,
         "page_count_verified": not partial,
+        "draft_path": draft.relative_to(ROOT).as_posix(),
         "draft_sha256": sha(draft.read_bytes()),
         "bundle_sha256": selected["bundle_sha256"],
         "pages": layout["rendered_pages"],
@@ -512,12 +513,111 @@ def preview_draft(draft: Path, run_layout=run_layout_gate) -> dict:
         "docx_package_checks": checks, "pdf_figure_checks": pdf_checks,
         "automated_content_check": content_check["status"],
         "automatic_evidence_sha256": sha((out / "automatic_evidence.json").read_bytes()),
+        "preview_content_sha256": sha((out / "preview_content.json").read_bytes()),
+        "layout_record_sha256": sha(docx.with_suffix(".layout.json").read_bytes()),
         "author_prose_check_sha256": sha((out / "author_prose_check.json").read_bytes()),
         "analysis_review_findings": advisory,
         "scientific_review_verified": False, "human_visual_review_required": True,
         "publish_allowed": False,
     }
     (out / "preview_proof.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return result
+
+
+def verify_preview(docx: Path) -> dict:
+    """Delivery-only verification. Never generates, edits or rerenders a report."""
+    from docx import Document
+    from report_content_gate import extract_report
+    from report_evidence_tables import exhibits
+    from report_semantic_checks import check_automatic_report
+    from report_layout_gate import content_snapshot, pdf_pages
+
+    docx = docx.resolve()
+    if not docx.is_file() or docx.name != "review-copy.docx":
+        raise ValidationError("Deliver only the actual review-copy.docx path returned by preview-draft")
+    out = docx.parent
+    if out.parent.name != "previews" or out.parent.parent.parent != STAGING:
+        raise ValidationError("Delivery requires an actual session preview path, not an independently created DOCX")
+    proof_path = out / "preview_proof.json"
+    if not proof_path.is_file():
+        raise ValidationError("Missing preview_proof.json: preview-draft has not completed")
+    proof = read_json(proof_path)
+    selected = select_latest_verified_handoff(repo_root=ROOT)
+    current = ROOT / selected["path"]
+    if proof.get("bundle_sha256") != selected["bundle_sha256"]:
+        raise ValidationError("Preview was not built from the active verified handoff")
+    if proof.get("docx_path") != docx.relative_to(ROOT).as_posix() or proof.get("docx_sha256") != sha(docx.read_bytes()):
+        raise ValidationError("Delivery DOCX path/hash differs from preview proof")
+    draft = (ROOT / proof["draft_path"]).resolve()
+    session_id_for(draft)
+    if draft.parent != out.parent.parent or proof.get("draft_sha256") != sha(draft.read_bytes()):
+        raise ValidationError("Delivery is not bound to the exact authored draft")
+    for filename, key in (("automatic_evidence.json", "automatic_evidence_sha256"),
+                          ("author_prose_check.json", "author_prose_check_sha256"),
+                          ("preview_content.json", "preview_content_sha256"),
+                          ("review-copy.layout.json", "layout_record_sha256")):
+        path = out / filename
+        if not path.is_file() or proof.get(key) != sha(path.read_bytes()):
+            raise ValidationError("Missing or changed preview audit: " + filename)
+    prose = read_json(out / "author_prose_check.json")
+    content = read_json(out / "preview_content.json")
+    layout = read_json(docx.with_suffix(".layout.json"))
+    facts_path = current / "report_facts.json"
+    if (prose.get("status") != "PASS_TARGETED_CHECKS_ONLY"
+            or prose.get("draft_sha256") != proof["draft_sha256"]
+            or prose.get("facts_sha256") != sha(facts_path.read_bytes())
+            or content.get("status") != "PASS_AUTOMATED_CONTENT_ONLY"
+            or content.get("failures")
+            or layout.get("docx_sha256") != proof["docx_sha256"]):
+        raise ValidationError("Delivery requires successful, bound prose/content/layout checks")
+    manifest = current / "required_figures.json"
+    facts = read_json(facts_path)
+    checks = verify_docx_package(docx, manifest)
+    document = Document(docx)
+    _, tables, _ = exhibits(facts, ROOT)
+    # The image panel is the only non-data table, and all three cells
+    # contain actual pictures. Every data table must match in order.
+    actual = [[[c.text for c in row.cells] for row in t.rows] for t in document.tables
+              if not (len(t.rows) == 1 and len(t.columns) == 3
+                      and all(c._tc.xpath(".//wp:inline") for c in t.rows[0].cells))]
+    if actual != [t["rows"] for t in tables] or len(document.tables) != len(tables) + 1:
+        raise ValidationError("Delivery DOCX data tables are missing, changed or not in source order")
+    body, _, rows = extract_report(docx)
+    failures = check_automatic_report(body, rows, facts, ROOT)
+    if failures:
+        raise ValidationError("Delivery DOCX evidence check failed: " + str(failures))
+    preservation = layout.get("content_preservation", {})
+    if preservation != proof.get("content_preservation") or preservation != {**content_snapshot(document), "unchanged": True}:
+        raise ValidationError("Delivery DOCX does not preserve the verified layout payload")
+    pdf = docx.with_suffix(".pdf")
+    if proof.get("status") == "DOCX_ONLY_PREVIEW_PAGES_UNVERIFIED":
+        if (layout.get("status") != "docx_only_preview_pages_unverified"
+                or pdf.exists() or proof.get("pdf_path") is not None
+                or proof.get("pdf_sha256") is not None or proof.get("pages") is not None
+                or proof.get("page_count_verified") is not False
+                or not proof.get("pdf_unavailable_reason")):
+            raise ValidationError("Invalid DOCX-only delivery status")
+    elif proof.get("status") == "LAYOUT_CHECKED_PREVIEW_NOT_FINAL":
+        if (layout.get("status") != "layout_gate_pass_visual_review_required"
+                or not pdf.is_file() or proof.get("pdf_path") != pdf.relative_to(ROOT).as_posix()
+                or proof.get("pdf_sha256") != sha(pdf.read_bytes())
+                or proof["pdf_sha256"] != layout.get("pdf_sha256")
+                or proof.get("page_count_verified") is not True
+                or not 1 <= pdf_pages(pdf) == proof.get("pages") == layout.get("rendered_pages") <= 20):
+            raise ValidationError("Delivery PDF is absent, changed or outside the page limit")
+        verify_rendered_pdf_figures(pdf, len(read_json(manifest)["figures"]))
+    else:
+        raise ValidationError("Preview status does not permit delivery")
+    result = {"status": "PASS_DELIVERY_ASSETS_ONLY", "preview_status": proof["status"],
+              "docx_path": proof["docx_path"], "docx_sha256": proof["docx_sha256"],
+              "pdf_path": proof.get("pdf_path"), "pdf_sha256": proof.get("pdf_sha256"),
+              "data_tables": len(tables), "embedded_images": checks["embedded_images"],
+              "pages": proof.get("pages"), "page_count_verified": proof.get("page_count_verified"),
+              "pdf_unavailable_reason": proof.get("pdf_unavailable_reason"),
+              "preview_proof_sha256": sha(proof_path.read_bytes()),
+              "human_visual_review_required": True, "scientific_review_verified": False,
+              "publish_allowed": False}
+    _write_json(out / "delivery_audit.json", result)
     return result
 
 
@@ -738,6 +838,8 @@ def main(argv=None) -> int:
     sub.add_parser("verify-current", help="Verify only current handoff; no fallback")
     preview_cmd = sub.add_parser("preview-draft", help="Build DOCX review copy and PDF when renderable; no publication")
     preview_cmd.add_argument("--draft", type=Path, required=True)
+    delivery_cmd = sub.add_parser("verify-preview", help="Verify exact preview output and assets before delivery, without rerendering")
+    delivery_cmd.add_argument("--docx", type=Path, required=True)
     draft_cmd = sub.add_parser("render-draft", help="Render a reviewed draft to versioned staging; never publishes")
     draft_cmd.add_argument("--draft", type=Path, required=True)
     draft_cmd.add_argument("--review", type=Path)
@@ -758,6 +860,8 @@ def main(argv=None) -> int:
             result = select_latest_verified_handoff()
         elif args.command == "preview-draft":
             result = preview_draft(args.draft)
+        elif args.command == "verify-preview":
+            result = verify_preview(args.docx)
         elif args.command == "render-draft":
             result = render_draft(args.draft,
                                   args.review or args.draft.parent / "review.json",
