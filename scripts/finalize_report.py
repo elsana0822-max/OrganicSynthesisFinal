@@ -399,9 +399,22 @@ def verify_rendered_pdf_figures(path: Path, required_count: int) -> dict:
 
 def assemble_report(draft: Path, current: Path, out: Path) -> Path:
     from report_evidence_tables import assemble
+    from report_prose_checks import check_author_prose
+    from report_semantic_checks import analysis_review_findings
     facts_path = current / "report_facts.json"
-    assembled, tables, literals = assemble(draft.read_text(encoding="utf-8-sig"),
-                                          read_json(facts_path), ROOT)
+    source = draft.read_text(encoding="utf-8-sig")
+    facts = read_json(facts_path)
+    findings = check_author_prose(source, facts, ROOT)
+    errors = [item for item in findings if item["severity"] == "ERROR"]
+    _write_json(out / "author_prose_check.json", {
+        "status": "FAIL" if errors else "PASS_TARGETED_CHECKS_ONLY",
+        "draft_sha256": sha(draft.read_bytes()), "facts_sha256": sha(facts_path.read_bytes()),
+        "findings": findings, "analysis_review_findings": analysis_review_findings(source),
+        "scientific_review_verified": False,
+    })
+    if errors:
+        raise ValidationError(f"Author prose checks failed ({len(errors)}); see {out / 'author_prose_check.json'}")
+    assembled, tables, literals = assemble(source, facts, ROOT)
     path = out / "assembled.md"
     path.write_text(assembled, encoding="utf-8")
     _write_json(out / "automatic_evidence.json", {
@@ -426,15 +439,9 @@ def preview_draft(draft: Path, run_layout=run_layout_gate) -> dict:
     current = ROOT / selected["path"]
     outline = (current / "report_outline.md").read_text(encoding="utf-8-sig")
     expected = re.findall(r"^##\s+(.+?)\s*$", outline, re.M)
-    # Ignore fenced literals when recognizing headings.
-    visible = re.sub(r"(?ms)^\s*(?:`{3,}|~{3,})[^\n]*\n.*?^\s*(?:`{3,}|~{3,})\s*$", "", source)
-    headings = list(re.finditer(r"^##\s+(.+?)\s*$", visible, re.M))
-    if not expected or [m.group(1) for m in headings] != expected:
-        raise ValidationError("Draft must contain the exact current outline headings in order")
-    for index, match in enumerate(headings):
-        end = headings[index + 1].start() if index + 1 < len(headings) else len(visible)
-        if not visible[match.end():end].strip():
-            raise ValidationError(f"Empty report section: {match.group(1)}")
+    from report_evidence_tables import HEADINGS
+    if expected != list(HEADINGS):
+        raise ValidationError("Current outline does not match the automatic assembly contract")
     manifest = current / "required_figures.json"
     render_id = f"{sha(draft.read_bytes())[:12]}-{secrets.token_hex(4)}"
     out = draft.parent / "previews" / render_id
@@ -449,7 +456,9 @@ def preview_draft(draft: Path, run_layout=run_layout_gate) -> dict:
     failures = check_automatic_report(body, rows, facts, ROOT)
     advisory = analysis_review_findings(source)
     content_check = {"status": "FAIL" if failures else "PASS_AUTOMATED_CONTENT_ONLY",
-                     "failures": failures, "analysis_review_findings": advisory, "scientific_review_verified": False}
+                     "failures": failures, "analysis_review_findings": advisory,
+                     "author_prose_check_sha256": sha((out / "author_prose_check.json").read_bytes()),
+                     "scientific_review_verified": False}
     (out / "preview_content.json").write_text(json.dumps(content_check, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if failures:
         raise ValidationError(f"Preview content checks failed ({len(failures)}); see {out / 'preview_content.json'}")
@@ -485,6 +494,7 @@ def preview_draft(draft: Path, run_layout=run_layout_gate) -> dict:
         "docx_package_checks": checks, "pdf_figure_checks": pdf_checks,
         "automated_content_check": content_check["status"],
         "automatic_evidence_sha256": sha((out / "automatic_evidence.json").read_bytes()),
+        "author_prose_check_sha256": sha((out / "author_prose_check.json").read_bytes()),
         "analysis_review_findings": advisory,
         "scientific_review_verified": False, "human_visual_review_required": True,
         "publish_allowed": False,

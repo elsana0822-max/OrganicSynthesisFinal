@@ -1,0 +1,50 @@
+"""Regression tests against the real, immutable Celecoxib evidence."""
+import json
+from pathlib import Path
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from report_evidence_tables import HEADINGS
+from report_prose_checks import check_author_prose
+
+FACTS = json.loads((ROOT / "runs/celecoxib-20261214-experiment01-askcos-local/opencode/current/report_facts.json").read_text(encoding="utf-8-sig"))
+
+
+class ProseChecksTests(unittest.TestCase):
+    def check(self, statements, subtitle=""):
+        source = "# 제목\n" + subtitle + "\n" + "\n".join("## " + h + "\n" + (statements if i == 3 else "검토 문장.") for i,h in enumerate(HEADINGS))
+        return [x["code"] for x in check_author_prose(source, FACTS, ROOT) if x["severity"] == "ERROR"]
+
+    def test_report_regressions(self):
+        codes = self.check("\n".join((
+            "S01과 S02 각각의 raw 표준화 출력은 0.0080과 0.0077이다.",
+            "R01 tree에서 S01의 문헌 확장은 retrosynthetic edit을 통해 도출되었다.",
+            "ASKCOS와 Parrot 두 경우 모두 저온이라는 공통점이 있다.",
+            "ASKCOS와 Parrot 모두 NaOMe를 제안하였으나, 제안 온도는 −5~−2 °C이다.",
+            "문헌 80°C 조건에서는 MP보다 높아 용액 상태 가능성이 높다.",
+            "BH(Bristol-Myers Squibb) 전용 XGBoost이다.",
+            "Hydrazine N0의 2.5 Å probe 중앙값은 3.487 Å, N1은 중앙값 3.486 Å이다.",
+        )), "## 부제")
+        self.assertCountEqual(codes, ["OUTLINE", "YIELDBERT_RAW", "R01_SCOPE",
+            "PARROT_TEMPERATURE", "PARROT_TEMPERATURE", "MELTING_NOT_DISSOLUTION",
+            "BH_IDENTITY", "RDKIT_N_MEDIAN", "RDKIT_N_MEDIAN"])
+
+    def test_corrected_prose_and_rounding(self):
+        self.assertEqual(self.check("\n".join((
+            "S01과 S02 raw 표준화 출력은 0.0080과 0.0067이다.",
+            "R01 tree에서 S01은 retrosynthetic edit으로 도출된 것이 아니라 문헌 확장이다.",
+            "ASKCOS는 저온을 제안했고 Parrot은 온도를 제공하지 않았다.",
+            "ASKCOS와 Parrot 모두 용매를 제안했으나 온도는 Parrot 미제공이다.",
+            "MP보다 높아도 용액 상태라고 단정할 수 없다.",
+            "BH(Buchwald–Hartwig) C–N coupling 전용 모델이다.",
+            "Hydrazine N0의 2.5 Å 중앙값 4.741 Å, N1의 중앙값 3.487 Å이다.",
+        )), "**부제**"), [])
+
+    def test_no_forced_duplication(self):
+        self.assertEqual(self.check("자동 표의 근거를 비교해 해석한다."), [])
+
+
+if __name__ == "__main__":
+    unittest.main()

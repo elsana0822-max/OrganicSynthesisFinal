@@ -557,14 +557,14 @@ def analysis_review_findings(text):
     """Advisory topic coverage for prose, not a certification or exact-string gate."""
     topics = {
         "선정 이유와 연구 질문": [("COX-2", "cox-2"), ("연구 질문", "목적", "목표")],
-        "모델과 연구 방법": [("SynthEx", "synthex"), ("재현성", "비교")],
+        "모델과 연구 방법": [("SynthEx", "synthex"), ("OpenCode",), ("재현성", "비교")],
         "합성 경로와 반응 메커니즘": [("Claisen", "claisen", "클라이젠"), ("탈수", "dehydration"), ("R02", "r02"), ("R03", "r03"), ("R04", "r04"), ("R05", "r05")],
         "S01 조건 및 물성 검토": [("고체", "solid"), ("당량", "화학량론"), ("문헌",), ("AI 수율", "미산출", "미채택", "null")],
         "S02 조건 및 물성 검토": [("염산염", "hydrochloride"), ("자유염기", "free base", "유리염기"), ("문헌",), ("AI 수율", "미산출", "미채택", "null")],
-        "수율 모델 성능과 적용 범위": [("중복", "누출"), ("XGBoost", "xgboost"), ("표준화", "scaler"), ("유사도", "도메인")],
-        "MOPAC 전자구조 분석": [("GNORM", "gnorm"), ("수렴",), ("전하",), ("HCl", "hcl")],
-        "구조 시각화와 반응 중심 접근성": [("Discovery Studio", "discovery studio"), ("RDKit", "rdkit"), ("차폐", "혼잡"), ("선택성", "한계")],
-        "종합 논의": [("S01", "s01"), ("S02", "s02"), ("한계", "불확실")],
+        "수율 모델 성능과 적용 범위": [("중복", "누출"), ("XGBoost", "xgboost"), ("표준화", "scaler"), ("유사도", "도메인"), ("699", "범위 밖"), ("fingerprint", "지문")],
+        "MOPAC 전자구조 분석": [("GNORM", "gnorm"), ("수렴",), ("전하",), ("HCl", "hcl"), ("pKa", "pKₐ", "산성도"), ("염기", "enolate", "탈양성자화")],
+        "구조 시각화와 반응 중심 접근성": [("Discovery Studio", "discovery studio"), ("RDKit", "rdkit"), ("차폐", "혼잡"), ("선택성", "한계"), ("conformer", "컨포머", "배좌"), ("중앙값", "median")],
+        "종합 논의": [("S01", "s01"), ("S02", "s02"), ("한계", "불확실"), ("전자구조", "전하", "HOMO", "MOPAC"), ("접근성", "RDKit", "차폐", "입체"), ("우선", "선호", "채택", "후보 선택")],
     }
     sections = re.split(r"(?m)^##\s+(.+?)\s*$", text)
     by_heading = dict(zip(sections[1::2], sections[2::2]))

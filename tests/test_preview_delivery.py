@@ -36,6 +36,21 @@ class PreviewDeliveryTests(unittest.TestCase):
             self.assertEqual(layout_gate.main([str(docx), str(output), "--allow-docx-only"]), 0)
         return json.loads(output.with_suffix(".layout.json").read_text(encoding="utf-8"))
 
+    def test_bad_prose_stops_before_render_and_collects_diagnostics(self):
+        with self.draft.open("a", encoding="utf-8") as stream:
+            stream.write("\nBH(Bristol-Myers Squibb) 전용 모델이다.\n"
+                         "S01과 S02 raw 표준화 출력은 0.0080과 0.0077이다.\n")
+        with patch.object(finalizer, "render") as render:
+            with self.assertRaisesRegex(finalizer.ValidationError, "Author prose checks failed"):
+                finalizer.preview_draft(self.draft)
+            render.assert_not_called()
+        report = next(self.draft.parent.glob("previews/*/author_prose_check.json"))
+        record = json.loads(report.read_text(encoding="utf-8"))
+        self.assertEqual(record["status"], "FAIL")
+        self.assertCountEqual([x["code"] for x in record["findings"] if x["severity"] == "ERROR"],
+                              ["BH_IDENTITY", "YIELDBERT_RAW"])
+        self.assertFalse(record["scientific_review_verified"])
+
     def test_no_renderer_returns_verified_docx_without_pdf_or_page_claim(self):
         result = finalizer.preview_draft(self.draft, run_layout=self.no_renderer_layout)
         self.assertEqual(result["status"], "DOCX_ONLY_PREVIEW_PAGES_UNVERIFIED")

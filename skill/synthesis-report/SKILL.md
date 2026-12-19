@@ -21,13 +21,13 @@ description: 검증 원본 자동 조립과 학술 해석을 분리하여 Celeco
 | current/required_figures.json | 실제 그림·캡션 |
 | [final-review.md](references/final-review.md) | 학술 검토 및 출력 기준 |
 
-3. `report/staging/<session-id>/report.md` 작성. 11개 제목과 순서 그대로. **산문만 작성: 표, 코드블록, forward SMILES, 이미지 링크/placeholder, 수동 캡션 금지.** 자동 표의 값과 그림을 반복 전사하지 말고 의미, 근거, 상충점, 한계를 설명한다. 필요한 핵심 수치의 인용 및 출처 표기는 가능하다. [report-rules.md](references/report-rules.md)의 모든 절을 검토한 후 저장한다. 한국어 학술문체, A4 20mm, 11pt, 그림 포함 최대 20쪽. 권장 15–18쪽이나 내용 없는 늘리기 금지.
+3. `report/staging/<session-id>/report.md` 작성. 제목은 #, 절은 지정된 11개 ##만 허용(부제는 일반 문장). **산문만 작성: 표, 코드블록, forward SMILES, 이미지 링크/placeholder, 수동 캡션 금지.** 자동 표의 값과 그림을 반복 전사하지 말고 의미, 근거, 상충점, 한계를 설명한다. 필요한 핵심 수치의 인용 및 출처 표기는 가능하다. [report-rules.md](references/report-rules.md)의 모든 절을 검토한 후 저장한다. 한국어 학술문체, A4 20mm, 11pt, 그림 포함 최대 20쪽. 권장 15–18쪽이나 내용 없는 늘리기 금지.
 4. 실제 파일 생성:
 
 ```sh
 python scripts/finalize_report.py preview-draft --draft report/staging/<session-id>/report.md
 ```
 
-**MD는 작성 중간 파일일 뿐 결과물이 아니다.** 코드는 원본에서 자동 표·SMILES·서지·그림을 삽입한 실제 DOCX를 우선 생성·검사하고, Word/LibreOffice로 동일 DOCX의 PDF를 생성·검사한다. 결과의 `preview_content.json` 및 `preview_proof.json` 확인. 학술 검토 지적은 내용과 직접 대조하고, 실제 본문 오류만 모아 한 차례 수정한다. 원본/해시/시스템 오류는 본문 수정으로 숨기지 않는다. 두 번째 실패에는 MD와 진단을 반환한다. 결과의 상태에 따라 **실제 파일을 전달하고 종료**한다. `LAYOUT_CHECKED_PREVIEW_NOT_FINAL`이면 DOCX와 PDF 모두, `DOCX_ONLY_PREVIEW_PAGES_UNVERIFIED`이면 검사된 DOCX만 전달하고 PDF 미생성 사유 및 실제 페이지 수 미검증을 알린다. 이 상태는 정상적인 환경 제한 대응이며 MD만 주거나 변환을 반복하지 않는다. 실제 20쪽 초과·근거/그림 검사 실패는 승인하지 않는다. 일반 요청에서 review/session JSON 수작업, 자체 변환, 공식 게시 금지.
+**MD는 작성 중간 파일일 뿐 결과물이 아니다.** 코드는 원본에서 자동 표·SMILES·서지·그림을 삽입한 실제 DOCX를 우선 생성·검사하고, Word/LibreOffice로 동일 DOCX의 PDF를 생성·검사한다. 렌더 전에 산문 오류를 검사한다. `author_prose_check.json` 실패 시 행 번호별 오류를 한꺼번에 수정한다. 결과의 `preview_content.json` 및 `preview_proof.json` 확인. 학술 검토 지적은 의미를 대조하고 실제 오류만 모아 한 차례 수정한다(숫자·키워드 반복 추가 금지). 원본/해시/시스템 오류는 본문 수정으로 숨기지 않는다. 두 번째 실패에는 MD와 진단을 반환한다. 결과의 상태에 따라 **실제 파일을 전달하고 종료**한다. `LAYOUT_CHECKED_PREVIEW_NOT_FINAL`이면 DOCX와 PDF 모두, `DOCX_ONLY_PREVIEW_PAGES_UNVERIFIED`이면 검사된 DOCX만 전달하고 PDF 미생성 사유 및 실제 페이지 수 미검증을 알린다. 이 상태는 정상적인 환경 제한 대응이며 MD만 주거나 변환을 반복하지 않는다. 실제 20쪽 초과·근거/그림 검사 실패는 승인하지 않는다. 일반 요청에서 review/session JSON 수작업, 자체 변환, 공식 게시 금지.
 
 최종 제출 승인과 검토용 파일을 구분한다. 사람이 실제 파일의 과학적 의미·시각적 품질을 확인해야 한다. 공식 게시를 별도 요청받고 실증빙이 있는 경우만 final-review의 승인 경로를 사용한다. 교수의 Solar Pro 4 조건은 제출 안내이지 코드의 모델 강제 조건이 아니다.
