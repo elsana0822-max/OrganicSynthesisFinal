@@ -165,6 +165,11 @@ def exhibits(f, root):
     prose(8,f"SR2021 문헌 batch 요약: 분리수율 {z['yield_percent']}%, 총 반응 유지시간 {z['total_reaction_duration_h']} h (논문 보고값; 프로젝트 실측 또는 AI 예측 아님).")
     citation=lit["source"]
     prose(10,"[SR2021] "+", ".join(citation["authors"])+". "+citation["title"]+". "+citation["journal"]+f", {citation['year']}, {citation['volume']}, {citation['pages']}. DOI: {citation['doi']}")
+    # Source-bound factual paragraphs are verified by the same literal
+    # preservation mechanism as SMILES and bibliographic evidence.
+    from report_fact_contract import fact_cards
+    for card in fact_cards(f, root):
+        prose(HEADINGS.index(card["section"]), card["text"])
     return blocks,tables,literals
 
 def assemble(source, facts, root):

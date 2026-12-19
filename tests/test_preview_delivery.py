@@ -84,6 +84,10 @@ class PreviewDeliveryTests(unittest.TestCase):
         self.assertEqual(audit["status"], "PASS_DELIVERY_ASSETS_ONLY")
         self.assertEqual(audit["data_tables"], 14)
         self.assertEqual(audit["embedded_images"], 10)
+        self.assertTrue(audit["source_fact_cards_verified"])
+        from report_fact_contract import fact_cards
+        facts = json.loads((CURRENT / "report_facts.json").read_text(encoding="utf-8-sig"))
+        self.assertEqual(audit["source_fact_cards"], len(fact_cards(facts, ROOT)))
         self.assertFalse(audit["page_count_verified"])
         self.assertTrue((docx.parent / "delivery_audit.json").is_file())
         # A manually produced prose-only DOCX may not masquerade as the output.

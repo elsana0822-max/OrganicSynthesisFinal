@@ -85,6 +85,18 @@ def check_author_prose(source, facts, root):
                 add("DS_VERSION", lineno, "실제 Experiment06 Client 버전은 25.1.0.24284이다.")
         if re.search(r"(?:전체 2D 반응식은|핵심 서지는|표·SMILES·핵심 서지는).{0,60}(?:코드가 삽입|코드에서 자동 삽입|원본에서 생성)|입증했다고 쓰지 않는다|DS 정량 계산을 했다고 쓰지 않는다|후보 우선 판단의 이유와 불확실성을 명시한다", line):
             add("INSTRUCTION_LEAK", lineno, "보고서 본문에 작성 지침/자동 조립 안내를 넣지 않는다. 실제 연구 결과와 해석만 서술.")
+        for sentence in re.split(r"(?<=[.!?])\s+", line):
+            if (re.search(r"R03", sentence, re.I)
+                    and re.search(r"(?<![\w-])acetophenone", sentence, re.I)
+                    and not re.search(r"p[-– ]methyl|4[-– ]methyl|4-MAP|아니|않", sentence, re.I)):
+                add("R03_PRECURSOR", lineno, "R03 ketone은 p-methylacetophenone(4-MAP)이다.")
+            if (re.search(r"말단\s*N|terminal\s*N", sentence, re.I)
+                    and re.search(r"CF[₃3]", sentence, re.I)
+                    and re.search(r"전하.{0,70}(?:정합|일치|지지|입증)|(?:정합|일치|지지|입증).{0,40}전하", sentence)
+                    and not re.search(r"않|없|아니|불가|단정|상충|별개|불일치|한계|반면", sentence)):
+                add("CHARGE_INFERENCE", lineno, "선택 전하만으로 말단 N의 CF3-side 공격을 지지할 수 없다. 문헌 연결성과 접근성을 구분.")
+            if re.search(r"(?:scaler|정규화 정보|mean/std).{0,20}(?:불일치|일치하지 않)", sentence, re.I) and not re.search(r"미확인|부재|확보|없|아니", sentence):
+                add("YIELDBERT_SCALER", lineno, "일치하는 checkpoint scaler가 확보되지 않았으며 불일치 자체를 검증한 것이 아니다.")
         # Positive inference from a pure-component melting point is not
         # evidence of dissolution. Check the local inference, not all MP text.
         for sentence in re.split(r"(?<=[.!?])\s+", line):

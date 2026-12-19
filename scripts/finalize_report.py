@@ -430,6 +430,8 @@ def assemble_report(draft: Path, current: Path, out: Path) -> Path:
     })
     if errors:
         raise ValidationError(f"Author prose checks failed ({len(errors)}); see {out / 'author_prose_check.json'}")
+    from report_fact_contract import fact_cards
+    cards = fact_cards(facts, ROOT)
     assembled, tables, literals = assemble(source, facts, ROOT)
     path = out / "assembled.md"
     path.write_text(assembled, encoding="utf-8")
@@ -437,7 +439,7 @@ def assemble_report(draft: Path, current: Path, out: Path) -> Path:
         "schema_version": 1, "facts_sha256": sha(facts_path.read_bytes()),
         "author_draft_sha256": sha(draft.read_bytes()),
         "assembled_sha256": sha(path.read_bytes()), "tables": tables,
-        "literal_evidence": literals,
+        "literal_evidence": literals, "fact_cards": cards,
     })
     return path
 
@@ -575,6 +577,10 @@ def verify_preview(docx: Path) -> dict:
     checks = verify_docx_package(docx, manifest)
     document = Document(docx)
     _, tables, _ = exhibits(facts, ROOT)
+    from report_fact_contract import fact_cards
+    cards = fact_cards(facts, ROOT)
+    if read_json(out / "automatic_evidence.json").get("fact_cards") != cards:
+        raise ValidationError("Delivery fact-card record missing or changed")
     # The image panel is the only non-data table, and all three cells
     # contain actual pictures. Every data table must match in order.
     actual = [[[c.text for c in row.cells] for row in t.rows] for t in document.tables
@@ -612,6 +618,7 @@ def verify_preview(docx: Path) -> dict:
               "docx_path": proof["docx_path"], "docx_sha256": proof["docx_sha256"],
               "pdf_path": proof.get("pdf_path"), "pdf_sha256": proof.get("pdf_sha256"),
               "data_tables": len(tables), "embedded_images": checks["embedded_images"],
+              "source_fact_cards": len(cards), "source_fact_cards_verified": True,
               "pages": proof.get("pages"), "page_count_verified": proof.get("page_count_verified"),
               "pdf_unavailable_reason": proof.get("pdf_unavailable_reason"),
               "preview_proof_sha256": sha(proof_path.read_bytes()),
@@ -836,6 +843,7 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("verify-current", help="Verify only current handoff; no fallback")
+    sub.add_parser("fact-cards", help="Read current source-bound facts and section interpretation tasks before writing")
     preview_cmd = sub.add_parser("preview-draft", help="Build DOCX review copy and PDF when renderable; no publication")
     preview_cmd.add_argument("--draft", type=Path, required=True)
     delivery_cmd = sub.add_parser("verify-preview", help="Verify exact preview output and assets before delivery, without rerendering")
@@ -858,6 +866,10 @@ def main(argv=None) -> int:
     try:
         if args.command == "verify-current":
             result = select_latest_verified_handoff()
+        elif args.command == "fact-cards":
+            from report_fact_contract import render_cards
+            selected = select_latest_verified_handoff()
+            result = render_cards(read_json(ROOT / selected["path"] / "report_facts.json"), ROOT)
         elif args.command == "preview-draft":
             result = preview_draft(args.draft)
         elif args.command == "verify-preview":

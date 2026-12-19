@@ -54,6 +54,15 @@ class ProseChecksTests(unittest.TestCase):
                                     "WATER_SPECIES", "DS_VERSION", "INSTRUCTION_LEAK"])
         self.assertEqual(self.check("ASKCOS와 Parrot을 비교하였다. Parrot은 온도를 제공하지 않았다. O는 물이다. Discovery Studio v25.1.0.24284."), [])
 
+    def test_other_report_errors(self):
+        codes = self.check("\n".join((
+            "R03은 acetophenone을 전구체로 사용한다.",
+            "말단 N의 CF3 공격은 전하 분포와 정성적으로 정합한다.",
+            "checkpoint scaler가 일치하지 않아 환산하지 않았다.",
+        )))
+        self.assertCountEqual(codes, ["R03_PRECURSOR","CHARGE_INFERENCE","YIELDBERT_SCALER"])
+        self.assertEqual(self.check("R03은 p-methylacetophenone이다. 말단 N의 CF3 공격을 전하만으로 지지할 수 없다. 일치하는 scaler를 확보하지 못했다."), [])
+
     def test_no_forced_duplication(self):
         self.assertEqual(self.check("자동 표의 근거를 비교해 해석한다."), [])
 
