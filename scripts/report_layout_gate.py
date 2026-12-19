@@ -96,6 +96,70 @@ def run_word(shell: str, script: Path, docx: Path, pdf: Path) -> dict:
     return result
 
 
+# Physical width caps for the known report exhibits; never upscale or
+# resample their original media. Keep reaction structures and atom labels large.
+FIGURE_WIDTH_MM = {
+    "route_full": 160, "rdkit_atom_map": 150, "rdkit_access_vectors": 140,
+    "drfp_performance": 130, "drfp_domain": 130,
+    "epi_s01_temperature": 125, "epi_s02_temperature": 125,
+    "ds_celecoxib": 52.5, "ds_diketone": 52.5, "ds_hydrazine": 52.5,
+}
+
+
+def content_snapshot(document) -> dict:
+    """Fingerprint ordered body text, table structure and embedded image bytes.
+    Excludes only formatting; paragraph breaks, cell boundaries and figure
+    anchors are preserved. Does not certify scientific or visual correctness.
+    """
+    from docx.oxml.ns import qn
+    structural = {qn("w:"+tag) for tag in ("p", "tbl", "tr", "tc")}
+    literal = {qn("w:"+tag) for tag in ("t", "tab", "br", "cr", "instrText")}
+    tokens = []
+    figures = []
+    def walk(node):
+        if node.tag in structural:
+            tokens.append(("start", node.tag))
+        if node.tag in literal:
+            tokens.append(("literal", node.tag, node.text, node.get(qn("w:type"))))
+        if node.tag == qn("wp:inline"):
+            props = node.find(qn("wp:docPr"))
+            media = []
+            for blip in node.xpath(".//a:blip"):
+                rel = blip.get(qn("r:embed"))
+                if rel is None:
+                    raise ValueError("Layout preservation requires embedded, not linked, figures")
+                media.append(sha(document.part.related_parts[rel].blob))
+            record = (props.get("title", ""), props.get("descr", ""), tuple(media))
+            figures.append(record)
+            tokens.append(("figure", record))
+        for child in node:
+            walk(child)
+        if node.tag in structural:
+            tokens.append(("end", node.tag))
+    walk(document.element.body)
+    return {
+        "payload_sha256": sha(json.dumps(tokens, ensure_ascii=False).encode("utf-8")),
+        "tables": len(document.tables),
+        "table_rows": sum(len(table.rows) for table in document.tables),
+        "embedded_figures": len(figures),
+    }
+
+
+def verify_layout_preservation(before: dict, document) -> dict:
+    after = content_snapshot(document)
+    if before != after:
+        raise ValueError("REVISE: layout changed body text, table structure, figure anchors or image bytes")
+    return {**after, "unchanged": True}
+
+
+def figure_dimensions(document) -> list[dict]:
+    from docx.shared import Mm
+    return [{"id": shape._inline.docPr.get("title", ""),
+             "width_mm": round(shape.width / Mm(1), 3),
+             "height_mm": round(shape.height / Mm(1), 3)}
+            for shape in document.inline_shapes]
+
+
 def set_layout(document) -> None:
     from docx.oxml.ns import qn
     from docx.shared import Mm, Pt
@@ -124,6 +188,17 @@ def set_layout(document) -> None:
     normal = document.styles["Normal"]
     normal.paragraph_format.line_spacing = 1.15
     normal.paragraph_format.space_after = Pt(4)
+    # Ordinary body text stays 11 pt / 1.15. Only headings and exhibit
+    # whitespace are tightened; never use fixed row heights or tiny fonts.
+    for name in ("Title", "Heading 1", "Heading 2", "Heading 3"):
+        style = document.styles[name]
+        style.paragraph_format.space_before = Pt(8 if name != "Title" else 0)
+        style.paragraph_format.space_after = Pt(3)
+    caption = document.styles["Caption"].paragraph_format
+    caption.space_before = Pt(2)
+    caption.space_after = Pt(3)
+    caption.line_spacing = 1.05
+    caption.keep_with_next = False
 
     for paragraph in document.paragraphs:
         if paragraph.style.name == "Normal":
@@ -131,6 +206,14 @@ def set_layout(document) -> None:
             paragraph.paragraph_format.space_after = Pt(4)
             for run in paragraph.runs:
                 run.font.size = Pt(11)
+        if paragraph.text.startswith("표:"):
+            paragraph.paragraph_format.keep_with_next = True
+            paragraph.paragraph_format.space_before = Pt(3)
+            paragraph.paragraph_format.space_after = Pt(2)
+        if paragraph._p.xpath(".//wp:inline"):
+            paragraph.paragraph_format.space_before = Pt(0)
+            paragraph.paragraph_format.space_after = Pt(1)
+            paragraph.paragraph_format.line_spacing = 1.0
 
     all_paragraphs = list(document.paragraphs) + [
         paragraph for table in document.tables for row in table.rows
@@ -152,6 +235,20 @@ def set_layout(document) -> None:
         # Keep data rows intact across page breaks and repeat the first row as
         # a header. Word honors these OOXML flags during repagination.
         from docx.oxml import OxmlElement
+        # Moderate cell padding, not automatic font shrinking. Keep room
+        # for 11 pt Korean characters and long chemical structures.
+        tbl_pr = table._tbl.tblPr
+        margins = tbl_pr.find(qn("w:tblCellMar"))
+        if margins is None:
+            margins = OxmlElement("w:tblCellMar")
+            tbl_pr.insert_element_before(margins, "w:tblLook")
+        for side, width in (("top", 40), ("bottom", 40), ("left", 80), ("right", 80)):
+            value = margins.find(qn("w:"+side))
+            if value is None:
+                value = OxmlElement("w:"+side)
+                margins.append(value)
+            value.set(qn("w:w"), str(width))
+            value.set(qn("w:type"), "dxa")
         for row_index, row in enumerate(table.rows):
             tr_pr = row._tr.get_or_add_trPr()
             cant_split = tr_pr.find(qn("w:cantSplit"))
@@ -193,16 +290,30 @@ def set_layout(document) -> None:
             weights.append(semantic_weight * content_factor)
         # The three Discovery Studio cells contain pictures, not text columns.
         # Equal widths prevent a longer caption from squeezing an adjacent image.
-        if count == 3 and len(table.rows) == 1 and all(
-                cell._tc.xpath(".//wp:inline") for cell in table.rows[0].cells):
+        image_panel = count == 3 and len(table.rows) == 1 and all(
+                cell._tc.xpath(".//wp:inline") for cell in table.rows[0].cells)
+        if image_panel:
             weights = [1, 1, 1]
+        elif headers == ["모델", "순위", "원점수", "온도 (kelvin/°c)", "화학종 (role; amt)"]:
+            # Long decimal scores should not wrap across lines. Preserve
+            # sufficient width for the species and temperature columns.
+            weights = [23, 12, 27, 31, 77]
+        elif headers == ["경로", "전구체 smiles (stock)", "state score"]:
+            weights = [14, 128, 28]
+        elif headers[0] == "항목" and count == 2 and headers[1] in {"문헌 보고값", "값", "원기록"}:
+            weights = [54, 116]
         for index, column in enumerate(table.columns):
             width = Mm(170 * weights[index] / sum(weights))
             column.width = width
             for cell in column.cells:
                 cell.width = width
                 for paragraph in cell.paragraphs:
-                    paragraph.paragraph_format.space_after = Pt(2)
+                    paragraph.paragraph_format.space_before = Pt(0)
+                    paragraph.paragraph_format.space_after = Pt(1)
+                    paragraph.paragraph_format.line_spacing = 1.0 if not image_panel else 1.05
+                    # Cell paragraphs must not chain an entire multi-page
+                    # table together with the following body paragraph.
+                    paragraph.paragraph_format.keep_with_next = False
                     for run in paragraph.runs:
                         run.font.size = Pt(11)
         for row in table.rows:
@@ -211,9 +322,14 @@ def set_layout(document) -> None:
 
     from docx.shared import Mm
     for shape in document.inline_shapes:
-        scale = min(1, Mm(165) / max(1, shape.width), Mm(105) / max(1, shape.height))
+        figure_id = shape._inline.docPr.get("title", "")
+        width_cap = FIGURE_WIDTH_MM.get(figure_id, 165)
+        if shape.width <= 0 or shape.height <= 0:
+            raise ValueError("REVISE: figure has nonpositive dimensions")
+        scale = min(1, Mm(width_cap) / shape.width, Mm(105) / shape.height)
         if scale < 1:
-            shape.width, shape.height = int(shape.width * scale), int(shape.height * scale)
+            width, height = int(shape.width * scale), int(shape.height * scale)
+            shape.width, shape.height = width, height
 
 
 def convert_libreoffice(renderer: str, docx: Path, pdf: Path, profile: Path) -> None:
@@ -275,7 +391,10 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         document = Document(args.draft)
+        original_payload = content_snapshot(document)
+        figures_before = figure_dimensions(document)
         set_layout(document)
+        verify_layout_preservation(original_payload, document)
         if not document.inline_shapes:
             raise ValueError("REVISE: report requires at least one embedded chemical structure figure")
     except (OSError, ValueError, KeyError) as exc:
@@ -286,6 +405,12 @@ def main(argv: list[str] | None = None) -> int:
         root = Path(temp)
         normalized = root / "normalized.docx"
         document.save(normalized)
+        normalized_document = Document(normalized)
+        preservation = verify_layout_preservation(original_payload, normalized_document)
+        layout_policy = {"name": "exhibit_compact_v1", "body_font_pt": 11,
+                         "body_line_spacing": 1.15, "margin_mm": 20,
+                         "figures_before": figures_before,
+                         "figures_after": figure_dimensions(normalized_document)}
         normalized_hash = sha(normalized.read_bytes())
         def docx_only(reason: str) -> int:
             if not args.allow_docx_only:
@@ -307,6 +432,7 @@ def main(argv: list[str] | None = None) -> int:
                 "pdf_output": None, "pdf_sha256": None,
                 "verification_pdf_sha256": None,
                 "pdf_unavailable_reason": reason,
+                "layout_policy": layout_policy, "content_preservation": preservation,
                 "visual_review_required": True, "content_review_required": True,
             }
             # No placeholder PDF, no fabricated page count, no approval.
@@ -360,7 +486,7 @@ def main(argv: list[str] | None = None) -> int:
 
         renderer_checks = [{"renderer": renderer_used, "pages": primary_pages}]
         if not 1 <= primary_pages <= 20:
-            raise SystemExit("REVISE: actual rendered page count is outside 1–20")
+            raise SystemExit(f"REVISE: actual rendered page count is outside 1–20 ({renderer_used}: {primary_pages}); compact exhibit layout already applied; body and exhibits unchanged")
         if renderer and word_result is not None:
             lo_pdf = root / "libreoffice.pdf"
             try:
@@ -372,7 +498,7 @@ def main(argv: list[str] | None = None) -> int:
             renderer_checks.append({"renderer": "LibreOffice", "pages": lo_pages})
 
         if any(not 1 <= check["pages"] <= 20 for check in renderer_checks):
-            raise SystemExit("REVISE: at least one actual rendered page count is outside 1–20")
+            raise SystemExit(f"REVISE: at least one actual rendered page count is outside 1–20 ({renderer_checks}); compact exhibit layout already applied; body and exhibits unchanged")
 
         # If both renderers exist, return the Word export (the preferred Windows
         # rendering) while retaining both actual counts in the validation record.
@@ -403,6 +529,7 @@ def main(argv: list[str] | None = None) -> int:
             "pdf_output": pdf_out.name if wanted[1] else None,
             "pdf_sha256": sha(pdf_bytes) if wanted[1] else None,
             "verification_pdf_sha256": sha(pdf_bytes),
+            "layout_policy": layout_policy, "content_preservation": preservation,
             "visual_review_required": True,
             "content_review_required": True,
         }

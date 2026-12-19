@@ -59,6 +59,14 @@ class PreviewDeliveryTests(unittest.TestCase):
         self.assertFalse(result["page_count_verified"])
         self.assertFalse(result["publish_allowed"])
         self.assertEqual(result["docx_package_checks"]["embedded_images"], 10)
+        self.assertTrue(result["content_preservation"]["unchanged"])
+        self.assertEqual(result["content_preservation"]["tables"], 15)  # 14 data + DS panel
+        self.assertEqual(result["content_preservation"]["table_rows"], 86)
+        self.assertEqual(result["content_preservation"]["embedded_figures"], 10)
+        dimensions = {x["id"]: x["width_mm"] for x in result["layout_policy"]["figures_after"]}
+        self.assertAlmostEqual(dimensions["drfp_performance"], 130, places=1)
+        self.assertAlmostEqual(dimensions["epi_s01_temperature"], 125, places=1)
+        self.assertAlmostEqual(dimensions["route_full"], 160, places=1)
         docx = ROOT / result["docx_path"]
         self.assertTrue(docx.is_file())
         self.assertFalse(docx.with_suffix(".pdf").exists())
@@ -101,6 +109,9 @@ class PreviewDeliveryTests(unittest.TestCase):
         self.assertTrue(1 <= result["pages"] <= 20)
         self.assertTrue(result["page_count_verified"])
         self.assertTrue(result["pdf_figure_checks"]["rendered_image_objects_verified"])
+        self.assertEqual(result["pdf_figure_checks"]["visible_image_placements"], 10)
+        self.assertTrue(result["pdf_figure_checks"]["image_page_bounds_checked"])
+        self.assertTrue(result["content_preservation"]["unchanged"])
         self.assertFalse(result["publish_allowed"])
 
 if __name__ == "__main__":

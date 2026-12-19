@@ -159,6 +159,76 @@ class ReportLayoutGateTests(unittest.TestCase):
         self.assertAlmostEqual(sum(widths_mm), 170, delta=0.1)
 
     @unittest.skipUnless(importlib.util.find_spec("docx"), "python-docx unavailable")
+    def test_compact_exhibits_preserve_structure_bytes_and_readable_size(self):
+        from docx import Document
+        from docx.shared import Mm
+        from docx.oxml.ns import qn
+        doc = Document()
+        doc.add_heading("본문", level=2)
+        doc.add_paragraph("필수 설명과 수치 0.006726")
+        table = doc.add_table(rows=2, cols=2)
+        for row, values in zip(table.rows, (("물질", "값"), ("Celecoxib", "4.341 mg/L"))):
+            for cell, value in zip(row.cells, values):
+                cell.text = value
+        picture = doc.add_picture(str(self.make_png()), width=Mm(155))
+        picture._inline.docPr.set("title", "drfp_performance")
+        doc.add_paragraph("그림 2. 원본 캡션", style="Caption")
+        small = doc.add_picture(str(self.make_png()), width=Mm(50))
+        small._inline.docPr.set("title", "ds_celecoxib")
+        ratio = picture.width / picture.height
+        before = gate.content_snapshot(doc)
+        gate.set_layout(doc)
+        self.assertTrue(gate.verify_layout_preservation(before, doc)["unchanged"])
+        self.assertAlmostEqual(picture.width / Mm(1), 130, places=1)
+        self.assertAlmostEqual(picture.width / picture.height, ratio, places=5)
+        self.assertAlmostEqual(small.width / Mm(1), 50, places=1)
+        self.assertEqual(doc.styles["Normal"].font.size.pt, 11)
+        self.assertEqual(doc.styles["Normal"].paragraph_format.line_spacing, 1.15)
+        self.assertEqual(table.cell(1, 1).paragraphs[0].runs[0].font.size.pt, 11)
+        self.assertIsNone(table.rows[1].height)
+        self.assertIsNotNone(table.rows[1]._tr.trPr.find(qn("w:cantSplit")))
+        path = self.root / "compact.docx"
+        doc.save(path)
+        self.assertTrue(gate.verify_layout_preservation(before, Document(path))["unchanged"])
+        table.cell(1, 1).text = "changed"
+        with self.assertRaisesRegex(ValueError, "layout changed"):
+            gate.verify_layout_preservation(before, doc)
+
+    @unittest.skipUnless(importlib.util.find_spec("docx"), "python-docx unavailable")
+    def test_condition_score_width_and_caption_keep_preserve_data(self):
+        from docx import Document
+        from docx.shared import Mm
+        doc = Document()
+        caption = doc.add_paragraph("표: 모델별 조건 후보")
+        table = doc.add_table(rows=2, cols=5)
+        for row, values in zip(table.rows, (
+                ("모델", "순위", "원점수", "온도 (Kelvin/°C)", "화학종 (role; amt)"),
+                ("ASKCOS", "2", "score 0.030121427", "269.974 K / -3.176 °C", "4-MAP; ETFA; NaOMe"))):
+            for cell, value in zip(row.cells, values):
+                cell.text = value
+        before = gate.content_snapshot(doc)
+        gate.set_layout(doc)
+        self.assertTrue(caption.paragraph_format.keep_with_next)
+        self.assertAlmostEqual(table.columns[2].width/Mm(1), 27, places=1)
+        self.assertAlmostEqual(table.columns[4].width/Mm(1), 77, places=1)
+        self.assertTrue(gate.verify_layout_preservation(before, doc)["unchanged"])
+
+    @unittest.skipUnless(importlib.util.find_spec("docx"), "python-docx unavailable")
+    def test_preservation_rejects_removed_prose_and_figure(self):
+        from docx import Document
+        doc = Document()
+        paragraph = doc.add_paragraph("필수 설명")
+        shape = doc.add_picture(str(self.make_png()))
+        before = gate.content_snapshot(doc)
+        paragraph.text = ""
+        with self.assertRaisesRegex(ValueError, "layout changed"):
+            gate.verify_layout_preservation(before, doc)
+        paragraph.text = "필수 설명"
+        shape._inline.getparent().remove(shape._inline)
+        with self.assertRaisesRegex(ValueError, "layout changed"):
+            gate.verify_layout_preservation(before, doc)
+
+    @unittest.skipUnless(importlib.util.find_spec("docx"), "python-docx unavailable")
     def test_duplicate_appendix_headings_are_rejected(self):
         from docx import Document
         document = Document()
@@ -177,6 +247,18 @@ class ReportLayoutGateTests(unittest.TestCase):
         document.close()
         with self.assertRaisesRegex(RuntimeError, "empty page"):
             gate.assert_no_blank_pages(path)
+
+    @unittest.skipUnless(importlib.util.find_spec("pymupdf"), "PyMuPDF unavailable")
+    def test_pdf_figure_placement_outside_page_is_rejected(self):
+        import pymupdf
+        from finalize_report import verify_rendered_pdf_figures, ValidationError
+        path = self.root / "clipped.pdf"
+        with pymupdf.open() as doc:
+            page = doc.new_page()
+            page.insert_image(pymupdf.Rect(-35, 40, 100, 150), filename=str(self.make_png()))
+            doc.save(path)
+        with self.assertRaisesRegex(ValidationError, "exceeds page bounds"):
+            verify_rendered_pdf_figures(path, 1)
 
     @unittest.skipUnless(importlib.util.find_spec("docx") and importlib.util.find_spec("pymupdf"),
                          "python-docx/PyMuPDF unavailable")
@@ -258,3 +340,4 @@ class ReportLayoutGateTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

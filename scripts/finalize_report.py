@@ -290,6 +290,8 @@ def run_layout_gate(docx: Path, outbase: Path, file_format: str) -> dict:
     if proc.returncode != 0 or not layout_path.is_file():
         raise ValidationError(f"Layout/render gate failed (exit {proc.returncode}): {(proc.stderr or proc.stdout)[-3000:]}")
     result = json.loads(layout_path.read_text(encoding="utf-8"))
+    if result.get("content_preservation", {}).get("unchanged") is not True:
+        raise ValidationError("Layout gate did not verify unchanged body, tables and figure payload")
     if preview and result.get("status") == "docx_only_preview_pages_unverified":
         if (result.get("rendered_pages") is not None or result.get("pdf_sha256") is not None
                 or result.get("renderer_checks") or not result.get("pdf_unavailable_reason")):
@@ -393,8 +395,22 @@ def verify_rendered_pdf_figures(path: Path, required_count: int) -> dict:
         xrefs = {image[0] for page in pdf for image in page.get_images(full=True)}
         if len(xrefs) < required_count:
             raise ValidationError(f"Rendered PDF shows only {len(xrefs)} image objects; expected at least {required_count}")
+        # XObjects alone may include unused image definitions. Check actual
+        # placements as well, and reject images extending off the rendered page.
+        visible = 0
+        for number, page in enumerate(pdf, 1):
+            bounds = page.rect
+            for info in page.get_image_info():
+                box = pymupdf.Rect(info["bbox"])
+                if (box.is_empty or box.x0 < bounds.x0 - 2 or box.y0 < bounds.y0 - 2
+                        or box.x1 > bounds.x1 + 2 or box.y1 > bounds.y1 + 2):
+                    raise ValidationError(f"Rendered PDF image exceeds page bounds on page {number}")
+                visible += 1
+        if visible < required_count:
+            raise ValidationError(f"Rendered PDF displays only {visible} image placements; expected at least {required_count}")
         return {"rendered_pdf_image_xrefs": len(xrefs), "required_count": required_count,
-                "rendered_image_objects_verified": True}
+                "rendered_image_objects_verified": True, "visible_image_placements": visible,
+                "image_page_bounds_checked": True}
 
 
 def assemble_report(draft: Path, current: Path, out: Path) -> Path:
@@ -490,6 +506,8 @@ def preview_draft(draft: Path, run_layout=run_layout_gate) -> dict:
         "bundle_sha256": selected["bundle_sha256"],
         "pages": layout["rendered_pages"],
         "renderer_checks": layout["renderer_checks"],
+        "layout_policy": layout.get("layout_policy"),
+        "content_preservation": layout.get("content_preservation"),
         "docx_sha256": layout["docx_sha256"], "pdf_sha256": layout["pdf_sha256"],
         "docx_package_checks": checks, "pdf_figure_checks": pdf_checks,
         "automated_content_check": content_check["status"],
