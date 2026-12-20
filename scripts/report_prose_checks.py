@@ -136,6 +136,34 @@ def check_author_prose(source, facts, root):
                 bibliography_ids.update(ids)
                 if len(re.findall(r"https?://", line, re.I)) >= 3:
                     add("REFERENCE_GROUPING", lineno, "서로 다른 모델 출처를 한 항목에 몰아넣지 말고 각각 간결한 서지로 분리.", "REVIEW")
+        # Explicit regressions from the delivered review copy. Ambiguous
+        # role/interpretation statements remain review items.
+        if section == "참고문헌":
+            wrong_titles = (
+                ("10.34133/research.0231", r"Parrot:\s*a transformer-based approach"),
+                ("10.1021/acs.jcim.0c00025", r"Anonymous spatio-temporal"),
+                ("10.1007/s00894-007-0233-4", r"Optimization of parameters for semiempirical methods\."),
+            )
+            for doi, bad_title in wrong_titles:
+                if doi in lower and re.search(bad_title, line, re.I):
+                    add("REFERENCE_TITLE", lineno, f"{doi}: models.md의 확인된 정확한 원논문 제목으로 수정.")
+            if re.search(r"accessdata\.fda\.gov/drugsatfdadocs/nda/98/20998APappltr", line, re.I):
+                add("FDA_REFERENCE_URL", lineno, "FDA 승인 URL은 celecoxib-evidence.md의 drugsatfda_docs/nda/98/20998AP_appltr.pdf.")
+        elif section:
+            for sentence in re.split(r"(?<=[.!?])\s+", line):
+                if (re.search(r"(?:아릴|aryl)[- ]?(?:결합|bound)\s*(?:N|질소).{0,35}말단\s*(?:N|질소).{0,25}반응\s*중심에\s*더\s*가까", sentence, re.I)
+                        and not re.search(r"아니|않|없|단정|입증", sentence)):
+                    add("RDKIT_PROBE_MEANING", lineno, "probe와 주변 비결합 중원자의 거리이다. 질소 자체가 반응 중심에 더 가까운 것이 아니다.")
+                if re.search(r"1\.5\s*/\s*2(?:\.0)?\s*/\s*2(?:\.0)?\s*/\s*2\.5", sentence):
+                    add("RDKIT_PROBE_GRID", lineno, "실제 probe 거리 1.5/2/2.5/3/4 Å (5개, 중복 없음).")
+                if (re.search(r"ASKCOS", sentence, re.I) and re.search(r"(?:ethanol|에탄올).{0,35}공통\s*용매", sentence, re.I)
+                        and not re.search(r"UNKNOWN|미지정|해석|가능성|추정|미확정", sentence, re.I)):
+                    add("ASKCOS_ETHANOL_ROLE", lineno, "ASKCOS ethanol은 UNKNOWN 조건 성분이며 용매로 해석 가능; Parrot의 용매 슬롯과 구분.", "REVIEW")
+                if (re.search(r"S02.{0,40}(?:20\s*(?:시간|h\b)).{0,12}(?:반응|유지)", sentence, re.I)
+                        and not re.search(r"총|전체|합계|S01|아니|않", sentence)):
+                    add("S02_DURATION", lineno, "SR2021 S02는 17 h, S01 3 h이며 전체 문헌 batch 유지시간이 20 h이다.")
+                if re.search(r"자동\s*표에\s*제공되며|실제\s*표시\s*모드는\s*기록과\s*이미지\s*대조를\s*통해\s*확인", sentence):
+                    add("INSTRUCTION_LEAK", lineno, "자동 조립 또는 작성 지시 대신 실제 관찰과 연구 판단을 서술.")
         # Exact repeated long sentences are review signals, not page limits
         # or mandatory phrase counts. Do not flag short necessary terminology.
         if section and section != "참고문헌" and not line.startswith("## "):

@@ -461,6 +461,26 @@ def preview_draft(draft: Path, run_layout=run_layout_gate) -> dict:
     if expected != list(HEADINGS):
         raise ValidationError("Current outline does not match the automatic assembly contract")
     manifest = current / "required_figures.json"
+    # Give the author a single focused duplication correction BEFORE consuming
+    # either rendering attempt. No absolute character-count gate; only the
+    # actual page check decides length after this preflight.
+    from report_budget import diagnose
+    preflight_facts = read_json(current / "report_facts.json")
+    budget = diagnose(source, preflight_facts, ROOT)
+    from report_prose_checks import check_author_prose
+    # Report known factual errors and duplicate/omission review topics in the
+    # same pre-render correction, not a subsequent wasted render attempt.
+    budget["author_findings"] = check_author_prose(source, preflight_facts, ROOT)
+    budget_path = draft.parent / "prose_budget.json"
+    first = draft.parent / "prose_budget_first.json"
+    if budget["substantial_over_budget_with_repetition"] and not first.exists():
+        _write_json(first, budget)
+    blocked = (budget["substantial_over_budget_with_repetition"] and first.exists()
+               and read_json(first).get("draft_sha256") == budget["draft_sha256"])
+    budget["status"] = "REVISE_DUPLICATION_FIRST" if blocked else "REVIEW_ONLY"
+    _write_json(budget_path, budget)
+    if blocked:
+        raise ValidationError(f"REVISE_DUPLICATION_FIRST: see {budget_path}; revise listed duplication only, preserve protected content, then build again (no render attempt consumed)")
     render_id = f"{sha(draft.read_bytes())[:12]}-{secrets.token_hex(4)}"
     out = draft.parent / "previews" / render_id
     out.mkdir(parents=True)

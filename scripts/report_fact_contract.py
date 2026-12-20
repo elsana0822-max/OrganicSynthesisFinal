@@ -66,17 +66,27 @@ def fact_cards(f, root):
         [rec("conditions"),str(note_path)],"문헌 ethoxide와 비교하여 우선 검증 후보와 이유, NaH의 수분 민감성, α-H 및 염기 소비를 논의.")
     add("PHASE_S02",4,"Diketone의 추정 MP는 ASKCOS 후보보다 높고 문헌 80 °C보다 낮다. EPI 계산은 neutral hydrazine free base 대상이며 문헌 hydrochloride의 물성으로 대체할 수 없다.",
         [rec("epi_temperature"),rec("experiment08")],"순물질 MP와 실제 반응 혼합물의 차이 및 분리 한계.")
-    add("S02_OPTIONS",4,"S02 ASKCOS 3순위의 O는 물(H₂O)이다. 산에 의한 carbonyl 활성화와 hydrazine 양성자화는 상충하며 물은 축합·탈수 평형에 영향을 줄 수 있다.",
+    ask_s02=groups[("S02","askcos_context_recommender")]["candidates"]
+    if any(not any(a["smi_or_name"]=="CCO" and a["role"]=="UNKNOWN" for a in c["agents"]) for c in ask_s02):
+        raise ValueError("S02 ASKCOS ethanol scope changed")
+    add("S02_OPTIONS",4,"S02 ASKCOS의 ethanol은 UNKNOWN 조건 성분(용매 가능성)이며 Parrot 1순위의 용매 슬롯과 구분된다. S02 ASKCOS 3순위의 O는 물(H₂O)이다. 산에 의한 carbonyl 활성화와 hydrazine 양성자화는 상충하며 물은 축합·탈수 평형에 영향을 줄 수 있다.",
         [rec("conditions"),str(note_path)],"에탄올 공통성, 산량/물/온도 후보 우선순위, free base와 hydrochloride 물성 차이 및 후속 검증.")
     sol=f["epi_suite"]["celecoxib_experiment06"]["predicted_properties"]["water_solubility"]
     add("WSKOW_INPUT",4,f"Celecoxib WSKOWWIN의 입력 log Kow는 기존 KOWWIN 추정값 {sol['input_log_kow']}이며, 출력 물 용해도는 {sol['value']} mg/L(25 °C)이다. EPI 예측과 내부 DB 참고값은 실측과 구분된다.",
         [rec("experiment06"),rec("epi")],"증기압·용해도·순물질 상 및 용매/분리에 대한 제한적 해석.")
     d=f["drfp_experiment05"]; a=d["dataset_audit"]; m=d["metrics"]
-    add("YIELD_SCOPE",5,"Yield-BERT는 일치하는 checkpoint의 label mean/std(scaler)가 없어 표준화 원출력을 %로 환산하지 않았다. BH(Buchwald–Hartwig C–N coupling) 전용 XGBoost는 S01/S02 적용 범위 밖이며, DRFP fingerprint와 별도 USPTO Random Forest는 서로 다른 구성요소이다. 채택 AI 수율 null은 0%가 아니다.",
+    yraw=load("yieldbert_raw")
+    if "USPTO milligram subset, random test split" not in yraw["checkpoint_scope"] or any(x["applicability"] != "unknown" for x in yraw["outputs"]):
+        raise ValueError("Yield-BERT checkpoint scope changed")
+    add("YIELD_SCOPE",5,"Yield-BERT는 USPTO milligram random split checkpoint를 사용했으며, 대상 반응군 및 실제 실험 규모에 대한 적용성은 미확인이다. 일치하는 checkpoint의 label mean/std(scaler)가 없어 표준화 원출력을 %로 환산하지 않았다. BH(Buchwald–Hartwig C–N coupling) 전용 XGBoost는 S01/S02 적용 범위 밖이며, DRFP fingerprint와 별도 USPTO Random Forest는 서로 다른 구성요소이다. 채택 AI 수율 null은 0%가 아니다.",
         [rec("yieldbert_raw"),rec("integrated_results"),rec("drfp_metrics")],"문헌 수율과 예측을 구분하고 두 모델의 적용 범위·미채택 이유 설명.")
     if "CC0" not in a["license_note"] or "CC BY-NC-SA 4.0" not in a["license_note"]:
         raise ValueError("Dataset license note changed")
-    add("DRFP_DATA",5,f"공식 split 전체의 범위 밖 label {a['labels']['yield']['outside_0_100']}행은 반복 split을 포함한 행 수이지 독립 반응 수가 아니다. 내부 모델의 지문 설정은 {m['fingerprint']}이다. 데이터 카드(CC0)와 상위 ChemPile-LIFT 카드(CC BY-NC-SA 4.0)의 라이선스 표기가 달라 비상업적 학술 분석으로 한정했다.",
+    audit=load("drfp_audit")
+    if (audit["labels"]["yield_semantics"]["mean_yield_matches_arithmetic_mean_count"] != audit["rows"]
+            or audit["model_candidate"]["yield_filter"] != "[0,100] percent inclusive; preserve raw source elsewhere; exploratory training only"):
+        raise ValueError("DRFP label semantics changed")
+    add("DRFP_DATA",5,f"yield는 CalculatedYield와 TextMinedYield의 산술평균으로 특허 추출 불확실성이 있으며 검증된 실험 수율이 아니다. 0–100% 범위 밖 label을 제외했다. 공식 split 전체의 범위 밖 label {a['labels']['yield']['outside_0_100']}행은 반복 split을 포함한 행 수이지 독립 반응 수가 아니다. 내부 모델의 지문 설정은 {m['fingerprint']}이다. 데이터 카드(CC0)와 상위 ChemPile-LIFT 카드(CC BY-NC-SA 4.0)의 라이선스 표기가 달라 비상업적 학술 분석으로 한정했다.",
         [rec("drfp_metrics"),rec("drfp_audit")],"실제 두 그래프의 축·범례, baseline 대비 성능·유사도·screen 한계 해석.")
     add("ACIDITY",6,f"Reich–Bordwell 편람의 DMSO pKa는 p-methylacetophenone {pka[1]}, methanol {pka[2]}이다. 동일 용매 비교는 methoxide의 α-H 탈양성자화를 정성적으로 뒷받침하지만 MTBE/THF에 직접 대입할 수 없다. MOPAC pKa 방법은 O–H 대상이며 C–H/N–H pKa는 계산하지 않았다.",
         [str(note_path)],"enolate 평형·생성물 탈양성자화 및 NaH 비교. 확인되지 않은 H₂ pKa 금지.")

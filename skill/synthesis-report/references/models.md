@@ -58,8 +58,8 @@ MOPAC Experiment02/03 values are historical evidence; all six structures missed 
 
 - AiZynthFinder: Genheden et al., J. Cheminform. 12, 70 (2020), DOI 10.1186/s13321-020-00472-1.
 - ASKCOS: 공식 condition recommender 안내 https://askcos.mit.edu/forward (실제 V2 FP 기록은 위 코드와 원본 참조).
-- Parrot: Wang et al., Research 6, 0231 (2023), DOI 10.34133/research.0231. 논문의 온도 모델과 이번 USPTO checkpoint 미제공을 구분.
-- Yield-BERT: Schwaller et al., DOI 10.1088/2632-2153/abc81d (reaction yield prediction).
+- Parrot: Wang et al., Generic Interpretable Reaction Condition Predictions with Open Reaction Condition Datasets and Unsupervised Learning of Reaction Center. Research 6, 0231 (2023), DOI 10.34133/research.0231. 논문의 온도 모델과 이번 USPTO checkpoint 미제공을 구분.
+- Yield-BERT: Schwaller et al., Prediction of chemical reaction yields using deep learning. Mach. Learn.: Sci. Technol. 2, 015016 (2021), DOI 10.1088/2632-2153/abc81d (reaction yield prediction).
 - DRFP: Probst, Schwaller & Reymond, Digital Discovery 1, 91–97 (2022), DOI 10.1039/D1DD00006C.
-- PM6: Stewart, J. Mol. Model. 13, 1173–1213 (2007), DOI 10.1007/s00894-007-0233-4.
-- RDKit ETKDGv3: Wang, Witek, Landrum & Riniker, J. Chem. Inf. Model. 60, 2044–2058 (2020), DOI 10.1021/acs.jcim.0c00025. 자체 접근성 probe 계산은 이 문헌에서 검증한 결과가 아님.
+- PM6: Stewart, Optimization of parameters for semiempirical methods V: Modification of NDDO approximations and application to 70 elements. J. Mol. Model. 13, 1173–1213 (2007), DOI 10.1007/s00894-007-0233-4.
+- RDKit ETKDGv3: Wang, Witek, Landrum & Riniker, Improving Conformer Generation for Small Rings and Macrocycles Based on Distance Geometry and Experimental Torsional-Angle Preferences. J. Chem. Inf. Model. 60, 2044–2058 (2020), DOI 10.1021/acs.jcim.0c00025. 자체 접근성 probe 계산은 이 문헌에서 검증한 결과가 아님.

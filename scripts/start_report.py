@@ -103,7 +103,8 @@ def prepare_authoring(root: Path = ROOT) -> dict:
     if (len(cards["cards"]) != 21 or len(tables) != 14
             or manifest.get("required_count") != 10 or len(manifest["figures"]) != 10):
         raise ValidationError("Mandatory report assets are incomplete")
-    return {"status": "READY_TO_AUTHOR_NOT_FINAL_REPORT", "checkout_dir": str(root.resolve()),
+    from report_budget import plan
+    return {"budget_plan": plan(), "status": "READY_TO_AUTHOR_NOT_FINAL_REPORT", "checkout_dir": str(root.resolve()),
             "head_sha": head, "current_path": selected["path"], "bundle_sha256": selected["bundle_sha256"],
             "data_tables": len(tables), "required_figures": 10, "source_fact_cards": len(cards["cards"]),
             "cards": cards["cards"], "restored_original_newline_paths": recovered, "model_called": False}

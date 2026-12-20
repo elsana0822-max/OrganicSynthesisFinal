@@ -51,8 +51,8 @@ _CARD_DISPLAY = {
         "Celecoxib WSKOWWIN에는 기존 KOWWIN 추정 log Kow를 입력했다. EPI 예측과 내부 DB 참고값은 실측과 구분된다.",
         "Celecoxib EPI 추가 물성", ("3.47", "4.341 mg/L (25 °C)")),
     "DRFP_DATA": (
-        "공식 split 전체의 범위 밖 label 699행은 반복 split을 포함한 행 수이지 독립 반응 수가 아니다. 내부 모델의 지문 설정은 DRFP 2048-bit, default min_radius=0 radius=3 rings=true이다. 데이터 카드(CC0)와 상위 ChemPile-LIFT 카드(CC BY-NC-SA 4.0)의 라이선스 표기가 달라 비상업적 학술 분석으로 한정했다.",
-        "공식 split 전체의 범위 밖 label 699행은 반복 split을 포함한 행 수이지 독립 반응 수가 아니다. 데이터 카드(CC0)와 상위 ChemPile-LIFT 카드(CC BY-NC-SA 4.0)의 라이선스 표기가 달라 비상업적 학술 분석으로 한정했다.",
+        "yield는 CalculatedYield와 TextMinedYield의 산술평균으로 특허 추출 불확실성이 있으며 검증된 실험 수율이 아니다. 0–100% 범위 밖 label을 제외했다. 공식 split 전체의 범위 밖 label 699행은 반복 split을 포함한 행 수이지 독립 반응 수가 아니다. 내부 모델의 지문 설정은 DRFP 2048-bit, default min_radius=0 radius=3 rings=true이다. 데이터 카드(CC0)와 상위 ChemPile-LIFT 카드(CC BY-NC-SA 4.0)의 라이선스 표기가 달라 비상업적 학술 분석으로 한정했다.",
+        "yield는 CalculatedYield와 TextMinedYield의 산술평균으로 특허 추출 불확실성이 있으며 검증된 실험 수율이 아니다. 0–100% 범위 밖 label을 제외했다. 공식 split 전체의 범위 밖 label 699행은 반복 split을 포함한 행 수이지 독립 반응 수가 아니다. 데이터 카드(CC0)와 상위 ChemPile-LIFT 카드(CC BY-NC-SA 4.0)의 라이선스 표기가 달라 비상업적 학술 분석으로 한정했다.",
         "데이터 감사 및 모델 설정", ("DRFP 2048-bit, default min_radius=0 radius=3 rings=true",)),
     "CHARGE_LIMIT": (
         "선택 구조의 aryl-side carbonyl C(+0.652541 e)는 CF₃-side C(+0.560169 e)보다 양전하가 크고 말단 N(-0.430976 e)은 aryl-bound N(-0.324624 e)보다 음전하가 크다. 이 전하 분포만으로 말단 N의 CF₃-side 공격이나 실제 반응 순서를 지지한다고 볼 수 없다.",
@@ -233,11 +233,26 @@ def assemble(source, facts, root):
     matches=list(re.finditer(r"(?m)^##\s+(.+?)\s*$",source))
     if [m.group(1) for m in matches]!=list(HEADINGS):
         raise ValueError("Use exact 11 outline headings")
+    from report_fact_contract import fact_cards
+    displayed = {h: [] for h in HEADINGS}
+    for card in fact_cards(facts, root):
+        if card["section"] != HEADINGS[10]:
+            displayed[card["section"]].append(display_card_text(card, tables))
     output=[source[:matches[0].start()].strip()]
     for i,m in enumerate(matches):
         body=source[m.end():matches[i+1].start() if i+1<len(matches) else len(source)].strip()
         if not body: raise ValueError("Empty author section: "+m.group(1))
-        output.extend([m.group(0).strip(),body,*blocks[m.group(1)]])
+        section = m.group(1)
+        section_blocks = list(blocks[section])
+        cards = displayed[section]
+        if cards:
+            # The exact complete display must already occur in this section.
+            # Never infer semantic equivalence or remove author prose.
+            if section_blocks[-1] != " ".join(cards):
+                raise ValueError("Automatic fact-card display order changed")
+            remaining = [c for c in cards if c not in body]
+            section_blocks = section_blocks[:-1] + ([" ".join(remaining)] if remaining else [])
+        output.extend([m.group(0).strip(),body,*section_blocks])
     return "\n\n".join(output)+"\n",tables,literals
 
 def verify_rendered(body, rows, facts, root):
