@@ -557,10 +557,10 @@ def analysis_review_findings(text):
     """Advisory topic coverage for prose, not a certification or exact-string gate."""
     topics = {
         "선정 이유와 연구 질문": [("COX-2", "cox-2"), ("연구 질문", "목적", "목표")],
-        "모델과 연구 방법": [("SynthEx", "synthex"), ("OpenCode",), ("재현성", "비교")],
+        "모델과 연구 방법": [("SynthEx", "synthex"), ("재현성", "비교")],
         "합성 경로와 반응 메커니즘": [("Claisen", "claisen", "클라이젠"), ("탈수", "dehydration"), ("R02", "r02"), ("R03", "r03"), ("R04", "r04"), ("R05", "r05")],
-        "S01 조건 및 물성 검토": [("고체", "solid"), ("당량", "화학량론"), ("문헌",), ("AI 수율", "미산출", "미채택", "null")],
-        "S02 조건 및 물성 검토": [("염산염", "hydrochloride"), ("자유염기", "free base", "유리염기"), ("문헌",), ("AI 수율", "미산출", "미채택", "null")],
+        "S01 조건 및 물성 검토": [("고체", "solid"), ("당량", "화학량론"), ("문헌",)],
+        "S02 조건 및 물성 검토": [("염산염", "hydrochloride"), ("자유염기", "자유 염기", "free base", "유리염기"), ("문헌",), ("ethyl acetate", "에틸 아세테이트", "아세트산 에틸", "CCOC(C)=O")],
         "수율 모델 성능과 적용 범위": [("중복", "누출"), ("XGBoost", "xgboost"), ("Buchwald", "Hartwig", "BH"), ("표준화", "scaler"), ("유사도", "도메인"), ("699", "범위 밖"), ("fingerprint", "지문")],
         "MOPAC 전자구조 분석": [("GNORM", "gnorm"), ("수렴",), ("전하",), ("HCl", "hcl"), ("pKa", "pKₐ", "산성도"), ("염기", "enolate", "탈양성자화"), ("DMSO", "같은 용매", "동일 용매")],
         "구조 시각화와 반응 중심 접근성": [("Discovery Studio", "discovery studio"), ("RDKit", "rdkit"), ("차폐", "혼잡"), ("선택성", "한계"), ("conformer", "컨포머", "배좌"), ("중앙값", "median")],
@@ -568,9 +568,25 @@ def analysis_review_findings(text):
     }
     sections = re.split(r"(?m)^##\s+(.+?)\s*$", text)
     by_heading = dict(zip(sections[1::2], sections[2::2]))
-    return [heading+": 검토할 해석 주제 — "+"/".join(group)
+    findings = [heading+": 검토할 해석 주제 — "+"/".join(group)
             for heading, groups in topics.items() for group in groups
             if not any(term.casefold() in by_heading.get(heading,"").casefold() for term in group)]
+    # These are review topics, not hard requirements to repeat facts or use
+    # exact words. Cite the shared yield decision once in its primary section.
+    route = by_heading.get("합성 경로와 반응 메커니즘", "")
+    if not any(re.search(r"R0[45]", sentence, re.I) and re.search(r"(?:동일|공통|같은|공유).{0,35}(?:pyrazole|피라졸)|(?:pyrazole|피라졸).{0,35}(?:동일|공통|같은|공유)", sentence, re.I)
+               for sentence in re.split(r"(?<=[.!?])\s+", route)):
+        findings.append("합성 경로: R04/R05의 동일 pyrazole 전구체와 F/Br 차이를 의미상 비교했는지 검토")
+    if not all(v in text for v in ("4.10", "4.11")):
+        findings.append("EPI: 관찰 실행 v4.10과 EPA 배포 v4.11 구분을 한 곳에서 검토")
+    if not re.search(r"AI\s*수율|미산출|미채택|null", by_heading.get("수율 모델 성능과 적용 범위", ""), re.I):
+        findings.append("수율: 단계 및 총 수율 미채택 판단을 수율 절에서 검토(다른 절에 반복할 필요 없음)")
+    references = by_heading.get("참고문헌", "").casefold()
+    if not ("10.1007/s00894-007-0233-4" in references or "stewart" in references or "pm6" in references):
+        findings.append("참고문헌: PM6 방법 출처 확인 (자동 pKa 문서와 다름)")
+    if not ("10.1021/acs.jcim.0c00025" in references or "etkdg" in references or "rdkit" in references):
+        findings.append("참고문헌: RDKit/ETKDG 방법 출처 확인")
+    return findings
 
 def validate_semantic_review(review: dict, text: str, table_rows: list[list[str]],
                               bundle: dict, repo_root, facts: dict | None = None,

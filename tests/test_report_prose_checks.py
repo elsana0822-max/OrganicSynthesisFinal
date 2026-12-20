@@ -3,11 +3,13 @@ import json
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from report_evidence_tables import HEADINGS
-from report_prose_checks import check_author_prose
+from report_prose_checks import check_author_prose, figure_numbers, figure_reference_conflicts
+from report_fact_contract import fact_cards
 
 FACTS = json.loads((ROOT / "runs/celecoxib-20261214-experiment01-askcos-local/opencode/current/report_facts.json").read_text(encoding="utf-8-sig"))
 
@@ -78,6 +80,43 @@ class ProseChecksTests(unittest.TestCase):
 
     def test_no_forced_duplication(self):
         self.assertEqual(self.check("자동 표의 근거를 비교해 해석한다."), [])
+
+    def test_new_report_condition_and_instruction_regressions(self):
+        self.assertCountEqual(self.check("\n".join((
+            "S02 ASKCOS 1순위는 에탄올(CCO), 2순위는 에탄올+Cl, 3순위는 에탄올+물(O) 조합이다.",
+            "S01과 S02를 각각 별도의 단락으로 종합한다.",
+            "DS가 정량 계산을 수행했다고 쓰지 않는다.",
+            "ETFA 카르보닐 탄소는 원자 번호와 함께 서술하고, α-탄소와 혼동하지 않는다.",
+            "실제 확인한 모델 원논문·데이터셋 revision·license 불확실성·EPI·산성도 출처만 본문에 인용하고, 확인하지 않은 성능·서지는 만들지 않는다.",
+            "Discovery Studio는 계산·접근성 분석 도구가 아니며, 이후 RDKit을 사용했다.",
+        ))), ["S02_ASKCOS_RANK2", "INSTRUCTION_LEAK", "INSTRUCTION_LEAK", "INSTRUCTION_LEAK", "INSTRUCTION_LEAK", "DS_SCOPE"])
+        self.assertEqual(self.check("S02 ASKCOS 2순위는 에탄올+ethyl acetate이며 [ClH]는 모든 후보 반응물이다. Parrot 2순위는 에탄올+Cl이다. 이번 Discovery Studio 실행에서는 정량 계산을 수행하지 않았다."), [])
+
+    def test_figure_reference_uses_prepared_manifest(self):
+        manifest = {"figures":[{"id":"drfp_performance","caption":"그림 4. 성능"},
+                               {"id":"drfp_domain","caption":"그림 5. 적용성"}]}
+        nums = figure_numbers(manifest)
+        wrong = "그림 2의 R²는 그림 하단 주석과 표에서 확인하고 그림 3은 분포가 아니라 표본 수·최대 유사도임을 구분한다."
+        with patch("report_prose_checks.figure_numbers", return_value=nums):
+            self.assertCountEqual(self.check(wrong), ["FIGURE_REFERENCE", "FIGURE_REFERENCE"])
+            self.assertEqual(self.check("그림 4의 R²는 하단 주석이다. 그림 5는 표본 수·최대 유사도이다."), [])
+        self.assertEqual(list(figure_reference_conflicts(wrong, {"drfp_performance": 2, "drfp_domain": 3})), [])
+
+    def test_charge_and_length_review_not_hard_gate(self):
+        charge = "4-MAP α-탄소(−0.659809 e)와 카르보닐 탄소(+0.658777 e)의 부호는 엔올레이트 형성 해석에 정성적으로 부합할 수 있다."
+        source = "\n".join("## " + h + "\n" + (charge if i == 6 else "검토 문장.") for i,h in enumerate(HEADINGS))
+        findings = check_author_prose(source, FACTS, ROOT)
+        self.assertIn(("ENOLATE_CHARGE_REVIEW", "REVIEW"), [(x["code"], x["severity"]) for x in findings])
+        findings = check_author_prose(source + "\n" + "학술적 설명 "*2300, FACTS, ROOT)
+        self.assertIn(("PROSE_BUDGET", "REVIEW"), [(x["code"], x["severity"]) for x in findings])
+        self.assertFalse(any(x["severity"] == "ERROR" for x in findings))
+
+    def test_automatic_fact_repetition_advisory(self):
+        card = next(c for c in fact_cards(FACTS, ROOT) if c["id"] == "RDKIT_METHOD")
+        source = "\n".join("## " + h + "\n" + (card["text"] if h == card["section"] else "검토 문장.") for h in HEADINGS)
+        findings = check_author_prose(source, FACTS, ROOT)
+        self.assertIn(("AUTO_FACT_DUPLICATION", "REVIEW"), [(x["code"],x["severity"]) for x in findings])
+
 
     def test_dec20_report_regressions(self):
         self.assertCountEqual(self.check("\n".join((

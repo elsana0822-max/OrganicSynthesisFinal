@@ -52,3 +52,14 @@ MOPAC Experiment02/03 values are historical evidence; all six structures missed 
 - Discovery Studio 2025 Client: only Experiment06 CPK images are direct DS evidence. Experiment08's new highlighted atom image is RDKit 2D; no new DS chemistry/geometry calculation.
 - OpenCode 2.5.1, Pi 1.10.0, Feynman 0.5.83 were locally available. Same-model comparison was not run because shared provider, cost and quota could not be verified.
 - AI yield remains null. Existing MOPAC calculations are not repeated and still miss the recorded GNORM criterion.
+
+## 확인된 방법론 서지 (자동 서지 5건과 별도)
+아래는 모델/알고리즘의 방법 출처이며 이 프로젝트의 성능 또는 실행 checkpoint를 증명하지 않는다. 산문 해당 절에서 인용하고 참고문헌에 출처별 한 줄로 기재한다. 위 저장소 주소는 실제 구현 식별용이며 부정확하게 전사하지 않는다.
+
+- AiZynthFinder: Genheden et al., J. Cheminform. 12, 70 (2020), DOI 10.1186/s13321-020-00472-1.
+- ASKCOS: 공식 condition recommender 안내 https://askcos.mit.edu/forward (실제 V2 FP 기록은 위 코드와 원본 참조).
+- Parrot: Wang et al., Research 6, 0231 (2023), DOI 10.34133/research.0231. 논문의 온도 모델과 이번 USPTO checkpoint 미제공을 구분.
+- Yield-BERT: Schwaller et al., DOI 10.1088/2632-2153/abc81d (reaction yield prediction).
+- DRFP: Probst, Schwaller & Reymond, Digital Discovery 1, 91–97 (2022), DOI 10.1039/D1DD00006C.
+- PM6: Stewart, J. Mol. Model. 13, 1173–1213 (2007), DOI 10.1007/s00894-007-0233-4.
+- RDKit ETKDGv3: Wang, Witek, Landrum & Riniker, J. Chem. Inf. Model. 60, 2044–2058 (2020), DOI 10.1021/acs.jcim.0c00025. 자체 접근성 probe 계산은 이 문헌에서 검증한 결과가 아님.

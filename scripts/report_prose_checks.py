@@ -5,6 +5,7 @@ scientific interpretations remain review items, not string-matching failures.
 from __future__ import annotations
 import csv
 import io
+import json
 import re
 from decimal import Decimal
 from report_evidence_tables import HEADINGS, linked
@@ -14,6 +15,28 @@ def rounded_equal(value: str, original: float | str) -> bool:
     """Accept rounding at the precision actually displayed, not arbitrary error."""
     v = Decimal(value)
     return abs(v - Decimal(str(original))) <= Decimal(10) ** v.as_tuple().exponent / 2
+
+
+def figure_numbers(manifest):
+    """Caption numbers from this prepared manifest, never a historical order."""
+    return {item["id"]: int(m.group(1)) for item in manifest.get("figures", [])
+            if (m := re.match(r"그림\s*(\d+)\.", item.get("caption", "")))}
+
+
+def figure_reference_conflicts(sentence, numbers):
+    """Only explicit single-figure/topic claims; combined comparisons need review."""
+    refs = list(re.finditer(r"그림\s*(\d+)(?!\d|\s*[-–~·,/]\s*\d)", sentence))
+    for i, ref in enumerate(refs):
+        span = sentence[ref.end():refs[i+1].start() if i+1 < len(refs) else len(sentence)]
+        patterns = {
+            "drfp_performance": r"R[²2]|MAE\s*/\s*RMSE|train[- ]mean|baseline",
+            "drfp_domain": r"(?:표본\s*수|반응군\s*수).{0,30}(?:유사도|Tanimoto)|최대\s*(?:DRFP\s*)?Tanimoto",
+            "epi_s01_temperature": r"S01.{0,25}(?:반응\s*온도|온도\s*비교|MP/BP)",
+            "epi_s02_temperature": r"S02.{0,25}(?:반응\s*온도|온도\s*비교|MP/BP)",
+        }
+        matched = [fid for fid, pattern in patterns.items() if re.search(pattern, span, re.I)]
+        if len(matched) == 1 and (expected := numbers.get(matched[0])) and int(ref.group(1)) != expected:
+            yield int(ref.group(1)), expected, matched[0]
 
 
 def check_author_prose(source, facts, root):
@@ -38,10 +61,24 @@ def check_author_prose(source, facts, root):
     repeated_rows = 0
     seen_sentences = {}
     bibliography_ids = set()
+    manifest_path = root / "runs" / facts["integrated_run_id"] / "opencode/current/required_figures.json"
+    numbers = figure_numbers(json.loads(manifest_path.read_text(encoding="utf-8-sig"))) if manifest_path.is_file() else {}
+    authored_chars = sum(len(s.strip()) for s in source.splitlines() if not s.startswith("#"))
+    if authored_chars > 14500:
+        add("PROSE_BUDGET", None, f"작성 산문 {authored_chars:,}자: 권장 13,500–14,500자 초과. 자동 근거 반복/종합·결론 재나열부터 정리; 필수 해석 보존. 실제 페이지 수는 별도 검사.", "REVIEW")
+    from report_fact_contract import fact_cards
+    def norm(s):
+        return re.sub(r"\s+", " ", s.strip()).casefold()
+    auto_sentences = {norm(s) for c in fact_cards(facts, root) if c["section"] != "참고문헌"
+                      for s in re.split(r"(?<=[.!?])\s+", c["text"]) if len(norm(s)) >= 55}
+    s02_rank2 = next((c for g in facts["conditions"] if g["step_id"].endswith("S02")
+                      and g["model_id"] == "askcos_context_recommender" for c in g["candidates"] if c["rank"] == 2), {})
     for lineno, line in enumerate(source.splitlines(), 1):
         if line.startswith("## "):
             section = line[3:].strip()
         lower = line.casefold()
+        if section in ("종합 논의", "결론") and len(set(re.findall(r"(?<![\w.])[-−]?\d+\.\d+", line))) >= 3:
+            add("REPEATED_NUMERICAL_SUMMARY", lineno, "종합·결론에서 여러 상세 계산값 재나열 여부 검토. 상충/판단에 필요한 값만 유지.", "REVIEW")
         # Only author-written references are inspected here, before the five
         # source-bound references are automatically inserted by the assembler.
         if section == "참고문헌" and not line.startswith("## "):
@@ -61,12 +98,16 @@ def check_author_prose(source, facts, root):
                 if bibliography_ids & ids:
                     add("REFERENCE_DUPLICATION", lineno, "동일 DOI/URL의 중복 참고문헌을 한 항목으로 통합한다.")
                 bibliography_ids.update(ids)
+                if len(re.findall(r"https?://", line, re.I)) >= 3:
+                    add("REFERENCE_GROUPING", lineno, "서로 다른 모델 출처를 한 항목에 몰아넣지 말고 각각 간결한 서지로 분리.", "REVIEW")
         # Exact repeated long sentences are review signals, not page limits
         # or mandatory phrase counts. Do not flag short necessary terminology.
         if section and section != "참고문헌" and not line.startswith("## "):
             for sentence in re.split(r"(?<=[.!?])\s+", line):
                 key = re.sub(r"\s+", " ", sentence.strip()).casefold()
                 if len(key) >= 55:
+                    if key in auto_sentences:
+                        add("AUTO_FACT_DUPLICATION", lineno, "자동 사실 카드와 같은 긴 문장. 값 재전사 대신 해석을 남긴다.", "REVIEW")
                     if key in seen_sentences:
                         add("REPEATED_PROSE", lineno,
                             f"{seen_sentences[key]}행과 같은 긴 문장. 담당 절에 한 번만 설명할 수 있는지 검토.", "REVIEW")
@@ -127,7 +168,25 @@ def check_author_prose(source, facts, root):
                 add("DS_VERSION", lineno, "실제 Experiment06 Client 버전은 25.1.0.24284이다.")
         if re.search(r"(?:전체 2D 반응식은|핵심 서지는|표·SMILES·핵심 서지는).{0,60}(?:코드가 삽입|코드에서 자동 삽입|원본에서 생성|자동 삽입된다)|입증했다고 쓰지 않는다|DS 정량 계산을 했다고 쓰지 않는다|후보 우선 판단의 이유와 불확실성을 명시한다|실제 확인된 출처만 기재한다|실제 관찰되는 공간 배치를.{0,25}기술하되|실제 축·범례를 준용하여 삽입|(?:DS|Discovery Studio).{0,70}수행했다고 기술하지 않는다", line):
             add("INSTRUCTION_LEAK", lineno, "보고서 본문에 작성 지침/자동 조립 안내를 넣지 않는다. 실제 연구 결과와 해석만 서술.")
+        elif re.search(r"각각\s*별도(?:의)?\s*단락으로\s*종합한다|(?:원자\s*번호|인덱스)와\s*함께\s*서술하고|(?:실제\s*)?확인한.{0,100}출처만.{0,30}인용하고.{0,50}만들지 않는다|(?:자동\s*삽입\s*서지\s*외에|자동\s*표에\s*보존한다)|(?:수행|계산)했다고\s*쓰지 않는다|(?:캡션에서\s*명시한다|그림.{0,35}중복\s*전사하지 않는다)", line):
+            add("INSTRUCTION_LEAK", lineno, "작성 절차·지시문 대신 실제 결과와 판단을 학술문체로 작성한다.")
         for sentence in re.split(r"(?<=[.!?])\s+", line):
+            for observed, expected, fid in figure_reference_conflicts(sentence, numbers):
+                add("FIGURE_REFERENCE", lineno, f"그림 {observed} 참조 내용은 이번 manifest의 그림 {expected} ({fid})이다.")
+            if (section == "S02 조건 및 물성 검토" or "S02" in sentence) and "askcos" in sentence.casefold() and "CCOC(C)=O" in s02_rank2.get("unassigned_agents", []):
+                # S02 ASKCOS rank 2 has acetate as an extra UNKNOWN agent;
+                # [ClH] is already a reactant in all three. Parrot differs.
+                for clause in re.split(r"(?=Parrot)|[,;]", sentence, flags=re.I):
+                    if re.search(r"Parrot", clause, re.I):
+                        break
+                    if (re.search(r"(?:2\s*순위|rank\s*2)(?:는|은|:)?\s*(?:에탄올|ethanol|CCO)\s*\+\s*(?:\[ClH\]|Cl\b|HCl\b|염산)", clause, re.I)
+                            and not re.search(r"ethyl acetate|아세트산\s*에틸|CCOC\(C\)=O|아니|않", clause, re.I)):
+                        add("S02_ASKCOS_RANK2", lineno, "S02 ASKCOS 2순위 추가 화학종은 ethanol+ethyl acetate; [ClH]는 모든 후보의 REACTANT. Parrot 2순위와 혼동 금지.")
+                        break
+            if (claim := re.search(r"(?:α[- ]?(?:탄소|C)|알파\s*탄소).{0,130}(?:전하|부호).{0,70}(?:enolate|엔올레이트).{0,40}(?:부합|지지|뒷받침|입증)", sentence, re.I)) and not re.search(r"않|아니|없|못|불가|구분", claim.group() + sentence[claim.end():claim.end()+12]):
+                add("ENOLATE_CHARGE_REVIEW", lineno, "중성 4-MAP 전하와 enolate 생성 평형은 별개; 동일 용매 pKa만 정성적 산성도 비교에 사용.", "REVIEW")
+            if re.search(r"Discovery Studio(?:는|은)\s*(?:정량\s*)?계산.{0,20}(?:도구가|도구는)\s*아니", sentence, re.I):
+                add("DS_SCOPE", lineno, "이번 Discovery Studio 실행에서 정량 계산하지 않은 사실과 도구 자체 기능을 구분한다.")
             if (re.search(r"R03", sentence, re.I)
                     and re.search(r"(?<![\w-])acetophenone|아세토페논", sentence, re.I)
                     and not re.search(r"p[-– ]methyl|4[-– ]methyl|4-MAP|(?:4|p)[-– ]?메틸|아니|않", sentence, re.I)):
