@@ -5,7 +5,9 @@ description: 검증 원본 자동 조립과 학술 해석을 분리하여 Celeco
 
 # AI 신약 유기합성 보고서
 
-**실행 지침이다. 계획만 답하지 않는다. 선택된 모델은 학술적 판단과 설명만 작성한다. 원본 사실·수치 표·SMILES·그림·문헌 핵심 서지는 저장소 코드가 자동 생성하고 실제 DOCX에서 원본과 대조한다. 모든 모델에 동일한 절차를 적용한다.**
+**보고서 작성 요청은 전체 절차의 실행 요청이다. 작성 모델은 자기 터미널 도구로 clone부터 전달 검증까지 직접 실행한다. 사용자에게 명령 실행·CHECKOUT_DIR·로그 전달·준비 완료 확인을 요청하거나 계획·목차만 답하지 않는다. 준비 관문 통과 시 추가 확인 없이 즉시 본문 작성→조립→검증→전달까지 계속한다.** 터미널 도구가 실제로 없거나 실행이 차단된 경우에만 구체적인 장애를 보고한다.
+
+**실행 지침이다. 선택된 모델은 학술적 판단과 설명만 작성한다. 원본 사실·수치 표·SMILES·그림·문헌 핵심 서지는 저장소 코드가 자동 생성하고 실제 DOCX에서 원본과 대조한다. 모든 모델에 동일한 절차를 적용한다.**
 
 ## 실행 관문 (순서 고정)
 
@@ -19,7 +21,7 @@ description: 검증 원본 자동 조립과 학술 해석을 분리하여 Celeco
 
 **1–2가 통과하기 전에는 목차·본문·MD·DOCX를 작성하지 않는다.** 웹 열람은 실행이 아니다. 실패 시 실제 명령·종료 코드·오류를 확인하고 원인만 해결한다. 같은 오류 재시도 실패 시 중단하며 임의 변환·구버전·웹 자료로 우회하지 않는다.
 
-1. **첫 도구 호출은 터미널에서 clone이다.** 저장소 밖의 쓰기 가능한 폴더에서 아래 명령을 실행한다. 이번 세션에서 성공한 같은 clone만 재사용할 수 있다.
+1. **첫 도구 호출은 작성 모델 자신의 터미널에서 clone 실행이다(사용자에게 명령을 전달하지 않는다).** 저장소 밖의 쓰기 가능한 폴더에서 아래 명령을 실행한다. 이번 세션에서 성공한 같은 clone만 재사용할 수 있다.
 
 ```sh
 python -c "import pathlib,tempfile,subprocess; p=pathlib.Path(tempfile.mkdtemp(prefix='OrganicSynthesisFinal-',dir=pathlib.Path.cwd())); subprocess.run(['git','clone','--config','core.autocrlf=false','--branch','main','https://github.com/elsana0822-max/OrganicSynthesisFinal.git',str(p)],check=True); print('CHECKOUT_DIR='+str(p))"

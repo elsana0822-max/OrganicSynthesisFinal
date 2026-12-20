@@ -2,7 +2,7 @@
 
 Use the current [synthesis-report Skill](skill/synthesis-report/SKILL.md). This is the sole authoring procedure. Do not use instructions from historical handoffs, earlier Skill versions, or old prompts.
 
-For any request to write, regenerate, or convert a report (including a final report for the course), first clone as specified in SKILL.md and use the returned CHECKOUT_DIR as the repository root. Execute these commands in order:
+For any request to write, regenerate, or convert a report (including a final report for the course), first clone as specified in SKILL.md and use the returned CHECKOUT_DIR as the repository root. Execute these commands yourself in the available terminal, in order. Do not ask the user to run them, send paths/logs or approve routine preparation. Continue automatically through delivery after successful gates; report only actual blockers.
 
 ```powershell
 python scripts/start_report.py
