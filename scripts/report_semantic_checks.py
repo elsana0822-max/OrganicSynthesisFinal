@@ -576,13 +576,13 @@ def check_automatic_report(text, table_rows, facts, repo_root):
 def analysis_review_findings(text):
     """Advisory topic coverage for prose, not a certification or exact-string gate."""
     topics = {
-        "선정 이유와 연구 질문": [("COX-2", "cox-2"), ("연구 질문", "목적", "목표")],
-        "모델과 연구 방법": [("SynthEx", "synthex"), ("재현성", "비교")],
+        "선정 이유와 연구 질문": [("COX-2", "cox-2"), ("연구 질문", "핵심 질문", "목적", "목표")],
+        "모델과 연구 방법": [("SynthEx", "synthex"), ("재현성", "비교", "하네스", "OpenCode", "Pi", "Feynman")],
         "합성 경로와 반응 메커니즘": [("Claisen", "claisen", "클라이젠"), ("탈수", "dehydration"), ("R02", "r02"), ("R03", "r03"), ("R04", "r04"), ("R05", "r05")],
         "S01 조건 및 물성 검토": [("고체", "solid"), ("당량", "화학량론"), ("문헌",)],
         "S02 조건 및 물성 검토": [("염산염", "hydrochloride"), ("자유염기", "자유 염기", "free base", "유리염기"), ("문헌",), ("ethyl acetate", "에틸 아세테이트", "아세트산 에틸", "CCOC(C)=O")],
-        "수율 모델 성능과 적용 범위": [("중복", "누출"), ("XGBoost", "xgboost"), ("Buchwald", "Hartwig", "BH"), ("표준화", "scaler"), ("유사도", "도메인"), ("699", "범위 밖"), ("fingerprint", "지문")],
-        "MOPAC 전자구조 분석": [("GNORM", "gnorm"), ("수렴",), ("전하",), ("HCl", "hcl"), ("pKa", "pKₐ", "산성도"), ("염기", "enolate", "탈양성자화"), ("DMSO", "같은 용매", "동일 용매")],
+        "수율 모델 성능과 적용 범위": [("중복", "누출"), ("XGBoost", "xgboost"), ("Buchwald", "Hartwig", "BH"), ("표준화", "scaler"), ("유사도", "도메인"), ("699", "범위 밖"), ("fingerprint", "지문", "핑거프린트")],
+        "MOPAC 전자구조 분석": [("GNORM", "gnorm"), ("수렴",), ("전하",), ("HCl", "hcl", "염화수소"), ("pKa", "pKₐ", "산성도"), ("염기", "enolate", "탈양성자화"), ("DMSO", "같은 용매", "동일 용매")],
         "구조 시각화와 반응 중심 접근성": [("Discovery Studio", "discovery studio"), ("RDKit", "rdkit"), ("차폐", "혼잡"), ("선택성", "한계"), ("conformer", "컨포머", "배좌"), ("중앙값", "median")],
         "종합 논의": [("S01", "s01"), ("S02", "s02"), ("한계", "불확실"), ("전자구조", "전하", "HOMO", "MOPAC"), ("접근성", "RDKit", "차폐", "입체"), ("우선", "선호", "채택", "후보 선택")],
     }
@@ -601,11 +601,42 @@ def analysis_review_findings(text):
         findings.append("EPI: 관찰 실행 v4.10과 EPA 배포 v4.11 구분을 한 곳에서 검토")
     if not re.search(r"AI\s*수율|미산출|미채택|null", by_heading.get("수율 모델 성능과 적용 범위", ""), re.I):
         findings.append("수율: 단계 및 총 수율 미채택 판단을 수율 절에서 검토(다른 절에 반복할 필요 없음)")
+    # Meaning-review prompts, not additional gates or a quota of words.
+    # Check multiple distinct pieces of evidence in the responsible section;
+    # adding the missing word alone does not demonstrate a scientific argument.
+    targeted = [
+        ("S01 조건 및 물성 검토", ("MTBE",), ("NaOMe","methoxide","메톡사이드"), ("THF",), ("NaH",), ("알콕시","교환","transesterification","에스터 교환"), ("우선","검토","후보"), "두 rank3 후보의 산중화/강염기·친핵성·용매 및 물성 비교"),
+        ("S02 조건 및 물성 검토", ("에탄올","ethanol"), ("양성자화","protonation","친핵성 감소"), ("탈수","평형"), ("고체","solid","MP보다 낮","MP 이하"), ("분리","work-up"), "EtOH 공통성, 온도/염형, 산 활성화와 N 양성자화, 물, 순물질 MP 및 문헌 분리 개선"),
+        ("S02 조건 및 물성 검토", ("log Kow","logKow","분배"), ("logS","log S","수용해도"), ("증기압","vapor pressure"), "Celecoxib EPI 물성의 의미와 분리/실측 한계"),
+        ("수율 모델 성능과 적용 범위", ("MAE",), ("RMSE",), ("R²","R2"), ("SMARTS","반응군"), ("Tanimoto","타니모토"), ("그림","그래프"), "두 DRFP 그림의 막대/주석 및 반응군 표본 수·최대 유사도 해석"),
+        ("MOPAC 전자구조 분석", ("4-MAP","메틸아세토페논"), ("ETFA","트리플루오로아세테이트"), ("pKa","pKₐ","산성도"), ("methanol","메탄올"), ("enolate","엔올레이트"), ("탈양성자화",), "S01 전하/동일 용매 pKa와 염기 선택·생성물 탈양성자화의 연결"),
+        ("구조 시각화와 반응 중심 접근성", ("C5","aryl-side","aryl"), ("C8","CF3","CF₃"), ("N0",), ("N1",), ("양방향","두 방향","방향별"), ("차폐",), "2.5 Å 기준 aryl/CF3 양방향 및 N0/N1의 상대적 차폐·최소값 구분"),
+    ]
+    for heading, *groups, question in targeted:
+        body = by_heading.get(heading,"").casefold()
+        if not all(any(term.casefold() in body for term in group) for group in groups):
+            findings.append(heading+": 실제 논증 재검토 — "+question)
+    discussion = by_heading.get("종합 논의","")
+    for step in ("S01","S02"):
+        paragraphs = [p for p in re.split(r"\n\s*\n",discussion) if step in p.upper()]
+        stage = " ".join(paragraphs).casefold()
+        groups = (("문헌","literature"),("조건","condition"),("전자","전하","pka","산성도"),("접근성","차폐","rdkit"),("물성","녹는점","mp"),("우선","채택","검토","후속"))
+        if not all(any(term in stage for term in group) for group in groups):
+            findings.append("종합 논의: "+step+" 자체 단락에서 조건·문헌·전자/산성도·물성·기하의 상충과 다음 판단을 연결했는지 검토")
     references = by_heading.get("참고문헌", "").casefold()
     if not ("10.1007/s00894-007-0233-4" in references or "stewart" in references or "pm6" in references):
         findings.append("참고문헌: PM6 방법 출처 확인 (자동 pKa 문서와 다름)")
     if not ("10.1021/acs.jcim.0c00025" in references or "etkdg" in references or "rdkit" in references):
         findings.append("참고문헌: RDKit/ETKDG 방법 출처 확인")
+    if not ("pubchem" in references or "2662" in references):
+        findings.append("참고문헌: Celecoxib 구조 CID 2662 출처(PubChem)를 선정 이유와 연결")
+    if not ("fda" in references or "20998" in references or "20-998" in references):
+        findings.append("참고문헌: FDA 승인 자료를 선정 이유와 연결(승인/출시 구별)")
+    all_prose = " ".join(v for k,v in by_heading.items() if k != "참고문헌")
+    if not re.search(r"Scholtz|Riley|SR2021|Scholtz.{0,30}2021", all_prose, re.I):
+        findings.append("본문 인용: 문헌 조건·분리율·위치선택성 판단에 SR2021 또는 저자-연도 인용 연결")
+    if not re.search(r"Genheden|Wang\s+et al|Schwaller|Probst|Stewart|Reich.{0,20}Bordwell", all_prose, re.I):
+        findings.append("본문 인용: 모델/방법 출처를 참고문헌 목록뿐 아니라 해당 설명과 연결")
     return findings
 
 def validate_semantic_review(review: dict, text: str, table_rows: list[list[str]],

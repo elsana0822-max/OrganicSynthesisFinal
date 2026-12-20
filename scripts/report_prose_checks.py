@@ -10,6 +10,7 @@ import re
 from decimal import Decimal
 from difflib import SequenceMatcher
 from report_evidence_tables import HEADINGS, linked, exhibits, display_card_text
+from report_claim_checks import source_conditions, condition_claims, explicit_science_conflicts, rdkit_site_claims
 
 
 def rounded_equal(value: str, original: float | str) -> bool:
@@ -29,8 +30,12 @@ def figure_reference_conflicts(sentence, numbers):
     refs = list(re.finditer(r"그림\s*(\d+)(?!\d|\s*[-–~·,/]\s*\d)", sentence))
     for i, ref in enumerate(refs):
         span = sentence[ref.end():refs[i+1].start() if i+1 < len(refs) else len(sentence)]
+        if not span.strip(" .)"):
+            span = sentence[refs[i-1].end() if i else 0:ref.start()]
         patterns = {
             "drfp_performance": r"R[²2]|MAE\s*/\s*RMSE|train[- ]mean|baseline",
+            "rdkit_atom_map": r"원자\s*(?:인덱스|매핑)|atom[- ]index",
+            "rdkit_access_vectors": r"(?:접근|approach)\s*(?:방향|벡터|vectors)",
             "drfp_domain": r"(?:표본\s*수|반응군\s*수).{0,30}(?:유사도|Tanimoto)|최대\s*(?:DRFP\s*)?Tanimoto",
             "epi_s01_temperature": r"S01.{0,25}(?:반응\s*온도|온도\s*비교|MP/BP)",
             "epi_s02_temperature": r"S02.{0,25}(?:반응\s*온도|온도\s*비교|MP/BP)",
@@ -53,8 +58,9 @@ def check_author_prose(source, facts, root):
                for x in facts["yieldbert"]["raw_outputs"]}
     rec = facts["source_records"]["accessibility"]
     data = linked(root, rec["path"], rec["sha256"]).decode("utf-8-sig")
+    access_rows = list(csv.DictReader(io.StringIO(data)))
     medians = {"N0" if x["reactive_site"] == "hydrazine_N_1" else "N1": x["median_nearest_heavy_atom_A"]
-               for x in csv.DictReader(io.StringIO(data))
+               for x in access_rows
                if x["molecule"] == "4-sulfamidophenylhydrazine"
                and x["reactive_site"] in {"hydrazine_N_1", "hydrazine_N_2"}
                and float(x["path_distance_A"]) == 2.5}
@@ -87,10 +93,24 @@ def check_author_prose(source, facts, root):
         return matcher.quick_ratio() >= .9 and matcher.ratio() >= .88
     s02_rank2 = next((c for g in facts["conditions"] if g["step_id"].endswith("S02")
                       and g["model_id"] == "askcos_context_recommender" for c in g["candidates"] if c["rank"] == 2), {})
+    condition_records = source_conditions(facts, root)
     for lineno, line in enumerate(source.splitlines(), 1):
         if line.startswith("## "):
             section = line[3:].strip()
         lower = line.casefold()
+        if section != "참고문헌" and not line.startswith("#"):
+            for code, message in condition_claims(line, section, condition_records):
+                add(code, lineno, message)
+            for sentence in re.split(r"(?<=[.!?])\s+", line):
+                for code, message in explicit_science_conflicts(sentence, section):
+                    add(code, lineno, message)
+                for code, message in rdkit_site_claims(sentence, access_rows):
+                    add(code, lineno, message)
+            if re.search(r"자동\s*표에\s*보존된다|(?:염기\s*소비|단계.{0,45}구분|반응.{0,35}구분).{0,20}(?:명시|보고|서술)해야\s*한다|구분하여\s*보고하여야\s*한다", line):
+                add("INSTRUCTION_LEAK", lineno, "작성 지시/자동 조립 문구 대신 실제 연구 사실을 서술한다.")
+            if re.search(r"(?<![가-힣])표\s*\d+", line):
+                add("TABLE_REFERENCE_REVIEW", lineno, "자동 표에는 번호가 없다. 실제 절과 표 제목으로 참조한다.", "REVIEW")
+
         if section in ("종합 논의", "결론") and len(set(re.findall(r"(?<![\w.])[-−]?\d+\.\d+", line))) >= 3:
             add("REPEATED_NUMERICAL_SUMMARY", lineno, "종합·결론에서 여러 상세 계산값 재나열 여부 검토. 상충/판단에 필요한 값만 유지.", "REVIEW")
         # Only author-written references are inspected here, before the five

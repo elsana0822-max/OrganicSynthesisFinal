@@ -158,5 +158,89 @@ class ProseChecksTests(unittest.TestCase):
         self.assertEqual([(x["code"],x["severity"]) for x in check_author_prose(source, FACTS, ROOT)], [("REPEATED_PROSE","REVIEW")])
 
 
+    def test_source_rank_binding_latest_report(self):
+        from report_claim_checks import source_conditions, condition_claims
+        records = source_conditions(FACTS, ROOT)
+        self.assertEqual(len(records), 12)
+        wrong = (
+            ("S01", "ASKCOS rank 1로 클로로메탄·아이소프로필 에테르를 제안하였다. rank 2는 아세톤을 포함하였다.", 3),
+            ("S01", "Parrot rank 1로 에틸 아세테이트(-2.27점)를 제안하였다.", 1),
+            ("S02", "ASKCOS rank 3는 물(산소 원자 O로 표기, O₂ 분자나 오존 O₃와 구별됨)을 포함한다.", 1),
+            ("S02", "Parrot rank 3는 일산화탄소를 제안했다. rank 2에 나타난 Cl은 염화 이온(chloride)으로 설명한다.", 2),
+            ("S01", "ASKCOS rank 3는 THF/NaH 조합을 제안했다.", 2),
+        )
+        for step, line, n in wrong:
+            observed = [code for code, message in condition_claims(line, step+" 조건 및 물성 검토", records)]
+            self.assertEqual(observed, ["CONDITION_SPECIES"]*n, line)
+        for step, line in (
+            ("S01","ASKCOS rank 1로 HCl·MTBE·NaOMe를 제안했다. rank 2는 methanol을 추가한다. rank 3은 Cl이 없다."),
+            ("S01","Parrot 1순위는 diethyl ether이며 3순위는 THF/NaH이다."),
+            ("S02","ASKCOS 3순위는 물(O)이며 산소 원자가 아니다. Parrot 3순위는 methanol이다."),
+            ("S02","Parrot rank 2에 나타난 Cl은 염화 이온이 아니라 HCl 구조 표현이다."),
+            ("S01","ASKCOS rank 3은 MTBE/NaOMe이다. 파라트의 3순위 THF/NaH 조합은 수분 민감성을 검토한다."),
+            ("S02","ASKCOS rank 2는 ethanol과 ethyl acetate이며 [ClH]는 모든 후보에 공통이다."),
+        ):
+            self.assertEqual(list(condition_claims(line, step+" 조건 및 물성 검토", records)), [], line)
+
+    def test_source_temperature_score_amount_role_and_hash_binding(self):
+        from copy import deepcopy
+        from report_claim_checks import source_conditions, condition_claims
+        records = source_conditions(FACTS, ROOT)
+        good = "S01 ASKCOS rank 1은 270.73 K(-2.42°C), score 0.03480, MTBE (amt=14.04), NaOMe (UNKNOWN)이다."
+        bad = "S01 ASKCOS rank 1은 270.00 K(-4.42°C), score 0.07, MTBE (amt=13.04), NaOMe (REACTANT)이다."
+        self.assertEqual(list(condition_claims(good, "S01 조건 및 물성 검토",records)), [])
+        self.assertCountEqual([code for code,_ in condition_claims(bad, "S01 조건 및 물성 검토",records)],
+                              ["CONDITION_TEMPERATURE"]*2+["CONDITION_SCORE","CONDITION_AMOUNT","CONDITION_ROLE"])
+        bad_facts=deepcopy(FACTS)
+        bad_facts["conditions"][0]["candidates"][0]["score"]=123
+        with self.assertRaisesRegex(ValueError,"Condition facts differ"):
+            source_conditions(bad_facts,ROOT)
+        original = Path.read_text
+        def changed_response(path,*args,**kwargs):
+            text=original(path,*args,**kwargs)
+            if path.name=="response.csv" and "AIZ-R01-S01" in str(path):
+                return text.replace("CCOCC,,Cl,","CCOC(C)=O,,Cl,",1)
+            return text
+        with patch.object(Path,"read_text",changed_response):
+            with self.assertRaisesRegex(ValueError,"Condition raw response differs"):
+                source_conditions(FACTS,ROOT)
+
+    def test_figure_and_table_reference_advisory(self):
+        self.assertEqual(list(figure_reference_conflicts("그림 9의 원자 매핑을 확인했다.",{"rdkit_atom_map":9})),[])
+        self.assertEqual(list(figure_reference_conflicts("그림 10의 원자 매핑을 확인했다.",{"rdkit_atom_map":9})),[(10,9,"rdkit_atom_map")])
+        source="\n".join("## "+h+"\n"+("표 3을 비교하였다." if i==3 else "검토 문장.") for i,h in enumerate(HEADINGS))
+        findings=check_author_prose(source,FACTS,ROOT)
+        self.assertIn(("TABLE_REFERENCE_REVIEW","REVIEW"),[(x["code"],x["severity"]) for x in findings])
+        self.assertFalse(any(x["severity"]=="ERROR" for x in findings))
+
+    def test_latest_academic_errors_not_erasure(self):
+        from report_claim_checks import explicit_science_conflicts
+        for section, sentence, code in (
+            ("선정 이유와 연구 질문","어느 쪽 엔올레이트가 우세하게 형성될지 검토가 필요하다.","ENOLATE_REGIO"),
+            ("모델과 연구 방법","Chematica/Synthia 시스템에서 발전한 접근법이다.","AIZYNTH_ORIGIN"),
+            ("모델과 연구 방법","주식을 기준으로 전구체에서 출발하여 목표 분자인 Celecoxib에 도달한다.","AIZYNTH_DIRECTION"),
+            ("합성 경로와 반응 메커니즘","R03은 4-메틸아세토페논 자체가 아닌 아세틸기이다.","R03_WRONG_SUBJECT"),
+            ("종합 논의","S02 에틸 아세테이트는 축합 생성물로서 평형에 영향을 준다.","S02_ACETATE_PRODUCT"),
+            ("수율 모델 성능과 적용 범위","null은 모델의 적용 영역 밖임을 나타낸다.","YIELD_NULL_DOMAIN"),
+            ("수율 모델 성능과 적용 범위","중복 누출은 라벨 산술평균과 특허 추출 불확실성에 기인한다.","DRFP_LEAK_CAUSE"),
+        ):
+            self.assertIn(code,[c for c,_ in explicit_science_conflicts(sentence,section)])
+        self.assertEqual(list(explicit_science_conflicts("S02 에틸 아세테이트는 축합 생성물이 아니라 문헌 분리 용매이다.","종합 논의")),[])
+        self.assertEqual(list(explicit_science_conflicts("AI 수율 null은 적용 영역 밖임을 의미하지 않는다.","결론")),[])
+        self.assertIn("INSTRUCTION_LEAK",self.check("세부 수치는 자동 표에 보존된다."))
+
+    def test_rdkit_site_comparison_from_csv(self):
+        import csv
+        from report_claim_checks import rdkit_site_claims
+        rec=FACTS["source_records"]["accessibility"]
+        with (ROOT/rec["path"]).open(encoding="utf-8-sig") as f:
+            rows=list(csv.DictReader(f))
+        wrong="hydrazineN_2 부위는 1.5 Å probe에서 중앙값 2.855 Å, 최소 2.854 Å으로 접근 가능성이 상대적으로 높게 나타났다."
+        self.assertEqual([c for c,_ in rdkit_site_claims(wrong,rows)],["RD_ACCESS_DIRECTION"])
+        good="hydrazineN_2 부위는 1.5 Å probe에서 중앙값 2.855 Å, 최소 2.854 Å으로 차폐 가능성을 시사한다."
+        self.assertEqual(list(rdkit_site_claims(good,rows)),[])
+        self.assertIn("RDKIT_SITE_VALUE",[c for c,_ in rdkit_site_claims(good.replace("2.855","3.855"),rows)])
+
+
 if __name__ == "__main__":
     unittest.main()

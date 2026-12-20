@@ -4,7 +4,7 @@
 
 | 역할 | 모델 및 upstream | Celecoxib 프로젝트 상태와 사용 기준 |
 |---|---|---|
-| 역합성 | [AiZynthFinder](https://github.com/MolecularAI/aizynthfinder) | Colab 및 노트북의 저장된 원본을 사용한다. 원본 AI route와 문헌 연결 hybrid route를 분리한다. |
+| 역합성 | [AiZynthFinder](https://github.com/MolecularAI/aizynthfinder) | Colab 및 노트북의 저장된 원본을 사용한다. 목표에서 stock(구매 가능 전구체 목록, 주식 아님)으로 분해하는 MCTS와 neural-network template policy. Chematica의 직접 후속이라는 근거 없이 계보를 단정하지 않는다. 원본 AI route와 문헌 연결 hybrid route를 분리한다. |
 | 추가 경로 | [SynthEx](https://github.com/schwallergroup/synthex/tree/submission) | 현재 기록은 제한된 API 자동 시도의 오류/부분 결과다. 교수 안내에 따라 추가 호출하지 않는다. |
 | 조건 | [ASKCOS Context Recommender](https://gitlab.com/mlpds_mit/askcosv2/context_recommender) | 노트북의 격리 WSL2 FP 모델 실제 출력, request/response JSON, 모델 설정을 재사용한다. API/서비스 포트를 추정해 만들지 않는다. |
 | 조건 | [Parrot](https://github.com/wangxr0526/Parrot) | 기존 CPU 체크포인트의 공식 CSV inference 출력을 사용한다. 현재 USPTO 모델은 temperature를 주지 않는다. |
