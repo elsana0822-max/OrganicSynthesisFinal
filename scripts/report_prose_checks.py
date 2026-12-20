@@ -10,7 +10,7 @@ import re
 from decimal import Decimal
 from difflib import SequenceMatcher
 from report_evidence_tables import HEADINGS, linked, exhibits, display_card_text
-from report_claim_checks import source_conditions, condition_claims, explicit_science_conflicts, rdkit_site_claims
+from report_claim_checks import source_conditions, condition_claims, explicit_science_conflicts, rdkit_site_claims, recorded_execution_conflicts
 
 
 def rounded_equal(value: str, original: float | str) -> bool:
@@ -104,9 +104,11 @@ def check_author_prose(source, facts, root):
             for sentence in re.split(r"(?<=[.!?])\s+", line):
                 for code, message in explicit_science_conflicts(sentence, section):
                     add(code, lineno, message)
+                for code, message in recorded_execution_conflicts(sentence, facts):
+                    add(code, lineno, message)
                 for code, message in rdkit_site_claims(sentence, access_rows):
                     add(code, lineno, message)
-            if re.search(r"자동\s*표에\s*보존된다|(?:염기\s*소비|단계.{0,45}구분|반응.{0,35}구분).{0,20}(?:명시|보고|서술)해야\s*한다|구분하여\s*보고하여야\s*한다", line):
+            if re.search(r"자동\s*표에\s*보존된다|(?:염기\s*소비|단계.{0,45}구분|반응.{0,35}구분).{0,20}(?:명시|보고|서술)해야\s*한다|구분하여\s*보고하여야\s*한다|(?:원자\s*번호|계산\s*시도.{0,15}ID).{0,35}명시하여\s*보고해야\s*한다|O[–-]H.{0,70}적용하는\s*것은\s*금지된다|별도의\s*단락으로\s*논의한\s*뒤\s*종합한다", line):
                 add("INSTRUCTION_LEAK", lineno, "작성 지시/자동 조립 문구 대신 실제 연구 사실을 서술한다.")
             if re.search(r"(?<![가-힣])표\s*\d+", line):
                 add("TABLE_REFERENCE_REVIEW", lineno, "자동 표에는 번호가 없다. 실제 절과 표 제목으로 참조한다.", "REVIEW")
@@ -247,6 +249,8 @@ def check_author_prose(source, facts, root):
             if (re.search(r"전체\s*(?:2D\s*)?(?:반응식|합성\s*경로)\s*(?:그림)?\s*\(그림\s*9\)|그림\s*9(?:[은는이가의]|\s).{0,25}전체\s*(?:2D\s*)?(?:반응식|합성\s*경로)", sentence, re.I)
                     and not re.search(r"아니|않|별개|구분", sentence)):
                 add("FIGURE_9_MAPPING", lineno, "그림 1은 전체 합성 경로, 그림 9는 반응 중심 원자 매핑, 그림 10은 접근 방향이다.")
+            if re.search(r"R03", sentence, re.I) and re.search(r"(?<![A-Za-z-])hydrazine(?![A-Za-z-])|(?<!페닐)하이드라진", sentence, re.I) and not re.search(r"sulfamido|sulfamoyl|설팜|설폰아미드|aryl|아릴", sentence, re.I):
+                add("R03_HYDRAZINE_REVIEW", lineno, "R03의 N 전구체는 원본 NNc1ccc(S(N)(=O)=O)cc1 (4-sulfamidophenylhydrazine)이다. hydrazine 자체와 구별한다.", "REVIEW")
             if (re.search(r"R05.{0,100}다른\s*(?:pyrazole|피라졸)\s*(?:유도체|전구체)", sentence, re.I)
                     and not re.search(r"아니|않|동일|같은", sentence)):
                 add("R45_PRECURSOR", lineno, "R04/R05 피라졸 전구체는 동일하며 aryl F/Br이 다르다.")
@@ -272,6 +276,14 @@ def check_author_prose(source, facts, root):
         if (re.search(r"R01\s*(?:tree|트리)에서.{0,100}S01.{0,100}retrosynthetic\s+edit", line, re.I)
                 and not re.search(r"아니|없|미포함|않|별도", line)):
             add("R01_SCOPE", lineno, "R01은 S02 절단과 stock diketone만; S01은 문헌 확장 단계이며 R01 tree 추론이 아니다.")
+        if section in ("S01 조건 및 물성 검토", "S02 조건 및 물성 검토") and "askcos" in lower:
+            if re.search(r"상위\s*3개\s*후보|(?:1|2|3)순위.{0,30}(?:점수|온도)", line) and re.search(r"용매|염기|시약", line) and not re.search(r"UNKNOWN|미지정|역할.{0,12}(?:불명|미확정|미지정)|화학적 해석|추정", line, re.I):
+                add("ASKCOS_ROLE_REVIEW", lineno, "원본 ASKCOS agents의 추가 화학종 role은 UNKNOWN이다. 용매·염기 등은 화학적 해석으로 구분하고 자동 후보 표와 대조한다.", "REVIEW")
+            if section.startswith("S01"):
+                rank2 = re.search(r"(?:2\s*순위|rank\s*2)(.*?)(?=(?:3\s*순위|rank\s*3)|$)", line, re.I)
+                c = condition_records["S01", "askcos", 2][0]
+                if rank2 and re.search(r"methanol|메탄올", rank2.group(1), re.I) and re.search(r"점수|온도", rank2.group(1)) and any(a["smi_or_name"] == "Cl" for a in c["agents"]) and not re.search(r"(?<![A-Za-z])Cl(?![A-Za-z])|HCl|염산", rank2.group(1), re.I):
+                    add("S01_RANK2_REVIEW", lineno, "S01 ASKCOS rank2에는 methanol뿐 아니라 Cl도 포함된다. 자동 표를 참조하고 완전한 후보 목록처럼 부정확하게 나열하지 않는다.", "REVIEW")
         if section in ("S01 조건 및 물성 검토", "S02 조건 및 물성 검토") and re.match(r"\s*[123]순위\s*\(", line):
             repeated_rows += 1
     if repeated_rows >= 3:

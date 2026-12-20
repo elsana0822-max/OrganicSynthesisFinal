@@ -80,9 +80,15 @@ class ReportPipelineTests(unittest.TestCase):
             verify.assert_called_once_with(docx)
             self.assertEqual(result["docx_path"], str(docx))
             self.assertIsNone(result["pdf_path"])
+            ready = pipeline.read_json(self.work / "delivery_files.json")
+            self.assertEqual(ready["status"], "PASS_DELIVERY_ASSETS_ONLY")
+            self.assertEqual(ready["files"], [{"path": str(docx), "sha256": pipeline.digest(docx)}])
+            self.assertEqual(ready["draft_sha256"], pipeline.digest(draft))
+            self.assertEqual(result["delivery_files"], ready["files"])
             audit["embedded_images"] = 0
             with self.assertRaisesRegex(ValidationError, "delivery verification"):
                 pipeline.build(self.root)
+            self.assertFalse((self.work / "delivery_files.json").exists())
 
     def test_changed_current_blocks_even_with_draft(self):
         self.prepare()

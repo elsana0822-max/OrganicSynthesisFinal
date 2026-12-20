@@ -151,8 +151,8 @@ def condition_claims(line, section, records):
                     amount = re.match(r"\s*\(?(?:amt|amount)\s*[=:]\s*([-−+]?\d+(?:\.\d+)?)", after, re.I)
                     if amount and agent.get("amt") is not None and not decimal_matches(amount.group(1), agent["amt"]):
                         yield "CONDITION_AMOUNT", f"{prefix}: {name} amt {amount.group(1)} ≠ 원본 {agent['amt']}."
-                    role = re.match(r"\s*\(?\s*(?:role\s*[=:]\s*)?(REACTANT|UNKNOWN)(?![A-Za-z])", after,re.I)
-                    if role and role.group(1).upper() != agent["role"]:
+                    role = re.match(r"\s*\(?\s*(?:role\s*[=:]\s*)?(REACTANT|UNKNOWN|SOLVENT|REAGENT|CATALYST|BASE)(?![A-Za-z])", after,re.I)
+                    if role and (role.group(1).upper() in ("REACTANT", "UNKNOWN") or re.match(r"\s*(?:\(|role\s*[=:])", after, re.I)) and role.group(1).upper() != agent["role"]:
                         yield "CONDITION_ROLE", f"{prefix}: {name} role {role.group(1)} ≠ 원본 {agent['role']}."
             for match in re.finditer(r"(?:SMILES\s*[:=]\s*|`)([^`\s,;]+?)(?:`|(?=\s|[,;]|$))",span):
                 token = match.group(1).rstrip(".")
@@ -204,6 +204,26 @@ def explicit_science_conflicts(sentence, section):
         if code in ("RD_ACCESS_DIRECTION", "S01_WORKUP") and re.search(r"않|아니|미확인|명시되지|단정할 수 없",s):
             continue
         yield code, message
+
+
+def recorded_execution_conflicts(sentence, facts):
+    """Explicit statements about execution, grounded in the selected records."""
+    if re.search(r"(?<![A-Za-z])HCl(?![A-Za-z])|염화수소", sentence, re.I):
+        hcl = next((r for r in facts["mopac"]["followup_experiment03"]
+                    if r["structure_id"] == "hydrogen chloride"), {})
+        attempts = hcl.get("attempts", [])
+        if len(attempts) > 1 and re.search(
+                r"(?:재시도|후속\s*계산)(?:를|는|가|이)?\s*(?:없이|없었|하지\s*않|수행하지\s*않|미실행)", sentence):
+            yield "MOPAC_HCL_RETRY", (
+                f"HCl은 재시도도 수행했다. GNORM {attempts[0]['gradient_norm_kcal_mol_A']:.5f} → "
+                f"{attempts[-1]['gradient_norm_kcal_mol_A']:.5f}로 악화되어 E02 값을 유지했다.")
+    # Distinguish the prediction from its use as the WSKOWWIN input.
+    if ((claim := re.search(r"(?<![A-Za-z])KOWWIN[^,;]{0,45}log\s*Kow[^,;]{0,35}(?:사용자\s*입력|직접\s*입력|수동\s*입력)", sentence, re.I))
+            and not re.search(r"WSKOW(?:WIN)?|아니|않|별개", claim.group(), re.I)):
+        props = facts["epi_suite"]["celecoxib_experiment06"]["predicted_properties"]
+        yield "EPI_KOWWIN_INPUT", (
+            f"KOWWIN의 log Kow {props['log_kow']['value']}는 산출 추정값이며 "
+            "WSKOWWIN에 사용자 입력한 값이다.")
 
 
 def rdkit_site_claims(sentence, rows):

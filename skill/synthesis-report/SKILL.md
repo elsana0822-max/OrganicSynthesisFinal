@@ -5,6 +5,8 @@ description: Celecoxib 실험 근거에 기반한 한국어 유기합성 기말 
 
 # AI 신약 유기합성 보고서
 
+**실행 순서: prepare → report.md 산문 저장 → build → build의 delivery_files만 첨부. 모델의 작성 대상은 MD 하나이며 DOCX/PDF를 직접 만들지 않는다.**
+
 ## 0. 시작 — 실제 도구 실행
 
 **GitHub 링크와 보고서 작성 요청을 받으면 다음 행동은 아래 명령의 터미널 도구 호출이다.** 웹 열람은 시작 지침 확인용이다. 채팅에 명령·목차·본문을 출력하거나 사용자에게 실행을 맡기지 않는다. 작성 방식·준비 완료를 되묻지 않는다.
@@ -20,9 +22,9 @@ python -c "import pathlib,tempfile,subprocess; p=pathlib.Path(tempfile.mkdtemp(p
 | 1. 준비 | `python scripts/report_pipeline.py prepare` 종료 0 + READY_TO_AUTHOR_NOT_FINAL_REPORT + 이번 실행의 run_source.json |
 | 2. 작성 | 지정 경로에 이번 모델이 새 report.md 저장 |
 | 3. 조립·검증 | `python scripts/report_pipeline.py build` 종료 0 + PASS_DELIVERY_ASSETS_ONLY |
-| 4. 전달 | 반환된 실제 DOCX 및 가능한 PDF, 해당 파일의 해시 일치 |
+| 4. 전달 | 이번 build의 delivery_files에 지정된 실제 DOCX/PDF만 전달 |
 
-실패하면 실제 명령·종료 코드·오류를 확인하고 원인만 해결한다. 같은 오류 재시도 실패 시 중단한다. **준비 완료 전 본문을 작성하지 않는다.** 이미 웹 기반 작성·임의 변환을 시작했다면 중단하고 위 clone 단계로 복귀한다. 구버전·기존 보고서·웹 기반 DOCX·placeholder 사용 금지. 터미널 부재 또는 준비 실패 시 실제 장애만 보고한다.
+실패하면 실제 명령·종료 코드·오류를 확인하고 원인만 해결한다. 같은 오류 재시도 실패 시 중단한다. **준비 완료 전 본문을 작성하지 않는다.** 이미 웹 기반 작성·임의 변환을 시작했다면 중단하고 위 clone 단계로 복귀한다. 구버전·기존 보고서·웹 기반 DOCX·placeholder 사용 금지. python-docx/Pandoc 등 자체 DOCX/PDF 생성, 표 이미지화, 그림 재생성·일괄 축소 금지. 터미널 부재 또는 준비 실패 시 실제 장애만 보고한다.
 
 ## 1. 준비
 
@@ -50,7 +52,7 @@ python scripts/report_pipeline.py prepare
 
 준비가 지정한 **`report/staging/authoring/report.md`**에 새 학술 산문을 직접 저장한다. 채팅창에 본문을 출력하지 않는다. 이전 초안 재사용 금지. 카드별 의미·상충·한계·판단 근거를 담당 절에서 설명하고 카드 문장을 복사하지 않는다. 전체 사실 카드는 검증에 보존되며 표와 중복되는 수치만 조립 시 자동 정리한다.
 
-제목은 #, 절은 지정된 11개 ##만 허용(부제는 일반 문장). **산문만 작성:** 표, 코드블록, forward SMILES, 이미지 링크/placeholder, 수동 캡션 금지. 자동 사실 카드·표의 값과 그림을 반복 전사하지 말고 의미, 근거, 상충점, 한계를 설명한다. 필요한 핵심 수치의 인용 및 출처 표기는 가능하다. report-rules.md의 절별 기준 및 final-review.md의 오류·누락 목록을 대조한다. 후보의 화학종·역할·수치를 해당 단계/모델/순위 원본과 확인하고, 그림·표·문헌은 실제 해석 문장에 연결한 후 저장한다. 자동 근거·서지 반복을 제거하되 필수 해석은 보존한다. 이번 prepare의 required_figures.json 번호만 참조한다. 한국어 학술문체, A4 20mm, 11pt, 그림 포함 최대 20쪽. 산문 권장 13,500–14,500자(자동 근거 제외), 최종 목표 16–18쪽; 글자 수는 권고이며 실제 페이지 검사가 기준이다.
+제목은 #, 절은 지정된 11개 ##만 허용(부제는 일반 문장). **산문만 작성:** 표, 코드블록, forward SMILES, 이미지 링크/placeholder, 수동 캡션 금지. 조건 12개, 전하·GNORM·EPI·DRFP 수치는 자동 표가 제공한다. 산문에 전체 목록을 되풀이하지 말고 비교에 필요한 핵심값과 해석·근거·상충·한계만 쓴다. 필요한 핵심 수치의 인용 및 출처 표기는 가능하다. report-rules.md의 절별 기준 및 final-review.md의 오류·누락 목록을 대조한다. 후보의 화학종·역할·수치를 해당 단계/모델/순위 원본과 확인하고, 그림·표·문헌은 실제 해석 문장에 연결한 후 저장한다. 자동 근거·서지 반복을 제거하되 필수 해석은 보존한다. 이번 prepare의 required_figures.json 번호만 참조한다. 한국어 학술문체, A4 20mm, 11pt, 그림 포함 최대 20쪽. 산문 권장 13,500–14,500자(자동 근거 제외), 최종 목표 16–18쪽; 글자 수는 권고이며 실제 페이지 검사가 기준이다.
 
 ## 3. 공식 파일 조립·검증
 
@@ -60,10 +62,10 @@ python scripts/report_pipeline.py prepare
 python scripts/report_pipeline.py build
 ```
 
-코드가 동일 본문에 원본 표·SMILES·서지·그림을 삽입하고 페이지·서식을 검사한 뒤 실제 DOCX/PDF를 검증한다. 반환된 docx_path를 추측하거나 직접 변환하지 않는다. [final-review.md](references/final-review.md)의 실제 학술 대조와 출력 기준을 적용한다. `author_prose_check.json`, `preview_content.json`, `preview_proof.json`의 지적을 실제 절과 대조하고 오류만 모아 한 차례 수정한 뒤 같은 build를 실행한다. 검사 통과만을 위한 단어 삭제·추가 금지: 정확한 화학적 의미를 유지하고 REVIEW는 수정 후보로만 판단한다. 원본/해시/시스템 오류를 본문 수정으로 숨기지 않는다. 코드가 그림·표 배치를 먼저 최적화하며 원문·원본 그림을 보존한다. 20쪽 초과 시 중복 문장만 정리하고 필수 해석을 줄이지 않는다. 20쪽 초과·근거/그림 검사 실패는 통과가 아니다. 두 번째 실패 시 기존 MD와 실제 진단을 반환한다.
+코드가 동일 본문에 원본 표·SMILES·서지·그림을 삽입하고 페이지·서식을 검사한 뒤 실제 DOCX/PDF를 검증한다. 반환된 파일을 직접 변환·편집·압축하지 않는다. [final-review.md](references/final-review.md)의 실제 학술 대조와 출력 기준을 적용한다. `author_prose_check.json`, `preview_content.json`, `preview_proof.json`의 지적을 실제 절과 대조하고 오류만 모아 한 차례 수정한 뒤 같은 build를 실행한다. 검사 통과만을 위한 단어 삭제·추가 금지: 정확한 화학적 의미를 유지하고 REVIEW는 수정 후보로만 판단한다. 원본/해시/시스템 오류를 본문 수정으로 숨기지 않는다. 코드가 그림·표 배치를 먼저 최적화하며 원문·원본 그림을 보존한다. 20쪽 초과 시 자동 표의 수치 재나열·방법/종합/결론 반복을 한 번 정리한다. 필수 해석과 모든 표·그림·11pt는 유지한다. 20쪽 초과·근거/그림 검사 실패는 통과가 아니다. 두 번째 실패 시 기존 MD와 실제 진단을 반환한다.
 
 ## 4. 전달
 
-**완료 조건은 이번 build의 PASS_DELIVERY_ASSETS_ONLY 및 실제 전달 DOCX의 SHA 일치(데이터 표 14개·그림 10개·사실 카드 21개 검증)이다.** 반환된 절대경로의 실제 파일을 전달한다. PDF 가능 시 같이 제공한다. DOCX_ONLY_PREVIEW_PAGES_UNVERIFIED이면 검증된 DOCX만 제공하고 PDF 미생성 사유와 페이지 미검증을 알린다. MD는 중간 파일이며 렌더 실패가 해결되지 않은 경우에만 원인과 함께 반환한다.
+**완료 조건은 이번 build의 PASS_DELIVERY_ASSETS_ONLY 및 실제 전달 DOCX의 SHA 일치(데이터 표 14개·그림 10개·사실 카드 21개 검증)이다.** 이번 build가 생성한 delivery_files.json의 절대경로 파일만 그대로 첨부한다(별도 파일 생성 금지). PDF 가능 시 같이 제공한다. DOCX_ONLY_PREVIEW_PAGES_UNVERIFIED이면 검증된 DOCX만 제공하고 PDF 미생성 사유와 페이지 미검증을 알린다. MD는 중간 파일이며 렌더 실패가 해결되지 않은 경우에만 원인과 함께 반환한다.
 
 일반 요청에서 review/session JSON 수작업, 자체 변환, 공식 게시 금지. 실제 파일의 학술적 의미·시각적 품질은 별도 확인한다. 공식 게시를 별도로 요청받고 실증빙이 있는 경우만 final-review의 승인 경로를 사용한다. 교수의 Solar Pro 4 조건은 제출 안내이지 코드의 모델 강제 조건이 아니다.

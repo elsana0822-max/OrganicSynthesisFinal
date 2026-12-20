@@ -51,6 +51,11 @@ def prepare(root: Path = ROOT) -> dict:
 
 def build(root: Path = ROOT) -> dict:
     work = root / WORK
+    # A failed or incomplete rebuild must not leave a stale delivery pointer.
+    # Successful previews themselves are never deleted.
+    delivery_path = work / "delivery_files.json"
+    if delivery_path.exists():
+        delivery_path.unlink()
     receipt_path = work / "run_source.json"
     if not receipt_path.is_file():
         raise ValidationError("Missing run_source.json: run report_pipeline.py prepare before writing")
@@ -88,7 +93,18 @@ def build(root: Path = ROOT) -> dict:
     pdf = root / audit["pdf_path"] if audit.get("pdf_path") else None
     if pdf is not None and digest(pdf) != audit.get("pdf_sha256"):
         raise ValidationError("Exact PDF delivery verification did not pass")
-    return {**audit, "docx_path": str(docx.resolve()),
+    files = [{"path": str(docx.resolve()), "sha256": audit["docx_sha256"]}]
+    if pdf is not None:
+        files.append({"path": str(pdf.resolve()), "sha256": audit["pdf_sha256"]})
+    # Stable, machine-written selection for the agent/file delivery. This is
+    # not an extra approval, and does not replace verify-preview.
+    write_json(delivery_path, {"status": audit["status"], "head_sha": receipt["head_sha"],
+                              "draft_sha256": digest(draft), "files": files,
+                              "page_count_verified": audit.get("page_count_verified"),
+                              "pages": audit.get("pages"),
+                              "pdf_unavailable_reason": audit.get("pdf_unavailable_reason")})
+    return {"delivery_files": files, "delivery_receipt_path": str(delivery_path.resolve()),
+            **audit, "docx_path": str(docx.resolve()),
             "pdf_path": str(pdf.resolve()) if pdf else None,
             "delivery_audit_path": str((docx.parent / "delivery_audit.json").resolve()),
             "preview_content_path": str((docx.parent / "preview_content.json").resolve()),
@@ -108,6 +124,7 @@ def main(argv=None) -> int:
         return 0
     except (ValidationError, OSError, ValueError, KeyError, TypeError) as exc:
         print(f"BLOCKED: {exc}", file=sys.stderr)
+        print("Do not deliver an independently converted DOCX/PDF or resize exhibits. Resolve only the actual blocker; without a successful build, no verified delivery file exists.", file=sys.stderr)
         return 2
 
 

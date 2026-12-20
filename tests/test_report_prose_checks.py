@@ -78,6 +78,29 @@ class ProseChecksTests(unittest.TestCase):
         ))), ["R45_PRECURSOR", "METHOXIDE_BASE", "ACID_ACTIVATION"])
         self.assertEqual(self.check("R05는 R04와 동일한 pyrazole을 사용한다. NaOMe는 강염기이다. carbonyl 산 활성화와 hydrazine 양성자화는 구분한다."), [])
 
+    def test_dec20_v2_execution_claims_and_leaks(self):
+        self.assertCountEqual(self.check("\n".join((
+            "HCl은 재시도 없이 E02 값을 그대로 사용한다.",
+            "KOWWIN v1.68으로 Celecoxib의 log Kow 3.47을 사용자 입력하였고, MPBPWIN으로 추정하였다.",
+            "전하 값은 해당 계산 시도의 ID와 원자 번호를 명시하여 보고해야 한다.",
+            "O–H 방식 기반 pKa 개념을 C–H나 N–H에 그대로 적용하는 것은 금지된다.",
+            "S01과 S02를 별도의 단락으로 논의한 뒤 종합한다.",
+        ))), ["MOPAC_HCL_RETRY", "EPI_KOWWIN_INPUT", "INSTRUCTION_LEAK", "INSTRUCTION_LEAK", "INSTRUCTION_LEAK"])
+        self.assertEqual(self.check("HCl은 재시도 결과 GNORM이 악화되어 E02 값을 유지하였다. KOWWIN log Kow 3.47을 WSKOWWIN에 사용자 입력하였다. 원자 번호와 pKa 해석에는 한계가 있다."), [])
+
+    def test_v2_candidate_role_labels_and_omission_review(self):
+        from report_claim_checks import source_conditions, condition_claims
+        records = source_conditions(FACTS, ROOT)
+        bad = "ASKCOS 1순위는 MTBE (role=SOLVENT), NaOMe (role=BASE)이다."
+        good = "ASKCOS 1순위는 MTBE (UNKNOWN), NaOMe (UNKNOWN)이다."
+        self.assertEqual([c for c,_ in condition_claims(bad, "S01 조건 및 물성 검토", records)], ["CONDITION_ROLE"]*2)
+        self.assertEqual(list(condition_claims(good, "S01 조건 및 물성 검토", records)), [])
+        source = "\n".join("## " + h + "\n" + ("ASKCOS 상위 3개 후보는 다음과 같다. 2순위는 점수 0.0301, 용매 MTBE, methanol, NaOMe이다." if i==3 else "검토 문장.") for i,h in enumerate(HEADINGS))
+        findings = check_author_prose(source, FACTS, ROOT)
+        self.assertIn(("ASKCOS_ROLE_REVIEW", "REVIEW"), [(f["code"], f["severity"]) for f in findings])
+        self.assertIn(("S01_RANK2_REVIEW", "REVIEW"), [(f["code"], f["severity"]) for f in findings])
+        self.assertFalse(any(f["severity"] == "ERROR" for f in findings))
+
     def test_no_forced_duplication(self):
         self.assertEqual(self.check("자동 표의 근거를 비교해 해석한다."), [])
 

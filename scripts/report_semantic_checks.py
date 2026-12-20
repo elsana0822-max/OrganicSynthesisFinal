@@ -605,6 +605,11 @@ def analysis_review_findings(text):
     # Check multiple distinct pieces of evidence in the responsible section;
     # adding the missing word alone does not demonstrate a scientific argument.
     targeted = [
+        ("모델과 연구 방법", ("MCTS","Monte Carlo","몬테카를로"), ("template","템플릿"), ("OpenCode",), ("Pi",), ("Feynman",), ("미실행","수행하지","비교하지","비교 불가"), "목표→stock 탐색 방식 및 실제 harness 확인/동일 모델 비교 미실행"),
+        ("S02 조건 및 물성 검토", ("0.08",), ("저용해","용해성","용해도"), ("ethyl acetate","아세트산 에틸","에틸 아세테이트"), ("분리","workup","work-up"), "염산염의 ethanol 저용해성에 따른 문헌 농도 선택과 ethyl acetate 분리 개선"),
+        ("수율 모델 성능과 적용 범위", ("milligram","밀리그램"), ("HCl","[ClH]","염산염"), ("CalculatedYield","TextMinedYield","산술평균","라벨"), ("699","범위 밖"), "Yield-BERT 실제 checkpoint/염산염 없는 S02 입력, DRFP label 평균과 699행 제외를 누출과 구분"),
+        ("MOPAC 전자구조 분석", ("78.4",), ("재시도","후속"), ("HCl","염화수소"), ("DMSO","같은 용매","동일 용매"), "COSMO 유전율 및 HCl 재시도에서 E02 유지 이유와 동일 용매 산성도 해석"),
+        ("구조 시각화와 반응 중심 접근성", ("4-MAP","메틸아세토페논","methylacetophenone"), ("ETFA","ethyl trifluoroacetate"), ("4.758","alpha_C","α-C"), ("3.052","3.053","ester carbonyl","에스터 카보닐"), "S01 α-C/ETFA 자체 접근성 자료와 DS 세 구조에서 실제 관찰한 배치(수치 전수 반복 불필요)"),
         ("S01 조건 및 물성 검토", ("MTBE",), ("NaOMe","methoxide","메톡사이드"), ("THF",), ("NaH",), ("알콕시","교환","transesterification","에스터 교환"), ("우선","검토","후보"), "두 rank3 후보의 산중화/강염기·친핵성·용매 및 물성 비교"),
         ("S02 조건 및 물성 검토", ("에탄올","ethanol"), ("양성자화","protonation","친핵성 감소"), ("탈수","평형"), ("고체","solid","MP보다 낮","MP 이하"), ("분리","work-up"), "EtOH 공통성, 온도/염형, 산 활성화와 N 양성자화, 물, 순물질 MP 및 문헌 분리 개선"),
         ("S02 조건 및 물성 검토", ("log Kow","logKow","분배"), ("logS","log S","수용해도"), ("증기압","vapor pressure"), "Celecoxib EPI 물성의 의미와 분리/실측 한계"),

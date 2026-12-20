@@ -24,7 +24,7 @@ python scripts/report_pipeline.py prepare
 python scripts/report_pipeline.py build
 ```
 
-**PASS_DELIVERY_ASSETS_ONLY 및 반환된 실제 DOCX/PDF 경로를 확인하고 파일을 전달한다.** PDF 변환이 불가능하면 검증된 DOCX와 미검증 사유를 전달한다. 준비 전 본문 출력 금지. 실행 불가 시 실제 명령·오류를 보고한다.
+**PASS_DELIVERY_ASSETS_ONLY 후 build의 delivery_files 경로에 있는 실제 파일만 첨부한다.** `report/staging/authoring/delivery_files.json`은 코드가 생성하는 이번 실행의 전달 목록이다. 별도 DOCX/PDF 작성·표 이미지화·그림 크기 변경·Markdown 직접 변환 금지(페이지 초과 시에도 동일). PDF 변환이 불가능하면 검증된 DOCX와 미검증 사유를 전달한다. 준비 전 본문 출력 금지. 실행 불가 시 실제 명령·오류를 보고한다.
 
 - 상태: `docs/STATUS.md`
 - 필수 Skill: `skill/synthesis-report/SKILL.md` 및 `skill/synthesis-report/references/` 전체
