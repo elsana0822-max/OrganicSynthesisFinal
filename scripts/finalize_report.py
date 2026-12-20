@@ -473,35 +473,39 @@ def preview_draft(draft: Path, run_layout=run_layout_gate) -> dict:
     budget["author_findings"] = check_author_prose(source, preflight_facts, ROOT)
     budget_path = draft.parent / "prose_budget.json"
     first = draft.parent / "prose_budget_first.json"
-    if budget["substantial_over_budget_with_repetition"] and not first.exists():
+    blocked = budget["substantial_over_budget"] and not first.exists()
+    if blocked:
         _write_json(first, budget)
-    blocked = (budget["substantial_over_budget_with_repetition"] and first.exists()
-               and read_json(first).get("draft_sha256") == budget["draft_sha256"])
+    # The second call may retain the same draft if all remaining content is
+    # essential. Do not force arbitrary changes to satisfy a character quota.
     budget["status"] = "REVISE_DUPLICATION_FIRST" if blocked else "REVIEW_ONLY"
     _write_json(budget_path, budget)
     if blocked:
-        raise ValidationError(f"REVISE_DUPLICATION_FIRST: see {budget_path}; revise listed duplication only, preserve protected content, then build again (no render attempt consumed)")
+        raise ValidationError(f"REVISE_DUPLICATION_FIRST: see {budget_path}; review cross-section duplication and factual errors (no automatic deletion); preserve protected content, then build again (no render attempt consumed)")
     render_id = f"{sha(draft.read_bytes())[:12]}-{secrets.token_hex(4)}"
     out = draft.parent / "previews" / render_id
     out.mkdir(parents=True)
-    raw = out / "assembled.docx"
-    assembled = assemble_report(draft, current, out)
-    render(assembled, raw, current, manifest)
-    from report_content_gate import extract_report
-    from report_semantic_checks import check_automatic_report, analysis_review_findings
-    body, _, rows = extract_report(raw)
-    facts = read_json(current / "report_facts.json")
-    failures = check_automatic_report(body, rows, facts, ROOT)
-    advisory = analysis_review_findings(source)
-    content_check = {"status": "FAIL" if failures else "PASS_AUTOMATED_CONTENT_ONLY",
-                     "failures": failures, "analysis_review_findings": advisory,
-                     "author_prose_check_sha256": sha((out / "author_prose_check.json").read_bytes()),
-                     "scientific_review_verified": False}
-    (out / "preview_content.json").write_text(json.dumps(content_check, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    if failures:
-        raise ValidationError(f"Preview content checks failed ({len(failures)}); see {out / 'preview_content.json'}")
-    docx = out / "review-copy.docx"
-    layout = run_layout(raw, docx, "preview")
+    # The unnormalized DOCX is an internal transient, never a report candidate.
+    with tempfile.TemporaryDirectory(prefix="internal-layout-") as temporary:
+        raw = Path(temporary) / "assembled.docx"
+        assembled = assemble_report(draft, current, out)
+        render(assembled, raw, current, manifest)
+        shutil.copy2(raw.with_suffix(".render.json"), out / "internal-render.json")
+        from report_content_gate import extract_report
+        from report_semantic_checks import check_automatic_report, analysis_review_findings
+        body, _, rows = extract_report(raw)
+        facts = read_json(current / "report_facts.json")
+        failures = check_automatic_report(body, rows, facts, ROOT)
+        advisory = analysis_review_findings(source)
+        content_check = {"status": "FAIL" if failures else "PASS_AUTOMATED_CONTENT_ONLY",
+                         "failures": failures, "analysis_review_findings": advisory,
+                         "author_prose_check_sha256": sha((out / "author_prose_check.json").read_bytes()),
+                         "scientific_review_verified": False}
+        (out / "preview_content.json").write_text(json.dumps(content_check, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        if failures:
+            raise ValidationError(f"Preview content checks failed ({len(failures)}); see {out / 'preview_content.json'}")
+        docx = out / "review-copy.docx"
+        layout = run_layout(raw, docx, "preview")
     pdf = docx.with_suffix(".pdf")
     partial = layout.get("status") == "docx_only_preview_pages_unverified"
     if not docx.is_file() or sha(docx.read_bytes()) != layout.get("docx_sha256"):

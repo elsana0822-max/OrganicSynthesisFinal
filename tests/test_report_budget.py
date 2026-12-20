@@ -73,6 +73,36 @@ class BudgetTests(unittest.TestCase):
                 self.assertFalse((p.parent/"previews").exists())
                 self.assertEqual(json.loads((p.parent/"prose_budget.json").read_text())["status"],"REVISE_DUPLICATION_FIRST")
 
+    def test_paraphrase_across_sections_and_oversize_without_exact_repeat(self):
+        source=draft({
+            HEADINGS[1]:"Yield-BERT는 일치하는 scaler를 확보하지 못했다.",
+            HEADINGS[5]:"Yield-BERT의 평균 및 표준편차가 부재하여 역변환이 불가능하다.",
+            HEADINGS[8]:"Yield-BERT에서 scaler 미확인으로 수율 환산이 제한된다. 새로운 문헌 비교는 유지한다.",
+        })
+        out=diagnose(source,FACTS,ROOT)
+        candidates=[x for x in out["redundancy_candidates"] if x["kind"]=="CROSS_SECTION_TOPIC"]
+        self.assertTrue(candidates)
+        self.assertTrue(all(x["preferred_section"]==HEADINGS[5] for x in candidates))
+        self.assertTrue(diagnose(draft({HEADINGS[0]:"연구 설명 "*3000}),FACTS,ROOT)["substantial_over_budget"])
+
+    def test_current_report_science_regressions(self):
+        source=draft({
+            HEADINGS[0]:"Celecoxib은 1,5-이치환 pyrazole 골격이다.",
+            HEADINGS[2]:"R01은 pyrrole 유사 고리 열림이다. S01의 반응 메커니즘은 전형적인 염기 촉매 Claisen 축합이다.",
+            HEADINGS[3]:"ASKCOS 상위 온도는 영하 수십 °C 범위이다.",
+            HEADINGS[5]:"Yield-BERT의 표준화 출력 null이다.",
+            HEADINGS[7]:"MOPAC의 원자 6, 9와 RDKit의 C5, C8은 동일 탄소가 아니다.",
+        })
+        codes={x["code"] for x in check_author_prose(source,FACTS,ROOT) if x["severity"]=="ERROR"}
+        self.assertTrue({"CELECOXIB_SUBSTITUTION","R01_WRONG_RING","S01_CLAISEN_CATALYTIC","S01_TEMP_RANGE","YIELDBERT_RAW_NULL","RDKIT_ATOM_MAPPING"} <= codes, codes)
+        corrected=draft({
+            HEADINGS[0]:"Celecoxib은 1,3,5-삼치환 pyrazole 골격이다.",
+            HEADINGS[2]:"S01은 염기 매개 Claisen 축합이며 염기가 소비된다.",
+            HEADINGS[5]:"Yield-BERT의 표준화 출력은 null이 아니며 채택 % 수율만 null이다.",
+            HEADINGS[7]:"MOPAC 원자 6, 9와 RDKit C5, C8은 동일 탄소이다.",
+        })
+        self.assertFalse([x for x in check_author_prose(corrected,FACTS,ROOT) if x["severity"]=="ERROR"])
+
     def test_new_explicit_errors(self):
         s=draft({
             HEADINGS[5]:"문헌 S02 수율 90%와 20시간 반응이 보고되었다.",

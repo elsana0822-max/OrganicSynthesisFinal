@@ -184,11 +184,21 @@ def explicit_science_conflicts(sentence, section):
         ("YIELD_NULL_DOMAIN", r"(?:null|미채택|미산출).{0,100}(?:모델의?\s*)?적용\s*(?:가능\s*)?영역\s*밖.{0,15}(?:나타낸|의미한|입증한|확정한)", "null은 채택할 % 미산출이다. Yield-BERT 적용 영역 미확인과 BH 전용 모델의 확인된 OOD를 구분한다."),
         ("DRFP_LEAK_CAUSE", r"(?:중복\s*누출|split\s*누출).{0,100}(?:산술평균|추출\s*불확실성).{0,25}(?:기인|원인|때문)", "공식 split 동일 반응 중복과 특허 추출/평균 label 품질은 별개 문제이다."),
         ("RD_ACCESS_DIRECTION", r"(?:작은|짧은|더\s*작은|더\s*짧은)\s*(?:최근접\s*)?(?:거리|중앙값).{0,45}(?:접근\s*가능성이?\s*(?:상대적으로\s*)?높|접근이?\s*더\s*용이)", "최근접 거리의 작은 값은 분자 내 차폐 가능성을 시사한다. 방향별/기준별 비교 없이 접근 우세를 단정하지 않는다."),
+        ("RDKIT_ATOM_MAPPING", r"(?:MOPAC|원자).{0,55}(?:6.{0,15}9).{0,50}(?:C5.{0,15}C8).{0,35}(?:동일|같은)\s*(?:탄소|원자)(?:가|이)?\s*아니", "diketone MOPAC 1-based C6/C9는 RDKit 0-based C5/C8과 동일 물리적 원자이다."),
+        ("YIELDBERT_RAW_NULL", r"(?:Yield[- ]?BERT).{0,30}(?:표준화\s*출력|standardized\s*output|normalized\s*output)(?:값)?(?:은|이|는|가|의)?\s*(?:[:=]\s*)?null", "Yield-BERT 표준화 raw 두 값은 존재한다. scaler 부재로 채택 가능한 % 수율만 null이다."),
+        ("S01_TEMP_RANGE", r"(?:ASKCOS|온도).{0,70}영하\s*수십\s*(?:°\s*C|도)", "S01 ASKCOS 실제 상위 3개는 약 −5.03~−2.42 °C이다. 영하 수십 도가 아니다."),
+        ("S01_CLAISEN_CATALYTIC", r"(?:염기\s*촉매|base[- ]cataly[sz]ed)\s*Claisen", "S01은 염기 매개 Claisen 축합. 문헌 sodium 1.4당량 및 생성물 탈양성자화로 염기가 소비된다."),
+        ("R01_WRONG_RING", r"pyrrole\s*(?:유사\s*)?고리\s*(?:열림|절단|개환)", "R01은 pyrazole의 역합성적 절단/고리화 역변환이며 pyrrole 고리가 아니다."),
+        ("CELECOXIB_SUBSTITUTION", r"1\s*,\s*5\s*[-–]?\s*(?:이치환|disubstituted)\s*pyrazole", "Celecoxib은 N1/C3/C5 삼치환 pyrazole (1,5-diaryl, C3-CF3)."),
         ("S01_WORKUP", r"후처리\s*중화\s*단계", "SR2021 S01 batch에는 별도 산성 중화 후처리가 명시되지 않았다. 생성물 탈양성자화와 실제 분리 작업을 구분한다."),
     ]
     for code, pattern, message in rules:
         m = re.search(pattern, s, re.I)
         if not m:
+            continue
+        if code == "S01_CLAISEN_CATALYTIC" and (not (section.startswith("S01") or "S01" in s) or re.search(r"아니|않|일반적으로|일반적인|엄밀히",s)):
+            continue
+        if code == "YIELDBERT_RAW_NULL" and re.search(r"null\s*(?:이\s*)?(?:아니|아닌)",s,re.I):
             continue
         if code == "S02_ACETATE_PRODUCT" and not (section.startswith("S02") or "S02" in s or section == "종합 논의"):
             continue

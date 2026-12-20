@@ -139,5 +139,6 @@ class ReportPipelineTests(unittest.TestCase):
             self.assertEqual(result["status"], "PASS_DELIVERY_ASSETS_ONLY")
             self.assertEqual((result["data_tables"], result["embedded_images"], result["source_fact_cards"]), (14, 10, 21))
             self.assertTrue(Path(result["docx_path"]).is_file())
+            self.assertFalse(list(work.rglob("assembled.docx")))
             self.assertFalse(result["page_count_verified"])
             self.assertIsNone(result["pdf_path"])

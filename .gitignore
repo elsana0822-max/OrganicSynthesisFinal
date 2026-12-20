@@ -41,3 +41,6 @@ runs/test-*/
 runs/smoke-*/
 .DS_Store
 Thumbs.db
+
+# Transient authoring outputs are local; never submit staging files.
+/report/staging/
