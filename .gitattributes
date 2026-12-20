@@ -3,3 +3,6 @@ archive/historical_handoffs/** -text
 prompts/REPORT_IN_OPEN_CODE.md -text whitespace=-blank-at-eol
 runs/celecoxib-20261214-experiment01-askcos-local/report_bundle.json -text whitespace=-blank-at-eol
 runs/celecoxib-20261214-experiment01-askcos-local/opencode/current/** -text whitespace=-blank-at-eol
+
+# Preserve byte-exact experiment evidence on every OS.
+runs/celecoxib-20261214-experiment01-askcos-local/** -text
