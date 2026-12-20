@@ -10,8 +10,8 @@
 - 필수 Skill: `skill/synthesis-report/SKILL.md` 및 `skill/synthesis-report/references/` 전체
 - 단일 활성 자료: `runs/celecoxib-20261214-experiment01-askcos-local/opencode/current/`
 - 단일 요청 파일: `prompts/REPORT_IN_OPEN_CODE.md`
-- current 검증: `python scripts/current_report_handoff.py ensure` (지침만 변경된 경우 자동 갱신)
-- 검토용 실제 조립: `python scripts/finalize_report.py preview-draft --draft report/staging/<session-id>/report.md` (일반 보고서 작성·변환은 이 명령을 사용; 원본 표·SMILES·실제 그림·페이지·서식 검사, 세션 증빙이나 수동 해시 기록 불필요, 최종 승인 아님). 실제 DOCX와 동일 DOCX의 PDF 전달이 기본이며, PDF 변환 불가 시 검증된 DOCX만 전달하고 실제 페이지 수 미검증을 명시한다. MD는 중간 산출물이다.
+- 먼저 Skill의 명령으로 최신 GitHub를 clone하고, 같은 루트에서 `python scripts/start_report.py` 실행. 종료 0 및 READY_TO_AUTHOR_NOT_FINAL_REPORT 확인 후에만 본문 작성. 지침만 변경된 경우 current 자동 갱신, 실험 재실행 없음.
+- 검토용 실제 조립: `python scripts/finalize_report.py preview-draft --draft report/staging/<session-id>/report.md` (일반 보고서 작성·변환은 이 명령을 사용; 원본 표·SMILES·실제 그림·페이지·서식 검사, 세션 증빙이나 수동 해시 기록 불필요, 최종 승인 아님). 실제 DOCX와 동일 DOCX의 PDF 전달이 기본이며, PDF 변환 불가 시 검증된 DOCX만 전달하고 실제 페이지 수 미검증을 명시한다. MD는 중간 산출물이다. 전달 전에 `python scripts/finalize_report.py verify-preview --docx <실제 docx_path>` 실행 후 PASS_DELIVERY_ASSETS_ONLY를 확인한다.
 - 별도 `report/final/` 게시 요청과 실제 검수 증거가 있을 때만 공식 렌더: `python scripts/finalize_report.py render-draft --draft report/staging/<session-id>/report.md --review report/staging/<session-id>/review.json --session-record report/staging/<session-id>/session_record.json`
 - 사람의 전체 페이지 검토 후 승인: `python scripts/finalize_report.py approve-render --render-dir report/staging/<session-id>/renders/<render-id> --review report/staging/<session-id>/review.json --session-record report/staging/<session-id>/session_record.json --visual-review report/staging/<session-id>/renders/<render-id>/visual_review.json`
 

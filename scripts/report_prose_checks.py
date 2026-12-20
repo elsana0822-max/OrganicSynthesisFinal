@@ -52,15 +52,25 @@ def check_author_prose(source, facts, root):
                             f"{step} 표준화 원출력 {val} ≠ 원본 {outputs[step]:.10g}. 자동 표를 참조하거나 정확히 수정.")
         # Check explicit medians for named, 0-based hydrazine atoms at 2.5 Å.
         if ("hydrazin" in lower or "히드라진" in line or "하이드라진" in line) and re.search(r"2\.5\s*Å", line):
-            atoms = list(re.finditer(r"(?<![A-Za-z0-9])N[01](?![A-Za-z0-9])", line, re.I))
+            # Parenthetical atom mapping can precede the actual claims:
+            # "(N0 말단, N1 aryl-bound) ... 말단 질소의 중앙값 ...".
+            # Bound each value to the closest explicit atom or chemical-site
+            # subject, not to the last index mentioned in a mapping legend.
+            atoms = list(re.finditer(
+                r"(?<![A-Za-z0-9])N[01](?![A-Za-z0-9])|"
+                r"말단\s*(?:질소|N)(?![0-9])|terminal\s+(?:nitrogen|N)(?![0-9])|"
+                r"aryl[- ](?:bound|결합)\s*(?:질소|nitrogen|N)(?![0-9])",
+                line, re.I))
             for idx, atom in enumerate(atoms):
                 span = line[atom.end():atoms[idx+1].start() if idx+1 < len(atoms) else len(line)]
                 v = re.search(r"(?:중앙값|median)[^;\n]{0,35}?(\d+\.\d{2,})\s*Å", span, re.I)
-                if v and atom.group().upper() in medians:
-                    name = atom.group().upper()
-                    if not rounded_equal(v.group(1), medians[name]):
-                        add("RDKIT_N_MEDIAN", lineno,
-                            f"hydrazine {name} 2.5 Å 중앙값 {v.group(1)} ≠ 원본 {medians[name]} Å. 최소값과 구분.")
+                if not v:
+                    continue
+                label = atom.group().upper()
+                name = label if label in medians else "N0" if label.startswith(("말단", "TERMINAL")) else "N1"
+                if not rounded_equal(v.group(1), medians[name]):
+                    add("RDKIT_N_MEDIAN", lineno,
+                        f"hydrazine {name} 2.5 Å 중앙값 {v.group(1)} ≠ 원본 {medians[name]} Å. 최소값과 구분.")
         if re.search(r"\bBH\s*\(\s*Bristol[-– ]Myers", line, re.I):
             add("BH_IDENTITY", lineno, "BH는 Buchwald–Hartwig C–N coupling 반응군이며 기업명 약어가 아니다.")
         # Only explicit shared-temperature claims; valid comparisons and
@@ -97,6 +107,23 @@ def check_author_prose(source, facts, root):
                 add("CHARGE_INFERENCE", lineno, "선택 전하만으로 말단 N의 CF3-side 공격을 지지할 수 없다. 문헌 연결성과 접근성을 구분.")
             if re.search(r"(?:scaler|정규화 정보|mean/std).{0,20}(?:불일치|일치하지 않)", sentence, re.I) and not re.search(r"미확인|부재|확보|없|아니", sentence):
                 add("YIELDBERT_SCALER", lineno, "일치하는 checkpoint scaler가 확보되지 않았으며 불일치 자체를 검증한 것이 아니다.")
+        # Narrow explicit conflicts; complex chemistry is a review item, not
+        # a keyword-count requirement. Every rule permits correct caveats.
+        for sentence in re.split(r"(?<=[.!?])\s+", line):
+            if (re.search(r"R05.{0,100}다른\s*(?:pyrazole|피라졸)\s*(?:유도체|전구체)", sentence, re.I)
+                    and not re.search(r"아니|않|동일|같은", sentence)):
+                add("R45_PRECURSOR", lineno, "R04/R05 피라졸 전구체는 동일하며 aryl F/Br이 다르다.")
+            if (re.search(r"(?:NaOMe|sodium methoxide|메톡사이드)(?:\s*\([^)]*\))?(?:는|은|이|가)?\s*(?:약염기|약한 염기)", sentence, re.I)
+                    and not re.search(r"아니|않|상대적|NaH보다", sentence)):
+                add("METHOXIDE_BASE", lineno, "NaOMe는 강염기이자 친핵체; 실제 enolate 평형은 용매와 산성도에 따라 평가.")
+            if re.search(r"산 활성화\s*\(hydrazinium 형성", sentence, re.I):
+                add("ACID_ACTIVATION", lineno, "carbonyl 산 활성화와 hydrazine 양성자화에 따른 친핵성 감소는 구분한다.")
+            if re.search(r"생성열.{0,40}분자의 상대적 안정성", sentence):
+                add("HEAT_REFERENCE", lineno, "조성이 다른 분자의 생성열을 단순 안정성 순위로 비교하지 않는다.", "REVIEW")
+            if re.search(r"중성 HCl.{0,60}chloride.{0,60}단정할 수 없", sentence, re.I):
+                add("CL_ROLE_REVIEW", lineno, "Cl/[ClH]의 그래프는 중성 HCl이며 불확실한 것은 반응 내 역할·당량이다.", "REVIEW")
+            if re.search(r"실제 픽셀·축·범례.{0,80}확인.{0,30}서술|모델이 단순히 도구 이름을 나열", sentence):
+                add("INSTRUCTION_LEAK", lineno, "작성 지시 대신 실제 그림에서 관찰한 내용과 한계를 기술.", "REVIEW")
         # Positive inference from a pure-component melting point is not
         # evidence of dissolution. Check the local inference, not all MP text.
         for sentence in re.split(r"(?<=[.!?])\s+", line):

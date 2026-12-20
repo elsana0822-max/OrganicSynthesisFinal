@@ -63,6 +63,19 @@ class ProseChecksTests(unittest.TestCase):
         self.assertCountEqual(codes, ["R03_PRECURSOR","CHARGE_INFERENCE","YIELDBERT_SCALER"])
         self.assertEqual(self.check("R03은 p-methylacetophenone이다. 말단 N의 CF3 공격을 전하만으로 지지할 수 없다. 일치하는 scaler를 확보하지 못했다."), [])
 
+    def test_site_subjects_not_parenthetical_mapping(self):
+        original = "Hydrazine 부분의 두 질소(N0 말단, N1 aryl-bound)에서는 N outward 방향의 2.5 Å probe에 대해 말단 질소의 거리 중앙값 4.741 Å, 최소값 4.682 Å, aryl-bound 질소의 중앙값 3.487 Å, 최소값 3.486 Å이 기록되었다."
+        self.assertEqual(self.check(original), [])
+        self.assertCountEqual(self.check(original.replace("4.741", "3.487",1)), ["RDKIT_N_MEDIAN"])
+
+    def test_recent_chemistry_errors(self):
+        self.assertCountEqual(self.check("\n".join((
+            "R05는 p-bromobenzenesulfonamide와 다른 pyrazole 유도체를 제안한다.",
+            "Sodium methoxide(NaOMe)는 약염기이자 친핵체이다.",
+            "Hydrazine 유도체의 산 활성화(hydrazinium 형성)와 친핵성을 고려한다.",
+        ))), ["R45_PRECURSOR", "METHOXIDE_BASE", "ACID_ACTIVATION"])
+        self.assertEqual(self.check("R05는 R04와 동일한 pyrazole을 사용한다. NaOMe는 강염기이다. carbonyl 산 활성화와 hydrazine 양성자화는 구분한다."), [])
+
     def test_no_forced_duplication(self):
         self.assertEqual(self.check("자동 표의 근거를 비교해 해석한다."), [])
 

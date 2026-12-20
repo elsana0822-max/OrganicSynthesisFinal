@@ -163,7 +163,12 @@ def main(argv=None) -> int:
     prep = sub.add_parser("prepare", help="Archive prior current and regenerate fixed current; no model call")
     args = parser.parse_args(argv)
     try:
-        result = select_latest_verified_handoff() if args.command == "verify" else prepare_current()
+        if args.command == "verify":
+            result = select_latest_verified_handoff()
+        elif args.command == "ensure":
+            result = ensure_current()
+        else:
+            result = prepare_current()
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0
     except (ValidationError, OSError, UnicodeError, KeyError, TypeError, ValueError) as exc:
@@ -173,3 +178,4 @@ def main(argv=None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
