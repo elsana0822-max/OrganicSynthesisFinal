@@ -36,10 +36,42 @@ def check_author_prose(source, facts, root):
                and float(x["path_distance_A"]) == 2.5}
     section = ""
     repeated_rows = 0
+    seen_sentences = {}
+    bibliography_ids = set()
     for lineno, line in enumerate(source.splitlines(), 1):
         if line.startswith("## "):
             section = line[3:].strip()
         lower = line.casefold()
+        # Only author-written references are inspected here, before the five
+        # source-bound references are automatically inserted by the assembler.
+        if section == "참고문헌" and not line.startswith("## "):
+            automatic_refs = (
+                r"10\.1039/D0RE00346H|Scholtz.{0,100}Riley|Improved batch and flow syntheses",
+                r"Reich.{0,35}Bordwell|pka-compilation-reich-bordwell",
+                r"MOPAC\s*pKa\s*(?:문서|documentation|manual)|openmopac\.net/Manual/pka\.html",
+                r"Claisen mechanism reference|chemistry\.ucr\.edu.{0,100}Chapter18",
+                r"github\.com/schwallergroup/synthex|schwallergroup/synthex|SynthEx.{0,100}(?:upstream repository|GitHub)",
+            )
+            if any(re.search(pattern, line, re.I) for pattern in automatic_refs):
+                add("AUTO_REFERENCE_DUPLICATION", lineno,
+                    "자동 삽입되는 SR2021·Reich–Bordwell·MOPAC pKa·Claisen·SynthEx 저장소 서지를 산문에서 재기재하지 않는다.")
+            else:
+                ids = {re.sub(r"^https?://(?:dx\.)?doi\.org/", "", x.rstrip(".,;)]").casefold())
+                       for x in re.findall(r"10\.\d{4,9}/[^\s<>]+|https?://[^\s<>]+", line, re.I)}
+                if bibliography_ids & ids:
+                    add("REFERENCE_DUPLICATION", lineno, "동일 DOI/URL의 중복 참고문헌을 한 항목으로 통합한다.")
+                bibliography_ids.update(ids)
+        # Exact repeated long sentences are review signals, not page limits
+        # or mandatory phrase counts. Do not flag short necessary terminology.
+        if section and section != "참고문헌" and not line.startswith("## "):
+            for sentence in re.split(r"(?<=[.!?])\s+", line):
+                key = re.sub(r"\s+", " ", sentence.strip()).casefold()
+                if len(key) >= 55:
+                    if key in seen_sentences:
+                        add("REPEATED_PROSE", lineno,
+                            f"{seen_sentences[key]}행과 같은 긴 문장. 담당 절에 한 번만 설명할 수 있는지 검토.", "REVIEW")
+                    else:
+                        seen_sentences[key] = lineno
         # Scoped raw-output claims only; do not require any number to be repeated.
         if re.search(r"표준화|standardized|raw\s*출력|원출력", lower):
             stages = list(dict.fromkeys(re.findall(r"(?<![A-Za-z0-9])S0[12](?![A-Za-z0-9])", line, re.I)))
@@ -93,12 +125,12 @@ def check_author_prose(source, facts, root):
                 add("WATER_SPECIES", lineno, "조건 SMILES O는 물(H2O)이며 단일 산소 원자가 아니다. O2는 산소 분자, 오존은 O3.")
             if re.search(r"Discovery Studio.*25\.1\.0\.25284", sentence, re.I):
                 add("DS_VERSION", lineno, "실제 Experiment06 Client 버전은 25.1.0.24284이다.")
-        if re.search(r"(?:전체 2D 반응식은|핵심 서지는|표·SMILES·핵심 서지는).{0,60}(?:코드가 삽입|코드에서 자동 삽입|원본에서 생성)|입증했다고 쓰지 않는다|DS 정량 계산을 했다고 쓰지 않는다|후보 우선 판단의 이유와 불확실성을 명시한다", line):
+        if re.search(r"(?:전체 2D 반응식은|핵심 서지는|표·SMILES·핵심 서지는).{0,60}(?:코드가 삽입|코드에서 자동 삽입|원본에서 생성|자동 삽입된다)|입증했다고 쓰지 않는다|DS 정량 계산을 했다고 쓰지 않는다|후보 우선 판단의 이유와 불확실성을 명시한다|실제 확인된 출처만 기재한다|실제 관찰되는 공간 배치를.{0,25}기술하되|실제 축·범례를 준용하여 삽입|(?:DS|Discovery Studio).{0,70}수행했다고 기술하지 않는다", line):
             add("INSTRUCTION_LEAK", lineno, "보고서 본문에 작성 지침/자동 조립 안내를 넣지 않는다. 실제 연구 결과와 해석만 서술.")
         for sentence in re.split(r"(?<=[.!?])\s+", line):
             if (re.search(r"R03", sentence, re.I)
-                    and re.search(r"(?<![\w-])acetophenone", sentence, re.I)
-                    and not re.search(r"p[-– ]methyl|4[-– ]methyl|4-MAP|아니|않", sentence, re.I)):
+                    and re.search(r"(?<![\w-])acetophenone|아세토페논", sentence, re.I)
+                    and not re.search(r"p[-– ]methyl|4[-– ]methyl|4-MAP|(?:4|p)[-– ]?메틸|아니|않", sentence, re.I)):
                 add("R03_PRECURSOR", lineno, "R03 ketone은 p-methylacetophenone(4-MAP)이다.")
             if (re.search(r"말단\s*N|terminal\s*N", sentence, re.I)
                     and re.search(r"CF[₃3]", sentence, re.I)
@@ -110,6 +142,13 @@ def check_author_prose(source, facts, root):
         # Narrow explicit conflicts; complex chemistry is a review item, not
         # a keyword-count requirement. Every rule permits correct caveats.
         for sentence in re.split(r"(?<=[.!?])\s+", line):
+            if (re.search(r"후처리(?:에서|시|에| 과정에서).{0,24}탈양성자화(?:되|한|하는|한다|된다|함)", sentence)
+                    and not re.search(r"아니|않|구분|잘못", sentence)):
+                add("CLAISEN_WORKUP", lineno,
+                    "Claisen형 생성물 탈양성자화는 염기성 반응 중 일어난다. 실제 문헌 후처리와 구분한다.")
+            if (re.search(r"전체\s*(?:2D\s*)?(?:반응식|합성\s*경로)\s*(?:그림)?\s*\(그림\s*9\)|그림\s*9(?:[은는이가의]|\s).{0,25}전체\s*(?:2D\s*)?(?:반응식|합성\s*경로)", sentence, re.I)
+                    and not re.search(r"아니|않|별개|구분", sentence)):
+                add("FIGURE_9_MAPPING", lineno, "그림 1은 전체 합성 경로, 그림 9는 반응 중심 원자 매핑, 그림 10은 접근 방향이다.")
             if (re.search(r"R05.{0,100}다른\s*(?:pyrazole|피라졸)\s*(?:유도체|전구체)", sentence, re.I)
                     and not re.search(r"아니|않|동일|같은", sentence)):
                 add("R45_PRECURSOR", lineno, "R04/R05 피라졸 전구체는 동일하며 aryl F/Br이 다르다.")
@@ -130,6 +169,8 @@ def check_author_prose(source, facts, root):
             if re.search(r"녹는점|(?<![A-Za-z0-9])MP(?![A-Za-z0-9])", sentence, re.I) and re.search(r"보다\s*높|초과", sentence):
                 if re.search(r"용액\s*상태.{0,20}(?:가능성이?\s*높|존재|예상)", sentence) and not re.search(r"단정|확정할 수 없|입증하지|아니", sentence):
                     add("MELTING_NOT_DISSOLUTION", lineno, "순물질 MP 초과로 용액 상태/용해 가능성이 높다고 결론 내릴 수 없다.")
+                elif re.search(r"(?:보다\s*높아|초과하여)\s*[^,.;]{0,20}용해\s*가능성이?\s*(?:더\s*)?(?:크나|크다|높으나|높다)", sentence):
+                    add("MELTING_NOT_DISSOLUTION", lineno, "순물질 MP 초과가 용해 가능성을 높인다는 근거가 아니다. 이어지는 단서도 이 인과 오류를 해소하지 않는다.")
         if (re.search(r"R01\s*(?:tree|트리)에서.{0,100}S01.{0,100}retrosynthetic\s+edit", line, re.I)
                 and not re.search(r"아니|없|미포함|않|별도", line)):
             add("R01_SCOPE", lineno, "R01은 S02 절단과 stock diketone만; S01은 문헌 확장 단계이며 R01 tree 추론이 아니다.")

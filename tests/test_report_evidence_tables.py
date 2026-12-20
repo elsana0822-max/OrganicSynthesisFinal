@@ -28,6 +28,9 @@ class AutomaticEvidenceTests(unittest.TestCase):
         self.assertEqual(sum(len(t["rows"])-1 for t in tables if "모델별 조건 후보" in t["title"]),12)
         self.assertTrue(any("-0.659809" in r for t in tables for r in t["rows"]))
         self.assertTrue(any("4.341" in c and "-4.944" in c for t in tables for r in t["rows"] for c in r))
+        epi=next(t for t in tables if "MPBPWIN 및 WSKOWWIN" in t["title"])
+        self.assertEqual(next(r for r in epi["rows"] if r[0]=="Celecoxib")[-1], "추가 물성 표 참조")
+        self.assertEqual(next(r for r in epi["rows"] if r[0]=="4-MAP")[-1], "미확인")
 
     def test_prose_contract(self):
         with self.assertRaises(ValueError):

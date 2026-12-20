@@ -100,7 +100,8 @@ def exhibits(f, root):
           ["물질","MP 추정","BP 추정","DB MP/BP","WSKOWWIN"],[
            [("hydrazine (free base)" if "hydrazine free base" in x["name"] else short(x["name"])),fmt(x["predicted_mp_c"]),fmt(x["predicted_bp_c"]),
             fmt(x.get("epi_internal_database_mp_c"))+" / "+fmt(x.get("epi_internal_database_bp_c")),
-            fmt(x.get("wskowwin_water_solubility_mg_l_25c"))] for x in epi])
+            ("추가 물성 표 참조" if x["name"] == "Celecoxib" and x.get("wskowwin_water_solubility_mg_l_25c") is None
+             else fmt(x.get("wskowwin_water_solubility_mg_l_25c")))] for x in epi])
     p=f["epi_suite"]["celecoxib_experiment06"]["predicted_properties"]
     mw=f["epi_suite"]["celecoxib_experiment06"]["input_formula_and_mw_as_reported"]["molecular_weight"]
     sol=p["water_solubility"]["value"]

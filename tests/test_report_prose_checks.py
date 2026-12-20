@@ -79,6 +79,38 @@ class ProseChecksTests(unittest.TestCase):
     def test_no_forced_duplication(self):
         self.assertEqual(self.check("자동 표의 근거를 비교해 해석한다."), [])
 
+    def test_dec20_report_regressions(self):
+        self.assertCountEqual(self.check("\n".join((
+            "R03은 아세토페논을 전구체로 사용한다.",
+            "생성된 β-디케톤이 후처리에서 탈양성자화되는 Claisen형 축합이다.",
+            "문헌 80°C는 MP보다 높아 용해 가능성이 더 크나, MP보다 높은 온도만으로 용해도가 충분하다고 단정할 수는 없다.",
+            "RDKit 전체 반응식 그림(그림 9)은 원자 구조를 보여준다.",
+            "세 그림에서 실제 관찰되는 공간 배치를 정성적으로 기술하되, 차이를 설명한다.",
+            "SR2021 핵심 서지는 자동 삽입된다.",
+            "두 그래프는 실제 축·범례를 준용하여 삽입하며 비교한다.",
+        ))), ["R03_PRECURSOR", "CLAISEN_WORKUP", "MELTING_NOT_DISSOLUTION",
+               "FIGURE_9_MAPPING", "INSTRUCTION_LEAK", "INSTRUCTION_LEAK", "INSTRUCTION_LEAK"])
+        self.assertEqual(self.check("R03은 4-메틸아세토페논을 사용한다. 생성물은 반응 중 탈양성자화되고 후처리와 구분한다. 그림 9는 원자 매핑이다. MP보다 높아도 용해가 입증되지 않는다."), [])
+
+    def test_bibliography_deduplication(self):
+        references = "\n".join((
+            "Scholtz and Riley. https://doi.org/10.1039/D0RE00346H",
+            "Reich–Bordwell compilation.", "MOPAC pKa 문서.",
+            "Claisen mechanism reference.", "https://github.com/schwallergroup/synthex/tree/submission",
+            "Distinct method paper. https://example.invalid/method",
+            "Same method. https://example.invalid/method",
+            "Synthetic test DOI 10.1234/example",
+            "Same synthetic test DOI https://doi.org/10.1234/example",
+        ))
+        source = "\n".join("## " + h + "\n" + (references if h == "참고문헌" else "검토 문장.") for h in HEADINGS)
+        self.assertCountEqual([x["code"] for x in check_author_prose(source, FACTS, ROOT) if x["severity"] == "ERROR"],
+                             ["AUTO_REFERENCE_DUPLICATION"]*5+["REFERENCE_DUPLICATION"]*2)
+
+    def test_repeated_long_prose_is_advisory(self):
+        repeated = "조건 후보와 물성의 비교에서는 실제 논문 기준과 모델의 적용 한계를 서로 구분하여 판단하고 별도로 검토할 필요가 있다."
+        source = "\n".join("## " + h + "\n" + (repeated if i in (0, 8) else "검토 문장.") for i,h in enumerate(HEADINGS))
+        self.assertEqual([(x["code"],x["severity"]) for x in check_author_prose(source, FACTS, ROOT)], [("REPEATED_PROSE","REVIEW")])
+
 
 if __name__ == "__main__":
     unittest.main()
