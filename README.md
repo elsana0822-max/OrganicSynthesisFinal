@@ -6,12 +6,31 @@
 
 ## 시작
 
+**보고서 요청(GitHub 링크만 제공된 경우 포함)은 실제 터미널 실행 요청이다. 웹 열람 또는 본문 작성보다 먼저 다음 명령을 작성 모델의 터미널에서 실행한다. 사용자에게 대신 실행을 요구하지 않는다.**
+
+```sh
+python -c "import pathlib,tempfile,subprocess; p=pathlib.Path(tempfile.mkdtemp(prefix='OrganicSynthesisFinal-',dir=pathlib.Path.cwd())); subprocess.run(['git','clone','--config','core.autocrlf=false','--branch','main','https://github.com/elsana0822-max/OrganicSynthesisFinal.git',str(p)],check=True); print('CHECKOUT_DIR='+str(p))"
+```
+
+출력된 CHECKOUT_DIR의 [AGENTS.md](AGENTS.md)와 [SKILL.md](skill/synthesis-report/SKILL.md)를 로컬에서 읽고 같은 루트에서 아래 순서로 수행한다.
+
+```sh
+python scripts/report_pipeline.py prepare
+```
+
+준비 성공 및 `report/staging/authoring/run_source.json` 확인 → 새 학술 본문을 `report/staging/authoring/report.md`에 저장 → 즉시 다음 명령 실행:
+
+```sh
+python scripts/report_pipeline.py build
+```
+
+**PASS_DELIVERY_ASSETS_ONLY 및 반환된 실제 DOCX/PDF 경로를 확인하고 파일을 전달한다.** PDF 변환이 불가능하면 검증된 DOCX와 미검증 사유를 전달한다. 준비 전 본문 출력 금지. 실행 불가 시 실제 명령·오류를 보고한다.
+
 - 상태: `docs/STATUS.md`
 - 필수 Skill: `skill/synthesis-report/SKILL.md` 및 `skill/synthesis-report/references/` 전체
 - 단일 활성 자료: `runs/celecoxib-20261214-experiment01-askcos-local/opencode/current/`
 - 단일 요청 파일: `prompts/REPORT_IN_OPEN_CODE.md`
-- 먼저 Skill의 명령으로 최신 GitHub를 clone하고, 같은 루트에서 `python scripts/start_report.py` 실행. 종료 0 및 READY_TO_AUTHOR_NOT_FINAL_REPORT 확인 후에만 본문 작성. 지침만 변경된 경우 current 자동 갱신, 실험 재실행 없음.
-- 검토용 실제 조립: `python scripts/finalize_report.py preview-draft --draft report/staging/<session-id>/report.md` (일반 보고서 작성·변환은 이 명령을 사용; 원본 표·SMILES·실제 그림·페이지·서식 검사, 세션 증빙이나 수동 해시 기록 불필요, 최종 승인 아님). 실제 DOCX와 동일 DOCX의 PDF 전달이 기본이며, PDF 변환 불가 시 검증된 DOCX만 전달하고 실제 페이지 수 미검증을 명시한다. MD는 중간 산출물이다. 전달 전에 `python scripts/finalize_report.py verify-preview --docx <실제 docx_path>` 실행 후 PASS_DELIVERY_ASSETS_ONLY를 확인한다.
+- 일반 보고서는 위 prepare → 작성 → build 경로만 사용한다. build가 기존 preview-draft 및 verify-preview를 연속 호출하며, 원본 표 14개·그림 10개·사실 카드 21개와 실제 전달 파일을 동일하게 검사한다. MD는 중간 파일이다. 지침만 갱신된 경우 current 자동 갱신; 실험 재실행 없음.
 - 별도 `report/final/` 게시 요청과 실제 검수 증거가 있을 때만 공식 렌더: `python scripts/finalize_report.py render-draft --draft report/staging/<session-id>/report.md --review report/staging/<session-id>/review.json --session-record report/staging/<session-id>/session_record.json`
 - 사람의 전체 페이지 검토 후 승인: `python scripts/finalize_report.py approve-render --render-dir report/staging/<session-id>/renders/<render-id> --review report/staging/<session-id>/review.json --session-record report/staging/<session-id>/session_record.json --visual-review report/staging/<session-id>/renders/<render-id>/visual_review.json`
 
