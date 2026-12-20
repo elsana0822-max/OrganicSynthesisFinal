@@ -48,7 +48,7 @@ python scripts/report_pipeline.py prepare
 
 ## 2. 본문 작성
 
-준비가 지정한 **`report/staging/authoring/report.md`**에 새 학술 산문을 직접 저장한다. 채팅창에 본문을 출력하지 않는다. 이전 초안 재사용 금지. 카드별 의미·상충·한계·판단 근거를 담당 절에서 설명하고 카드 문장을 복사하지 않는다.
+준비가 지정한 **`report/staging/authoring/report.md`**에 새 학술 산문을 직접 저장한다. 채팅창에 본문을 출력하지 않는다. 이전 초안 재사용 금지. 카드별 의미·상충·한계·판단 근거를 담당 절에서 설명하고 카드 문장을 복사하지 않는다. 전체 사실 카드는 검증에 보존되며 표와 중복되는 수치만 조립 시 자동 정리한다.
 
 제목은 #, 절은 지정된 11개 ##만 허용(부제는 일반 문장). **산문만 작성:** 표, 코드블록, forward SMILES, 이미지 링크/placeholder, 수동 캡션 금지. 자동 사실 카드·표의 값과 그림을 반복 전사하지 말고 의미, 근거, 상충점, 한계를 설명한다. 필요한 핵심 수치의 인용 및 출처 표기는 가능하다. report-rules.md의 절별 기준 및 final-review.md의 실제 오류·누락 목록을 대조한 후 저장한다. 자동 근거·서지 반복을 제거하되 필수 해석은 보존한다. 이번 prepare의 required_figures.json 번호만 참조한다. 한국어 학술문체, A4 20mm, 11pt, 그림 포함 최대 20쪽. 산문 권장 13,500–14,500자(자동 근거 제외), 최종 목표 16–18쪽; 글자 수는 권고이며 실제 페이지 검사가 기준이다.
 
@@ -60,7 +60,7 @@ python scripts/report_pipeline.py prepare
 python scripts/report_pipeline.py build
 ```
 
-코드가 동일 본문에 원본 표·SMILES·서지·그림을 삽입하고 페이지·서식을 검사한 뒤 실제 DOCX/PDF를 검증한다. 반환된 docx_path를 추측하거나 직접 변환하지 않는다. [final-review.md](references/final-review.md)의 실제 학술 대조와 출력 기준을 적용한다. `author_prose_check.json`, `preview_content.json`, `preview_proof.json`의 지적을 실제 절과 대조하고 오류만 모아 한 차례 수정한 뒤 같은 build를 실행한다. 숫자·키워드 반복 추가 금지. 원본/해시/시스템 오류를 본문 수정으로 숨기지 않는다. 코드가 그림·표 배치를 먼저 최적화하며 원문·원본 그림을 보존한다. 20쪽 초과·근거/그림 검사 실패는 통과가 아니다. 두 번째 실패 시 기존 MD와 실제 진단을 반환한다.
+코드가 동일 본문에 원본 표·SMILES·서지·그림을 삽입하고 페이지·서식을 검사한 뒤 실제 DOCX/PDF를 검증한다. 반환된 docx_path를 추측하거나 직접 변환하지 않는다. [final-review.md](references/final-review.md)의 실제 학술 대조와 출력 기준을 적용한다. `author_prose_check.json`, `preview_content.json`, `preview_proof.json`의 지적을 실제 절과 대조하고 오류만 모아 한 차례 수정한 뒤 같은 build를 실행한다. 검사 통과만을 위한 단어 삭제·추가 금지: 정확한 화학적 의미를 유지하고 REVIEW는 수정 후보로만 판단한다. 원본/해시/시스템 오류를 본문 수정으로 숨기지 않는다. 코드가 그림·표 배치를 먼저 최적화하며 원문·원본 그림을 보존한다. 20쪽 초과 시 중복 문장만 정리하고 필수 해석을 줄이지 않는다. 20쪽 초과·근거/그림 검사 실패는 통과가 아니다. 두 번째 실패 시 기존 MD와 실제 진단을 반환한다.
 
 ## 4. 전달
 

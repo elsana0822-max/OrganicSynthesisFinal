@@ -8,7 +8,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"scripts"))
 from report_fact_contract import fact_cards
-from report_evidence_tables import HEADINGS, assemble, exhibits, verify_rendered
+from report_evidence_tables import HEADINGS, assemble, exhibits, verify_rendered, display_card_text
 
 FACTS=json.loads(next(ROOT.glob("runs/*/opencode/current/report_facts.json")).read_text(encoding="utf-8-sig"))
 
@@ -35,10 +35,23 @@ class FactContractTests(unittest.TestCase):
         draft="# 시험\n\n"+"\n\n".join("## "+h+"\n\n시험 문장." for h in HEADINGS)
         text,tables,literals=assemble(draft,FACTS,ROOT)
         rows=[r for t in tables for r in t["rows"]]
-        for c in fact_cards(FACTS,ROOT):
-            self.assertIn(c["text"],literals)
-            self.assertIn(c["text"],text)
-            self.assertTrue(verify_rendered(text.replace(c["text"],""),rows,FACTS,ROOT),c["id"])
+        cards = fact_cards(FACTS, ROOT)
+        self.assertEqual(21, len(cards))
+        for c in cards:
+            display = display_card_text(c, tables)
+            self.assertIn(display,literals)
+            self.assertIn(display,text)
+            self.assertTrue(verify_rendered(text.replace(display,""),rows,FACTS,ROOT),c["id"])
+        compact = [c for c in cards if display_card_text(c, tables) != c["text"]]
+        self.assertEqual({"TEMP_S01","TEMP_S02","WSKOW_INPUT","DRFP_DATA","CHARGE_LIMIT","S01_GEOMETRY"},
+                         {c["id"] for c in compact})
+        for c in compact:
+            self.assertEqual(c["text"], display_card_text(c, []))
+            self.assertEqual(c["text"]+" 변경", display_card_text(dict(c,text=c["text"]+" 변경"),tables))
+        for t in tables:
+            broken = [r for r in rows]
+            broken.remove(t["rows"][1])
+            self.assertTrue(verify_rendered(text,broken,FACTS,ROOT),t["title"])
         self.assertEqual(14,len(tables))
 
     def test_changed_source_blocks_fact_generation(self):

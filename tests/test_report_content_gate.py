@@ -359,6 +359,29 @@ The EPI Suite Celecoxib WSKOWWIN estimate is 4.341 mg/L and log S is -4.944; thi
                             for failure in failures))
         self.assertTrue(any("integrated_conclusion_consistency" in failure for failure in failures))
 
+    def test_stoichiometric_base_claim_not_keyword(self):
+        from report_semantic_checks import misstates_stoichiometric_base
+        for correct in (
+            "S01 NaOEt는 단순 촉매로 사용하지 않았다.",
+            "S01 NaOEt는 촉매량으로 사용된 것이 아니다.",
+            "S01 NaOEt를 단순 촉매로 사용한 것은 아니다.",
+            "S01 NaOEt를 단순 촉매로 사용했다고 볼 수 없다.",
+            "S01 NaOEt는 촉매가 아닌 화학량론적 염기이다.",
+            "S01 NaOEt는 촉매로 보기 어렵고 화학량론적 염기로 투입되었다.",
+            "S01 sodium ethoxide was not used as a catalyst.",
+            "S01 sodium ethoxide is not a simple catalyst.",
+            "S01 NaOEt는 화학량론적 염기이며 다른 촉매의 역할은 확인하지 않았다.",
+        ):
+            self.assertFalse(misstates_stoichiometric_base(correct), correct)
+        for wrong in (
+            "S01 NaOEt는 단순 촉매로 사용되었다.",
+            "S01 NaOEt는 촉매량으로 투입되었다.",
+            "S01 NaOEt는 화학량론적 염기라고 했지만 단순 촉매로 작용했다.",
+            "S01 uses 1.4 equivalents of sodium ethoxide as a simple catalyst.",
+            "S01 sodium ethoxide was used in a catalytic amount.",
+        ):
+            self.assertTrue(misstates_stoichiometric_base(wrong), wrong)
+
     def test_fragmented_or_incorrect_primary_citation_does_not_satisfy_citation_gate(self):
         def fragment(text, rows):
             text = text.replace(

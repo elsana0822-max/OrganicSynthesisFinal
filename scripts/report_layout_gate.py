@@ -187,29 +187,29 @@ def set_layout(document) -> None:
             style.element.get_or_add_rPr().get_or_add_rFonts().set(qn("w:eastAsia"), "Malgun Gothic")
     normal = document.styles["Normal"]
     normal.paragraph_format.line_spacing = 1.15
-    normal.paragraph_format.space_after = Pt(4)
-    # Ordinary body text stays 11 pt / 1.15. Only headings and exhibit
+    normal.paragraph_format.space_after = Pt(2)
+    # Ordinary body text stays 11 pt / 1.15. Only paragraph and exhibit
     # whitespace are tightened; never use fixed row heights or tiny fonts.
     for name in ("Title", "Heading 1", "Heading 2", "Heading 3"):
         style = document.styles[name]
-        style.paragraph_format.space_before = Pt(8 if name != "Title" else 0)
-        style.paragraph_format.space_after = Pt(3)
+        style.paragraph_format.space_before = Pt(6 if name != "Title" else 0)
+        style.paragraph_format.space_after = Pt(2)
     caption = document.styles["Caption"].paragraph_format
-    caption.space_before = Pt(2)
-    caption.space_after = Pt(3)
+    caption.space_before = Pt(1)
+    caption.space_after = Pt(2)
     caption.line_spacing = 1.05
     caption.keep_with_next = False
 
     for paragraph in document.paragraphs:
         if paragraph.style.name == "Normal":
             paragraph.paragraph_format.line_spacing = 1.15
-            paragraph.paragraph_format.space_after = Pt(4)
+            paragraph.paragraph_format.space_after = Pt(2)
             for run in paragraph.runs:
                 run.font.size = Pt(11)
         if paragraph.text.startswith("표:"):
             paragraph.paragraph_format.keep_with_next = True
-            paragraph.paragraph_format.space_before = Pt(3)
-            paragraph.paragraph_format.space_after = Pt(2)
+            paragraph.paragraph_format.space_before = Pt(2)
+            paragraph.paragraph_format.space_after = Pt(1)
         if paragraph._p.xpath(".//wp:inline"):
             paragraph.paragraph_format.space_before = Pt(0)
             paragraph.paragraph_format.space_after = Pt(1)
@@ -242,7 +242,7 @@ def set_layout(document) -> None:
         if margins is None:
             margins = OxmlElement("w:tblCellMar")
             tbl_pr.insert_element_before(margins, "w:tblLook")
-        for side, width in (("top", 40), ("bottom", 40), ("left", 80), ("right", 80)):
+        for side, width in (("top", 20), ("bottom", 20), ("left", 80), ("right", 80)):
             value = margins.find(qn("w:"+side))
             if value is None:
                 value = OxmlElement("w:"+side)
@@ -309,7 +309,7 @@ def set_layout(document) -> None:
                 cell.width = width
                 for paragraph in cell.paragraphs:
                     paragraph.paragraph_format.space_before = Pt(0)
-                    paragraph.paragraph_format.space_after = Pt(1)
+                    paragraph.paragraph_format.space_after = Pt(1 if image_panel else 0)
                     paragraph.paragraph_format.line_spacing = 1.0 if not image_panel else 1.05
                     # Cell paragraphs must not chain an entire multi-page
                     # table together with the following body paragraph.
@@ -407,7 +407,7 @@ def main(argv: list[str] | None = None) -> int:
         document.save(normalized)
         normalized_document = Document(normalized)
         preservation = verify_layout_preservation(original_payload, normalized_document)
-        layout_policy = {"name": "exhibit_compact_v1", "body_font_pt": 11,
+        layout_policy = {"name": "exhibit_compact_v2", "body_font_pt": 11,
                          "body_line_spacing": 1.15, "margin_mm": 20,
                          "figures_before": figures_before,
                          "figures_after": figure_dimensions(normalized_document)}

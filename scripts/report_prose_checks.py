@@ -8,7 +8,8 @@ import io
 import json
 import re
 from decimal import Decimal
-from report_evidence_tables import HEADINGS, linked
+from difflib import SequenceMatcher
+from report_evidence_tables import HEADINGS, linked, exhibits, display_card_text
 
 
 def rounded_equal(value: str, original: float | str) -> bool:
@@ -69,8 +70,21 @@ def check_author_prose(source, facts, root):
     from report_fact_contract import fact_cards
     def norm(s):
         return re.sub(r"\s+", " ", s.strip()).casefold()
+    _, tables, _ = exhibits(facts, root)
     auto_sentences = {norm(s) for c in fact_cards(facts, root) if c["section"] != "참고문헌"
-                      for s in re.split(r"(?<=[.!?])\s+", c["text"]) if len(norm(s)) >= 55}
+                      for form in (c["text"], display_card_text(c, tables))
+                      for s in re.split(r"(?<=[.!?])\s+", form) if len(norm(s)) >= 55}
+    decimal_pattern = r"(?<![\d.])[-+−]?\d+\.\d+(?![\d.])"
+    table_numbers = {}
+    for table in tables:
+        table_numbers.setdefault(table["section"], set()).update(
+            n.lstrip("+").replace("−", "-") for row in table["rows"] for cell in row
+            for n in re.findall(decimal_pattern, cell))
+    def similar(a, b):
+        if min(len(a), len(b)) < 55 or min(len(a), len(b)) / max(len(a), len(b)) < .8:
+            return False
+        matcher = SequenceMatcher(None, a, b, autojunk=False)
+        return matcher.quick_ratio() >= .9 and matcher.ratio() >= .88
     s02_rank2 = next((c for g in facts["conditions"] if g["step_id"].endswith("S02")
                       and g["model_id"] == "askcos_context_recommender" for c in g["candidates"] if c["rank"] == 2), {})
     for lineno, line in enumerate(source.splitlines(), 1):
@@ -106,13 +120,18 @@ def check_author_prose(source, facts, root):
             for sentence in re.split(r"(?<=[.!?])\s+", line):
                 key = re.sub(r"\s+", " ", sentence.strip()).casefold()
                 if len(key) >= 55:
-                    if key in auto_sentences:
-                        add("AUTO_FACT_DUPLICATION", lineno, "자동 사실 카드와 같은 긴 문장. 값 재전사 대신 해석을 남긴다.", "REVIEW")
-                    if key in seen_sentences:
+                    if key in auto_sentences or any(similar(key, a) for a in auto_sentences):
+                        add("AUTO_FACT_DUPLICATION", lineno, "자동 사실 카드와 같거나 유사한 긴 문장. 새로운 해석·한계가 있다면 보존한다.", "REVIEW")
+                    previous = seen_sentences.get(key)
+                    if previous is None:
+                        previous = next((n for a,n in seen_sentences.items() if similar(key,a)), None)
+                    if previous is not None:
                         add("REPEATED_PROSE", lineno,
-                            f"{seen_sentences[key]}행과 같은 긴 문장. 담당 절에 한 번만 설명할 수 있는지 검토.", "REVIEW")
-                    else:
-                        seen_sentences[key] = lineno
+                            f"{previous}행과 같거나 유사한 긴 문장. 고유한 해석이 아닌 반복만 정리할지 검토.", "REVIEW")
+                    seen_sentences.setdefault(key, lineno)
+            repeated_values = {n.lstrip("+").replace("−", "-") for n in re.findall(decimal_pattern, line)}
+            if len(repeated_values & table_numbers.get(section, set())) >= 4:
+                add("AUTO_TABLE_VALUES_REVIEW", lineno, "이 절 자동 표의 상세 수치 4개 이상이 반복된다. 비교·판단에 필요한 수치는 유지하고 단순 나열만 줄인다.", "REVIEW")
         # Scoped raw-output claims only; do not require any number to be repeated.
         if re.search(r"표준화|standardized|raw\s*출력|원출력", lower):
             stages = list(dict.fromkeys(re.findall(r"(?<![A-Za-z0-9])S0[12](?![A-Za-z0-9])", line, re.I)))

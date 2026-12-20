@@ -118,6 +118,13 @@ class ProseChecksTests(unittest.TestCase):
         self.assertIn(("AUTO_FACT_DUPLICATION", "REVIEW"), [(x["code"],x["severity"]) for x in findings])
 
 
+    def test_table_repetition_is_advisory_not_content_failure(self):
+        line = "Hydrazine N0의 2.5 Å probe 중앙값 4.741 Å, 최소값 4.682 Å, N1 중앙값 3.487 Å, 최소값 3.486 Å이다."
+        source = "\n".join("## " + h + "\n" + (line if i == 7 else "검토 문장.") for i,h in enumerate(HEADINGS))
+        findings = check_author_prose(source, FACTS, ROOT)
+        self.assertIn(("AUTO_TABLE_VALUES_REVIEW","REVIEW"), [(x["code"],x["severity"]) for x in findings])
+        self.assertFalse(any(x["severity"] == "ERROR" for x in findings))
+
     def test_dec20_report_regressions(self):
         self.assertCountEqual(self.check("\n".join((
             "R03은 아세토페논을 전구체로 사용한다.",

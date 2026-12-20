@@ -143,6 +143,28 @@ class ReportLayoutGateTests(unittest.TestCase):
         self.assertIsNotNone(table.rows[0]._tr.trPr.find(qn("w:tblHeader")))
 
     @unittest.skipUnless(importlib.util.find_spec("docx"), "python-docx unavailable")
+    def test_tighter_whitespace_preserves_text_and_image_dimensions(self):
+        from docx import Document
+        from docx.oxml.ns import qn
+        doc = Document()
+        para = doc.add_paragraph("필수 학술 해석")
+        table = doc.add_table(rows=2, cols=2)
+        table.cell(0,0).text = "항목"
+        table.cell(1,0).text = "원본 수치"
+        doc.add_picture(str(self.make_png()))
+        gate.set_layout(doc)
+        before = gate.content_snapshot(doc)
+        dimensions = gate.figure_dimensions(doc)
+        gate.set_layout(doc)
+        self.assertEqual(before, gate.content_snapshot(doc))
+        self.assertEqual(dimensions, gate.figure_dimensions(doc))
+        self.assertEqual(para.paragraph_format.space_after.pt, 2)
+        self.assertEqual(para.paragraph_format.line_spacing, 1.15)
+        self.assertEqual(para.runs[0].font.size.pt, 11)
+        self.assertEqual(table.cell(1,0).paragraphs[0].paragraph_format.space_after.pt, 0)
+        self.assertEqual(table._tbl.tblPr.find(qn("w:tblCellMar")).find(qn("w:top")).get(qn("w:w")), "20")
+
+    @unittest.skipUnless(importlib.util.find_spec("docx"), "python-docx unavailable")
     def test_condition_table_gives_chemical_species_and_temperature_readable_width(self):
         from docx import Document
         document = Document()

@@ -89,6 +89,30 @@ def _has_any(text: str, choices: tuple[str, ...]) -> bool:
     return any(_norm(item) in value for item in choices)
 
 
+def misstates_stoichiometric_base(sentence: str) -> bool:
+    """Reject explicit affirmative catalyst assignments, not the word itself."""
+    s = _norm(sentence)
+    if not ("s01" in s or "claisen" in s) or not _has_any(s, (
+            "sodium ethoxide", "naoet", "sodium 1.4", "소듐 에톡사이드", "나트륨 에톡사이드")):
+        return False
+    # Keep the negation local to each claim; an unrelated correct clause
+    # must not automatically excuse an incorrect catalyst assignment.
+    pattern = (r"(?:단순\s*)?촉매(?:로(?:서|만)?\s*(?:사용|작용|기능|투입|간주|쓰였|쓰이|썼)|"
+               r"량(?:으로\s*(?:사용|투입)|만\s*(?:사용|투입))|이다|였다|이며|라고\s*(?:설명|간주))"
+               r"|(?:\bas\s+(?:a\s+)?|\b(?:is|was|are|were)\s+(?:a\s+)?)"
+               r"(?:(?:simple|mere|base|only|ordinary)\s+)*catalyst\b"
+               r"|\b(?:used|added|charged|employed)\s+(?:in\s+)?(?:a\s+)?catalytic amount\b")
+    for match in re.finditer(pattern, s):
+        before = s[max(0, match.start()-35):match.start()]
+        after = s[match.end():match.end()+30]
+        if re.search(r"(?:\bnot\s+(?:(?:merely|only|used|employed|added|regarded)\s+)*|rather than\s+|instead of\s+)$", before):
+            continue
+        if re.match(r"\s*(?:하지\s*않|하지\s*못|된\s*것(?:이|은|도)?\s*아니|한\s*것(?:이|은|도)?\s*아니|되지\s*않|한\s*것(?:이|은|도)?\s*없|했다고\s*(?:볼\s*수\s*없|보기\s*어렵)|지\s*않|으로\s*보기\s*어렵)", after):
+            continue
+        return True
+    return False
+
+
 def _number_present(text: str, value: str) -> bool:
     normalized_text = _norm(text)
     normalized_value = _norm(value)
@@ -383,11 +407,7 @@ def check_celecoxib_report(text: str, table_rows: list[list[str]]) -> list[str]:
     # Sodium is used at 1.4 equivalents in the literature preparation of
     # sodium ethoxide. Avoid reducing this to a catalytic-base description.
     for sentence in _sentences(text):
-        s = _norm(sentence)
-        if ("s01" in s or "claisen" in s) and _has_any(s, ("sodium ethoxide", "naoet", "sodium 1.4")) and \
-                _has_any(s, ("catalyst", "catalytic", "촉매")) and \
-                not _has_any(s, ("not a catalyst", "not catalytic", "not a simple catalyst", "not catalytic amount",
-                                 "촉매가 아니다", "촉매가 아니라", "화학량론적", "stoichiometric")):
+        if misstates_stoichiometric_base(sentence):
             failures.append("stoichiometric_base: the literature 1.4-equivalent sodium/base charge is described as a simple catalyst")
             break
     if not any("s01" in r and "1.4" in r and _has_any(r, ("stoichiometric", "화학량론적"))

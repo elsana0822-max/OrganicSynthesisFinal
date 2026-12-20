@@ -34,6 +34,50 @@ def linked(root, path, digest):
         raise ValueError(f"Evidence hash mismatch: {path}")
     return data
 
+# Presentation only: remove a repeated value only if the original statement
+# and the corresponding source-derived table both match. The complete cards
+# remain unchanged in authoring_cards.json and the source proof.
+_CARD_DISPLAY = {
+    "TEMP_S01": (
+        "S01 ASKCOS의 온도 범위는 -5.033–-2.418 °C이며 Parrot은 온도를 출력하지 않았다.",
+        "S01 온도 후보는 ASKCOS 표에 제시했으며 Parrot은 온도를 출력하지 않았다.",
+        "모델별 조건 후보", ("-5.033 °C", "-2.418 °C")),
+    "TEMP_S02": (
+        "S02 ASKCOS의 온도 범위는 25.489–28.660 °C이며 Parrot은 온도를 출력하지 않았다.",
+        "S02 온도 후보는 ASKCOS 표에 제시했으며 Parrot은 온도를 출력하지 않았다.",
+        "모델별 조건 후보", ("25.489 °C", "28.660 °C")),
+    "WSKOW_INPUT": (
+        "Celecoxib WSKOWWIN의 입력 log Kow는 기존 KOWWIN 추정값 3.47이며, 출력 물 용해도는 4.341 mg/L(25 °C)이다. EPI 예측과 내부 DB 참고값은 실측과 구분된다.",
+        "Celecoxib WSKOWWIN에는 기존 KOWWIN 추정 log Kow를 입력했다. EPI 예측과 내부 DB 참고값은 실측과 구분된다.",
+        "Celecoxib EPI 추가 물성", ("3.47", "4.341 mg/L (25 °C)")),
+    "DRFP_DATA": (
+        "공식 split 전체의 범위 밖 label 699행은 반복 split을 포함한 행 수이지 독립 반응 수가 아니다. 내부 모델의 지문 설정은 DRFP 2048-bit, default min_radius=0 radius=3 rings=true이다. 데이터 카드(CC0)와 상위 ChemPile-LIFT 카드(CC BY-NC-SA 4.0)의 라이선스 표기가 달라 비상업적 학술 분석으로 한정했다.",
+        "공식 split 전체의 범위 밖 label 699행은 반복 split을 포함한 행 수이지 독립 반응 수가 아니다. 데이터 카드(CC0)와 상위 ChemPile-LIFT 카드(CC BY-NC-SA 4.0)의 라이선스 표기가 달라 비상업적 학술 분석으로 한정했다.",
+        "데이터 감사 및 모델 설정", ("DRFP 2048-bit, default min_radius=0 radius=3 rings=true",)),
+    "CHARGE_LIMIT": (
+        "선택 구조의 aryl-side carbonyl C(+0.652541 e)는 CF₃-side C(+0.560169 e)보다 양전하가 크고 말단 N(-0.430976 e)은 aryl-bound N(-0.324624 e)보다 음전하가 크다. 이 전하 분포만으로 말단 N의 CF₃-side 공격이나 실제 반응 순서를 지지한다고 볼 수 없다.",
+        "선택 구조의 aryl-side carbonyl C는 CF₃-side C보다 양전하가 크고 말단 N은 aryl-bound N보다 음전하가 크다. 이 전하 분포만으로 말단 N의 CF₃-side 공격이나 실제 반응 순서를 지지한다고 볼 수 없다.",
+        "선택 E03 MOPAC 반응 중심 전하", ("0.652541", "0.560169", "-0.430976", "-0.324624")),
+    "S01_GEOMETRY": (
+        "S01의 2.5 Å probe에서 4-MAP α-C outward 중앙값은 4.758 Å, ETFA carbonyl 양방향은 3.052/3.053 Å이다. 서로 다른 방향 모델의 분자 내 차폐 지표이며 반응성의 직접 비교는 아니다.",
+        "S01의 2.5 Å probe에서 4-MAP α-C outward와 ETFA carbonyl 양방향의 거리 중앙값은 서로 다른 방향 모델의 분자 내 차폐 지표이며 반응성의 직접 비교는 아니다.",
+        "RDKit 0-based", ("4.758", "3.052", "3.053")),
+}
+
+
+def display_card_text(card, tables):
+    rule = _CARD_DISPLAY.get(card["id"])
+    if rule and card["text"] == rule[0]:
+        _, compact, title, tokens = rule
+        for table in tables:
+            if table["section"] == card["section"] and title in table["title"]:
+                cells = [cell for row in table["rows"] for cell in row]
+                if all(any(re.search(r"(?<![\d.])" + re.escape(token) + r"(?![\d.])", cell)
+                           for cell in cells) for token in tokens):
+                    return compact
+    return card["text"]
+
+
 def exhibits(f, root):
     blocks = {h: [] for h in HEADINGS}
     tables, literals = [], []
@@ -169,8 +213,17 @@ def exhibits(f, root):
     # Source-bound factual paragraphs are verified by the same literal
     # preservation mechanism as SMILES and bibliographic evidence.
     from report_fact_contract import fact_cards
+    grouped = {h: [] for h in HEADINGS}
     for card in fact_cards(f, root):
-        prose(HEADINGS.index(card["section"]), card["text"])
+        display = display_card_text(card, tables)
+        if card["section"] == HEADINGS[10]:
+            prose(10, display)
+        else:
+            grouped[card["section"]].append(display)
+            literals.append(display)
+    for section, displays in grouped.items():
+        if displays:
+            blocks[section].append(" ".join(displays))
     return blocks,tables,literals
 
 def assemble(source, facts, root):
