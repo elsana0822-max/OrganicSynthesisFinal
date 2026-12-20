@@ -105,8 +105,11 @@ def build(root: Path = ROOT) -> dict:
                 or pdf is None or not counts or not any(x["pages"] > 20 for x in counts)):
             raise ValidationError("Invalid over-limit review")
         attempts = sum(1 for p in (work / "previews").iterdir() if p.is_dir())
-        if attempts < 2:
-            raise ValidationError(f"REVISE_PAGE_LIMIT_ONCE: actual renderer counts {counts}; revise duplicated prose once, keep essential content, then build again")
+        if attempts < 3:
+            stage = "REVISE_PAGE_LIMIT_ONCE" if attempts == 1 else "REVISE_PAGE_LIMIT_FINAL"
+            focus = ("remove repeated table/card values and cross-section prose" if attempts == 1 else
+                     "review remaining redundant paragraphs and section allocation; preserve every essential interpretation")
+            raise ValidationError(f"{stage}: actual renderer counts {counts}; {focus}, then build again (adjustment {attempts}/2; no arbitrary deletion)")
         # This is not a successful submission or a normal delivery pointer.
         write_json(review_path, {"status": "OVER_LIMIT_REVIEW_ONLY", "head_sha": receipt["head_sha"],
                                  "draft_sha256": digest(draft), "files": files, "page_limit_met": False,

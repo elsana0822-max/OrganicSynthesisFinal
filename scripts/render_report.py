@@ -94,6 +94,7 @@ def add_inline(paragraph, text: str) -> None:
         r"|(?P<strong>\*\*|__)(?=\S)(.+?\S)(?P=strong)"
         r"|(?P<strike>~~)(?=\S)(.+?\S)(?P=strike)"
         r"|(?P<italic>\*|_)(?=\S)(.+?\S)(?P=italic)"
+        r"|(?P<url>https?://[^\s<>]+)"
     )
     cursor = 0
     for match in token_re.finditer(text):

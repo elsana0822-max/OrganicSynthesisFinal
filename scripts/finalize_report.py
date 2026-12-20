@@ -457,8 +457,8 @@ def preview_draft(draft: Path, run_layout=run_layout_gate) -> dict:
     draft = draft.resolve()
     session_id_for(draft)
     preview_root = draft.parent / "previews"
-    if preview_root.is_dir() and sum(1 for p in preview_root.iterdir() if p.is_dir()) >= 2:
-        raise ValidationError("Two preview attempts already exist; preserve draft and diagnostics and stop.")
+    if preview_root.is_dir() and sum(1 for p in preview_root.iterdir() if p.is_dir()) >= 3:
+        raise ValidationError("Three preview attempts already exist; preserve draft and diagnostics and stop.")
     source = draft.read_text(encoding="utf-8-sig")
     selected = select_latest_verified_handoff(repo_root=ROOT)
     current = ROOT / selected["path"]
@@ -469,7 +469,7 @@ def preview_draft(draft: Path, run_layout=run_layout_gate) -> dict:
         raise ValidationError("Current outline does not match the automatic assembly contract")
     manifest = current / "required_figures.json"
     # Give the author a single focused duplication correction BEFORE consuming
-    # either rendering attempt. No absolute character-count gate; only the
+    # any of the three rendering attempts. No absolute character-count gate; only the
     # actual page check decides length after this preflight.
     from report_budget import diagnose
     preflight_facts = read_json(current / "report_facts.json")

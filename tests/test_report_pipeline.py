@@ -90,7 +90,7 @@ class ReportPipelineTests(unittest.TestCase):
                 pipeline.build(self.root)
             self.assertFalse((self.work / "delivery_files.json").exists())
 
-    def test_over_limit_first_retry_then_separate_review_receipt(self):
+    def test_over_limit_two_retries_then_separate_review_receipt(self):
         self.prepare()
         draft=self.work/"report.md"
         draft.write_text("test",encoding="utf-8")
@@ -114,6 +114,10 @@ class ReportPipelineTests(unittest.TestCase):
             self.assertFalse((self.work/"delivery_files.json").exists())
             self.assertFalse((self.work/"over_limit_review_files.json").exists())
             (out.parent/"second").mkdir()
+            with self.assertRaisesRegex(ValidationError,"REVISE_PAGE_LIMIT_FINAL"):
+                pipeline.build(self.root)
+            self.assertFalse((self.work/"over_limit_review_files.json").exists())
+            (out.parent/"third").mkdir()
             result=pipeline.build(self.root)
             self.assertEqual(result["delivery_files"],[])
             self.assertFalse(result["submission_eligible"])

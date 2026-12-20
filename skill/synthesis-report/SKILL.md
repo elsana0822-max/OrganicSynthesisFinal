@@ -64,7 +64,7 @@ python scripts/report_pipeline.py build
 
 build가 원본 표·SMILES·서지·그림을 조립하고 공식 레이아웃과 실제 DOCX/PDF를 검사한다. 진단(prose_budget.json, author_prose_check.json, preview_content.json)을 실제 산문과 대조하여 명백한 오류 및 중복만 수정한다. REVIEW는 삭제 명령이 아니며 필수 원리·학습 범위/label·화학 해석·상충/한계는 반드시 보존한다.
 - REVISE_DUPLICATION_FIRST: 첫 렌더 전 큰 초과의 중복·오류를 한 번 점검한다. 중복이 없다면 그대로 build한다.
-- REVISE_PAGE_LIMIT_ONCE: 공식 레이아웃 적용 후 실측 20쪽 초과 시 중복된 방법/종합/결론·수치 나열만 한 차례 정리하고 build한다. 두 번째에도 분량만 초과하면 OVER_LIMIT_REVIEW_ONLY로 종료한다.
+- REVISE_PAGE_LIMIT_ONCE: 공식 레이아웃 적용 후 실측 20쪽 초과 시 중복된 방법/종합/결론·수치 나열만 한 차례 정리하고 build한다. REVISE_PAGE_LIMIT_FINAL이면 남은 의미 중복·절별 배분만 한 차례 더 검토하고 build한다. 삭제할 불필요한 내용이 없으면 원문을 유지한다. 세 번째에도 분량만 초과하면 OVER_LIMIT_REVIEW_ONLY로 종료한다.
 - 실제 20쪽 이내 검증 통과 시 추가 압축 금지. 모든 표·그림·11pt 유지. 다른 오류는 기존처럼 차단하고 실제 진단을 반환한다. 원본/해시/시스템 오류를 산문 수정으로 숨기지 않는다. [final-review.md](references/final-review.md)의 학술 검토를 적용한다.
 
 ## 4. 전달

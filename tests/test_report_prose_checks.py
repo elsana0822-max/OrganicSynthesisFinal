@@ -239,6 +239,9 @@ class ProseChecksTests(unittest.TestCase):
     def test_latest_academic_errors_not_erasure(self):
         from report_claim_checks import explicit_science_conflicts
         for section, sentence, code in (
+            ("선정 이유와 연구 질문","Celecoxib은 1,5-이치환된 pyrazole 골격을 가진다.","CELECOXIB_SUBSTITUTION"),
+            ("구조 시각화와 반응 중심 접근성","한 방향이 더 짧은 거리는 해당 방향의 주변 차폐가 상대적으로 적을 가능성을 시사한다.","RD_SHIELDING_REVERSED"),
+            ("S02 조건 및 물성 검토","문헌 80 °C는 MP보다 훨씬 높아 용액 반응을 가능하게 한다.","MP_SOLUTION_INFERENCE"),
             ("선정 이유와 연구 질문","어느 쪽 엔올레이트가 우세하게 형성될지 검토가 필요하다.","ENOLATE_REGIO"),
             ("모델과 연구 방법","Chematica/Synthia 시스템에서 발전한 접근법이다.","AIZYNTH_ORIGIN"),
             ("모델과 연구 방법","주식을 기준으로 전구체에서 출발하여 목표 분자인 Celecoxib에 도달한다.","AIZYNTH_DIRECTION"),

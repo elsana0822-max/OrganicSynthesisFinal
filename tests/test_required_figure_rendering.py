@@ -102,6 +102,15 @@ class RequiredFigureRenderingTests(unittest.TestCase):
         self.assertEqual([c.text for c in escaped_table.rows[1].cells], ["A|B", "left|right"])
         self.assertEqual(len(document.inline_shapes), 10)
 
+    def test_bare_url_preserves_underscores(self):
+        from docx import Document
+        from render_report import add_inline
+        p = Document().add_paragraph()
+        url = "https://www.accessdata.fda.gov/drugsatfda_docs/nda/98/20998AP_appltr.pdf"
+        add_inline(p, "FDA: " + url + "; _italic_")
+        self.assertEqual(p.text, "FDA: " + url + "; italic")
+        self.assertTrue(p.runs[-1].italic)
+
     def test_unclosed_code_fence_is_rejected_without_partial_docx(self):
         with tempfile.TemporaryDirectory() as temp:
             source, output = Path(temp) / "unclosed.md", Path(temp) / "unclosed.docx"

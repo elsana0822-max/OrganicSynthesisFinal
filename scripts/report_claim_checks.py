@@ -189,7 +189,7 @@ def explicit_science_conflicts(sentence, section):
         ("S01_TEMP_RANGE", r"(?:ASKCOS|온도).{0,70}영하\s*수십\s*(?:°\s*C|도)", "S01 ASKCOS 실제 상위 3개는 약 −5.03~−2.42 °C이다. 영하 수십 도가 아니다."),
         ("S01_CLAISEN_CATALYTIC", r"(?:염기\s*촉매|base[- ]cataly[sz]ed)\s*Claisen", "S01은 염기 매개 Claisen 축합. 문헌 sodium 1.4당량 및 생성물 탈양성자화로 염기가 소비된다."),
         ("R01_WRONG_RING", r"pyrrole\s*(?:유사\s*)?고리\s*(?:열림|절단|개환)", "R01은 pyrazole의 역합성적 절단/고리화 역변환이며 pyrrole 고리가 아니다."),
-        ("CELECOXIB_SUBSTITUTION", r"1\s*,\s*5\s*[-–]?\s*(?:이치환|disubstituted)\s*pyrazole", "Celecoxib은 N1/C3/C5 삼치환 pyrazole (1,5-diaryl, C3-CF3)."),
+        ("CELECOXIB_SUBSTITUTION", r"1\s*,\s*5\s*[-–]?\s*(?:이치환(?:된)?|disubstituted)\s*pyrazole", "Celecoxib은 N1/C3/C5 삼치환 pyrazole (1,5-diaryl, C3-CF3)."),
         ("S01_WORKUP", r"후처리\s*중화\s*단계", "SR2021 S01 batch에는 별도 산성 중화 후처리가 명시되지 않았다. 생성물 탈양성자화와 실제 분리 작업을 구분한다."),
     ]
     # Explicit regressions in the latest generated report. Keep correct
@@ -199,6 +199,10 @@ def explicit_science_conflicts(sentence, section):
         yield "R01_ALDEHYDE", "R01 stock 전구체는 β-diketone과 4-sulfamidophenylhydrazine이며 aldehyde가 아니다."
     if re.search(r"(?:diketone|다이케톤|디케톤).{0,35}(?:MP|녹는점).{0,35}ASKCOS.{0,20}(?:후보|온도).{0,35}보다\s*낮", s, re.I) and not re.search(r"낮지|아니|않|ASKCOS.{0,25}보다\s*높", s, re.I):
         yield "S02_MP_DIRECTION", "diketone MP 56.47 °C는 ASKCOS S02 25.489–28.660 °C보다 높고 문헌 80 °C보다 낮다."
+    if re.search(r"(?:짧은|작은)\s*(?:최근접\s*)?거리.{0,55}차폐.{0,25}(?:적을|적다|낮을|낮다|작을|작다)", s, re.I) and not re.search(r"아니|않", s):
+        yield "RD_SHIELDING_REVERSED", "짧은 probe-주변 비결합 중원자 최근접 거리는 더 큰 차폐 가능성을 시사한다."
+    if re.search(r"(?:MP|녹는점).{0,40}(?:높아|초과하여|초과하므로).{0,25}(?:용액\s*반응|용해).{0,20}(?:가능하게|보장|입증)", s, re.I) and not re.search(r"아니|않|없", s):
+        yield "MP_SOLUTION_INFERENCE", "순물질 MP 초과는 용액 형성이나 반응 가능성을 입증하지 않는다."
     if re.search(r"aryl[- ]side.{0,35}(?:더\s*개방|더\s*열려|접근이?\s*더\s*용이|접근성이?\s*더\s*높)", s, re.I) and not re.search(r"개방(?:되었다고|됐다고|되어 있다고).{0,15}(?:단정|말할).{0,10}(?:없|않)|개방(?:되지|된 것은)\s*(?:않|아니)|더\s*개방적이지\s*않", s):
         yield "RDKIT_ARYL_OPENNESS", "C5 1.781/3.297 Å와 C8 2.666/2.666 Å는 방향 비대칭/대칭 관찰이다. aryl-side 전체가 더 개방됐다는 근거가 아니다."
     if re.search(r"ASKCOS.{0,35}Parrot.{0,20}(?:모두|공통).{0,25}(?:에탄올|ethanol).{0,25}용매로\s*(?:제안|추천|예측)", s, re.I) and not re.search(r"UNKNOWN|미지정|추정|아니|않", s, re.I):
