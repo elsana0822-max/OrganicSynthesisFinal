@@ -283,7 +283,7 @@ def run_layout_gate(docx: Path, outbase: Path, file_format: str) -> dict:
     cmd = [sys.executable, str(ROOT / "scripts/report_layout_gate.py"),
            str(docx), str(outbase), "--format", "both" if preview else file_format]
     if preview:
-        cmd.append("--allow-docx-only")
+        cmd.extend(["--allow-docx-only", "--allow-over-limit-review"])
     proc = subprocess.run(cmd,
                           cwd=ROOT, capture_output=True, text=True, timeout=300, check=False)
     layout_path = outbase.with_suffix(".layout.json")
@@ -296,6 +296,13 @@ def run_layout_gate(docx: Path, outbase: Path, file_format: str) -> dict:
         if (result.get("rendered_pages") is not None or result.get("pdf_sha256") is not None
                 or result.get("renderer_checks") or not result.get("pdf_unavailable_reason")):
             raise ValidationError("Invalid DOCX-only preview status")
+        return result
+    if preview and result.get("status") == "layout_gate_over_limit_review_only":
+        counts = result.get("renderer_checks", [])
+        if (not counts or any(type(x.get("pages")) is not int or x["pages"] < 1 for x in counts)
+                or not any(x["pages"] > 20 for x in counts) or type(result.get("rendered_pages")) is not int
+                or result["rendered_pages"] != counts[0]["pages"]):
+            raise ValidationError("Invalid over-limit review status")
         return result
     if result.get("status") != "layout_gate_pass_visual_review_required":
         raise ValidationError("Layout gate did not pass")
@@ -508,12 +515,13 @@ def preview_draft(draft: Path, run_layout=run_layout_gate) -> dict:
         layout = run_layout(raw, docx, "preview")
     pdf = docx.with_suffix(".pdf")
     partial = layout.get("status") == "docx_only_preview_pages_unverified"
+    over_limit = layout.get("status") == "layout_gate_over_limit_review_only"
     if not docx.is_file() or sha(docx.read_bytes()) != layout.get("docx_sha256"):
         raise ValidationError("Preview DOCX hash does not match the exact normalized file")
     if partial:
         if pdf.exists() or layout.get("pdf_sha256") is not None or layout.get("rendered_pages") is not None:
             raise ValidationError("DOCX-only preview must not claim a PDF or verified pages")
-    elif (layout.get("status") != "layout_gate_pass_visual_review_required"
+    elif (layout.get("status") not in ("layout_gate_pass_visual_review_required", "layout_gate_over_limit_review_only")
           or not pdf.is_file() or sha(pdf.read_bytes()) != layout.get("pdf_sha256")):
         raise ValidationError("Preview PDF is missing, unverified or hash-mismatched")
     body, _, rows = extract_report(docx)
@@ -522,8 +530,20 @@ def preview_draft(draft: Path, run_layout=run_layout_gate) -> dict:
         raise ValidationError("Normalized DOCX changed automatic evidence: "+str(failures))
     checks = verify_docx_package(docx, manifest)
     pdf_checks = None if partial else verify_rendered_pdf_figures(pdf, len(read_json(manifest)["figures"]))
+    if over_limit:
+        # Rename only after all non-page checks pass. The document bytes and
+        # rendered PDF are identical; over-limit outputs cannot look final.
+        original_layout = docx.with_suffix(".layout.json")
+        target = out / "OVER_LIMIT_NOT_FOR_SUBMISSION.docx"
+        docx.rename(target)
+        pdf.rename(target.with_suffix(".pdf"))
+        docx, pdf = target, target.with_suffix(".pdf")
+        layout["docx_output"], layout["pdf_output"] = docx.name, pdf.name
+        _write_json(docx.with_suffix(".layout.json"), layout)
+        original_layout.unlink()
     result = {
-        "status": "DOCX_ONLY_PREVIEW_PAGES_UNVERIFIED" if partial else "LAYOUT_CHECKED_PREVIEW_NOT_FINAL",
+        "status": ("OVER_LIMIT_REVIEW_NOT_FINAL" if over_limit else
+                   "DOCX_ONLY_PREVIEW_PAGES_UNVERIFIED" if partial else "LAYOUT_CHECKED_PREVIEW_NOT_FINAL"),
         "docx_path": docx.relative_to(ROOT).as_posix(),
         "pdf_path": None if partial else pdf.relative_to(ROOT).as_posix(),
         "pdf_unavailable_reason": layout.get("pdf_unavailable_reason") if partial else None,
@@ -559,7 +579,7 @@ def verify_preview(docx: Path) -> dict:
     from report_layout_gate import content_snapshot, pdf_pages
 
     docx = docx.resolve()
-    if not docx.is_file() or docx.name != "review-copy.docx":
+    if not docx.is_file() or docx.name not in ("review-copy.docx", "OVER_LIMIT_NOT_FOR_SUBMISSION.docx"):
         raise ValidationError("Deliver only the actual review-copy.docx path returned by preview-draft")
     out = docx.parent
     if out.parent.name != "previews" or out.parent.parent.parent != STAGING:
@@ -581,7 +601,7 @@ def verify_preview(docx: Path) -> dict:
     for filename, key in (("automatic_evidence.json", "automatic_evidence_sha256"),
                           ("author_prose_check.json", "author_prose_check_sha256"),
                           ("preview_content.json", "preview_content_sha256"),
-                          ("review-copy.layout.json", "layout_record_sha256")):
+                          (docx.with_suffix(".layout.json").name, "layout_record_sha256")):
         path = out / filename
         if not path.is_file() or proof.get(key) != sha(path.read_bytes()):
             raise ValidationError("Missing or changed preview audit: " + filename)
@@ -620,6 +640,9 @@ def verify_preview(docx: Path) -> dict:
     if preservation != proof.get("content_preservation") or preservation != {**content_snapshot(document), "unchanged": True}:
         raise ValidationError("Delivery DOCX does not preserve the verified layout payload")
     pdf = docx.with_suffix(".pdf")
+    over_limit = proof.get("status") == "OVER_LIMIT_REVIEW_NOT_FINAL"
+    if over_limit != (docx.name == "OVER_LIMIT_NOT_FOR_SUBMISSION.docx"):
+        raise ValidationError("Preview filename and page-limit status disagree")
     if proof.get("status") == "DOCX_ONLY_PREVIEW_PAGES_UNVERIFIED":
         if (layout.get("status") != "docx_only_preview_pages_unverified"
                 or pdf.exists() or proof.get("pdf_path") is not None
@@ -636,14 +659,32 @@ def verify_preview(docx: Path) -> dict:
                 or not 1 <= pdf_pages(pdf) == proof.get("pages") == layout.get("rendered_pages") <= 20):
             raise ValidationError("Delivery PDF is absent, changed or outside the page limit")
         verify_rendered_pdf_figures(pdf, len(read_json(manifest)["figures"]))
+    elif over_limit:
+        counts = layout.get("renderer_checks", [])
+        if (layout.get("status") != "layout_gate_over_limit_review_only"
+                or layout.get("docx_output") != docx.name or layout.get("pdf_output") != pdf.name
+                or not counts or counts != proof.get("renderer_checks")
+                or any(type(row.get("pages")) is not int or row["pages"] < 1 for row in counts)
+                or not any(row["pages"] > 20 for row in counts)
+                or not pdf.is_file() or proof.get("pdf_path") != pdf.relative_to(ROOT).as_posix()
+                or proof.get("pdf_sha256") != sha(pdf.read_bytes())
+                or proof["pdf_sha256"] != layout.get("pdf_sha256")
+                or proof.get("page_count_verified") is not True
+                or not 1 <= pdf_pages(pdf) == proof.get("pages") == layout.get("rendered_pages") == counts[0]["pages"]):
+            raise ValidationError("Invalid or unverified over-limit review assets")
+        from report_layout_gate import assert_no_blank_pages
+        assert_no_blank_pages(pdf)
+        verify_rendered_pdf_figures(pdf, len(read_json(manifest)["figures"]))
     else:
         raise ValidationError("Preview status does not permit delivery")
-    result = {"status": "PASS_DELIVERY_ASSETS_ONLY", "preview_status": proof["status"],
+    result = {"status": "OVER_LIMIT_REVIEW_ONLY" if over_limit else "PASS_DELIVERY_ASSETS_ONLY", "preview_status": proof["status"],
               "docx_path": proof["docx_path"], "docx_sha256": proof["docx_sha256"],
               "pdf_path": proof.get("pdf_path"), "pdf_sha256": proof.get("pdf_sha256"),
               "data_tables": len(tables), "embedded_images": checks["embedded_images"],
               "source_fact_cards": len(cards), "source_fact_cards_verified": True,
               "pages": proof.get("pages"), "page_count_verified": proof.get("page_count_verified"),
+              "renderer_checks": proof.get("renderer_checks"),
+              "page_limit_met": False if over_limit else (True if proof.get("page_count_verified") else None),
               "pdf_unavailable_reason": proof.get("pdf_unavailable_reason"),
               "preview_proof_sha256": sha(proof_path.read_bytes()),
               "human_visual_review_required": True, "scientific_review_verified": False,

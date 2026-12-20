@@ -1,6 +1,7 @@
 param(
   [Parameter(Mandatory=$true)][string]$Docx,
-  [string]$Pdf
+  [string]$Pdf,
+  [switch]$AllowOverLimitReview
 )
 $ErrorActionPreference = 'Stop'
 $word = $null
@@ -30,11 +31,12 @@ try {
   $doc.Repaginate()
   $pages = [int]$doc.ComputeStatistics(2)
   $version = [string]$word.Version
-  if ($pdfPath -and $pages -ge 1 -and $pages -le 20) {
+  if ($pdfPath -and $pages -ge 1 -and ($pages -le 20 -or $AllowOverLimitReview)) {
     try {
       $doc.ExportAsFixedFormat($pdfPath, 17)
     } catch {
       [Console]::Error.WriteLine("Word PDF export failed: $($_.Exception.GetType().Name)")
+      if ($pages -gt 20) { exit 2 }
       exit 4
     }
   }

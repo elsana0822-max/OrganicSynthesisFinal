@@ -612,7 +612,7 @@ def analysis_review_findings(text):
         ("구조 시각화와 반응 중심 접근성", ("4-MAP","메틸아세토페논","methylacetophenone"), ("ETFA","ethyl trifluoroacetate"), ("4.758","alpha_C","α-C"), ("3.052","3.053","ester carbonyl","에스터 카보닐"), "S01 α-C/ETFA 자체 접근성 자료와 DS 세 구조에서 실제 관찰한 배치(수치 전수 반복 불필요)"),
         ("S01 조건 및 물성 검토", ("MTBE",), ("NaOMe","methoxide","메톡사이드"), ("THF",), ("NaH",), ("알콕시","교환","transesterification","에스터 교환"), ("우선","검토","후보"), "두 rank3 후보의 산중화/강염기·친핵성·용매 및 물성 비교"),
         ("S02 조건 및 물성 검토", ("에탄올","ethanol"), ("양성자화","protonation","친핵성 감소"), ("탈수","평형"), ("고체","solid","MP보다 낮","MP 이하"), ("분리","work-up"), "EtOH 공통성, 온도/염형, 산 활성화와 N 양성자화, 물, 순물질 MP 및 문헌 분리 개선"),
-        ("S02 조건 및 물성 검토", ("log Kow","logKow","분배"), ("logS","log S","수용해도"), ("증기압","vapor pressure"), "Celecoxib EPI 물성의 의미와 분리/실측 한계"),
+        ("S02 조건 및 물성 검토", ("log Kow","logKow","분배"), ("logS","log S","수용해도"), ("증기압","vapor pressure"), ("끓는점","BP","boiling"), "Celecoxib EPI 물성의 의미와 분리/실측 한계"),
         ("수율 모델 성능과 적용 범위", ("MAE",), ("RMSE",), ("R²","R2"), ("SMARTS","반응군"), ("Tanimoto","타니모토"), ("그림","그래프"), "두 DRFP 그림의 막대/주석 및 반응군 표본 수·최대 유사도 해석"),
         ("MOPAC 전자구조 분석", ("4-MAP","메틸아세토페논"), ("ETFA","트리플루오로아세테이트"), ("pKa","pKₐ","산성도"), ("methanol","메탄올"), ("enolate","엔올레이트"), ("탈양성자화",), "S01 전하/동일 용매 pKa와 염기 선택·생성물 탈양성자화의 연결"),
         ("구조 시각화와 반응 중심 접근성", ("C5","aryl-side","aryl"), ("C8","CF3","CF₃"), ("N0",), ("N1",), ("양방향","두 방향","방향별"), ("차폐",), "2.5 Å 기준 aryl/CF3 양방향 및 N0/N1의 상대적 차폐·최소값 구분"),
@@ -621,6 +621,8 @@ def analysis_review_findings(text):
         body = by_heading.get(heading,"").casefold()
         if not all(any(term.casefold() in body for term in group) for group in groups):
             findings.append(heading+": 실제 논증 재검토 — "+question)
+    if not all(re.search(p, route, re.I) for p in (r"hydrazine|하이드라진|히드라진", r"축합|condensation", r"고리화|고리축합|cycliz", r"탈수|dehydration")):
+        findings.append("합성 메커니즘: S02 hydrazine–diketone 축합·고리화·탈수의 기작과 생성물 연결성/실제 공격 순서의 불확실성을 설명")
     model_method = by_heading.get("모델과 연구 방법", "")
     yield_method = by_heading.get("수율 모델 성능과 적용 범위", "")
     if not re.search(r"transformer|트랜스포머|attention|어텐션", model_method, re.I):

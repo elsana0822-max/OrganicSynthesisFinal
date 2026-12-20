@@ -90,6 +90,41 @@ class ReportPipelineTests(unittest.TestCase):
                 pipeline.build(self.root)
             self.assertFalse((self.work / "delivery_files.json").exists())
 
+    def test_over_limit_first_retry_then_separate_review_receipt(self):
+        self.prepare()
+        draft=self.work/"report.md"
+        draft.write_text("test",encoding="utf-8")
+        out=self.work/"previews"/"first"
+        out.mkdir(parents=True)
+        docx=out/"OVER_LIMIT_NOT_FOR_SUBMISSION.docx"
+        pdf=docx.with_suffix(".pdf")
+        docx.write_bytes(b"docx")
+        pdf.write_bytes(b"pdf")
+        audit={"status":"OVER_LIMIT_REVIEW_ONLY","docx_path":docx.relative_to(self.root).as_posix(),
+               "docx_sha256":pipeline.digest(docx),"pdf_path":pdf.relative_to(self.root).as_posix(),
+               "pdf_sha256":pipeline.digest(pdf),"data_tables":14,"embedded_images":10,"source_fact_cards":21,
+               "source_fact_cards_verified":True,"page_limit_met":False,"page_count_verified":True,
+               "renderer_checks":[{"renderer":"test","pages":21}],"publish_allowed":False}
+        with patch.object(pipeline,"check_checkout",return_value=self.state["head_sha"]), \
+             patch.object(pipeline,"select_latest_verified_handoff",return_value=self.selected), \
+             patch.object(pipeline,"preview_draft",return_value={"docx_path":audit["docx_path"]}), \
+             patch.object(pipeline,"verify_preview",return_value=audit):
+            with self.assertRaisesRegex(ValidationError,"REVISE_PAGE_LIMIT_ONCE"):
+                pipeline.build(self.root)
+            self.assertFalse((self.work/"delivery_files.json").exists())
+            self.assertFalse((self.work/"over_limit_review_files.json").exists())
+            (out.parent/"second").mkdir()
+            result=pipeline.build(self.root)
+            self.assertEqual(result["delivery_files"],[])
+            self.assertFalse(result["submission_eligible"])
+            self.assertEqual(len(result["review_files"]),2)
+            self.assertFalse((self.work/"delivery_files.json").exists())
+            self.assertEqual(pipeline.read_json(self.work/"over_limit_review_files.json")["status"],"OVER_LIMIT_REVIEW_ONLY")
+            audit["embedded_images"]=9
+            with self.assertRaises(ValidationError):
+                pipeline.build(self.root)
+            self.assertFalse((self.work/"over_limit_review_files.json").exists())
+
     def test_changed_current_blocks_even_with_draft(self):
         self.prepare()
         (self.work / "report.md").write_text("test")

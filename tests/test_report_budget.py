@@ -103,6 +103,23 @@ class BudgetTests(unittest.TestCase):
         })
         self.assertFalse([x for x in check_author_prose(corrected,FACTS,ROOT) if x["severity"]=="ERROR"])
 
+    def test_latest_report_claim_conflicts(self):
+        source=draft({
+            HEADINGS[2]:"R01의 역합성 편집은 피라졸 고리를 알데하이드와 하이드라진 조각으로 분해한다.",
+            HEADINGS[4]:"ASKCOS와 Parrot 모두 에탄올을 1순위 용매로 제안했다. Parrot의 Cl 표현과 ASKCOS의 [ClH] 표현은 원문 구조가 다르다.",
+            HEADINGS[8]:"diketone 추정 MP는 ASKCOS 후보 온도와 문헌 80°C보다 낮다. 이는 aryl-side 카보닐이 더 개방되고 친전자적일 가능성을 시사한다.",
+            HEADINGS[-1]:"github.com/rxn4chemistry/rxnyields.",
+        })
+        codes={x["code"] for x in check_author_prose(source,FACTS,ROOT) if x["severity"]=="ERROR"}
+        self.assertTrue({"R01_ALDEHYDE","S02_MP_DIRECTION","RDKIT_ARYL_OPENNESS","ASKCOS_ETHANOL_SLOT","HCL_GRAPH_EQUIVALENCE","YIELDBERT_REPO_URL"} <= codes,codes)
+        correct=draft({
+            HEADINGS[2]:"R01 전구체는 β-diketone이며 알데하이드가 아니다.",
+            HEADINGS[4]:"ASKCOS ethanol은 UNKNOWN이고 Parrot ethanol은 용매 슬롯이다. Cl과 [ClH]는 동일 중성 HCl 구조이다.",
+            HEADINGS[8]:"diketone MP는 ASKCOS 후보보다 높고 문헌 80°C보다 낮다. aryl-side가 전체적으로 더 개방되었다고 단정할 수 없다.",
+            HEADINGS[-1]:"github.com/rxn4chemistry/rxn_yields.",
+        })
+        self.assertFalse([x for x in check_author_prose(correct,FACTS,ROOT) if x["severity"]=="ERROR"])
+
     def test_new_explicit_errors(self):
         s=draft({
             HEADINGS[5]:"문헌 S02 수율 90%와 20시간 반응이 보고되었다.",

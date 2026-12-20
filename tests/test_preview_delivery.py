@@ -130,6 +130,32 @@ class PreviewDeliveryTests(unittest.TestCase):
                 layout_gate.main([str(docx), str(target), "--allow-docx-only"])
         self.assertFalse(target.exists())
 
+    def test_real_over_limit_review_is_separate_and_hash_bound(self):
+        if not (layout_gate.shutil.which("soffice") or layout_gate.shutil.which("libreoffice")):
+            self.skipTest("No actual LibreOffice renderer available")
+        # Long synthetic prose only: no chemistry modifications, real renderer,
+        # all 14 tables/10 images and 21 verified cards still required.
+        text=self.draft.read_text(encoding="utf-8")
+        text=text.replace("검증용 문장입니다.", ("검증용 산문 문장입니다. "*400)+"\n\n", 11)
+        self.draft.write_text(text,encoding="utf-8")
+        with self.assertRaisesRegex(finalizer.ValidationError,"REVISE_DUPLICATION_FIRST"):
+            finalizer.preview_draft(self.draft)
+        result=finalizer.preview_draft(self.draft)
+        self.assertEqual(result["status"],"OVER_LIMIT_REVIEW_NOT_FINAL")
+        self.assertTrue(any(x["pages"]>20 for x in result["renderer_checks"]))
+        docx=ROOT/result["docx_path"]
+        self.assertEqual(docx.name,"OVER_LIMIT_NOT_FOR_SUBMISSION.docx")
+        self.assertFalse((docx.parent/"review-copy.docx").exists())
+        audit=finalizer.verify_preview(docx)
+        self.assertEqual(audit["status"],"OVER_LIMIT_REVIEW_ONLY")
+        self.assertFalse(audit["page_limit_met"])
+        self.assertFalse(audit["publish_allowed"])
+        self.assertEqual((audit["data_tables"],audit["embedded_images"],audit["source_fact_cards"]),(14,10,21))
+        pdf=docx.with_suffix(".pdf")
+        pdf.write_bytes(pdf.read_bytes()+b"changed")
+        with self.assertRaisesRegex(finalizer.ValidationError,"unverified over-limit"):
+            finalizer.verify_preview(docx)
+
     def test_real_renderer_if_available(self):
         if not (layout_gate.shutil.which("soffice") or layout_gate.shutil.which("libreoffice")):
             self.skipTest("No actual LibreOffice renderer available")

@@ -5,7 +5,7 @@ description: Celecoxib 실험 근거에 기반한 한국어 유기합성 기말 
 
 # AI 신약 유기합성 보고서
 
-**실행 순서: prepare → report.md 산문 저장 → build → build의 delivery_files만 첨부. 모델의 작성 대상은 MD 하나이며 DOCX/PDF를 직접 만들지 않는다.**
+**실행 순서: prepare → report.md 산문 저장 → build → 정상 delivery_files 또는 분량 초과 전용 review_files만 첨부. 모델의 작성 대상은 MD 하나이며 DOCX/PDF를 직접 만들지 않는다.**
 
 ## 0. 시작 — 실제 도구 실행
 
@@ -21,8 +21,8 @@ python -c "import pathlib,tempfile,subprocess; p=pathlib.Path(tempfile.mkdtemp(p
 |---|---|
 | 1. 준비 | `python scripts/report_pipeline.py prepare` 종료 0 + READY_TO_AUTHOR_NOT_FINAL_REPORT + 이번 실행의 run_source.json |
 | 2. 작성 | 지정 경로에 이번 모델이 새 report.md 저장 |
-| 3. 조립·검증 | `python scripts/report_pipeline.py build` 종료 0 + PASS_DELIVERY_ASSETS_ONLY |
-| 4. 전달 | 이번 build의 delivery_files에 지정된 실제 DOCX/PDF만 전달 |
+| 3. 조립·검증 | `python scripts/report_pipeline.py build` 종료 0 + PASS_DELIVERY_ASSETS_ONLY 또는 OVER_LIMIT_REVIEW_ONLY |
+| 4. 전달 | 정상 delivery_files 또는 분량 초과 전용 review_files에 지정된 파일만 전달 |
 
 실패하면 실제 명령·종료 코드·오류를 확인하고 원인만 해결한다. 같은 오류 재시도 실패 시 중단한다. **준비 완료 전 본문을 작성하지 않는다.** 이미 웹 기반 작성·임의 변환을 시작했다면 중단하고 위 clone 단계로 복귀한다. 구버전·기존 보고서·웹 기반 DOCX·placeholder 사용 금지. python-docx/Pandoc 등 자체 DOCX/PDF 생성, 표 이미지화, 그림 재생성·일괄 축소 금지. 터미널 부재 또는 준비 실패 시 실제 장애만 보고한다.
 
@@ -62,10 +62,13 @@ python scripts/report_pipeline.py prepare
 python scripts/report_pipeline.py build
 ```
 
-build가 prose_budget.json에 절별 자수·중복 행·보호 주제와 본문 오류를 기록한다. REVISE_DUPLICATION_FIRST이면 큰 분량 초과에 대해 첫 렌더 전 한 차례만 수정한다(렌더 시도 소진 없음). prose_budget.json의 절 간 동일 주제/유사 주장과 실제 오류를 함께 검토하여 중복된 설명만 담당 절로 통합한다. 다른 절의 새 비교·판단은 유지한다. 중복이 실제로 없다면 산문 그대로 재빌드하여 실제 페이지를 검사한다. 원리·학습 범위/label·화학적 해석·상충/한계는 삭제 금지. 코드는 동일 본문에 원본 표·SMILES·서지·그림을 삽입하고 페이지·서식을 검사한 뒤 실제 DOCX/PDF를 검증한다. 반환된 파일을 직접 변환·편집·압축하지 않는다. [final-review.md](references/final-review.md)의 실제 학술 대조와 출력 기준을 적용한다. `author_prose_check.json`, `preview_content.json`, `preview_proof.json`의 지적을 실제 절과 대조하고 오류만 모아 한 차례 수정한 뒤 같은 build를 실행한다. 검사 통과만을 위한 단어 삭제·추가 금지: 정확한 화학적 의미를 유지하고 REVIEW는 수정 후보로만 판단한다. 원본/해시/시스템 오류를 본문 수정으로 숨기지 않는다. 코드가 그림·표 배치를 먼저 최적화하며 원문·원본 그림을 보존한다. 20쪽 초과 시 자동 표의 수치 재나열·방법/종합/결론 반복을 한 번 정리한다. 필수 해석과 모든 표·그림·11pt는 유지한다. 19–20쪽 검증 통과 시 목표 분량을 맞추려고 추가 축소하지 않는다. 20쪽 초과·근거/그림 검사 실패는 통과가 아니다. 두 번째 실패 시 기존 MD와 실제 진단을 반환한다.
+build가 원본 표·SMILES·서지·그림을 조립하고 공식 레이아웃과 실제 DOCX/PDF를 검사한다. 진단(prose_budget.json, author_prose_check.json, preview_content.json)을 실제 산문과 대조하여 명백한 오류 및 중복만 수정한다. REVIEW는 삭제 명령이 아니며 필수 원리·학습 범위/label·화학 해석·상충/한계는 반드시 보존한다.
+- REVISE_DUPLICATION_FIRST: 첫 렌더 전 큰 초과의 중복·오류를 한 번 점검한다. 중복이 없다면 그대로 build한다.
+- REVISE_PAGE_LIMIT_ONCE: 공식 레이아웃 적용 후 실측 20쪽 초과 시 중복된 방법/종합/결론·수치 나열만 한 차례 정리하고 build한다. 두 번째에도 분량만 초과하면 OVER_LIMIT_REVIEW_ONLY로 종료한다.
+- 실제 20쪽 이내 검증 통과 시 추가 압축 금지. 모든 표·그림·11pt 유지. 다른 오류는 기존처럼 차단하고 실제 진단을 반환한다. 원본/해시/시스템 오류를 산문 수정으로 숨기지 않는다. [final-review.md](references/final-review.md)의 학술 검토를 적용한다.
 
 ## 4. 전달
 
-**완료 조건은 이번 build의 PASS_DELIVERY_ASSETS_ONLY 및 실제 전달 DOCX의 SHA 일치(데이터 표 14개·그림 10개·사실 카드 21개 검증)이다.** 이번 build가 생성한 delivery_files.json의 절대경로 파일만 그대로 첨부한다. 정상화 이전 DOCX는 코드 내부 임시 파일로만 생성·폐기된다. build 실패 또는 전달 목록 부재 시 DOCX/PDF 첨부 금지(별도 파일 생성 금지). PDF 가능 시 같이 제공한다. DOCX_ONLY_PREVIEW_PAGES_UNVERIFIED이면 검증된 DOCX만 제공하고 PDF 미생성 사유와 페이지 미검증을 알린다. MD는 중간 파일이며 렌더 실패가 해결되지 않은 경우에만 원인과 함께 반환한다.
+**완료 조건은 이번 build의 PASS_DELIVERY_ASSETS_ONLY 및 실제 전달 DOCX의 SHA 일치(데이터 표 14개·그림 10개·사실 카드 21개 검증)이다.** 이번 build가 생성한 delivery_files.json의 절대경로 파일만 그대로 첨부한다. 정상화 이전 DOCX는 코드 내부 임시 파일로만 생성·폐기된다. 예외: 종료 0 + OVER_LIMIT_REVIEW_ONLY이면 over_limit_review_files.json의 OVER_LIMIT_NOT_FOR_SUBMISSION DOCX/PDF만 검토본으로 첨부하고 실제 렌더러별 쪽수·20쪽 초과·제출 불가를 명시한다. delivery_files는 비어 있으며 최종본이 아니다. 그 외 build 실패 또는 해당 목록 부재 시 DOCX/PDF 첨부 금지(별도 파일 생성 금지). PDF 가능 시 같이 제공한다. DOCX_ONLY_PREVIEW_PAGES_UNVERIFIED이면 검증된 DOCX만 제공하고 PDF 미생성 사유와 페이지 미검증을 알린다. MD는 중간 파일이며 렌더 실패가 해결되지 않은 경우에만 원인과 함께 반환한다.
 
 일반 요청에서 review/session JSON 수작업, 자체 변환, 공식 게시 금지. 실제 파일의 학술적 의미·시각적 품질은 별도 확인한다. 공식 게시를 별도로 요청받고 실증빙이 있는 경우만 final-review의 승인 경로를 사용한다. 교수의 Solar Pro 4 조건은 제출 안내이지 코드의 모델 강제 조건이 아니다.

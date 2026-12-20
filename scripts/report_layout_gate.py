@@ -60,11 +60,11 @@ class PDFExportUnavailable(RuntimeError):
     """PDF export unavailable without a known content or page-limit violation."""
 
 
-def run_word(shell: str, script: Path, docx: Path, pdf: Path) -> dict:
+def run_word(shell: str, script: Path, docx: Path, pdf: Path, allow_over_limit_review=False) -> dict:
     before = sha(docx.read_bytes())
     proc = subprocess.run(
         [shell, "-NoProfile", "-NonInteractive", "-File", str(script),
-         "-Docx", str(docx), "-Pdf", str(pdf)],
+         "-Docx", str(docx), "-Pdf", str(pdf)] + (["-AllowOverLimitReview"] if allow_over_limit_review else []),
         capture_output=True, text=True, timeout=240, check=False,
     )
     if proc.returncode == 4:
@@ -83,6 +83,8 @@ def run_word(shell: str, script: Path, docx: Path, pdf: Path) -> dict:
     if result.get("docx_sha256") != sha(docx.read_bytes()):
         raise RuntimeError("Microsoft Word page gate DOCX hash does not match the rendered input")
     if proc.returncode == 1 and result["pages"] > 20:
+        if allow_over_limit_review and (not result.get("pdf_exported") or not pdf.is_file()):
+            raise RuntimeError("Word exceeded page limit but did not provide a review PDF")
         return result
     if proc.returncode != 0:
         detail = proc.stderr.strip() or proc.stdout.strip() or f"exit {proc.returncode}"
@@ -356,6 +358,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--format", choices=("both", "docx", "pdf"), default="both")
     parser.add_argument("--allow-docx-only", action="store_true",
                         help="Preview only: preserve normalized DOCX if PDF export is unavailable; never certify pages")
+    parser.add_argument("--allow-over-limit-review", action="store_true",
+                        help="Preview only: keep actual rendered files with a distinct page-limit failure status")
     args = parser.parse_args(argv)
 
     if not args.draft.is_file():
@@ -379,6 +383,8 @@ def main(argv: list[str] | None = None) -> int:
     shell = shutil.which("powershell.exe") or shutil.which("powershell") or shutil.which("pwsh")
     word_script = Path(__file__).with_name("word_page_gate.ps1")
     can_try_word = os.name == "nt" and bool(shell) and word_script.is_file()
+    if args.allow_over_limit_review and args.format != "both":
+        raise SystemExit("--allow-over-limit-review requires --format both")
     if args.allow_docx_only and args.format != "both":
         raise SystemExit("--allow-docx-only requires --format both")
     if not renderer and not can_try_word and not args.allow_docx_only:
@@ -450,10 +456,10 @@ def main(argv: list[str] | None = None) -> int:
         renderer_used = None
         if can_try_word:
             try:
-                word_result = run_word(shell, word_script, normalized, primary_pdf)
+                word_result = run_word(shell, word_script, normalized, primary_pdf, allow_over_limit_review=True) if args.allow_over_limit_review else run_word(shell, word_script, normalized, primary_pdf)
                 renderer_used = "Microsoft Word"
                 word_pages = int(word_result["pages"])
-                if 1 <= word_pages <= 20:
+                if 1 <= word_pages <= 20 or (args.allow_over_limit_review and word_pages > 20):
                     exported_pages = pdf_pages(primary_pdf)
                     if word_pages != exported_pages:
                         raise RuntimeError(f"Word page count ({word_pages}) differs from exported PDF ({exported_pages})")
@@ -485,7 +491,7 @@ def main(argv: list[str] | None = None) -> int:
             primary_pages = int(word_result["pages"])
 
         renderer_checks = [{"renderer": renderer_used, "pages": primary_pages}]
-        if not 1 <= primary_pages <= 20:
+        if primary_pages < 1 or (primary_pages > 20 and not args.allow_over_limit_review):
             raise SystemExit(f"REVISE: actual rendered page count is outside 1–20 ({renderer_used}: {primary_pages}); compact exhibit layout already applied; body and exhibits unchanged")
         if renderer and word_result is not None:
             lo_pdf = root / "libreoffice.pdf"
@@ -497,7 +503,8 @@ def main(argv: list[str] | None = None) -> int:
                 raise SystemExit(f"UNVERIFIED: secondary LibreOffice check failed: {exc}") from exc
             renderer_checks.append({"renderer": "LibreOffice", "pages": lo_pages})
 
-        if any(not 1 <= check["pages"] <= 20 for check in renderer_checks):
+        over_limit = any(check["pages"] > 20 for check in renderer_checks)
+        if any(check["pages"] < 1 for check in renderer_checks) or (over_limit and not args.allow_over_limit_review):
             raise SystemExit(f"REVISE: at least one actual rendered page count is outside 1–20 ({renderer_checks}); compact exhibit layout already applied; body and exhibits unchanged")
 
         # If both renderers exist, return the Word export (the preferred Windows
@@ -517,7 +524,7 @@ def main(argv: list[str] | None = None) -> int:
 
         layout = {
             "schema_version": 1,
-            "status": "layout_gate_pass_visual_review_required",
+            "status": "layout_gate_over_limit_review_only" if over_limit else "layout_gate_pass_visual_review_required",
             "requested_format": args.format,
             "rendered_pages": primary_pages,
             "renderer_checks": renderer_checks,

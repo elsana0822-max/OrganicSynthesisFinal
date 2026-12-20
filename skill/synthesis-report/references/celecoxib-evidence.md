@@ -84,3 +84,5 @@ The Experiment02 starting SDF and Experiment03 best-geometry SDF retain the same
 
 
 - Celecoxib은 N1/C3/C5 삼치환 pyrazole(1,5-diaryl, C3-CF3); R01은 pyrazole 역합성이지 pyrrole 개환이 아님. S01은 염기 매개 Claisen(문헌 sodium 1.4당량 사용), ASKCOS 상위 세 온도는 약 −5.03~−2.42 °C. Yield-BERT raw standardized output 두 값은 존재하며 채택 %만 null이다.
+
+- R01 전구체는 β-diketone과 4-sulfamidophenylhydrazine free base(aldehyde 아님). S02는 축합·고리화·탈수로 피라졸 형성; N–C 생성물 연결성은 실제 공격 순서의 증거가 아님. Diketone MP 추정 56.47 °C > ASKCOS 25.489–28.660 °C, < 문헌 80 °C. C5 양방향 1.781/3.297 Å vs C8 2.666/2.666 Å: 비대칭/대칭이며 aryl-side 전체 개방성 우세를 입증하지 않는다. ASKCOS ethanol UNKNOWN/Parrot 용매 슬롯 구분; Cl/[ClH]는 동일 중성 HCl 그래프, 역할/염형은 별개.

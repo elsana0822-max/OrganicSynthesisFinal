@@ -54,8 +54,10 @@ def build(root: Path = ROOT) -> dict:
     # A failed or incomplete rebuild must not leave a stale delivery pointer.
     # Successful previews themselves are never deleted.
     delivery_path = work / "delivery_files.json"
-    if delivery_path.exists():
-        delivery_path.unlink()
+    review_path = work / "over_limit_review_files.json"
+    for pointer in (delivery_path, review_path):
+        if pointer.exists():
+            pointer.unlink()
     receipt_path = work / "run_source.json"
     if not receipt_path.is_file():
         raise ValidationError("Missing run_source.json: run report_pipeline.py prepare before writing")
@@ -83,7 +85,8 @@ def build(root: Path = ROOT) -> dict:
     preview = preview_draft(draft)
     docx = root / preview["docx_path"]
     audit = verify_preview(docx)
-    if (audit.get("status") != "PASS_DELIVERY_ASSETS_ONLY"
+    over_limit = audit.get("status") == "OVER_LIMIT_REVIEW_ONLY"
+    if (audit.get("status") not in ("PASS_DELIVERY_ASSETS_ONLY", "OVER_LIMIT_REVIEW_ONLY")
             or (audit.get("data_tables"), audit.get("embedded_images"),
                 audit.get("source_fact_cards")) != (14, 10, 21)
             or audit.get("source_fact_cards_verified") is not True
@@ -96,6 +99,20 @@ def build(root: Path = ROOT) -> dict:
     files = [{"path": str(docx.resolve()), "sha256": audit["docx_sha256"]}]
     if pdf is not None:
         files.append({"path": str(pdf.resolve()), "sha256": audit["pdf_sha256"]})
+    if over_limit:
+        counts = audit.get("renderer_checks") or []
+        if (audit.get("page_limit_met") is not False or audit.get("page_count_verified") is not True
+                or pdf is None or not counts or not any(x["pages"] > 20 for x in counts)):
+            raise ValidationError("Invalid over-limit review")
+        attempts = sum(1 for p in (work / "previews").iterdir() if p.is_dir())
+        if attempts < 2:
+            raise ValidationError(f"REVISE_PAGE_LIMIT_ONCE: actual renderer counts {counts}; revise duplicated prose once, keep essential content, then build again")
+        # This is not a successful submission or a normal delivery pointer.
+        write_json(review_path, {"status": "OVER_LIMIT_REVIEW_ONLY", "head_sha": receipt["head_sha"],
+                                 "draft_sha256": digest(draft), "files": files, "page_limit_met": False,
+                                 "renderer_checks": counts, "publish_allowed": False})
+        return {**audit, "review_files": files, "review_receipt_path": str(review_path.resolve()),
+                "delivery_files": [], "submission_eligible": False}
     # Stable, machine-written selection for the agent/file delivery. This is
     # not an extra approval, and does not replace verify-preview.
     write_json(delivery_path, {"status": audit["status"], "head_sha": receipt["head_sha"],
@@ -124,7 +141,7 @@ def main(argv=None) -> int:
         return 0
     except (ValidationError, OSError, ValueError, KeyError, TypeError) as exc:
         print(f"BLOCKED: {exc}", file=sys.stderr)
-        print("Do not deliver an independently converted DOCX/PDF or resize exhibits. Resolve only the actual blocker; without a successful build, no verified delivery file exists.", file=sys.stderr)
+        print("Do not deliver an independently converted DOCX/PDF or resize exhibits. Resolve only the actual blocker; attach only current build receipt files, never unlisted files.", file=sys.stderr)
         return 2
 
 

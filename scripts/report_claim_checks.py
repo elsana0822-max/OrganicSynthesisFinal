@@ -192,6 +192,19 @@ def explicit_science_conflicts(sentence, section):
         ("CELECOXIB_SUBSTITUTION", r"1\s*,\s*5\s*[-–]?\s*(?:이치환|disubstituted)\s*pyrazole", "Celecoxib은 N1/C3/C5 삼치환 pyrazole (1,5-diaryl, C3-CF3)."),
         ("S01_WORKUP", r"후처리\s*중화\s*단계", "SR2021 S01 batch에는 별도 산성 중화 후처리가 명시되지 않았다. 생성물 탈양성자화와 실제 분리 작업을 구분한다."),
     ]
+    # Explicit regressions in the latest generated report. Keep correct
+    # negative/contrast statements valid; the geometry finding is advisory
+    # unless an affirmative overall openness claim is actually made.
+    if re.search(r"R01.{0,100}(?:알데하이드|aldehyde).{0,35}(?:하이드라진|hydrazine|히드라진)", s, re.I) and not re.search(r"아니|아닌|않|구별", s):
+        yield "R01_ALDEHYDE", "R01 stock 전구체는 β-diketone과 4-sulfamidophenylhydrazine이며 aldehyde가 아니다."
+    if re.search(r"(?:diketone|다이케톤|디케톤).{0,35}(?:MP|녹는점).{0,35}ASKCOS.{0,20}(?:후보|온도).{0,35}보다\s*낮", s, re.I) and not re.search(r"낮지|아니|않|ASKCOS.{0,25}보다\s*높", s, re.I):
+        yield "S02_MP_DIRECTION", "diketone MP 56.47 °C는 ASKCOS S02 25.489–28.660 °C보다 높고 문헌 80 °C보다 낮다."
+    if re.search(r"aryl[- ]side.{0,35}(?:더\s*개방|더\s*열려|접근이?\s*더\s*용이|접근성이?\s*더\s*높)", s, re.I) and not re.search(r"개방(?:되었다고|됐다고|되어 있다고).{0,15}(?:단정|말할).{0,10}(?:없|않)|개방(?:되지|된 것은)\s*(?:않|아니)|더\s*개방적이지\s*않", s):
+        yield "RDKIT_ARYL_OPENNESS", "C5 1.781/3.297 Å와 C8 2.666/2.666 Å는 방향 비대칭/대칭 관찰이다. aryl-side 전체가 더 개방됐다는 근거가 아니다."
+    if re.search(r"ASKCOS.{0,35}Parrot.{0,20}(?:모두|공통).{0,25}(?:에탄올|ethanol).{0,25}용매로\s*(?:제안|추천|예측)", s, re.I) and not re.search(r"UNKNOWN|미지정|추정|아니|않", s, re.I):
+        yield "ASKCOS_ETHANOL_SLOT", "ASKCOS ethanol은 UNKNOWN, Parrot ethanol은 용매 슬롯이다. 두 모델이 명시적으로 용매를 추천했다고 단정하지 않는다."
+    if re.search(r"Parrot.{0,30}(?:Cl|염화수소).{0,30}ASKCOS.{0,30}\[ClH\].{0,20}(?:구조가\s*다르|다른\s*화학종)", s, re.I) and not re.search(r"다르지\s*않|다르다는\s*(?:것은\s*)?아니|다른\s*화학종이\s*아니", s):
+        yield "HCL_GRAPH_EQUIVALENCE", "Cl과 [ClH]는 원문 토큰은 다르지만 동일한 중성 HCl 그래프이다. 역할/염형과 분리해 해석한다."
     for code, pattern, message in rules:
         m = re.search(pattern, s, re.I)
         if not m:

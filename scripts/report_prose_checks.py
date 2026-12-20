@@ -147,6 +147,8 @@ def check_author_prose(source, facts, root):
             for doi, bad_title in wrong_titles:
                 if doi in lower and re.search(bad_title, line, re.I):
                     add("REFERENCE_TITLE", lineno, f"{doi}: models.md의 확인된 정확한 원논문 제목으로 수정.")
+            if re.search(r"github\.com/rxn4chemistry/rxnyields\b", line, re.I):
+                add("YIELDBERT_REPO_URL", lineno, "정확한 구현 저장소 github.com/rxn4chemistry/rxn_yields.")
             if re.search(r"accessdata\.fda\.gov/drugsatfdadocs/nda/98/20998APappltr", line, re.I):
                 add("FDA_REFERENCE_URL", lineno, "FDA 승인 URL은 celecoxib-evidence.md의 drugsatfda_docs/nda/98/20998AP_appltr.pdf.")
         elif section:
